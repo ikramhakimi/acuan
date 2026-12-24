@@ -1,6 +1,7 @@
 // Moves the divider of a comparison by drag, hover or keyboard. The range input holds the position.
 // Required hooks: .js-comparison (frame) around .js-comparison-control (range input from 0 to 100).
 // Optional: data-mode="hover" on the frame, to follow the mouse without a press. Touch always drags.
+// Tabs (optional): .js-comparison-tab radios in one <fieldset>, each with the ID of its layer as value.
 // The frame sets --comparison-position, which the markup uses to place the divider and clip both layers.
 function show_position(frame, control) {
   frame.style.setProperty("--comparison-position", `${control.value}%`);
@@ -59,6 +60,16 @@ function init_comparison(frame) {
   frame.addEventListener("click", () => control.focus({ preventScroll: true, focusVisible: false }));
 }
 
+function show_chosen_layer(tab) {
+  tab.closest("fieldset").querySelectorAll(".js-comparison-tab").forEach((item) => {
+    document.getElementById(item.value).hidden = !item.checked;
+  });
+}
+
 export function init_comparisons() {
   document.querySelectorAll(".js-comparison").forEach(init_comparison);
+
+  document.addEventListener("change", (event) => {
+    if (event.target instanceof Element && event.target.matches(".js-comparison-tab")) show_chosen_layer(event.target);
+  });
 }

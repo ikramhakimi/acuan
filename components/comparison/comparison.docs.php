@@ -27,6 +27,12 @@ $sample_layout = <<<'HTML'
 </div>
 HTML;
 
+$sample_tabs = [
+  ['label' => 'Version 1', 'after' => $sample_after],
+  ['label' => 'Version 2', 'after' => ['alt' => 'The same landscape in green', 'class' => 'hue-rotate-270'] + $sample_after],
+  ['label' => 'Version 3', 'after' => ['alt' => 'The same landscape in red', 'class' => 'hue-rotate-90'] + $sample_after],
+];
+
 return [
   'title'         => 'Comparison',
   'description'   => 'Two versions of a picture or layout in one frame, with a divider that moves between them.',
@@ -81,6 +87,8 @@ CODE,
       ['after', 'Right layer, built the same way.'],
       ['control', 'Visually hidden range input that holds the position.'],
       ['handle', 'The line and its round grip.'],
+      ['info', 'Optional avatar, title and detail over the bottom of the frame.'],
+      ['tabs', 'Optional radio buttons that swap the after layer.'],
       ['caption', 'Optional text under the frame.'],
     ],
   ],
@@ -88,6 +96,8 @@ CODE,
     'The divider is a native slider from 0 to 100%. Name both versions in label.',
     'Arrow keys move it by one step, and Page Up and Page Down move it further. Home and End go to the edges.',
     'Screen readers read both layers, whatever the divider hides. Describe the difference in alt.',
+    'Tabs are native radio buttons: Tab reaches the chosen one and arrow keys change it.',
+    'The avatar is decorative, because the title beside it says the same.',
     'On touch screens, a sideways drag moves the divider and an up or down drag scrolls the page.',
   ],
   'examples'      => [
@@ -111,6 +121,55 @@ CODE,
   'label'   => 'Divider between gray and indigo',
   'value'   => 25,
   'caption' => 'Sample caption.',
+]); ?>
+CODE,
+    ],
+    [
+      'title'       => 'With tabs',
+      'description' => 'Each tab swaps the right picture and its label. The left picture stays.',
+      'items'       => [
+        [
+          'id'     => 'comparison-tabs',
+          'before' => $sample_before + ['label' => 'Before'],
+          'tabs'   => $sample_tabs,
+          'label'  => 'Divider between gray and the chosen version',
+          'ratio'  => 'square',
+          'class'  => 'max-w-narrow',
+        ],
+      ],
+      'code'        => <<<'CODE'
+<?php component('comparison', [
+  'id'     => 'progress',
+  'before' => ['src' => $before_src, 'alt' => $before_alt, 'label' => 'Before'],
+  'tabs'   => [
+    ['label' => 'Version 1', 'after' => ['src' => $first_src, 'alt' => $first_alt]],
+    ['label' => 'Version 2', 'after' => ['src' => $second_src, 'alt' => $second_alt]],
+  ],
+  'label'  => 'Divider between before and the chosen version',
+  'ratio'  => 'square',
+]); ?>
+CODE,
+    ],
+    [
+      'title'       => 'With avatar and info',
+      'description' => 'A short title and one line of detail over the pictures. It can be combined with tabs.',
+      'items'       => [
+        [
+          'before' => $sample_before + ['label' => 'Before'],
+          'after'  => $sample_after + ['label' => 'After'],
+          'info'   => ['title' => 'Sample title', 'meta' => 'Sample detail'],
+          'label'  => 'Divider between gray and indigo, with info',
+          'ratio'  => 'square',
+          'class'  => 'max-w-narrow',
+        ],
+      ],
+      'code'        => <<<'CODE'
+<?php component('comparison', [
+  'before' => ['src' => $before_src, 'alt' => $before_alt, 'label' => 'Before'],
+  'after'  => ['src' => $after_src, 'alt' => $after_alt, 'label' => 'After'],
+  'info'   => ['title' => 'Sample title', 'meta' => 'Sample detail', 'avatar' => ['src' => $avatar_src]],
+  'label'  => 'Divider between before and after',
+  'ratio'  => 'square',
 ]); ?>
 CODE,
     ],
@@ -159,6 +218,10 @@ CODE,
   'props'         => [
     ['before', 'array', '[]', 'Left layer: src, alt, label and class for the image. content takes trusted HTML instead of an image. Required.'],
     ['after', 'array', '[]', 'Right layer, with the same keys. Required.'],
+    ['id', 'string', "''", 'Unique ID. Required with tabs.'],
+    ['tabs', 'array', '[]', 'List of tabs: label and after (same keys as after). Replaces the after prop.'],
+    ['tabs_label', 'string', "'Version'", 'Name of the tab group for screen readers.'],
+    ['info', 'array', '[]', 'title, plus optional meta and avatar (avatar props). Use a square or portrait ratio.'],
     ['label', 'string', "'Divider position'", 'Name of the divider for screen readers.'],
     ['value', 'int', '50', 'Where the divider starts, from 0 (all after) to 100 (all before).'],
     ['step', 'int|float', '1', 'Percent moved by one arrow key. Dragging also stops on these steps.'],
