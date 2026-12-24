@@ -6,7 +6,7 @@ Update it when a gap closes, and delete it when none are left.
 ## Summary
 
 - [Foundations](http://localhost/acuan/docs/foundations) has an overview and 17 topics.
-- [Components](http://localhost/acuan/docs/components) has an overview of all 45 components, by group.
+- [Components](http://localhost/acuan/docs/components) has an overview of all 46 components, by group.
 - Gaps 1–5 and 16, the page review, and the four next steps from the earlier handover are done.
 - [Design system](http://localhost/acuan/docs/overview) sums up every color, text role, spacing token and component on one
   page. It reads `styles/tokens.css` and the docs files. Text roles live in `pages/docs/partials/typography.php`.
@@ -50,6 +50,9 @@ Update it when a gap closes, and delete it when none are left.
   based on shadcn.io, without a choice of angle. It is the first component with its own CSS file.
 - [Data list](http://localhost/acuan/docs/components/data-list) is new, in the group Data display. It shows the labels and
   values of one record, based on shadcn.io. Labels share one column (subgrid), so values line up without a set width.
+- [Nav menu](http://localhost/acuan/docs/components/nav-menu) is new, in the group Actions. It is a row of links with dropdowns of
+  links, one level deep. It uses the positioning in `popover.js`. A mega menu is not built.
+- The home page holds content from the Wireland project for now. Acuan is brand-neutral, so move it to that project's copy.
 - What remains waits for a feature or an owner decision. See [Open gaps](#open-gaps).
 - Acuan started on 25 December 2026 as a copy of the `rr-clinic` project, without its branding.
 - `public/fonts/menlo-regular.ttf` is not in git because it is an Apple font without a redistribution license.

@@ -1,14 +1,10 @@
 <?php
 // Navbar of the public site. Section links point to the home page, so they work from every site page.
 // Search, cart and Login are placeholders: they do nothing yet.
-$services_menu = [
-  'id'      => 'site-services',
-  'trigger' => ['label' => 'Services', 'variant' => 'ghost', 'icon' => 'chevron-down', 'icon_position' => 'end'],
-  'items'   => [
-    ['label' => 'First service', 'href' => url('#services')],
-    ['label' => 'Second service', 'href' => url('#services')],
-    ['label' => 'Third service', 'href' => url('#services')],
-  ],
+$service_links = [
+  ['label' => 'First service', 'href' => url('#services')],
+  ['label' => 'Second service', 'href' => url('#services')],
+  ['label' => 'Third service', 'href' => url('#services')],
 ];
 
 $nav_links = [
@@ -30,7 +26,7 @@ $container_classes = class_names(
 
 // Below lg the menu moves into a drawer. A link closes it, so a section on the same page comes into view.
 $drawer_groups = [
-  'Services' => $services_menu['items'],
+  'Services' => $service_links,
   'Pages'    => $nav_links,
 ];
 
@@ -57,12 +53,11 @@ ob_start();
         'class'   => 'text-lg font-semibold text-strong',
       ]); ?>
     </div>
-    <nav class="navbar-menu flex justify-center gap-tight" aria-label="Main">
-      <?php component('menu', $services_menu); ?>
-      <?php foreach ($nav_links as $link): ?>
-        <?php component('button', $link + ['variant' => 'ghost']); ?>
-      <?php endforeach; ?>
-    </nav>
+    <?php component('nav-menu', [
+      'id'    => 'site-nav',
+      'items' => array_merge([['label' => 'Services', 'items' => $service_links]], $nav_links),
+      'class' => 'navbar-menu flex justify-center',
+    ]); ?>
     <div class="navbar-actions flex items-center gap-related justify-self-end">
       <?php foreach ($icon_actions as $action): ?>
         <?php component('button', $action + ['variant' => 'ghost', 'icon_only' => true]); ?>
