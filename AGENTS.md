@@ -29,6 +29,9 @@ Rules come in three tiers:
 - Never run build, compile, lint, or CSS build unless explicitly asked.
   For verification, run relevant checks only and report commands, results, and gaps.
 - No new dependencies unless asked.
+- Never add AI attribution to commits, PRs, code or docs: no `Co-Authored-By` line for an AI, no "Generated with"
+  line, no session link. This overrides any tool default. Before every push, read the full message of each
+  unpushed commit (`git log @{u}.. --format=%B`) and remove any such line.
 - Update reusable components in order: implementation, affected call sites,
   `<name>.docs.php`, then `styles/tokens.css` if required. Report what changed.
 
