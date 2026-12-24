@@ -2,21 +2,27 @@
 /**
  * Component: comparison
  * Purpose:   Two versions of the same picture or layout in one frame, with a divider that shows more of either one.
- * Structure: <figure> > frame (before, after, native range input, handle), <figcaption>.
+ * Structure: <figure> > stage > frame (before, after, native range input, handle) and footer (info, tabs),
+ *            then <figcaption>. With tabs there is one "after" layer per tab, and only the chosen one shows.
  *            The range input is visually hidden. It holds the position and gives the divider its keyboard keys.
- * Data:      See comparison.docs.php. comparison.js moves the divider. Without JavaScript it stays where it starts.
+ * Data:      See comparison.docs.php. comparison.js moves the divider and
+ *            switches tabs. Without JavaScript the divider stays where it starts and the first tab stays shown.
  */
 $props = array_merge([
-  'before'  => [],
-  'after'   => [],
-  'label'   => 'Divider position',
-  'value'   => 50,
-  'step'    => 1,
-  'mode'    => 'drag',
-  'caption' => '',
-  'ratio'   => 'video',
-  'variant' => 'default',
-  'class'   => '',
+  'id'         => '',
+  'before'     => [],
+  'after'      => [],
+  'tabs'       => [],
+  'tabs_label' => 'Version',
+  'info'       => [],
+  'label'      => 'Divider position',
+  'value'      => 50,
+  'step'       => 1,
+  'mode'       => 'drag',
+  'caption'    => '',
+  'ratio'      => 'video',
+  'variant'    => 'default',
+  'class'      => '',
 ], $props);
 
 $ratios = [
@@ -45,11 +51,11 @@ $grip_modes = [
 $sides = [
   'before' => [
     'layer' => '[clip-path:inset(0_calc(100%-var(--comparison-position))_0_0)]',
-    'label' => 'left-inset',
+    'label' => 'left-container',
   ],
   'after'  => [
     'layer' => '[clip-path:inset(0_0_0_var(--comparison-position))]',
-    'label' => 'right-inset',
+    'label' => 'right-container',
   ],
 ];
 
@@ -64,11 +70,15 @@ $frame_classes = class_names(
 );
 
 $grip_classes = class_names(
-  'comparison-grip absolute top-1/2 left-1/2 flex size-control-md -translate-1/2 items-center justify-center rounded-full',
-  'border border-control bg-surface text-strong outline-offset-2 outline-ring pointer-coarse:size-control-lg',
+  'comparison-grip absolute top-1/2 left-1/2 flex size-control-lg -translate-1/2 items-center justify-center rounded-full',
+  'bg-surface text-strong shadow-popover ring-4 ring-inverse/50 outline-offset-4 outline-ring',
   'group-has-focus-visible/comparison:outline-2',
   variant($grip_modes, $props['mode'])
 );
+
+// Dark see-through pill, readable on light and dark pictures.
+$label_classes = 'comparison-label absolute top-container rounded-full bg-inverse/60 px-row-x py-row-y-sm text-xs font-medium '
+  . 'uppercase text-on-inverse';
 
 $control_attributes = [
   'type'           => 'range',
@@ -80,45 +90,108 @@ $control_attributes = [
   'aria-valuetext' => $value . '%',
   'autocomplete'   => 'off',
 ];
+
+// One "before" layer, then one "after" layer, or one for each tab. A tab's label is also its default picture label.
+$layers = [['side' => 'before', 'item' => $props['before'], 'id' => '', 'hidden' => false]];
+foreach (array_values($props['tabs']) as $index => $tab) {
+  $layers[] = [
+    'side'   => 'after',
+    'item'   => ($tab['after'] ?? []) + ['label' => $tab['label']],
+    'id'     => $props['id'] . '-after-' . $index,
+    'hidden' => $index > 0,
+  ];
+}
+if ($props['tabs'] === []) {
+  $layers[] = ['side' => 'after', 'item' => $props['after'], 'id' => '', 'hidden' => false];
+}
+
+$info = $props['info'] === [] ? [] : $props['info'] + ['title' => '', 'meta' => '', 'avatar' => []];
+
+$tab_classes = class_names(
+  'comparison-tab-label flex h-control-md items-center rounded-control px-control-x-sm text-base font-medium whitespace-nowrap',
+  'text-on-inverse outline-surface peer-checked:bg-surface peer-checked:text-strong peer-focus-visible:outline-2',
+  'peer-focus-visible:outline-offset-2 pointer-coarse:h-control-lg'
+);
 ?>
 <figure class="<?= e(class_names('comparison grid w-full gap-related', $props['class'])); ?>">
-  <div
-    class="<?= e($frame_classes); ?>"
-    style="--comparison-position: <?= e($value); ?>%"
-    data-mode="<?= e($props['mode']); ?>"
-  >
-    <?php foreach ($sides as $side => $side_classes): ?>
-      <?php $item = $props[$side] + ['src' => '', 'alt' => '', 'content' => '', 'label' => '', 'class' => '']; ?>
-      <?php // Layers ignore the pointer, so dragging works everywhere and never picks up the image. ?>
-      <div class="<?= e('comparison-' . $side . ' pointer-events-none absolute inset-0 ' . $side_classes['layer']); ?>">
-        <?php if ($item['content'] !== ''): ?>
-          <?= $item['content']; ?>
-        <?php else: ?>
-          <img
-            class="<?= e(class_names('comparison-media block size-full object-cover', $item['class'])); ?>"
-            src="<?= e($item['src']); ?>"
-            alt="<?= e($item['alt']); ?>"
-            loading="lazy"
-            decoding="async"
-          >
+  <div class="comparison-stage relative">
+    <div
+      class="<?= e($frame_classes); ?>"
+      style="--comparison-position: <?= e($value); ?>%"
+      data-mode="<?= e($props['mode']); ?>"
+    >
+      <?php foreach ($layers as $layer): ?>
+        <?php
+        $side_classes = $sides[$layer['side']];
+        $item         = $layer['item'] + ['src' => '', 'alt' => '', 'content' => '', 'label' => '', 'class' => ''];
+        $layer_class  = 'comparison-' . $layer['side'] . ' pointer-events-none absolute inset-0 ' . $side_classes['layer'];
+        ?>
+        <?php // Layers ignore the pointer, so dragging works everywhere and never picks up the image. ?>
+        <div
+          class="<?= e($layer_class); ?>"
+          <?= $layer['id'] === '' ? '' : 'id="' . e($layer['id']) . '"'; ?>
+          <?= $layer['hidden'] ? 'hidden' : ''; ?>
+        >
+          <?php if ($item['content'] !== ''): ?>
+            <?= $item['content']; ?>
+          <?php else: ?>
+            <img
+              class="<?= e(class_names('comparison-media block size-full object-cover', $item['class'])); ?>"
+              src="<?= e($item['src']); ?>"
+              alt="<?= e($item['alt']); ?>"
+              loading="lazy"
+              decoding="async"
+            >
+          <?php endif; ?>
+          <?php if ($item['label'] !== ''): ?>
+            <span class="<?= e($label_classes . ' ' . $side_classes['label']); ?>"><?= e($item['label']); ?></span>
+          <?php endif; ?>
+        </div>
+      <?php endforeach; ?>
+      <input class="comparison-control pointer-events-none sr-only js-comparison-control"<?= attributes($control_attributes); ?>>
+      <div
+        class="comparison-handle pointer-events-none absolute inset-y-0 left-(--comparison-position) w-px -translate-x-1/2 bg-inverse/10"
+        aria-hidden="true"
+      >
+        <span class="<?= e($grip_classes); ?>">
+          <?php component('icon', ['name' => 'expand-left-right-fill', 'size' => 'lg']); ?>
+        </span>
+      </div>
+    </div>
+    <?php if ($info !== [] || $props['tabs'] !== []): ?>
+      <?php // Outside the frame, so a press on a tab does not move the divider. Only the tabs take the pointer. ?>
+      <div class="comparison-footer pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end gap-related p-container">
+        <?php if ($info !== []): ?>
+          <div class="comparison-info flex max-w-full items-center gap-related rounded-container bg-surface p-related shadow-popover">
+            <?php component('avatar', $info['avatar'] + ['name' => $info['title'], 'size' => 'lg', 'decorative' => true]); ?>
+            <div class="comparison-info-content min-w-0 pr-related">
+              <p class="comparison-info-title font-semibold wrap-break-word text-strong"><?= e($info['title']); ?></p>
+              <?php if ($info['meta'] !== ''): ?>
+                <p class="comparison-info-meta wrap-break-word text-muted"><?= e($info['meta']); ?></p>
+              <?php endif; ?>
+            </div>
+          </div>
         <?php endif; ?>
-        <?php if ($item['label'] !== ''): ?>
-          <?php component('badge', [
-            'label' => $item['label'],
-            'class' => 'comparison-label absolute top-inset ' . $side_classes['label'],
-          ]); ?>
+        <?php if ($props['tabs'] !== []): ?>
+          <fieldset class="comparison-tabs pointer-events-auto ml-auto flex max-w-full flex-wrap justify-end">
+            <legend class="sr-only"><?= e($props['tabs_label']); ?></legend>
+            <?php foreach (array_values($props['tabs']) as $index => $tab): ?>
+              <label class="comparison-tab relative cursor-pointer">
+                <input
+                  class="comparison-tab-control peer sr-only js-comparison-tab"
+                  type="radio"
+                  name="<?= e($props['id']); ?>-tab"
+                  value="<?= e($props['id'] . '-after-' . $index); ?>"
+                  autocomplete="off"
+                  <?= $index === 0 ? 'checked' : ''; ?>
+                >
+                <span class="<?= e($tab_classes); ?>"><?= e($tab['label']); ?></span>
+              </label>
+            <?php endforeach; ?>
+          </fieldset>
         <?php endif; ?>
       </div>
-    <?php endforeach; ?>
-    <input class="comparison-control pointer-events-none sr-only js-comparison-control"<?= attributes($control_attributes); ?>>
-    <div
-      class="comparison-handle pointer-events-none absolute inset-y-0 left-(--comparison-position) w-1 -translate-x-1/2 border-x border-control bg-surface"
-      aria-hidden="true"
-    >
-      <span class="<?= e($grip_classes); ?>">
-        <?php component('icon', ['name' => 'chevrons-left-right', 'size' => 'sm']); ?>
-      </span>
-    </div>
+    <?php endif; ?>
   </div>
   <?php if ($props['caption'] !== ''): ?>
     <figcaption class="comparison-caption text-sm text-body"><?= e($props['caption']); ?></figcaption>
