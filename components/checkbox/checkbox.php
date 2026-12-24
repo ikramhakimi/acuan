@@ -3,6 +3,7 @@
  * Component: checkbox
  * Purpose:   One yes or no choice. Put several inside a fieldset for related choices.
  * Structure: Wrapper > label with checkbox and text, hint, error. The whole label is clickable.
+ *            The card variant puts a border around the label and moves the hint inside it.
  * Data:      See checkbox.docs.php.
  */
 $props = array_merge([
@@ -15,16 +16,20 @@ $props = array_merge([
   'error'      => '',
   'required'   => false,
   'disabled'   => false,
+  'variant'    => 'default',
   'class'      => '',
   'attributes' => [],
 ], $props);
 
-$id = field_id($props);
+$id      = field_id($props);
+$is_card = $props['variant'] === 'card';
 
+// The hint is part of a card's label, so the text names the control and the hint only describes it.
 $control_attributes = field_attributes($props) + [
-  'type'    => 'checkbox',
-  'value'   => $props['value'],
-  'checked' => $props['checked'],
+  'type'            => 'checkbox',
+  'value'           => $props['value'],
+  'checked'         => $props['checked'],
+  'aria-labelledby' => $is_card ? $id . '-label' : '',
 ] + $props['attributes'];
 
 $control_classes = class_names(
@@ -34,9 +39,20 @@ $control_classes = class_names(
   'disabled:cursor-not-allowed disabled:border-border disabled:bg-muted aria-[invalid=true]:border-danger'
 );
 
+$variants = [
+  'default' => 'pointer-coarse:py-row-y-md',
+  'card'    => class_names(
+    'rounded-container border p-container has-[[aria-invalid=true]]:border-danger',
+    $props['disabled']
+      ? 'border-border bg-muted'
+      : 'border-control bg-surface not-has-checked:hover:bg-hover has-checked:border-primary has-checked:bg-selected'
+  ),
+];
+
 $label_classes = class_names(
-  'checkbox-label flex cursor-pointer items-start gap-related text-base text-strong pointer-coarse:py-row-y-md',
-  'has-disabled:cursor-not-allowed has-disabled:text-body'
+  'checkbox-label flex cursor-pointer items-start gap-related text-base text-strong',
+  'has-disabled:cursor-not-allowed has-disabled:text-body',
+  variant($variants, $props['variant'])
 );
 ?>
 <div class="<?= e(class_names('checkbox grid w-full gap-tight', $props['class'], 'js-field')); ?>">
@@ -52,18 +68,23 @@ $label_classes = class_names(
         ),
       ]); ?>
     </span>
-    <span class="checkbox-text">
-      <?= e($props['label']); ?>
-      <?php if ($props['required']): ?>
-        <span class="checkbox-required text-body">(required)</span>
+    <span class="<?= $is_card ? 'checkbox-text grid min-w-0 gap-tight' : 'checkbox-text'; ?>">
+      <span<?= attributes(['class' => $is_card ? 'checkbox-title font-medium' : '', 'id' => $is_card ? $id . '-label' : '']); ?>>
+        <?= e($props['label']); ?>
+        <?php if ($props['required']): ?>
+          <span class="checkbox-required font-normal text-body">(required)</span>
+        <?php endif; ?>
+      </span>
+      <?php if ($is_card && $props['hint'] !== ''): ?>
+        <span class="checkbox-hint text-sm text-body" id="<?= e($id); ?>-hint"><?= e($props['hint']); ?></span>
       <?php endif; ?>
     </span>
   </label>
-  <?php if ($props['hint'] !== ''): ?>
+  <?php if (!$is_card && $props['hint'] !== ''): ?>
     <p class="checkbox-hint pl-indent-choice text-sm text-body" id="<?= e($id); ?>-hint"><?= e($props['hint']); ?></p>
   <?php endif; ?>
   <p
-    class="checkbox-error pl-indent-choice text-sm text-danger js-field-error"
+    class="<?= e(class_names('checkbox-error text-sm text-danger', $is_card ? '' : 'pl-indent-choice', 'js-field-error')); ?>"
     id="<?= e($id); ?>-error"
     <?= attributes(['hidden' => $props['error'] === '']); ?>
   ><?= e($props['error']); ?></p>

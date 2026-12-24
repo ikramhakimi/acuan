@@ -22,7 +22,13 @@ $variants = [
     'flex items-center gap-related rounded-r-control border-l-2 px-row-x py-row-y-xs pointer-coarse:py-row-y-md',
     $props['current'] ? 'border-primary bg-selected font-medium' : 'border-transparent hover:bg-hover active:bg-pressed'
   ),
+  'nav-subtle' => class_names(
+    'flex items-center gap-related rounded-container px-row-x py-1.5 pointer-coarse:py-row-y-md',
+    $props['current'] ? 'bg-muted font-medium text-strong' : 'text-muted hover:bg-muted/60 hover:text-strong active:bg-muted'
+  ),
 ];
+
+$icon_sizes = ['nav-subtle' => 'sm'];
 
 $classes = class_names(
   'link outline-ring focus-visible:outline-2 focus-visible:outline-offset-2',
@@ -34,6 +40,6 @@ $link_attributes = ['aria-current' => $props['current'] ? 'page' : ''] + $props[
 ?>
 <a class="<?= e($classes); ?>" href="<?= e($props['href']); ?>"<?= attributes($link_attributes); ?>>
 <?php if ($props['icon'] !== ''): ?>
-<?php component('icon', ['name' => $props['icon']]); ?>
+<?php component('icon', ['name' => $props['icon'], 'size' => $icon_sizes[$props['variant']] ?? 'md']); ?>
 <?php endif; ?>
 <?= e($props['label']); ?></a><?php // This tag removes the last line break, so a full stop can follow the link. ?>

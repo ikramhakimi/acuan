@@ -5,13 +5,16 @@ Update it when a gap closes, and delete it when none are left.
 
 ## Summary
 
-- [Foundations](http://localhost/acuan/docs/foundations) has an overview and 16 topics. 20 components exist.
+- [Foundations](http://localhost/acuan/docs/foundations) has an overview and 16 topics. 24 components exist.
 - Gaps 1–5 and 16, the page review, and the four next steps from the earlier handover are done.
 - [Design system](http://localhost/acuan/docs/overview) sums up every color, text role, spacing token and component on one
   page. It reads `styles/tokens.css` and the docs files. Text roles live in `pages/docs/partials/typography.php`.
 - The [token index](http://localhost/acuan/docs/foundations/tokens) lists every token and reports missing ones.
 - Every component page has a demo with Preview and Code tabs, usage, anatomy, accessibility, examples, props, related
   components and "On this page". The keys of a docs file are explained in `pages/docs/component.php`.
+- [Field](http://localhost/acuan/docs/components/field) was rewritten on 25 December 2026, with an example for every form control.
+  Switch, slider, field group and separator are new. Radio and checkbox have a `card` variant, input styles `type="file"`,
+  and input, select, textarea and slider take an `orientation`.
 - What remains waits for a feature or an owner decision. See [Open gaps](#open-gaps).
 - Acuan started on 25 December 2026 as a copy of the `rr-clinic` project, without its branding.
 - `public/fonts/menlo-regular.ttf` is not in git because it is an Apple font without a redistribution license.
@@ -54,10 +57,15 @@ Update it when a gap closes, and delete it when none are left.
 - `text-muted` is zinc-500. It passes 4.5:1 on background and surface, but not on muted (4.39:1).
 - Selected is indigo-100 and hover is zinc-200. They are close in lightness, so every selected item also needs a
   line, a check or a darker edge.
+- The docs menu is an exception, by the owner's choice: the current page has a neutral fill, with heavier, darker text
+  as the second cue. It uses the `nav-subtle` variant of link. The dashboard menu keeps `nav`.
 - Dashboard content is at most 1280px wide.
 - Buttons use the hand cursor, like links.
 - Disabled buttons turn grey, like disabled fields. They no longer fade.
 - Menu and dialog use the native popover and dialog elements, so they need a browser from about 2024 or later.
+- Slider uses the browser's own range input with the accent color, so its look differs a little between browsers.
+- Responsive fields follow the width of their field group (448px), not the screen. They need a field group around them.
+- An example in a docs file can set `component` to show another component. The overview page skips those examples.
 - Forms validate when sent, then recheck a field with an error on every change.
 
 ## Open gaps
@@ -96,6 +104,9 @@ tooltip or sticky header.
 - Forms: summary, field errors, recheck, loading, and that a form is sent only once.
 - Touch sizes, reduced motion, and type sizes compared with their tokens.
 - PHP syntax and the token check on 7.4 and 8.2.
+- 25 December 2026, for the form components: 15 pages in Chrome at the same widths, with mouse and touch. No sideways
+  scrolling, duplicate IDs, broken references or console errors. Slider and switch keys, form reset, validation and
+  reduced motion work. Syntax and token check pass on 7.4 and 8.2.
 - **Not checked:** Safari, Firefox, Windows, real phones, screen readers, forced colors, and the production build.
 
 ## Next steps

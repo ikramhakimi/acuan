@@ -3,3 +3,12 @@ node_modules/
 public/build/
 # Apple font without a redistribution license. Keep it local.
 public/fonts/menlo-regular.ttf
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# PHP and npm logs
+error_log
+*.log

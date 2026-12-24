@@ -1,6 +1,70 @@
 <?php
 
-/** Finds every components/<name>/<name>.docs.php, keyed by component name. */
+/**
+ * Component groups in menu order: group title => [component name => icon].
+ * A component that is missing here still appears, under "Other".
+ */
+function component_groups(): array
+{
+  return [
+    'Actions'      => [
+      'button' => 'square-mouse-pointer',
+      'link'   => 'link',
+      'menu'   => 'square-menu',
+    ],
+    'Forms'        => [
+      'form'        => 'clipboard-list',
+      'fieldset'    => 'group',
+      'field-group' => 'rows-3',
+      'field'       => 'brackets',
+      'input'       => 'text-cursor',
+      'textarea'    => 'text-align-start',
+      'select'      => 'chevrons-up-down',
+      'checkbox'    => 'square-check',
+      'radio'       => 'circle-dot',
+      'switch'      => 'toggle-right',
+      'slider'      => 'sliders-horizontal',
+    ],
+    'Layout'       => [
+      'card'      => 'panel-top',
+      'frame'     => 'frame',
+      'tabs'      => 'folder',
+      'separator' => 'separator-horizontal',
+    ],
+    'Data display' => [
+      'table'      => 'table',
+      'badge'      => 'tag',
+      'icon'       => 'shapes',
+      'code-block' => 'code',
+    ],
+    'Feedback'     => [
+      'alert'  => 'triangle-alert',
+      'dialog' => 'app-window',
+    ],
+  ];
+}
+
+/** Component docs by group, in menu order: group title => [component name => [title, icon]]. Skips empty groups. */
+function grouped_component_docs(): array
+{
+  $docs   = component_docs();
+  $groups = [];
+
+  foreach (component_groups() as $group => $icons) {
+    foreach (array_intersect_key($icons, $docs) as $name => $icon) {
+      $groups[$group][$name] = ['title' => $docs[$name]['title'], 'icon' => $icon];
+      unset($docs[$name]);
+    }
+  }
+
+  foreach ($docs as $name => $doc) {
+    $groups['Other'][$name] = ['title' => $doc['title'], 'icon' => 'shapes'];
+  }
+
+  return $groups;
+}
+
+/** Finds every components/<name>/<name>.docs.php, keyed by component name, in menu order. */
 function component_docs(): array
 {
   static $docs = null;
@@ -13,6 +77,10 @@ function component_docs(): array
   foreach (glob(APP_ROOT . '/components/*/*.docs.php') ?: [] as $file) {
     $docs[basename($file, '.docs.php')] = require $file;
   }
+
+  // Menu order first, then components without a group.
+  $order = array_merge([], ...array_values(array_map('array_keys', component_groups())));
+  $docs  = array_merge(array_intersect_key(array_flip($order), $docs), $docs);
 
   return $docs;
 }
@@ -139,11 +207,13 @@ function text_role_spec(string $classes, array $weights): string
 
 /**
  * Props for a preview outside the component's own page: the items of its first example.
+ * Examples that show another component are skipped.
  * Links such as #props-title exist only on that page, so they get its full address.
  */
 function component_preview_items(string $name): array
 {
-  $items = component_docs()[$name]['examples'][0]['items'] ?? [];
+  $examples = array_filter(component_docs()[$name]['examples'] ?? [], fn ($example) => !isset($example['component']));
+  $items    = reset($examples)['items'] ?? [];
 
   array_walk_recursive($items, function (&$value, $key) use ($name) {
     if ($key === 'href' && strpos((string) $value, '#') === 0) {
@@ -239,6 +309,8 @@ function export_php($value, int $depth = 0): string
 /** Code shown for an example. Its own 'code' wins, for props that contain HTML from other components. */
 function component_example_code(string $name, array $example): string
 {
+  $name = $example['component'] ?? $name;
+
   return $example['code'] ?? implode("\n\n", array_map(fn ($props) => component_snippet($name, $props), $example['items']));
 }
 

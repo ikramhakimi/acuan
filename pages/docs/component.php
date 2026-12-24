@@ -3,6 +3,7 @@
  * Component page: demo, usage, anatomy, accessibility, examples, props and related components.
  * Data: components/<name>/<name>.docs.php. Only title, description, examples and props are required.
  *   demo          => example shown under the title, with the same shape as one of the examples
+ *   examples      => [[title, description, items, code, component], ...]. component shows another component's items
  *   usage         => [code, notes => [text, ...]]
  *   anatomy       => [root => [part, description], parts => [[part, description], ...]]
  *   accessibility => [text, ...]

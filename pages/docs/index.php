@@ -11,7 +11,8 @@ $commands = [
 
 $steps = [
   'Create components/<name>/<name>.php and read data from $props.',
-  'Add <name>.docs.php beside it. The page appears in this menu automatically.',
+  'Add <name>.docs.php beside it. The page appears in this menu automatically, under Other.',
+  'Give it a group and an icon in component_groups() in src/docs.php.',
   'If utilities are not enough, add <name>.css and import it in styles/app.css.',
   'If it needs behaviour, add <name>.js and import it in scripts/app.js.',
 ];

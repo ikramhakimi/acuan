@@ -16,6 +16,7 @@ $props = array_merge([
   'error'       => '',
   'required'    => false,
   'disabled'    => false,
+  'orientation' => 'vertical',
   'class'       => '',
   'attributes'  => [],
 ], $props);
@@ -43,11 +44,12 @@ $control_classes = class_names(
 </div>
 <?php
 component('field', [
-  'label'    => $props['label'],
-  'id'       => field_id($props),
-  'content'  => ob_get_clean(),
-  'hint'     => $props['hint'],
-  'error'    => $props['error'],
-  'required' => $props['required'],
-  'class'    => class_names('select', $props['class']),
+  'label'       => $props['label'],
+  'id'          => field_id($props),
+  'content'     => ob_get_clean(),
+  'hint'        => $props['hint'],
+  'error'       => $props['error'],
+  'required'    => $props['required'],
+  'orientation' => $props['orientation'],
+  'class'       => class_names('select', $props['class']),
 ]);

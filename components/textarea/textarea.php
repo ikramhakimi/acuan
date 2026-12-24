@@ -6,18 +6,19 @@
  * Data:      See textarea.docs.php.
  */
 $props = array_merge([
-  'label'      => '',
-  'name'       => '',
-  'id'         => '',
-  'value'      => '',
-  'rows'       => 4,
-  'hint'       => '',
-  'error'      => '',
-  'required'   => false,
-  'readonly'   => false,
-  'disabled'   => false,
-  'class'      => '',
-  'attributes' => [],
+  'label'       => '',
+  'name'        => '',
+  'id'          => '',
+  'value'       => '',
+  'rows'        => 4,
+  'hint'        => '',
+  'error'       => '',
+  'required'    => false,
+  'readonly'    => false,
+  'disabled'    => false,
+  'orientation' => 'vertical',
+  'class'       => '',
+  'attributes'  => [],
 ], $props);
 
 $control_classes = class_names(
@@ -36,11 +37,12 @@ $control = '<textarea class="' . e($control_classes) . '"' . attributes($control
   . e($props['value']) . '</textarea>';
 
 component('field', [
-  'label'    => $props['label'],
-  'id'       => field_id($props),
-  'content'  => $control,
-  'hint'     => $props['hint'],
-  'error'    => $props['error'],
-  'required' => $props['required'],
-  'class'    => class_names('textarea', $props['class']),
+  'label'       => $props['label'],
+  'id'          => field_id($props),
+  'content'     => $control,
+  'hint'        => $props['hint'],
+  'error'       => $props['error'],
+  'required'    => $props['required'],
+  'orientation' => $props['orientation'],
+  'class'       => class_names('textarea', $props['class']),
 ]);
