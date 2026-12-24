@@ -12,6 +12,7 @@ function component_groups(): array
       'button-group' => 'square-split-horizontal',
       'link'         => 'link',
       'menu'         => 'square-menu',
+      'nav-menu'     => 'menu',
     ],
     'Forms'        => [
       'form'           => 'clipboard-list',
@@ -46,6 +47,7 @@ function component_groups(): array
     ],
     'Data display' => [
       'table'        => 'table',
+      'data-list'    => 'list',
       'badge'        => 'tag',
       'status'       => 'circle-check',
       'avatar'       => 'circle-user',
