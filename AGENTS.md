@@ -2,9 +2,7 @@
 
 Production-grade PHP + Tailwind project. Priorities: maintainability, readability, accessibility, consistency.
 
-Acuan is a brand-neutral design system and starter. Keep the branding, content and data of the projects that use it out of this repo.
-
-Current status, known gaps and next steps: `HANDOVER.md`.
+Acuan is a brand-neutral design system and starter. Keep the branding, content and data of the projects that use it out of `main`.
 
 ## Structure
 
@@ -21,6 +19,22 @@ Rules come in three tiers:
 - **Creative latitude**: use your judgment and propose better ideas.
 
 ---
+
+## Strict — Branches
+
+`main` holds the design system. Every other branch is a project built on it.
+
+- Create, update and delete core code in `main` only: `components/`, shared behaviour in `src/`, new tokens and
+  the `/docs` pages. If a project needs a core change, make it in `main` first, then merge `main` into the branch.
+- A project branch holds its own pages, `src/routes.php`, layouts, partials, sections, `public/` assets, brand values
+  in `styles/tokens.css` and extra JS. In `scripts/app.js` and `styles/app.css`, add only the lines that load them.
+- Merge `main` into project branches. Never merge a project branch into `main`. To bring a generic change back,
+  copy only the core files to `main` and check that no project content comes with them.
+- If the current branch is wrong for the change, say so before editing.
+- Check a project branch before pushing it:
+  - `git diff --name-only main...HEAD -- components src styles scripts ':!src/routes.php'` lists core files that
+    differ from `main`. Only the exceptions above are allowed.
+  - `git log --oneline HEAD..main` lists `main` commits the branch does not have yet.
 
 ## Strict — Delivery
 

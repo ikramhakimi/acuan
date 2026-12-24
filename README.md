@@ -20,16 +20,20 @@ and open `http://localhost:8000/docs`:
 php -S localhost:8000 -t public
 ```
 
+The mono font file, `public/fonts/menlo-regular.ttf`, is not in git: it is an Apple font without a redistribution
+license. Add your own copy after cloning.
+
 ## Use it in a project
 
-1. Copy this repo into the new project, without its `.git` folder.
-2. Note the Acuan version or commit you copied.
-3. Change the name in `package.json`, `layouts/` and `pages/site/`, and replace `public/favicon.svg`.
-4. Set the brand colors in `styles/tokens.css`.
+`main` holds the design system. Each project lives in its own branch.
 
-Keep project branding, content and data in that project, not here.
+1. Create the branch: `git switch -c sites-<name> main`.
+2. Change the name in `package.json`, `layouts/` and the home page, and replace `public/favicon.svg`.
+3. Set the brand colors in `styles/tokens.css`.
+4. To get design system updates, run `git merge main` in the project branch.
+
+Make core changes in `main`, and never merge a project branch into `main`. The full rules are in `AGENTS.md`.
 
 ## More
 
 - `AGENTS.md`: structure and rules
-- `HANDOVER.md`: status, decisions and open gaps
