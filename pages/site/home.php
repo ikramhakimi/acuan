@@ -26,18 +26,10 @@ $products = [
   ['name' => 'Leave-in Hair Mist', 'category' => 'Hair Care', 'price' => 'RM 65.00'],
 ];
 
-// One before and after comparison for each month.
+// One "after" picture for each month. The placeholders are dark enough for the white tab text.
 $month_tabs = [];
 foreach ([3, 6, 12] as $month) {
-  $month_tabs[] = [
-    'label'   => 'Month ' . $month,
-    'content' => component_html('comparison', [
-      'label'  => 'Divider between month 0 and month ' . $month,
-      'before' => ['content' => '<div class="size-full bg-pressed"></div>', 'label' => 'Month 0'],
-      'after'  => ['content' => '<div class="size-full bg-hover"></div>', 'label' => 'Month ' . $month],
-      'class'  => 'pt-inset',
-    ]),
-  ];
+  $month_tabs[] = ['label' => 'Month ' . $month, 'after' => ['content' => '<div class="size-full bg-control"></div>']];
 }
 
 // The button shows on hover where there is a mouse, and always on touch screens.
@@ -132,15 +124,15 @@ foreach ($products as $product) {
           <?php endforeach; ?>
         </div>
       </div>
-      <div class="home-results relative min-w-0 self-start">
-        <?php component('tabs', ['id' => 'home-results', 'label' => 'Treatment month', 'tabs' => $month_tabs]); ?>
-        <div class="home-results-person pointer-events-none absolute bottom-item left-item flex items-center gap-related">
-          <?php component('avatar', ['decorative' => true]); ?>
-          <p>
-            <span class="block font-medium text-strong">Raul Gonzalez</span>
-            Age 45 · Hair thinning
-          </p>
-        </div>
+      <div class="home-results min-w-0 self-start">
+        <?php component('comparison', [
+          'id'         => 'home-results',
+          'label'      => 'Divider between month 0 and the chosen month',
+          'tabs_label' => 'Treatment month',
+          'before'     => ['content' => '<div class="size-full bg-pressed"></div>', 'label' => 'Month 0'],
+          'tabs'       => $month_tabs,
+          'ratio'      => 'photo',
+        ]); ?>
       </div>
     </div>
   </section>
