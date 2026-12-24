@@ -1,0 +1,39 @@
+<?php
+/**
+ * Component: link
+ * Purpose:   Text link inside a sentence, on its own, or in a navigation list.
+ * Structure: Single <a>, with an optional icon in navigation.
+ * Data:      See link.docs.php.
+ */
+$props = array_merge([
+  'label'      => '',
+  'href'       => '',
+  'variant'    => 'inline',
+  'icon'       => '',
+  'current'    => false,
+  'class'      => '',
+  'attributes' => [],
+], $props);
+
+$variants = [
+  'inline'     => 'rounded-item underline underline-offset-4 hover:decoration-2',
+  'standalone' => 'rounded-item underline-offset-4 hover:underline',
+  'nav'        => class_names(
+    'flex items-center gap-related rounded-r-control border-l-2 px-row-x py-row-y-xs pointer-coarse:py-row-y-md',
+    $props['current'] ? 'border-primary bg-selected font-medium' : 'border-transparent hover:bg-hover active:bg-pressed'
+  ),
+];
+
+$classes = class_names(
+  'link outline-ring focus-visible:outline-2 focus-visible:outline-offset-2',
+  variant($variants, $props['variant']),
+  $props['class']
+);
+
+$link_attributes = ['aria-current' => $props['current'] ? 'page' : ''] + $props['attributes'];
+?>
+<a class="<?= e($classes); ?>" href="<?= e($props['href']); ?>"<?= attributes($link_attributes); ?>>
+<?php if ($props['icon'] !== ''): ?>
+<?php component('icon', ['name' => $props['icon']]); ?>
+<?php endif; ?>
+<?= e($props['label']); ?></a><?php // This tag removes the last line break, so a full stop can follow the link. ?>

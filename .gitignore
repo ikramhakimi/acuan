@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+public/build/
+# Apple font without a redistribution license. Keep it local.
+public/fonts/menlo-regular.ttf

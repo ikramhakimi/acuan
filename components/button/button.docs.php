@@ -1,0 +1,113 @@
+<?php
+
+return [
+  'title'         => 'Button',
+  'description'   => 'Triggers an action, or links to a page when href is set.',
+  'demo'          => [
+    'items' => [
+      ['label' => 'Save changes'],
+      ['label' => 'Cancel', 'variant' => 'secondary'],
+    ],
+  ],
+  'usage'         => [
+    'code'  => <<<'CODE'
+<?php component('button', [
+  'label' => 'Save changes',
+  'type'  => 'submit',
+]); ?>
+
+<?php // Inside another component, component_html() returns the button as HTML. ?>
+<?php component('card', [
+  'title'         => 'Visit details',
+  'header_action' => component_html('button', ['label' => 'Edit', 'variant' => 'secondary', 'size' => 'sm']),
+]); ?>
+CODE,
+    'notes' => [
+      'Name the action, such as “Save changes”, not “OK”.',
+      'Set type to submit inside a form. The default does not send it.',
+      'For a link inside a sentence, use the link component.',
+    ],
+  ],
+  'anatomy'       => [
+    'root'  => ['button', 'Renders as <button>, or as <a> when href is set.'],
+    'parts' => [
+      ['spinner', 'Shown while loading. It replaces the icon.'],
+      ['icon', 'Optional. Before the label, or after it with icon_position.'],
+      ['label', 'Always required. With icon_only, only screen readers get it.'],
+    ],
+  ],
+  'accessibility' => [
+    'Enter and Space press a button. When href is set it is a link, so only Enter works.',
+    'With icon_only, the label becomes the aria-label.',
+    'While loading, the button keeps focus and is marked aria-busy and aria-disabled. Clicks do nothing.',
+    'Links cannot be disabled, so a disabled button with href renders as a disabled <button>.',
+    'On touch screens every size has a touch area at least 44px high.',
+  ],
+  'examples'      => [
+    [
+      'title'       => 'Variants',
+      'description' => 'Use one primary button per section. Keep danger for destructive actions.',
+      'items'       => [
+        ['label' => 'Save changes', 'variant' => 'primary'],
+        ['label' => 'Cancel', 'variant' => 'secondary'],
+        ['label' => 'Skip', 'variant' => 'ghost'],
+        ['label' => 'Delete', 'variant' => 'danger'],
+      ],
+    ],
+    [
+      'title' => 'Sizes',
+      'items' => [
+        ['label' => 'Small', 'size' => 'sm'],
+        ['label' => 'Medium', 'size' => 'md'],
+        ['label' => 'Large', 'size' => 'lg'],
+      ],
+    ],
+    [
+      'title'       => 'Link',
+      'description' => 'Set href to render an anchor with the same styling.',
+      'items'       => [
+        ['label' => 'View details', 'href' => '#details', 'variant' => 'secondary'],
+      ],
+    ],
+    [
+      'title'       => 'Icon',
+      'description' => 'With icon_only, the label is read by screen readers but not shown.',
+      'items'       => [
+        ['label' => 'Add', 'icon' => 'plus'],
+        ['label' => 'Next', 'icon' => 'arrow-right', 'icon_position' => 'end', 'variant' => 'secondary'],
+        ['label' => 'Edit', 'icon' => 'pencil', 'icon_only' => true, 'variant' => 'secondary'],
+      ],
+    ],
+    [
+      'title'       => 'Loading',
+      'description' => 'Keeps focus and ignores clicks. A submit button starts loading by itself when its form is sent.',
+      'items'       => [
+        ['label' => 'Save changes', 'loading' => true],
+        ['label' => 'Export', 'loading' => true, 'icon' => 'download', 'variant' => 'secondary'],
+      ],
+    ],
+    [
+      'title'       => 'Disabled',
+      'description' => 'Explain nearby why the action is unavailable.',
+      'items'       => [
+        ['label' => 'Save changes', 'disabled' => true],
+        ['label' => 'Cancel', 'disabled' => true, 'variant' => 'secondary'],
+      ],
+    ],
+  ],
+  'related'       => ['link', 'menu', 'form'],
+  'props'         => [
+    ['label', 'string', "''", 'Button text. Required, also with icon_only.'],
+    ['variant', 'string', "'primary'", 'primary, secondary, ghost or danger.'],
+    ['size', 'string', "'md'", 'sm, md or lg.'],
+    ['type', 'string', "'button'", 'button, submit or reset.'],
+    ['href', 'string', "''", 'Renders a link to this URL.'],
+    ['icon', 'string', "''", 'Icon name.'],
+    ['icon_position', 'string', "'start'", 'start or end.'],
+    ['icon_only', 'bool', 'false', 'Hides the label visually. Always set a label too.'],
+    ['loading', 'bool', 'false', 'Shows a spinner and blocks clicks.'],
+    ['disabled', 'bool', 'false', 'Disables the button.'],
+    ['class', 'string', "''", 'Extra layout classes, such as margin or width.'],
+    ['attributes', 'array', '[]', 'Extra HTML attributes.'],
+  ],
+];

@@ -1,0 +1,17 @@
+{
+  "name": "acuan",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev:css & npm run dev:js & wait",
+    "dev:css": "tailwindcss -i styles/app.css -o public/build/app.css --watch=always",
+    "dev:js": "esbuild scripts/app.js --bundle --sourcemap --outfile=public/build/app.js --watch=forever",
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "tailwindcss -i styles/app.css -o public/build/app.css --minify",
+    "build:js": "esbuild scripts/app.js --bundle --minify --target=es2020 --outfile=public/build/app.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  }
+}

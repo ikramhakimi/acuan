@@ -1,0 +1,11 @@
+/* Self-hosted mono font (font-sans comes from Google Fonts, see layouts/partials/head.php).
+   Regular weight only, so the browser synthesizes bold.
+   URLs are relative to public/build/app.css. */
+@font-face {
+  font-family: "Menlo";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 90%; /* Matches the x-height of Hanken Grotesk (493 / 547). Measure again when either font changes. */
+  src: url("../fonts/menlo-regular.ttf") format("truetype");
+}

@@ -1,0 +1,119 @@
+# Handover: Acuan design system
+
+Status on 25 December 2026. Rules live in `AGENTS.md`; this file covers status, decisions, gaps and next steps.
+Update it when a gap closes, and delete it when none are left.
+
+## Summary
+
+- [Foundations](http://localhost/acuan/docs/foundations) has an overview and 16 topics. 20 components exist.
+- Gaps 1–5 and 16, the page review, and the four next steps from the earlier handover are done.
+- [Design system](http://localhost/acuan/docs/overview) sums up every color, text role, spacing token and component on one
+  page. It reads `styles/tokens.css` and the docs files. Text roles live in `pages/docs/partials/typography.php`.
+- The [token index](http://localhost/acuan/docs/foundations/tokens) lists every token and reports missing ones.
+- Every component page has a demo with Preview and Code tabs, usage, anatomy, accessibility, examples, props, related
+  components and "On this page". The keys of a docs file are explained in `pages/docs/component.php`.
+- What remains waits for a feature or an owner decision. See [Open gaps](#open-gaps).
+- Acuan started on 25 December 2026 as a copy of the `rr-clinic` project, without its branding.
+- `public/fonts/menlo-regular.ttf` is not in git because it is an Apple font without a redistribution license.
+  A fresh clone falls back to the next mono font. Choose an openly licensed font before publishing.
+
+## Run it
+
+| Task | Command or URL |
+|---|---|
+| Site, dashboard and docs (MAMP) | `http://localhost/acuan/`, `/dashboard` and `/docs` |
+| Watch CSS and JS | `npm run dev`. The owner usually has it running, so check before starting another. |
+| Production build | `npm run build`. Only when the owner asks (see `AGENTS.md`). |
+| Check the tokens | `php scripts/check-tokens.php`. Exits with 1 when a token is undocumented. |
+| See PHP errors | `APP_DEBUG=1 php -S localhost:8000 -t public`. MAMP shows a blank page on errors. |
+
+## Decisions
+
+**Made by the owner**
+- Plain PHP and Tailwind v4, written fresh. Do not bring back the old project's structure or routes.
+- A component's CSS sits in its own folder, not in `styles/`.
+- Zinc for the interface and indigo as the accent: primary actions, checked, selected and focus. Secondary and
+  ghost buttons and hover stay neutral. There is no logo yet.
+- 14px body text, and line heights on a 4px grid.
+- Hanken Grotesk for text, loaded from Google Fonts (changed from Outfit), and a hosted mono font.
+- Three text colors: `text-strong` for headings, labels, fields and important text, `text-body` for body text,
+  `text-muted` for metadata. Text on a filled color is `text-on-primary`, `text-on-danger` or `text-on-inverse`.
+- Dividers have three densities, based on the Wireland design page.
+- Control heights are 28, 36 and 44px. Cards have 16px padding by default, 24px as an option.
+- Docs show token data in rows, one token per row, not in a grid of columns.
+- Paddings, gaps and margins have tokens. Components use them instead of numbers.
+- The project is UI only: no logins or personal data. Plain PHP stays; Laravel is not needed.
+- The interface is in English.
+- There are two areas: a public site and a dashboard.
+- Acuan is the main repo for the design system. Projects copy it as a starter and note the version they used.
+
+**Made by the assistant, open to change**
+- `control` borders are zinc-400 by the owner's choice. That is about 2.6:1 on surface, below the 3:1 in WCAG 1.4.11.
+- Menlo (Regular only) as the mono font, and Lucide for icons.
+- All values for radius, shadow, motion and layers, and the text roles.
+- `text-muted` is zinc-500. It passes 4.5:1 on background and surface, but not on muted (4.39:1).
+- Selected is indigo-100 and hover is zinc-200. They are close in lightness, so every selected item also needs a
+  line, a check or a darker edge.
+- Dashboard content is at most 1280px wide.
+- Buttons use the hand cursor, like links.
+- Disabled buttons turn grey, like disabled fields. They no longer fade.
+- Menu and dialog use the native popover and dialog elements, so they need a browser from about 2024 or later.
+- Forms validate when sent, then recheck a field with an error on every change.
+
+## Open gaps
+
+The numbers come from the earlier list.
+
+| # | Gap | When |
+|---|---|---|
+| 9 | No pattern for loading, empty or failed content. Only the button has a loading state. | With the first data list. |
+| 11 | Only status colors exist. A calendar would misuse them for services or staff. | When a calendar or chart is planned. |
+| 12 | No format for dates, times, prices or phone numbers. | With the first real content. |
+| 13 | No logo, avatar or photo rules. `public/favicon.svg` is temporary. | When the brand is ready. |
+| 14 | No dark mode. | Only if requested. |
+| 15 | Print and high contrast are not checked. | When a page needs printing, such as a receipt. |
+
+**Not proven yet:** no component uses `inverse`, `shadow-raised`, or the z-index tokens other than `z-tooltip`
+(the skip link). Native dialogs and popovers ignore z-index. Expect to adjust these with the first toast,
+tooltip or sticky header.
+
+## Known issues
+
+- **Placeholder content:** the home page, `/dashboard` and `/dashboard/example-form` hold sample content.
+- **`/docs` and `/dashboard` are public** if deployed. They are hidden from search engines only. Decide whether to
+  block them in production.
+- **PHP 7.4** in MAMP no longer gets security updates. The code also runs on 8.2, which MAMP has installed.
+- **Tests:** only the token check is automated.
+- **Fieldset with checkboxes:** `required` adds the text only. HTML has no “choose at least one” rule, so check it
+  on the server.
+
+## What was checked, 24 December 2026
+
+- Every page in Chrome at 320, 375, 640, 768, 1024 and 1280px: no sideways scrolling, duplicate IDs, skipped headings,
+  broken label references or console errors.
+- Keyboard: skip link, mobile navigation, alert dismissal, menu keys, a menu inside a dialog, Escape order and focus
+  return.
+- Forms: summary, field errors, recheck, loading, and that a form is sent only once.
+- Touch sizes, reduced motion, and type sizes compared with their tokens.
+- PHP syntax and the token check on 7.4 and 8.2.
+- **Not checked:** Safari, Firefox, Windows, real phones, screen readers, forced colors, and the production build.
+
+## Next steps
+
+1. Owner: review the assistant's decisions above, and `/dashboard` for the layout.
+2. Decide what the dashboard shows first. That feature will close gaps 9 and 12.
+3. Run the production build before deploying.
+
+## Traps
+
+- Do not give a `--spacing-*` token the same name as a `--container-*` token. `max-w-*` reads both.
+- `text-muted` (zinc-500) and `bg-muted` (zinc-100) are different tokens: `--text-color-muted` and `--color-muted`.
+- The layouts set `text-body`, so headings and labels need `text-strong`. On a filled or status color they inherit.
+- `text-base` is **14px** here, not Tailwind's 16px. Adjust markup copied from elsewhere.
+- `leading-tight` and similar do not exist. Use `leading-5`, `leading-6` and so on.
+- Tailwind only finds full class names. `'bg-' . $name` will not work. It does not scan `src/`.
+- A new token also needs an entry in `pages/docs/partials/token-metadata.php`. The token index shows what is missing.
+- A new foundation page needs a file in `pages/docs/foundations/` and an entry in `foundation_docs()` in `src/docs.php`.
+- The order of the `init_` calls in `scripts/app.js` matters. The reason is in the file.
+- Set `outline-ring` without `focus-visible:`. Otherwise `transition-colors` animates the focus outline.
+- `npm run dev` leaves unminified files in `public/build/`, which git ignores. Run the production build when deploying.

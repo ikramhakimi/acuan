@@ -1,0 +1,110 @@
+<?php
+// Static copies of each state, because hover and press cannot be shown side by side otherwise.
+$state_samples = [
+  'Default'  => 'border-control bg-surface text-strong',
+  'Hover'    => 'border-control bg-hover text-strong',
+  'Pressed'  => 'border-control bg-pressed text-strong',
+  'Focus'    => 'border-control bg-surface text-strong outline-2 outline-offset-2 outline-ring',
+  'Disabled' => 'border-border bg-muted text-body',
+];
+
+$tokens = [
+  'hover'    => ['bg-hover', 'Pointer is over a neutral control or item.'],
+  'pressed'  => ['bg-pressed', 'Only while the control is being pressed.'],
+  'selected' => ['bg-selected', 'Stays until the choice changes. A light accent tint. Color is not enough, so it always needs a second cue.'],
+];
+
+// State => [look, behavior].
+$rules = [
+  'Hover'     => ['Neutral: bg-hover. Primary and danger: their own -hover color. Tabs: text-primary, no fill.', 'Never the only way to find something.'],
+  'Pressed'   => ['Neutral: bg-pressed. Primary and danger: their own -pressed color. Tabs: text-primary-pressed.', 'Ends when the press ends.'],
+  'Focus'     => ['2px ring outline with a 2px gap.', 'Shows for keyboard use, on top of any other state.'],
+  'Selected'  => ['bg-selected with a second cue.', 'Stays during hover and focus.'],
+  'Checked'   => ['Primary fill with a check or dot.', 'Checkbox and radio.'],
+  'Read-only' => ['bg-muted, normal text and border.', 'Can be focused, copied and sent.'],
+  'Disabled'  => ['bg-muted, muted text, light border.', 'Cannot be focused or sent. Say why nearby.'],
+  'Invalid'   => ['border-danger with a message.', 'Stays during focus. Clears when the value is corrected.'],
+  'Loading'   => ['A spinner beside the label.', 'Keeps focus and ignores clicks, so nothing is sent twice.'],
+];
+?>
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-xl font-semibold text-strong">Neutral controls</h2>
+  <p class="docs-section-description mt-tight text-body">Each state is visible on both light surfaces.</p>
+  <div class="docs-sample mt-item grid overflow-hidden rounded-container border border-border sm:grid-cols-2">
+    <?php foreach (['background' => 'bg-background', 'surface' => 'bg-surface'] as $level => $level_class): ?>
+      <div class="grid justify-items-start gap-item p-container <?= e($level_class); ?>">
+        <p class="font-mono text-sm">On <?= e($level); ?></p>
+        <?php foreach ($state_samples as $state => $state_class): ?>
+          <span class="inline-flex h-control-md items-center rounded-control border px-control-x-md font-medium <?= e($state_class); ?>"><?= e($state); ?></span>
+        <?php endforeach; ?>
+      </div>
+    <?php endforeach; ?>
+  </div>
+  <?php include APP_ROOT . '/pages/docs/partials/token-list.php'; ?>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-xl font-semibold text-strong">Selected</h2>
+  <p class="docs-section-description mt-tight text-body">Fill alone looks like hover. Each control adds its own cue.</p>
+  <div class="docs-sample mt-item grid gap-item rounded-container border border-border bg-surface p-container sm:grid-cols-2">
+    <div class="grid content-start justify-items-start gap-related">
+      <p class="font-medium text-strong">Menu option: check and weight</p>
+      <?php component('menu', [
+        'id'      => 'states-menu',
+        'trigger' => ['label' => 'View', 'icon' => 'chevron-down', 'icon_position' => 'end'],
+        'items'   => [['label' => 'Day', 'checked' => true], ['label' => 'Week', 'checked' => false]],
+      ]); ?>
+    </div>
+    <div class="grid content-start gap-related">
+      <p class="font-medium text-strong">Checkbox: fill and check</p>
+      <?php component('checkbox', ['label' => 'Selected', 'name' => 'states_checked', 'checked' => true]); ?>
+      <?php component('checkbox', ['label' => 'Not selected', 'name' => 'states_unchecked']); ?>
+    </div>
+    <div class="grid content-start gap-related">
+      <p class="font-medium text-strong">Card: darker, thicker edge</p>
+      <p class="rounded-container border border-primary p-container inset-ring-1 inset-ring-primary">Selected card</p>
+    </div>
+  </div>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-xl font-semibold text-strong">Fields and buttons</h2>
+  <p class="docs-section-description mt-tight text-body">Try each one with a pointer and with Tab.</p>
+  <div class="docs-sample mt-item grid gap-item rounded-container border border-border bg-surface p-container">
+    <div class="grid items-start gap-group sm:grid-cols-3">
+      <?php component('input', ['label' => 'Read-only', 'name' => 'states_readonly', 'value' => 'SAMPLE-001', 'readonly' => true]); ?>
+      <?php component('input', ['label' => 'Disabled', 'name' => 'states_disabled', 'value' => 'SAMPLE-001', 'disabled' => true]); ?>
+      <?php component('input', ['label' => 'Invalid', 'name' => 'states_invalid', 'value' => '012', 'error' => 'Enter a full number.']); ?>
+    </div>
+    <div class="flex flex-wrap gap-item">
+      <?php component('button', ['label' => 'Default']); ?>
+      <?php component('button', ['label' => 'Loading', 'loading' => true]); ?>
+      <?php component('button', ['label' => 'Disabled', 'disabled' => true]); ?>
+    </div>
+  </div>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
+  <p class="docs-section-description mt-tight text-body">
+    States add up: a selected item can also be hovered and focused, and every cue stays visible.
+  </p>
+  <dl class="mt-item divide-y divide-border">
+    <?php foreach ($rules as $state => [$look, $behavior]): ?>
+      <div class="grid gap-x-item gap-y-tight py-row-y-md sm:grid-cols-[8rem_minmax(0,1fr)_minmax(0,1fr)]">
+        <dt class="font-medium text-strong"><?= e($state); ?></dt>
+        <dd><?= e($look); ?></dd>
+        <dd class="text-body"><?= e($behavior); ?></dd>
+      </div>
+    <?php endforeach; ?>
+  </dl>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-xl font-semibold text-strong">When something closes</h2>
+  <p class="docs-section-description mt-tight text-body">Focus must never fall back to the top of the page.</p>
+  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+    <li>Menu and dialog: back to the button that opened them.</li>
+    <li>Alert: to return_focus if set, otherwise to the next control, otherwise to the page title.</li>
+  </ul>
+</section>

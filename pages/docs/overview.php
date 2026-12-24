@@ -1,0 +1,333 @@
+<?php
+$page_title   = 'Overview';
+$page_current = 'docs/overview';
+
+// Everything counted or listed here comes from styles/tokens.css, components/*/*.docs.php and the docs partials.
+$components     = component_docs();
+$values         = token_values();
+$typography     = require APP_ROOT . '/pages/docs/partials/typography.php';
+$color_groups   = token_groups('--color-', '--text-color-');
+$spacing_groups = token_groups('--spacing-');
+$radius_groups  = token_groups('--radius-');
+$shadow_groups  = token_groups('--shadow-');
+
+$color_count     = array_sum(array_map('count', $color_groups));
+$spacing_count   = array_sum(array_map('count', $spacing_groups));
+$role_count      = count($typography['roles']);
+$component_count = count($components);
+
+// First name in each font stack, without quotes.
+$sans_family = trim((string) strtok($values['--font-sans'], ','), '"');
+$mono_family = trim((string) strtok($values['--font-mono'], ','), '"');
+
+// Main colors in the strip: token name => classes. Full class names, so Tailwind can find them.
+$strip_colors = array_filter([
+  'primary'    => 'bg-primary text-on-primary',
+  'selected'   => 'bg-selected text-strong',
+  'strong'     => 'bg-(--text-color-strong) text-on-inverse',
+  'control'    => 'bg-control text-strong',
+  'muted'      => 'bg-muted text-strong',
+  'surface'    => 'bg-surface text-strong',
+  'info'       => 'bg-info text-on-inverse',
+  'success'    => 'bg-success text-on-inverse',
+  'warning'    => 'bg-warning text-on-inverse',
+  'danger'     => 'bg-danger text-on-danger',
+], fn ($name) => isset($values['--color-' . $name]) || isset($values['--text-color-' . $name]), ARRAY_FILTER_USE_KEY);
+
+$stats = [
+  'Colors'         => $color_count,
+  'Type roles'     => $role_count,
+  'Components'     => $component_count,
+  'Spacing tokens' => $spacing_count,
+  'Primary color'  => $values['--color-primary'],
+  'Typeface'       => $sans_family,
+  'Body text'      => $values['--text-base'] . ' / ' . $values['--text-base--line-height'],
+  'Control radius' => $values['--radius-control'],
+];
+
+// Section ID => heading. 'nav' is the short label in the hero.
+$sections = [
+  'colors'     => [
+    'nav'         => 'Colors',
+    'title'       => $color_count . ' colors',
+    'description' => 'Named by role. Each one points to a shade in the Tailwind palette.',
+    'link'        => ['Color rules', 'docs/foundations/colors'],
+  ],
+  'typography' => [
+    'nav'         => 'Typography',
+    'title'       => $role_count . ' text roles',
+    'description' => $sans_family . ' for text, ' . $mono_family . ' for code. Values are font size / line height, then weight.',
+    'link'        => ['Font rules', 'docs/foundations/fonts'],
+  ],
+  'shape'      => [
+    'nav'         => 'Radius, spacing, shadows',
+    'title'       => 'Radius, spacing and shadows',
+    'description' => 'Corners grow with the element. Shadows are for floating elements only.',
+    'link'        => ['Grouping rules', 'docs/foundations/grouping'],
+  ],
+  'components' => [
+    'nav'         => 'Components',
+    'title'       => $component_count . ' components',
+    'description' => 'Live previews with sample content. Open a component for its variants, code and props.',
+  ],
+  'in-use'     => [
+    'nav'         => 'In use',
+    'title'       => 'In use',
+    'description' => 'A sample request screen made only of the components above. Nothing is saved.',
+  ],
+  'more'       => [
+    'nav'         => 'More docs',
+    'title'       => 'More docs',
+    'description' => 'Rules, variants and code for everything on this page.',
+    'link'        => ['All foundations', 'docs/foundations'],
+  ],
+];
+
+// Most cards show the whole first example. These would be too tall, so they show fewer items.
+$preview_limits = ['alert' => 1];
+
+$previews = [];
+foreach ($components as $name => $doc) {
+  $items           = component_preview_items($name);
+  $previews[$name] = array_slice($items, 0, $preview_limits[$name] ?? null);
+}
+
+// Links for the last section: list title => [path => label].
+$doc_links = ['Foundations' => [], 'Components' => []];
+foreach (foundation_docs() as $slug => $topic) {
+  $doc_links['Foundations']['docs/foundations/' . $slug] = $topic['title'];
+}
+foreach ($components as $name => $doc) {
+  $doc_links['Components']['docs/components/' . $name] = $doc['title'];
+}
+
+$example_fields = [
+  [
+    'label'      => 'Full name',
+    'name'       => 'overview_name',
+    'required'   => true,
+    'attributes' => ['autocomplete' => 'off', 'data-error' => 'Enter the full name.'],
+  ],
+  [
+    'label'      => 'Phone number',
+    'name'       => 'overview_phone',
+    'type'       => 'tel',
+    'required'   => true,
+    'attributes' => ['autocomplete' => 'off', 'data-error' => 'Enter a phone number.'],
+  ],
+];
+?>
+<header class="docs-hero">
+  <h1 class="docs-title text-3xl font-semibold tracking-tight text-strong">Acuan design system</h1>
+  <p class="docs-description mt-related max-w-reading text-lg text-body">
+    The colors, type, spacing and components behind every page, on one page.
+  </p>
+
+  <ul class="docs-color-strip mt-group grid grid-cols-5 overflow-hidden rounded-container border border-border sm:grid-cols-10" aria-label="Main colors">
+    <?php foreach ($strip_colors as $name => $color_classes): ?>
+      <li class="flex h-16 items-end px-tight py-related text-xs sm:h-24 lg:px-related <?= e($color_classes); ?>">
+        <span class="max-sm:sr-only"><?= e($name); ?></span>
+      </li>
+    <?php endforeach; ?>
+  </ul>
+
+  <dl class="docs-stats mt-item grid grid-cols-2 gap-px overflow-hidden rounded-container border border-border bg-border sm:grid-cols-4">
+    <?php foreach ($stats as $label => $value): ?>
+      <div class="docs-stat flex flex-col-reverse justify-end bg-surface p-container">
+        <dt class="docs-stat-label text-body"><?= e($label); ?></dt>
+        <dd class="docs-stat-value text-lg font-semibold text-strong"><?= e($value); ?></dd>
+      </div>
+    <?php endforeach; ?>
+  </dl>
+
+  <nav class="docs-jump-links mt-item flex flex-wrap items-center gap-related" aria-label="On this page">
+    <?php foreach ($sections as $id => $section): ?>
+      <?php component('button', ['label' => $section['nav'], 'href' => '#' . $id, 'variant' => 'secondary', 'size' => 'sm']); ?>
+    <?php endforeach; ?>
+  </nav>
+</header>
+
+<section class="docs-section mt-section" id="colors">
+  <?php $section = $sections['colors']; ?>
+  <?php include __DIR__ . '/partials/overview-heading.php'; ?>
+  <?php $sample = 'color'; ?>
+  <?php foreach ($color_groups as $group_title => $group_tokens): ?>
+    <?php include __DIR__ . '/partials/token-group.php'; ?>
+  <?php endforeach; ?>
+</section>
+
+<section class="docs-section mt-section" id="typography">
+  <?php $section = $sections['typography']; ?>
+  <?php include __DIR__ . '/partials/overview-heading.php'; ?>
+  <ul class="docs-text-roles mt-item divide-y divide-border rounded-container border border-border bg-surface px-container">
+    <?php foreach ($typography['roles'] as $role => [$role_class, $usage]): ?>
+      <li class="docs-text-role grid items-center gap-x-group gap-y-related py-row-y-md sm:grid-cols-[14rem_minmax(0,1fr)]">
+        <div>
+          <p class="docs-text-role-name font-medium text-strong"><?= e($role); ?></p>
+          <p class="docs-text-role-spec text-sm text-body"><?= e(text_role_spec($role_class, $typography['weights'])); ?></p>
+        </div>
+        <div class="min-w-0">
+          <span class="docs-text-role-sample <?= e($role_class); ?>">Plan your next meeting</span>
+        </div>
+      </li>
+    <?php endforeach; ?>
+  </ul>
+</section>
+
+<section class="docs-section mt-section" id="shape">
+  <?php $section = $sections['shape']; ?>
+  <?php include __DIR__ . '/partials/overview-heading.php'; ?>
+  <?php foreach (['radius' => $radius_groups, 'spacing' => $spacing_groups, 'shadow' => $shadow_groups] as $sample => $groups): ?>
+    <?php foreach ($groups as $group_title => $group_tokens): ?>
+      <?php include __DIR__ . '/partials/token-group.php'; ?>
+    <?php endforeach; ?>
+  <?php endforeach; ?>
+</section>
+
+<section class="docs-section mt-section" id="components">
+  <?php $section = $sections['components']; ?>
+  <?php include __DIR__ . '/partials/overview-heading.php'; ?>
+  <ul class="docs-component-cards mt-item grid gap-item sm:grid-cols-2 xl:grid-cols-3">
+    <?php foreach ($components as $name => $doc): ?>
+      <?php // Two shared rows per card, so the captions in a row line up. ?>
+      <li class="row-span-2 grid min-w-0 grid-rows-subgrid gap-0">
+        <figure class="docs-component-card row-span-2 grid min-w-0 grid-rows-subgrid rounded-container border border-border bg-surface">
+          <div class="docs-component-preview flex min-h-32 min-w-0 flex-wrap content-center items-center justify-center gap-related p-container">
+            <?php foreach ($previews[$name] as $props): ?>
+              <?php component($name, $props); ?>
+            <?php endforeach; ?>
+            <?php if ($previews[$name] === []): ?>
+              <p class="text-sm text-body">No example yet</p>
+            <?php endif; ?>
+          </div>
+          <figcaption class="docs-component-caption border-t border-border p-container">
+            <?php component('link', [
+              'label'   => $doc['title'],
+              'href'    => url('docs/components/' . $name),
+              'variant' => 'standalone',
+              'class'   => 'font-medium text-strong',
+            ]); ?>
+            <p class="docs-component-description text-body"><?= e($doc['description']); ?></p>
+          </figcaption>
+        </figure>
+      </li>
+    <?php endforeach; ?>
+  </ul>
+</section>
+
+<section class="docs-section mt-section" id="in-use">
+  <?php $section = $sections['in-use']; ?>
+  <?php include __DIR__ . '/partials/overview-heading.php'; ?>
+
+  <?php ob_start(); ?>
+  <div class="grid gap-item">
+    <?php foreach ($example_fields as $field): ?>
+      <?php component('input', $field); ?>
+    <?php endforeach; ?>
+    <?php component('select', [
+      'label'       => 'Preferred time',
+      'name'        => 'overview_time',
+      'placeholder' => 'Choose a time',
+      'options'     => ['morning' => 'Morning', 'afternoon' => 'Afternoon'],
+      'required'    => true,
+      'attributes'  => ['data-error' => 'Choose a preferred time.'],
+    ]); ?>
+    <?php component('textarea', ['label' => 'Notes', 'name' => 'overview_notes', 'rows' => 3, 'hint' => 'Optional.']); ?>
+  </div>
+  <?php $request_fields = ob_get_clean(); ?>
+
+  <?php ob_start(); ?>
+  <div class="grid justify-items-start gap-item">
+    <div class="flex flex-wrap items-center gap-related">
+      <?php component('badge', ['label' => 'Pending', 'variant' => 'warning']); ?>
+      <p class="text-sm text-muted">Updated 5 minutes ago</p>
+    </div>
+    <?php component('menu', [
+      'id'      => 'overview-actions',
+      'trigger' => ['label' => 'Actions', 'icon' => 'chevron-down', 'icon_position' => 'end'],
+      'items'   => [
+        ['label' => 'Edit', 'icon' => 'pencil'],
+        ['label' => 'Download', 'icon' => 'download'],
+      ],
+    ]); ?>
+  </div>
+  <?php $status_content = ob_get_clean(); ?>
+
+  <?php ob_start(); ?>
+  <div class="grid gap-item">
+    <?php component('radio', [
+      'legend'  => 'Contact by',
+      'name'    => 'overview_contact',
+      'options' => ['phone' => 'Phone', 'email' => 'Email'],
+      'value'   => 'phone',
+    ]); ?>
+    <?php component('checkbox', [
+      'label'   => 'Send me a reminder',
+      'name'    => 'overview_reminder',
+      'hint'    => 'One day before the visit.',
+      'checked' => true,
+    ]); ?>
+  </div>
+  <?php $contact_content = ob_get_clean(); ?>
+
+  <div class="docs-sample mt-item grid items-start gap-item rounded-container border border-border bg-background p-container md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+    <?php component('card', [
+      'title'       => 'Meeting request',
+      'description' => 'Fill in the details, then send the request.',
+      'padding'     => 'lg',
+      'content'     => component_html('form', [
+        'method'  => 'get',
+        'action'  => url('docs/overview') . '#in-use',
+        'content' => $request_fields,
+        'actions' => [
+          ['label' => 'Send request', 'type' => 'submit'],
+          [
+            'label'      => 'Discard',
+            'variant'    => 'secondary',
+            'class'      => 'js-dialog-open',
+            'attributes' => ['aria-haspopup' => 'dialog', 'data-dialog' => 'overview-discard'],
+          ],
+        ],
+      ]),
+    ]); ?>
+    <div class="grid gap-item">
+      <?php component('alert', [
+        'title'   => 'Details missing',
+        'message' => 'Add a phone number to continue.',
+        'variant' => 'warning',
+      ]); ?>
+      <?php component('card', ['title' => 'Request status', 'content' => $status_content]); ?>
+      <?php component('card', ['title' => 'Contact preferences', 'content' => $contact_content]); ?>
+    </div>
+    <?php component('dialog', [
+      'id'          => 'overview-discard',
+      'title'       => 'Discard this request?',
+      'description' => 'You cannot undo this.',
+      'actions'     => [
+        ['label' => 'Discard request', 'variant' => 'danger', 'class' => 'js-dialog-close'],
+        [
+          'label'      => 'Keep editing',
+          'variant'    => 'secondary',
+          'class'      => 'js-dialog-close',
+          'attributes' => ['autofocus' => true],
+        ],
+      ],
+    ]); ?>
+  </div>
+</section>
+
+<section class="docs-section mt-section" id="more">
+  <?php $section = $sections['more']; ?>
+  <?php include __DIR__ . '/partials/overview-heading.php'; ?>
+  <div class="docs-more mt-item grid gap-item sm:grid-cols-2">
+    <?php foreach ($doc_links as $list_title => $links): ?>
+      <?php ob_start(); ?>
+      <ul class="grid grid-cols-2 gap-related">
+        <?php foreach ($links as $path => $label): ?>
+          <li><?php component('link', ['label' => $label, 'href' => url($path)]); ?></li>
+        <?php endforeach; ?>
+      </ul>
+      <?php component('card', ['title' => $list_title, 'content' => ob_get_clean(), 'class' => 'content-start']); ?>
+    <?php endforeach; ?>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+@import "tailwindcss" source(none);
+@import "./fonts.css";
+@import "./tokens.css";
+
+/* Component CSS: one import per component that has its own file, e.g.
+   @import "../components/accordion/accordion.css"; */
+
+@source "../components";
+@source "../layouts";
+@source "../pages";
+@source "../scripts";

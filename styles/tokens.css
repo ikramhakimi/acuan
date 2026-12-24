@@ -1,0 +1,153 @@
+/* Design tokens. Each one becomes a utility: --color-primary => bg-primary, text-primary, border-primary.
+   Text colors use --text-color-*, which makes text-* utilities only: text-muted is a text color, bg-muted a surface.
+   Colors point to the Tailwind palette. Use the role (bg-primary) in markup, not the palette color (bg-zinc-900).
+   The docs pages read values and same-line comments from this file. A comment on its own line starts a group:
+   the text before the first colon or full stop is the group title on /docs/overview. */
+@theme {
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Menlo", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-mono--font-feature-settings: "calt" 0; /* No ligatures, so => stays as typed. */
+
+  /* Type scale. Body text is text-base (14px). Every line height is a multiple of 4px.
+     Named ratios such as leading-tight are removed; leading-5 (20px) and similar still work. */
+  --leading-*: initial;
+  --text-xs: 0.75rem; /* 12px / 16px */
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem; /* 13px / 20px */
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem; /* 14px / 20px */
+  --text-base--line-height: 1.25rem;
+  --text-lg: 1rem; /* 16px / 24px */
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.125rem; /* 18px / 28px */
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.25rem; /* 20px / 28px */
+  --text-2xl--line-height: 1.75rem;
+  --text-3xl: 1.5rem; /* 24px / 32px */
+  --text-3xl--line-height: 2rem;
+  --text-4xl: 1.875rem; /* 30px / 36px */
+  --text-4xl--line-height: 2.25rem;
+  --text-5xl: 2.25rem; /* 36px / 40px */
+  --text-5xl--line-height: 2.5rem;
+  --text-6xl: 3rem; /* 48px / 52px */
+  --text-6xl--line-height: 3.25rem;
+
+  /* Surfaces */
+  --color-background: var(--color-zinc-50);
+  --color-surface: var(--color-white);
+  --color-muted: var(--color-zinc-100);
+  --color-inverse: var(--color-zinc-900);
+  --text-color-on-inverse: var(--color-white);
+  --color-overlay: color-mix(in oklab, var(--color-zinc-950) 50%, transparent); /* zinc-950 at 50% */
+
+  /* Interaction: neutral fills that stay visible on both background and surface. */
+  --color-hover: var(--color-zinc-200);
+  --color-pressed: var(--color-zinc-300);
+  --color-selected: var(--color-indigo-100);
+
+  /* Text */
+  --text-color-strong: var(--color-zinc-900);
+  --text-color-body: var(--color-zinc-700);
+  --text-color-muted: var(--color-zinc-500);
+
+  /* Borders */
+  --color-border: var(--color-zinc-200);
+  --color-control: var(--color-zinc-400);
+  --color-ring: var(--color-indigo-600);
+
+  /* Actions */
+  --color-primary: var(--color-indigo-600);
+  --color-primary-hover: var(--color-indigo-700);
+  --color-primary-pressed: var(--color-indigo-800);
+  --text-color-on-primary: var(--color-white);
+
+  /* Status */
+  --color-info: var(--color-blue-800);
+  --color-info-subtle: var(--color-blue-50);
+  --color-info-border: var(--color-blue-200);
+  --color-success: var(--color-green-800);
+  --color-success-subtle: var(--color-green-50);
+  --color-success-border: var(--color-green-200);
+  --color-warning: var(--color-amber-800);
+  --color-warning-subtle: var(--color-amber-50);
+  --color-warning-border: var(--color-amber-200);
+  --color-danger: var(--color-red-700);
+  --color-danger-hover: var(--color-red-800);
+  --color-danger-pressed: var(--color-red-900);
+  --text-color-on-danger: var(--color-white);
+  --color-danger-subtle: var(--color-red-50);
+  --color-danger-border: var(--color-red-200);
+
+  /* Control heights: h-control-md, or size-control-md for a square. */
+  --spacing-control-sm: 1.75rem; /* 28px */
+  --spacing-control-md: 2.25rem; /* 36px */
+  --spacing-control-lg: 2.75rem; /* 44px */
+
+  /* Padding: px-control-x-md, py-field-y, p-container and so on. */
+  --spacing-control-x-sm: 0.75rem; /* 12px */
+  --spacing-control-x-md: 1rem; /* 16px */
+  --spacing-control-x-lg: 1.25rem; /* 20px */
+  --spacing-field-x: 0.75rem; /* 12px */
+  --spacing-field-y: 0.5rem; /* 8px */
+  --spacing-row-x: 0.75rem; /* 12px */
+  --spacing-row-y-xs: 0.25rem; /* 4px */
+  --spacing-row-y-sm: 0.5rem; /* 8px */
+  --spacing-row-y-md: 0.75rem; /* 12px */
+  --spacing-row-y-lg: 1rem; /* 16px */
+  --spacing-pill-x: 0.625rem; /* 10px */
+  --spacing-pill-y: 0.0625rem; /* 1px */
+  --spacing-popover: 0.25rem; /* 4px */
+  --spacing-inset: 0.75rem; /* 12px */
+  --spacing-container: 1rem; /* 16px */
+  --spacing-container-lg: 1.5rem; /* 24px */
+  --spacing-page-y: 4rem; /* 64px */
+  --spacing-gutter: 1.5rem; /* 24px */
+  --spacing-gutter-lg: 3rem; /* 48px */
+
+  /* Indents: line content up with the text beside an icon, control or bullet. */
+  --spacing-indent-list: 1.25rem; /* 20px */
+  --spacing-indent-choice: 1.75rem; /* 28px */
+  --spacing-indent-icon: 2.5rem; /* 40px */
+
+  /* Gaps and margins: gap-item, mt-section and so on. */
+  --spacing-tight: 0.25rem; /* 4px */
+  --spacing-related: 0.5rem; /* 8px */
+  --spacing-item: 1rem; /* 16px */
+  --spacing-group: 1.5rem; /* 24px */
+  --spacing-section: 2.5rem; /* 40px */
+
+  /* Page widths: max-w-narrow, max-w-page and so on. */
+  --container-narrow: 28rem; /* 448px */
+  --container-medium: 32rem; /* 512px */
+  --container-reading: 42rem; /* 672px */
+  --container-content: 56rem; /* 896px */
+  --container-page: 72rem; /* 1152px */
+  --container-wide: 80rem; /* 1280px */
+
+  /* Radius: the larger the element, the larger the radius. */
+  --radius-item: 0.25rem; /* 4px */
+  --radius-control: 0.375rem; /* 6px */
+  --radius-container: 0.5rem; /* 8px */
+  --radius-container-lg: 0.75rem; /* 12px */
+
+  /* Shadows: only for elements that float above the page. */
+  --shadow-raised: 0 1px 2px rgb(24 24 27 / 0.1);
+  --shadow-popover: 0 1px 3px rgb(24 24 27 / 0.08), 0 4px 12px rgb(24 24 27 / 0.1);
+  --shadow-modal: 0 4px 12px rgb(24 24 27 / 0.08), 0 16px 40px rgb(24 24 27 / 0.18);
+
+  /* Motion */
+  --transition-duration-fast: 150ms;
+  --transition-duration-normal: 200ms;
+  --transition-duration-slow: 300ms;
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layers */
+  --z-index-sticky: 10;
+  --z-index-dropdown: 20;
+  --z-index-overlay: 30;
+  --z-index-dialog: 40;
+  --z-index-toast: 50;
+  --z-index-tooltip: 60;
+}

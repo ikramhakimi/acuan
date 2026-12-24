@@ -1,0 +1,4 @@
+# Serves the app from public/ when the project folder sits inside a web root (e.g. MAMP htdocs).
+# Not needed when the server's document root already points to public/.
+RewriteEngine On
+RewriteRule ^(.*)$ public/$1 [L]
