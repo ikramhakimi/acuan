@@ -1,0 +1,34 @@
+/* A light band sweeps across the text. The gradient is wider than the text by the band, so the band starts and
+   ends out of view and the loop has no jump. text-fill-color hides the letters but keeps currentColor for the gradient.
+   With reduced motion, forced colors or in print, none of this applies and the text keeps its own color. */
+@layer components {
+  @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .shimmer[data-active="true"] {
+      --band: var(--shimmer-spread, 2.5em);
+
+      background-image: linear-gradient(
+        110deg,
+        currentColor calc(50% - var(--band)),
+        var(--shimmer-highlight, color-mix(in oklab, currentColor 25%, transparent)) 50%,
+        currentColor calc(50% + var(--band))
+      );
+      background-repeat: no-repeat;
+      background-size: calc(200% + 3 * var(--band)) 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer-sweep var(--shimmer-duration, 2s) linear var(--shimmer-count, infinite) both;
+      animation-direction: var(--shimmer-direction, normal);
+    }
+  }
+
+  @keyframes shimmer-sweep {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: 0 0;
+    }
+  }
+}

@@ -26,7 +26,7 @@ $is_file = $props['type'] === 'file';
 // A file input draws its own button, so the button takes the padding and the full height.
 $file_classes = class_names(
   'cursor-pointer overflow-hidden pr-field-x',
-  'file:mr-field-x file:h-full file:cursor-pointer file:border-r file:border-control file:bg-muted file:px-control-x-sm',
+  'file:mr-field-x file:h-full file:cursor-pointer file:border-r file:border-field file:bg-muted file:px-control-x-sm',
   'file:font-medium file:text-strong hover:file:bg-hover active:file:bg-pressed',
   'disabled:file:cursor-not-allowed disabled:file:border-border disabled:file:bg-muted disabled:file:text-body'
 );

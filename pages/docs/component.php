@@ -4,6 +4,7 @@
  * Data: components/<name>/<name>.docs.php. Only title, description, examples and props are required.
  *   demo          => example shown under the title, with the same shape as one of the examples
  *   examples      => [[title, description, items, code, component], ...]. component shows another component's items
+ *                    overlay puts the preview on the color behind a dialog
  *   usage         => [code, notes => [text, ...]]
  *   anatomy       => [root => [part, description], parts => [[part, description], ...]]
  *   accessibility => [text, ...]
@@ -88,7 +89,7 @@ $title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-
     <h2 class="<?= e($title_classes); ?>" id="usage">Usage</h2>
     <?php component('code-block', ['code' => $usage['code'], 'label' => 'Usage code', 'class' => 'mt-item']); ?>
     <?php if (!empty($usage['notes'])): ?>
-      <ul class="docs-usage-notes mt-item grid max-w-reading list-disc gap-related pl-indent-list">
+      <ul class="docs-usage-notes mt-item grid max-w-reading list-square gap-related pl-indent-list">
         <?php foreach ($usage['notes'] as $note): ?>
           <li><?= e($note); ?></li>
         <?php endforeach; ?>
@@ -124,7 +125,7 @@ $title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-
 <?php if ($accessibility): ?>
   <section class="docs-accessibility mt-section">
     <h2 class="<?= e($title_classes); ?>" id="accessibility">Accessibility</h2>
-    <ul class="mt-item grid max-w-reading list-disc gap-related pl-indent-list">
+    <ul class="mt-item grid max-w-reading list-square gap-related pl-indent-list">
       <?php foreach ($accessibility as $note): ?>
         <li><?= e($note); ?></li>
       <?php endforeach; ?>

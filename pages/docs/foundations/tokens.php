@@ -12,6 +12,7 @@ $group_titles = [
   '--color-'               => 'Colors',
   '--spacing-control-'     => 'Control heights',
   '--spacing-'             => 'Padding, gaps and margins',
+  '--list-style-type-'     => 'List bullets',
   '--container-'           => 'Page widths',
   '--radius-'              => 'Radius',
   '--shadow-'              => 'Shadows',

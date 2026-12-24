@@ -59,7 +59,7 @@ $sample_actions = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Order of a field</h2>
   <p class="docs-section-description mt-tight text-body">Label, control, hint, error. In a row, the hint moves under the label and the error stays under the control.</p>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>Always show a label. A placeholder disappears as soon as people type.</li>
     <li>Mark required fields with “(required)”, not only with a color or an asterisk.</li>
     <li>Keep the hint when an error shows. Screen readers read the hint first, then the error.</li>

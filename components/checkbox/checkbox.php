@@ -32,10 +32,15 @@ $control_attributes = field_attributes($props) + [
   'aria-labelledby' => $is_card ? $id . '-label' : '',
 ] + $props['attributes'];
 
+// A card shows the focus outline itself. On its selected fill, a soft outline around the control is hard to see.
+// On hover, the card and its control get the selected border, without the fill.
 $control_classes = class_names(
-  'checkbox-control peer size-5 cursor-pointer appearance-none rounded-item border border-control bg-surface',
+  'checkbox-control peer size-5 cursor-pointer appearance-none rounded-item border border-field bg-surface',
   'forced-colors:appearance-auto',
-  'outline-ring checked:border-primary checked:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2',
+  'checked:border-primary checked:bg-primary focus-visible:border-primary',
+  $is_card
+    ? 'outline-none group-hover/choice:border-primary aria-[invalid=true]:group-hover/choice:border-danger'
+    : 'outline-ring-soft focus-visible:outline-2',
   'disabled:cursor-not-allowed disabled:border-border disabled:bg-muted aria-[invalid=true]:border-danger'
 );
 
@@ -45,7 +50,9 @@ $variants = [
     'rounded-container border p-container has-[[aria-invalid=true]]:border-danger',
     $props['disabled']
       ? 'border-border bg-muted'
-      : 'border-control bg-surface not-has-checked:hover:bg-hover has-checked:border-primary has-checked:bg-selected'
+      : 'group/choice border-field bg-surface hover:border-primary has-checked:border-primary has-checked:bg-selected',
+    'has-[[aria-invalid=true]]:hover:border-danger',
+    'outline-ring-soft has-focus-visible:border-primary has-focus-visible:outline-2'
   ),
 ];
 

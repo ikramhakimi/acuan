@@ -78,7 +78,7 @@ $paddings = [
   <p class="docs-section-description mt-tight text-body">
     The hit area is the part that reacts to a tap. It can be larger than what people see.
   </p>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>Aim for 44 × 44px on touch screens. This is our comfort target; WCAG 2.2 AA asks for 24 × 24px.</li>
     <li>Large controls are 44px already. Small and medium buttons extend past their edge on touch screens, without looking larger.</li>
     <li>Fields grow to control-lg on touch screens.</li>

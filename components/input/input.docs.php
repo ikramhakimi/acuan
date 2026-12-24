@@ -109,7 +109,7 @@ CODE,
       ],
     ],
   ],
-  'related'       => ['textarea', 'select', 'form'],
+  'related'       => ['input-group', 'input-number', 'input-password', 'textarea', 'select', 'form'],
   'props'         => [
     ['label', 'string', "''", 'Visible label. Always set one.'],
     ['name', 'string', "''", 'Field name.'],

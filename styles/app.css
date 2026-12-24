@@ -4,6 +4,8 @@
 
 /* Component CSS: one import per component that has its own file, e.g.
    @import "../components/accordion/accordion.css"; */
+@import "../components/field/field.css";
+@import "../components/shimmer/shimmer.css";
 
 @source "../components";
 @source "../layouts";

@@ -30,7 +30,8 @@ $control_attributes = field_attributes(['required' => false] + $props) + [
 $control_classes = class_names(
   'switch-control peer h-5 w-9 cursor-pointer appearance-none rounded-full border border-control bg-control',
   'transition-colors duration-fast motion-reduce:transition-none forced-colors:appearance-auto',
-  'outline-ring checked:border-primary checked:bg-primary focus-visible:outline-2 focus-visible:outline-offset-2',
+  'outline-ring-soft checked:border-primary checked:bg-primary',
+  'focus-visible:border-primary focus-visible:outline-2',
   'disabled:cursor-not-allowed disabled:border-border disabled:bg-muted aria-[invalid=true]:border-danger'
 );
 

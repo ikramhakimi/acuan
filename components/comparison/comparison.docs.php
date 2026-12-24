@@ -1,0 +1,171 @@
+<?php
+
+$sample_before = [
+  'src'   => url('samples/landscape-1.svg'),
+  'alt'   => 'Sample landscape in gray',
+  'class' => 'grayscale',
+];
+
+$sample_after = [
+  'src' => url('samples/landscape-1.svg'),
+  'alt' => 'The same landscape in indigo',
+];
+
+$sample_wireframe = <<<'HTML'
+<div class="flex size-full flex-col items-center justify-center gap-item bg-muted p-container-lg">
+  <div class="h-6 w-32 rounded-item bg-pressed"></div>
+  <div class="h-5 w-40 rounded-item bg-hover"></div>
+  <div class="h-9 w-32 rounded-control bg-pressed"></div>
+</div>
+HTML;
+
+$sample_layout = <<<'HTML'
+<div class="flex size-full flex-col items-center justify-center gap-item bg-inverse p-container-lg text-on-inverse">
+  <p class="text-lg font-semibold">Sample title</p>
+  <p>Sample description.</p>
+  <span class="flex h-control-md w-32 items-center justify-center rounded-control bg-primary font-medium text-on-primary">Sample action</span>
+</div>
+HTML;
+
+return [
+  'title'         => 'Comparison',
+  'description'   => 'Two versions of a picture or layout in one frame, with a divider that moves between them.',
+  'demo'          => [
+    'items' => [
+      [
+        'before' => $sample_before + ['label' => 'Before'],
+        'after'  => $sample_after + ['label' => 'After'],
+        'label'  => 'Divider between gray and indigo',
+        'class'  => 'max-w-medium',
+      ],
+    ],
+    'code'  => <<<'CODE'
+<?php component('comparison', [
+  'before' => [
+    'src'   => url('samples/landscape-1.svg'),
+    'alt'   => 'Sample landscape in gray',
+    'label' => 'Before',
+    'class' => 'grayscale',
+  ],
+  'after'  => [
+    'src'   => url('samples/landscape-1.svg'),
+    'alt'   => 'The same landscape in indigo',
+    'label' => 'After',
+  ],
+  'label'  => 'Divider between gray and indigo',
+  'class'  => 'max-w-medium',
+]); ?>
+CODE,
+  ],
+  'usage'         => [
+    'code'  => <<<'CODE'
+<?php component('comparison', [
+  'before'  => ['src' => asset('images/scan.jpg'), 'alt' => 'Scanned photo with scratches', 'label' => 'Scan'],
+  'after'   => ['src' => asset('images/restored.jpg'), 'alt' => 'The same photo without scratches', 'label' => 'Restored'],
+  'label'   => 'Divider between scan and restored photo',
+  'ratio'   => 'photo',
+  'caption' => 'Drag to compare the scan with the restored photo.',
+]); ?>
+CODE,
+    'notes' => [
+      'Use two versions with the same framing, so every point lines up across the divider.',
+      'Both images are cropped to fill the ratio. Choose the ratio closest to the files.',
+      'For pictures that do not line up, show two images side by side or use lightbox.',
+    ],
+  ],
+  'anatomy'       => [
+    'root'  => ['comparison', '<figure> that sets the width.'],
+    'parts' => [
+      ['frame', 'Keeps the ratio and takes the drag, on its whole surface.'],
+      ['before', 'Left layer: an image or HTML, with an optional label.'],
+      ['after', 'Right layer, built the same way.'],
+      ['control', 'Visually hidden range input that holds the position.'],
+      ['handle', 'The line and its round grip.'],
+      ['caption', 'Optional text under the frame.'],
+    ],
+  ],
+  'accessibility' => [
+    'The divider is a native slider from 0 to 100%. Name both versions in label.',
+    'Arrow keys move it by one step, and Page Up and Page Down move it further. Home and End go to the edges.',
+    'Screen readers read both layers, whatever the divider hides. Describe the difference in alt.',
+    'On touch screens, a sideways drag moves the divider and an up or down drag scrolls the page.',
+  ],
+  'examples'      => [
+    [
+      'title'       => 'Without labels',
+      'description' => 'Leave the labels out when the difference is clear. This one starts at 25%.',
+      'items'       => [
+        [
+          'before'  => $sample_before,
+          'after'   => $sample_after,
+          'label'   => 'Divider between gray and indigo, without labels',
+          'value'   => 25,
+          'caption' => 'Sample caption.',
+          'class'   => 'max-w-medium',
+        ],
+      ],
+      'code'        => <<<'CODE'
+<?php component('comparison', [
+  'before'  => ['src' => $before_src, 'alt' => $before_alt],
+  'after'   => ['src' => $after_src, 'alt' => $after_alt],
+  'label'   => 'Divider between gray and indigo',
+  'value'   => 25,
+  'caption' => 'Sample caption.',
+]); ?>
+CODE,
+    ],
+    [
+      'title'       => 'Hover',
+      'description' => 'The divider follows the mouse. Use drag when people need to stop at an exact spot.',
+      'items'       => [
+        [
+          'before' => $sample_before,
+          'after'  => $sample_after,
+          'label'  => 'Divider between gray and indigo, on hover',
+          'mode'   => 'hover',
+          'class'  => 'max-w-medium',
+        ],
+      ],
+      'code'        => <<<'CODE'
+<?php component('comparison', [
+  'before' => ['src' => $before_src, 'alt' => $before_alt],
+  'after'  => ['src' => $after_src, 'alt' => $after_alt],
+  'label'  => 'Divider between gray and indigo',
+  'mode'   => 'hover',
+]); ?>
+CODE,
+    ],
+    [
+      'title'       => 'HTML content',
+      'description' => 'content replaces the image. Leave out links and controls, because the layers cannot be clicked.',
+      'items'       => [
+        [
+          'before' => ['content' => $sample_wireframe, 'label' => 'Wireframe'],
+          'after'  => ['content' => $sample_layout, 'label' => 'Design'],
+          'label'  => 'Divider between wireframe and design',
+          'class'  => 'max-w-medium',
+        ],
+      ],
+      'code'        => <<<'CODE'
+<?php component('comparison', [
+  'before' => ['content' => $wireframe_html, 'label' => 'Wireframe'],
+  'after'  => ['content' => $design_html, 'label' => 'Design'],
+  'label'  => 'Divider between wireframe and design',
+]); ?>
+CODE,
+    ],
+  ],
+  'related'       => ['image', 'lightbox', 'slider'],
+  'props'         => [
+    ['before', 'array', '[]', 'Left layer: src, alt, label and class for the image. content takes trusted HTML instead of an image. Required.'],
+    ['after', 'array', '[]', 'Right layer, with the same keys. Required.'],
+    ['label', 'string', "'Divider position'", 'Name of the divider for screen readers.'],
+    ['value', 'int', '50', 'Where the divider starts, from 0 (all after) to 100 (all before).'],
+    ['step', 'int|float', '1', 'Percent moved by one arrow key. Dragging also stops on these steps.'],
+    ['mode', 'string', "'drag'", 'drag or hover. Touch always drags.'],
+    ['caption', 'string', "''", 'Text under the frame.'],
+    ['ratio', 'string', "'video'", 'video, photo, square or portrait.'],
+    ['variant', 'string', "'default'", 'default has rounded corners. flush has none.'],
+    ['class', 'string', "''", 'Extra layout classes, such as a width.'],
+  ],
+];

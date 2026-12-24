@@ -6,6 +6,7 @@ $tokens = [
   'inverse'                 => ['bg-inverse', 'Tooltips and toasts that must stand out from any surface.'],
   '--text-color-on-inverse' => ['bg-(--text-color-on-inverse)', 'Text on inverse.'],
   'overlay'                 => ['bg-overlay', 'Dims the page behind a dialog.'],
+  'overlay-strong'          => ['bg-overlay-strong', 'Hides the page behind an image or video in a lightbox.'],
 ];
 ?>
 <section class="docs-section mt-section">

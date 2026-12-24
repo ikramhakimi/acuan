@@ -8,38 +8,60 @@ function component_groups(): array
 {
   return [
     'Actions'      => [
-      'button' => 'square-mouse-pointer',
-      'link'   => 'link',
-      'menu'   => 'square-menu',
+      'button'       => 'square-mouse-pointer',
+      'button-group' => 'square-split-horizontal',
+      'link'         => 'link',
+      'menu'         => 'square-menu',
     ],
     'Forms'        => [
-      'form'        => 'clipboard-list',
-      'fieldset'    => 'group',
-      'field-group' => 'rows-3',
-      'field'       => 'brackets',
-      'input'       => 'text-cursor',
-      'textarea'    => 'text-align-start',
-      'select'      => 'chevrons-up-down',
-      'checkbox'    => 'square-check',
-      'radio'       => 'circle-dot',
-      'switch'      => 'toggle-right',
-      'slider'      => 'sliders-horizontal',
+      'form'           => 'clipboard-list',
+      'fieldset'       => 'group',
+      'field-group'    => 'rows-3',
+      'field'          => 'brackets',
+      'input'          => 'text-cursor',
+      'input-group'    => 'text-cursor-input',
+      'input-number'   => 'hash',
+      'input-password' => 'eye-off',
+      'textarea'       => 'text-align-start',
+      'select'         => 'chevrons-up-down',
+      'checkbox'       => 'square-check',
+      'radio'          => 'circle-dot',
+      'switch'         => 'toggle-right',
+      'slider'         => 'sliders-horizontal',
+      'quiz'           => 'list-checks',
     ],
     'Layout'       => [
       'card'      => 'panel-top',
       'frame'     => 'frame',
       'tabs'      => 'folder',
+      'accordion' => 'list-collapse',
       'separator' => 'separator-horizontal',
+      'sidebar'   => 'panel-left',
+    ],
+    'Media'        => [
+      'image'      => 'image',
+      'video'      => 'square-play',
+      'lightbox'   => 'maximize',
+      'comparison' => 'columns-2',
     ],
     'Data display' => [
-      'table'      => 'table',
-      'badge'      => 'tag',
-      'icon'       => 'shapes',
-      'code-block' => 'code',
+      'table'        => 'table',
+      'badge'        => 'tag',
+      'status'       => 'circle-check',
+      'avatar'       => 'circle-user',
+      'avatar-group' => 'users',
+      'message'      => 'message-square',
+      'icon'         => 'shapes',
+      'code-block'   => 'code',
     ],
     'Feedback'     => [
-      'alert'  => 'triangle-alert',
-      'dialog' => 'app-window',
+      'alert'   => 'triangle-alert',
+      'dialog'  => 'app-window',
+      'drawer'  => 'panel-right',
+      'popover' => 'picture-in-picture-2',
+      'tooltip' => 'info',
+      'empty'   => 'inbox',
+      'shimmer' => 'loader-circle',
     ],
   ];
 }
@@ -85,27 +107,47 @@ function component_docs(): array
   return $docs;
 }
 
-/** Foundation topics in menu order. Each slug has a file in pages/docs/foundations/. */
-function foundation_docs(): array
+/**
+ * Foundation topics by group, in menu order: group title => [slug => [title, icon, description]].
+ * Topics under '' have no group or icon, and come first. Each slug has a file in pages/docs/foundations/.
+ */
+function foundation_groups(): array
 {
   return [
-    'colors'   => ['title' => 'Colors', 'description' => 'The palette, and the role each color plays.'],
-    'surfaces' => ['title' => 'Surfaces', 'description' => 'Backgrounds that content sits on.'],
-    'borders'  => ['title' => 'Borders', 'description' => 'Outlines for containers, controls and focus.'],
-    'dividers' => ['title' => 'Dividers', 'description' => 'Lines that separate content, and the space around them.'],
-    'radius'   => ['title' => 'Radius', 'description' => 'Corner sizes, matched to element size.'],
-    'shadows'  => ['title' => 'Shadows', 'description' => 'Depth for elements that float above the page.'],
-    'layering' => ['title' => 'Layering', 'description' => 'How surfaces stack on the page, and which element appears on top.'],
-    'grouping' => ['title' => 'Grouping', 'description' => 'Spacing that shows what belongs together.'],
-    'layout'   => ['title' => 'Layout', 'description' => 'Page widths, breakpoints, gutters and columns.'],
-    'fonts'    => ['title' => 'Fonts', 'description' => 'Font families, sizes, colors and text hierarchy.'],
-    'icons'    => ['title' => 'Icons', 'description' => 'The icon set, sizes and usage.'],
-    'motion'   => ['title' => 'Motion', 'description' => 'Timing and easing for transitions.'],
-    'states'   => ['title' => 'States', 'description' => 'How controls respond, and how states combine.'],
-    'sizing'   => ['title' => 'Sizing', 'description' => 'Control heights, padding and hit areas.'],
-    'forms'    => ['title' => 'Forms', 'description' => 'Field order, groups, validation and errors.'],
-    'tokens'   => ['title' => 'Token index', 'description' => 'Every token in styles/tokens.css, by its full CSS name.'],
+    ''            => [
+      'tokens' => ['title' => 'Token index', 'description' => 'Every token in styles/tokens.css, by its full CSS name.'],
+    ],
+    'Essentials'  => [
+      'colors' => ['title' => 'Colors', 'icon' => 'palette', 'description' => 'The palette, and the role each color plays.'],
+      'fonts'  => ['title' => 'Fonts', 'icon' => 'type', 'description' => 'Font families, sizes, colors and text hierarchy.'],
+      'icons'  => ['title' => 'Icons', 'icon' => 'shapes', 'description' => 'The icon set, sizes and usage.'],
+    ],
+    'Layout'      => [
+      'layout'   => ['title' => 'Layout', 'icon' => 'layout-template', 'description' => 'Page widths, breakpoints, gutters and columns.'],
+      'grouping' => ['title' => 'Grouping', 'icon' => 'group', 'description' => 'Spacing that shows what belongs together.'],
+      'dividers' => ['title' => 'Dividers', 'icon' => 'separator-horizontal', 'description' => 'Lines that separate content, and the space around them.'],
+      'lists'    => ['title' => 'Lists', 'icon' => 'list', 'description' => 'Bullets, numbers, rows, and labels with values.'],
+    ],
+    'Surfaces'    => [
+      'surfaces' => ['title' => 'Surfaces', 'icon' => 'paint-bucket', 'description' => 'Backgrounds that content sits on.'],
+      'borders'  => ['title' => 'Borders', 'icon' => 'square', 'description' => 'Outlines for containers, controls and focus.'],
+      'radius'   => ['title' => 'Radius', 'icon' => 'square-round-corner', 'description' => 'Corner sizes, matched to element size.'],
+      'shadows'  => ['title' => 'Shadows', 'icon' => 'eclipse', 'description' => 'Depth for elements that float above the page.'],
+      'layering' => ['title' => 'Layering', 'icon' => 'layers', 'description' => 'How surfaces stack on the page, and which element appears on top.'],
+    ],
+    'Interaction' => [
+      'sizing' => ['title' => 'Sizing', 'icon' => 'ruler', 'description' => 'Control heights, padding and hit areas.'],
+      'states' => ['title' => 'States', 'icon' => 'mouse-pointer-click', 'description' => 'How controls respond, and how states combine.'],
+      'forms'  => ['title' => 'Forms', 'icon' => 'clipboard-list', 'description' => 'Field order, groups, validation and errors.'],
+      'motion' => ['title' => 'Motion', 'icon' => 'spline', 'description' => 'Timing and easing for transitions.'],
+    ],
   ];
+}
+
+/** Every foundation topic in menu order, without the groups: slug => [title, icon, description]. */
+function foundation_docs(): array
+{
+  return array_merge([], ...array_values(foundation_groups()));
 }
 
 /**

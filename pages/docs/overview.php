@@ -69,6 +69,7 @@ $sections = [
     'nav'         => 'Components',
     'title'       => $component_count . ' components',
     'description' => 'Live previews with sample content. Open a component for its variants, code and props.',
+    'link'        => ['All components', 'docs/components'],
   ],
   'in-use'     => [
     'nav'         => 'In use',

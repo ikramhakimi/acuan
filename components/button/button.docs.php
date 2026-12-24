@@ -95,7 +95,7 @@ CODE,
       ],
     ],
   ],
-  'related'       => ['link', 'menu', 'form'],
+  'related'       => ['button-group', 'link', 'menu', 'form'],
   'props'         => [
     ['label', 'string', "''", 'Button text. Required, also with icon_only.'],
     ['variant', 'string', "'primary'", 'primary, secondary, ghost or danger.'],

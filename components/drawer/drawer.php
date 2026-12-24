@@ -1,0 +1,128 @@
+<?php
+/**
+ * Component: drawer
+ * Purpose:   Panel that slides in from an edge of the screen, for details or a task that belongs to the page behind it.
+ * Structure: Optional trigger button, then native <dialog> > header (title, close button), scroller > content, actions.
+ *            Only the scroller scrolls. dialog.js opens and closes it, and shows the dividers.
+ * Data:      See drawer.docs.php. `content` is raw HTML.
+ */
+$props = array_merge([
+  'id'                => '',
+  'title'             => '',
+  'description'       => '',
+  'content'           => '',
+  'actions'           => [],
+  'trigger'           => [],
+  'side'              => 'right',
+  'size'              => 'sm',
+  'close_button'      => true,
+  'close_on_backdrop' => false,
+  'class'             => '',
+], $props);
+
+$has_description = $props['description'] !== '';
+$has_content     = $props['content'] !== '';
+$has_actions     = $props['actions'] !== [];
+$is_vertical     = in_array($props['side'], ['top', 'bottom'], true);
+
+// Each side sets the edge, the border facing the page, and the direction it slides.
+$sides = [
+  'right'  => 'mr-0 ml-auto border-l translate-x-full open:translate-x-0 starting:open:translate-x-full',
+  'left'   => 'mr-auto ml-0 border-r -translate-x-full open:translate-x-0 starting:open:-translate-x-full',
+  'top'    => 'mt-0 mb-auto border-b -translate-y-full open:translate-y-0 starting:open:-translate-y-full',
+  'bottom' => 'mt-auto mb-0 border-t translate-y-full open:translate-y-0 starting:open:translate-y-full',
+];
+
+// The same widths as dialog. Top and bottom drawers are always as wide as the screen.
+$sizes = [
+  'sm' => 'max-w-narrow',
+  'md' => 'max-w-medium',
+  'lg' => 'max-w-reading',
+];
+
+// Part of the page always stays in view, so people can see where they came from.
+$frame_classes = $is_vertical
+  ? 'h-fit max-h-[calc(100dvh-4rem)] w-full max-w-none'
+  : class_names('h-dvh max-h-none w-[calc(100%-2rem)]', variant($sizes, $props['size']));
+
+$drawer_classes = class_names(
+  'drawer group/drawer flex-col open:flex',
+  $frame_classes,
+  variant($sides, $props['side']),
+  'overflow-hidden border-border bg-surface text-base text-body shadow-modal backdrop:bg-overlay',
+  'transition-[translate,overlay,display] transition-discrete duration-slow ease-exit open:ease-enter',
+  'backdrop:opacity-0 open:backdrop:opacity-100 starting:open:backdrop:opacity-0',
+  'backdrop:transition-[opacity,overlay,display] backdrop:transition-discrete backdrop:duration-slow',
+  'motion-reduce:transition-none motion-reduce:backdrop:transition-none',
+  $props['class'],
+  'js-dialog'
+);
+
+// The side facing the scroller always has a border. It gets its color when the content overflows.
+$header_classes = class_names(
+  'drawer-header flex shrink-0 items-start justify-between gap-item border-b border-transparent px-container-lg',
+  'pt-container-lg group-data-scrollable/drawer:border-border',
+  $has_content || $has_actions ? 'pb-item' : 'pb-container-lg'
+);
+
+// The padding above and below also keeps focus outlines from being cut off.
+$scroller_classes = class_names(
+  'drawer-scroller min-h-0 flex-1 overflow-y-auto overscroll-contain px-container-lg pt-related',
+  'outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2',
+  $has_actions ? 'pb-related' : 'pb-container-lg',
+  'js-dialog-scroller'
+);
+
+$actions_classes = class_names(
+  'drawer-actions mt-auto flex shrink-0 flex-wrap gap-related border-t border-transparent px-container-lg',
+  'pb-container-lg group-data-scrollable/drawer:border-border',
+  $has_content ? 'pt-item' : 'pt-related'
+);
+
+$drawer_attributes = [
+  'id'                     => $props['id'],
+  'aria-labelledby'        => $props['id'] . '-title',
+  'aria-describedby'       => $has_description ? $props['id'] . '-description' : '',
+  'data-close-on-backdrop' => $props['close_on_backdrop'],
+];
+?>
+<?php if ($props['trigger'] !== []): ?>
+  <?php component('button', array_merge($props['trigger'], [
+    'class'      => class_names($props['trigger']['class'] ?? '', 'js-dialog-open'),
+    'attributes' => ['aria-haspopup' => 'dialog', 'data-dialog' => $props['id']] + ($props['trigger']['attributes'] ?? []),
+  ])); ?>
+<?php endif; ?>
+<dialog class="<?= e($drawer_classes); ?>"<?= attributes($drawer_attributes); ?>>
+  <div class="<?= e($header_classes); ?>">
+    <div class="drawer-heading grid min-w-0 gap-tight wrap-anywhere">
+      <h2 class="drawer-title text-lg font-semibold text-strong" id="<?= e($props['id']); ?>-title"><?= e($props['title']); ?></h2>
+      <?php if ($has_description): ?>
+        <p class="drawer-description text-body" id="<?= e($props['id']); ?>-description">
+          <?= e($props['description']); ?>
+        </p>
+      <?php endif; ?>
+    </div>
+    <?php if ($props['close_button']): ?>
+      <?php component('button', [
+        'label'     => 'Close',
+        'variant'   => 'ghost',
+        'size'      => 'sm',
+        'icon'      => 'x',
+        'icon_only' => true,
+        'class'     => '-mt-tight -mr-tight js-dialog-close',
+      ]); ?>
+    <?php endif; ?>
+  </div>
+  <?php if ($has_content): ?>
+    <div class="<?= e($scroller_classes); ?>">
+      <div class="drawer-content"><?= $props['content']; ?></div>
+    </div>
+  <?php endif; ?>
+  <?php if ($has_actions): ?>
+    <div class="<?= e($actions_classes); ?>">
+      <?php foreach ($props['actions'] as $action): ?>
+        <?php component('button', $action); ?>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+</dialog>

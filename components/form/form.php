@@ -32,7 +32,7 @@ $summary_classes = class_names(
     <p class="form-summary-title font-semibold js-form-summary-title">
       <?= $error_count === 1 ? 'Fix 1 field to continue' : 'Fix ' . $error_count . ' fields to continue'; ?>
     </p>
-    <ul class="form-summary-list grid list-disc gap-tight pl-indent-list js-form-summary-list">
+    <ul class="form-summary-list grid list-square gap-tight pl-indent-list js-form-summary-list">
       <?php foreach ($props['errors'] as $field_id => $message): ?>
         <li><a class="<?= e($link_classes); ?>" href="#<?= e($field_id); ?>"><?= e($message); ?></a></li>
       <?php endforeach; ?>

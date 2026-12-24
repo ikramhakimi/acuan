@@ -91,7 +91,7 @@ CODE,
       ],
     ],
   ],
-  'related'       => ['button', 'dialog', 'select'],
+  'related'       => ['button', 'popover', 'dialog', 'select'],
   'props'         => [
     ['id', 'string', "''", 'Unique ID. Required.'],
     ['trigger', 'array', '[]', 'Button props. Secondary by default.'],

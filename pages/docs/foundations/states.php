@@ -1,11 +1,12 @@
 <?php
 // Static copies of each state, because hover and press cannot be shown side by side otherwise.
 $state_samples = [
-  'Default'  => 'border-control bg-surface text-strong',
-  'Hover'    => 'border-control bg-hover text-strong',
-  'Pressed'  => 'border-control bg-pressed text-strong',
-  'Focus'    => 'border-control bg-surface text-strong outline-2 outline-offset-2 outline-ring',
-  'Disabled' => 'border-border bg-muted text-body',
+  'Default'     => 'border-control bg-surface text-strong',
+  'Hover'       => 'border-control bg-hover text-strong',
+  'Pressed'     => 'border-control bg-pressed text-strong',
+  'Focus'       => 'border-control bg-surface text-strong outline-2 outline-offset-2 outline-ring',
+  'Field focus' => 'border-primary bg-surface text-strong outline-2 outline-ring-soft',
+  'Disabled'    => 'border-border bg-muted text-body',
 ];
 
 $tokens = [
@@ -16,9 +17,9 @@ $tokens = [
 
 // State => [look, behavior].
 $rules = [
-  'Hover'     => ['Neutral: bg-hover. Primary and danger: their own -hover color. Tabs: text-primary, no fill.', 'Never the only way to find something.'],
+  'Hover'     => ['Neutral: bg-hover. Primary and danger: their own -hover color. Tabs: text-primary, no fill. Radio and checkbox cards: border-primary, no fill.', 'Never the only way to find something.'],
   'Pressed'   => ['Neutral: bg-pressed. Primary and danger: their own -pressed color. Tabs: text-primary-pressed.', 'Ends when the press ends.'],
-  'Focus'     => ['2px ring outline with a 2px gap.', 'Shows for keyboard use, on top of any other state.'],
+  'Focus'     => ['2px ring outline with a 2px gap. Fields, checkboxes, radios and switches: primary border and a soft 2px outline without a gap.', 'Shows for keyboard use, and in text fields on click too. On top of any other state.'],
   'Selected'  => ['bg-selected with a second cue.', 'Stays during hover and focus.'],
   'Checked'   => ['Primary fill with a check or dot.', 'Checkbox and radio.'],
   'Read-only' => ['bg-muted, normal text and border.', 'Can be focused, copied and sent.'],
@@ -103,7 +104,7 @@ $rules = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">When something closes</h2>
   <p class="docs-section-description mt-tight text-body">Focus must never fall back to the top of the page.</p>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>Menu and dialog: back to the button that opened them.</li>
     <li>Alert: to return_focus if set, otherwise to the next control, otherwise to the page title.</li>
   </ul>

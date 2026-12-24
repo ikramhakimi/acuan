@@ -9,3 +9,14 @@
   size-adjust: 90%; /* Matches the x-height of Hanken Grotesk (493 / 547). Measure again when either font changes. */
   src: url("../fonts/menlo-regular.ttf") format("truetype");
 }
+
+/* One asterisk, drawn for this repo, in place of the dots that browsers use to hide a password.
+   CSS cannot change that character. Chrome and Safari use U+2022, Firefox U+25CF. */
+@font-face {
+  font-family: "Password Mask";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../fonts/password-mask.woff2") format("woff2");
+  unicode-range: U+2022, U+25CF;
+}

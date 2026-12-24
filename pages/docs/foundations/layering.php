@@ -76,7 +76,7 @@ $surface_rules = [
       </div>
     </div>
   </div>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>The default card is gap-item between groups and p-container around them, both 16px. A large card uses gap-group and p-container-lg, both 24px.</li>
     <li>Row dividers stop at the padding. The divider above the actions runs edge to edge, so it reads as stronger.</li>
     <li>Do not put a card in a card. Two borders this close compete with each other. For several panels under one heading, use Frame.</li>
@@ -179,9 +179,9 @@ $surface_rules = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Native dialog and popover</h2>
   <p class="docs-section-description mt-tight text-body">
-    The browser puts these above every z-index, in the order they open. The dialog and menu components use them.
+    The browser puts these above every z-index, in the order they open. The dialog, menu, popover and tooltip components use them.
   </p>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>showModal() opens above everything and blocks the page. show() does neither, so it still needs z-dialog.</li>
     <li>A menu opened inside a dialog is not cut off by it. The first Escape closes the menu, the second the dialog.</li>
     <li>Focus returns to the button that opened each one.</li>
@@ -209,7 +209,7 @@ $surface_rules = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
   <p class="docs-section-description mt-tight text-body">Keep every layer in this list.</p>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>Do not use numbers such as z-50 or z-[999]. If something is hidden, check its parent first.</li>
     <li>Add isolate to a component that uses z-index inside, so it cannot cover the rest of the page.</li>
   </ul>

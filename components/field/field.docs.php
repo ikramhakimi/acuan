@@ -51,6 +51,7 @@ CODE,
       'Put a format or a limit in the hint. It stays visible while people type and while they fix an error.',
       'Write errors that say how to fix the problem. Show them only while the value is wrong.',
       'A disabled control sends nothing with the form. To show a value that is still sent, use readonly on input or textarea.',
+      'Search fields use the clear button of the browser, styled in components/field/field.css. Firefox may not show one.',
     ],
   ],
   'anatomy'       => [

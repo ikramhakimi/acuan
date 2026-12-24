@@ -5,7 +5,8 @@ Update it when a gap closes, and delete it when none are left.
 
 ## Summary
 
-- [Foundations](http://localhost/acuan/docs/foundations) has an overview and 16 topics. 24 components exist.
+- [Foundations](http://localhost/acuan/docs/foundations) has an overview and 17 topics.
+- [Components](http://localhost/acuan/docs/components) has an overview of all 44 components, by group.
 - Gaps 1–5 and 16, the page review, and the four next steps from the earlier handover are done.
 - [Design system](http://localhost/acuan/docs/overview) sums up every color, text role, spacing token and component on one
   page. It reads `styles/tokens.css` and the docs files. Text roles live in `pages/docs/partials/typography.php`.
@@ -15,6 +16,38 @@ Update it when a gap closes, and delete it when none are left.
 - [Field](http://localhost/acuan/docs/components/field) was rewritten on 25 December 2026, with an example for every form control.
   Switch, slider, field group and separator are new. Radio and checkbox have a `card` variant, input styles `type="file"`,
   and input, select, textarea and slider take an `orientation`.
+- [Dialog](http://localhost/acuan/docs/components/dialog) was extended on 25 December 2026: five sizes, a title and buttons that
+  stay in view, and an optional close on an outside click. Image, video and lightbox are new, in the group Media.
+- [Accordion](http://localhost/acuan/docs/components/accordion) is new, in the group Layout. It uses native `<details>`, so it
+  needs no JavaScript. One item is open at a time unless `multiple` is set.
+- [Drawer](http://localhost/acuan/docs/components/drawer) is new, in the group Feedback. It opens from any of four sides and
+  uses the behaviour in `dialog.js`.
+- [Button group](http://localhost/acuan/docs/components/button-group) is new, in the group Actions. It joins buttons, menus, inputs and selects.
+- [Avatar](http://localhost/acuan/docs/components/avatar) and avatar group are new, in the group Data display.
+- [Message](http://localhost/acuan/docs/components/message) is new, in the group Data display. It covers the message row and its
+  bubbles in one component, without reactions. Its actions can open a tooltip.
+- [Empty](http://localhost/acuan/docs/components/empty) is new, in the group Feedback. It covers the empty part of gap 9.
+- [Quiz](http://localhost/acuan/docs/components/quiz) is new, in the group Forms. It asks one question at a time, based on the shadcn/ui
+  questionnaire, without letter or number shortcuts and without animation. It does not score answers.
+- [Sidebar](http://localhost/acuan/docs/components/sidebar) is new, in the group Layout. It collapses to icons or out of
+  view. The docs and dashboard layouts still use `layouts/partials/sidebar.php`.
+  In the docs, that menu has a finder that filters the links by name (`layouts/partials/sidebar.js`).
+- [Status](http://localhost/acuan/docs/components/status) is new, in the group Data display. It is a dot with a label, based on
+  shadcn.io, without animation.
+- [Popover](http://localhost/acuan/docs/components/popover) and [input group](http://localhost/acuan/docs/components/input-group)
+  are new. Tooltip is for a short note, popover for a few fields, dialog for a longer task. Menu, tooltip and popover each
+  have their own positioning code.
+- [Input number](http://localhost/acuan/docs/components/input-number) is new, in the group Forms. It is based on shadcn.io and
+  uses the native number input inside an input group, without drag to change, mouse wheel or formatted values.
+- [Input password](http://localhost/acuan/docs/components/input-password) is new, in the group Forms. It is based on shadcn.io,
+  without sizes, auto-hide or a Caps Lock notice. It shows asterisks through a one-character font
+  (`public/fonts/password-mask.woff2`, token `--font-mask`), because CSS cannot change the browser's own dots.
+- [Tooltip](http://localhost/acuan/docs/components/tooltip) is new, in the group Feedback. It opens on hover or on click, set
+  with `open_on`. It is based on the shadcn.io toggle tooltip.
+- [Comparison](http://localhost/acuan/docs/components/comparison) is new, in the group Media. A divider shows more of one
+  version or the other, by drag, hover or keyboard. It is based on shadcn.io, without right-to-left support.
+- [Shimmer](http://localhost/acuan/docs/components/shimmer) is new, in the group Feedback. It is moving light on status text,
+  based on shadcn.io, without a choice of angle. It is the first component with its own CSS file.
 - What remains waits for a feature or an owner decision. See [Open gaps](#open-gaps).
 - Acuan started on 25 December 2026 as a copy of the `rr-clinic` project, without its branding.
 - `public/fonts/menlo-regular.ttf` is not in git because it is an Apple font without a redistribution license.
@@ -51,7 +84,8 @@ Update it when a gap closes, and delete it when none are left.
 - Acuan is the main repo for the design system. Projects copy it as a starter and note the version they used.
 
 **Made by the assistant, open to change**
-- `control` borders are zinc-400 by the owner's choice. That is about 2.6:1 on surface, below the 3:1 in WCAG 1.4.11.
+- `field` borders (input, select, textarea, checkbox, radio) are zinc-300 and `control` borders are zinc-400, by the
+  owner's choice, so inputs and buttons look different. That is about 1.5:1 and 2.6:1 on surface, below the 3:1 in WCAG 1.4.11.
 - Menlo (Regular only) as the mono font, and Lucide for icons.
 - All values for radius, shadow, motion and layers, and the text roles.
 - `text-muted` is zinc-500. It passes 4.5:1 on background and surface, but not on muted (4.39:1).
@@ -66,6 +100,16 @@ Update it when a gap closes, and delete it when none are left.
 - Slider uses the browser's own range input with the accent color, so its look differs a little between browsers.
 - Responsive fields follow the width of their field group (448px), not the screen. They need a field group around them.
 - An example in a docs file can set `component` to show another component. The overview page skips those examples.
+- Dialog left out corner positions, a transparent backdrop and a choice of animation. A dialog always blocks the page, so
+  a small panel in a corner would look optional when it is not. For a side panel, use drawer.
+- In a dialog the main action comes first, on the left, as in a form.
+- `overlay-strong` (zinc-950 at 95%) is for the lightbox only.
+- Accordion animates its height, an exception to the motion rules, because the content below has to move with it. Browsers
+  without `interpolate-size` open it at once. Arrow keys do not move between items.
+- Shimmer loops for 1 to 3 seconds and animates the background position, an exception to the motion rules, because it shows
+  work in progress and the band has to stay inside the letters.
+- Image, video and lightbox play and show files only, not YouTube or similar players.
+- The files in `public/samples/` were made for this repo, so they have no license terms. They are for the docs only.
 - Forms validate when sent, then recheck a field with an error on every change.
 
 ## Open gaps
@@ -74,16 +118,16 @@ The numbers come from the earlier list.
 
 | # | Gap | When |
 |---|---|---|
-| 9 | No pattern for loading, empty or failed content. Only the button has a loading state. | With the first data list. |
+| 9 | No pattern for loading or failed content. Only the button has a loading state, and Shimmer covers status text. For empty content, use Empty. | With the first data list. |
 | 11 | Only status colors exist. A calendar would misuse them for services or staff. | When a calendar or chart is planned. |
 | 12 | No format for dates, times, prices or phone numbers. | With the first real content. |
-| 13 | No logo, avatar or photo rules. `public/favicon.svg` is temporary. | When the brand is ready. |
+| 13 | No logo or photo rules. `public/favicon.svg` is temporary. | When the brand is ready. |
 | 14 | No dark mode. | Only if requested. |
 | 15 | Print and high contrast are not checked. | When a page needs printing, such as a receipt. |
 
-**Not proven yet:** no component uses `inverse`, `shadow-raised`, or the z-index tokens other than `z-tooltip`
-(the skip link). Native dialogs and popovers ignore z-index. Expect to adjust these with the first toast,
-tooltip or sticky header.
+**Not proven yet:** no component uses `shadow-raised`, or the z-index tokens other than `z-tooltip`
+(the skip link). Native dialogs and popovers ignore z-index. Expect to adjust these with the first toast
+or sticky header.
 
 ## Known issues
 
@@ -107,6 +151,14 @@ tooltip or sticky header.
 - 25 December 2026, for the form components: 15 pages in Chrome at the same widths, with mouse and touch. No sideways
   scrolling, duplicate IDs, broken references or console errors. Slider and switch keys, form reset, validation and
   reduced motion work. Syntax and token check pass on 7.4 and 8.2.
+- 25 December 2026, for dialog, image, video and lightbox: 9 docs pages in Chrome at the same widths, with every dialog
+  open. No sideways scrolling, duplicate IDs, broken references or console errors. Focus, Escape, outside clicks, form
+  validation, arrow keys, video pause and reduced motion work. Syntax and token check pass on 7.4 and 8.2.
+- 25 December 2026, for accordion: its docs page in Chrome at 320, 768 and 1280px. No sideways scrolling or duplicate IDs.
+  Clicks, Tab, Enter, Space, the height animation and reduced motion work. Syntax and token check pass on 7.4 and 8.2.
+- 25 December 2026, for comparison: its docs page in Chrome at 320, 375, 768 and 1280px. No sideways scrolling, duplicate IDs
+  or console errors. Mouse drag, hover, keys, touch drag and page scroll by touch work. Syntax and token check pass on 7.4
+  and 8.2.
 - **Not checked:** Safari, Firefox, Windows, real phones, screen readers, forced colors, and the production build.
 
 ## Next steps
@@ -124,7 +176,7 @@ tooltip or sticky header.
 - `leading-tight` and similar do not exist. Use `leading-5`, `leading-6` and so on.
 - Tailwind only finds full class names. `'bg-' . $name` will not work. It does not scan `src/`.
 - A new token also needs an entry in `pages/docs/partials/token-metadata.php`. The token index shows what is missing.
-- A new foundation page needs a file in `pages/docs/foundations/` and an entry in `foundation_docs()` in `src/docs.php`.
+- A new foundation page needs a file in `pages/docs/foundations/` and an entry in a group in `foundation_groups()` in `src/docs.php`.
 - The order of the `init_` calls in `scripts/app.js` matters. The reason is in the file.
 - Set `outline-ring` without `focus-visible:`. Otherwise `transition-colors` animates the focus outline.
 - `npm run dev` leaves unminified files in `public/build/`, which git ignores. Run the production build when deploying.

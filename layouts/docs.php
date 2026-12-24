@@ -5,24 +5,33 @@ $head_noindex = true;
 $nav_paths = [
   'Overview'    => ['docs' => 'Getting started', 'docs/overview' => 'Design system'],
   'Foundations' => ['docs/foundations' => 'Overview'],
+  'Components'  => ['docs/components' => 'Overview'],
 ];
 
-foreach (foundation_docs() as $slug => $foundation_doc) {
-  $nav_paths['Foundations']['docs/foundations/' . $slug] = $foundation_doc['title'];
-}
-
-$nav_groups = [];
-foreach ($nav_paths as $group => $paths) {
+// Topics without a group sit beside Overview. The others fold in sections, like the components.
+$foundation_sections = [];
+foreach (foundation_groups() as $group => $topics) {
   $links = [];
-  foreach ($paths as $path => $label) {
+  foreach ($topics as $slug => $topic) {
+    $path = 'docs/foundations/' . $slug;
+
+    if ($group === '') {
+      $nav_paths['Foundations'][$path] = $topic['title'];
+      continue;
+    }
+
     $links[] = [
-      'label'   => $label,
+      'label'   => $topic['title'],
       'href'    => url($path),
       'variant' => 'nav-subtle',
+      'icon'    => $topic['icon'],
       'current' => ($page_current ?? '') === $path,
     ];
   }
-  $nav_groups[] = ['title' => $group, 'links' => $links];
+
+  if ($links !== []) {
+    $foundation_sections[] = ['title' => $group, 'links' => $links];
+  }
 }
 
 $component_sections = [];
@@ -41,13 +50,32 @@ foreach (grouped_component_docs() as $group => $items) {
   $component_sections[] = ['title' => $group, 'links' => $links];
 }
 
-$nav_groups[] = ['title' => 'Components', 'sections' => $component_sections];
+$nav_sections = ['Foundations' => $foundation_sections, 'Components' => $component_sections];
+
+$nav_groups = [];
+foreach ($nav_paths as $group => $paths) {
+  $links = [];
+  foreach ($paths as $path => $label) {
+    $links[] = [
+      'label'   => $label,
+      'href'    => url($path),
+      'variant' => 'nav-subtle',
+      'current' => ($page_current ?? '') === $path,
+    ];
+  }
+  $nav_groups[] = [
+    'title'    => $group,
+    'links'    => $links,
+    'sections' => $nav_sections[$group] ?? [],
+  ];
+}
 
 $sidebar = [
   'id'     => 'docs-nav',
   'label'  => 'Documentation',
   'brand'  => 'Acuan',
   'href'   => url(),
+  'finder' => 'Find a page',
   'groups' => $nav_groups,
 ];
 
@@ -61,7 +89,7 @@ $content_classes = class_names(
 <!doctype html>
 <html class="scrollbar-thin scrollbar-thumb-border pointer-fine:not-hover:scrollbar-thumb-transparent" lang="en">
 <?php include __DIR__ . '/partials/head.php'; ?>
-<body class="docs-body min-h-screen bg-white font-sans text-base text-body has-[dialog:modal]:overflow-hidden lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+<body class="docs-body min-h-screen bg-white font-sans text-base text-body has-[dialog:modal]:overflow-hidden has-[dialog:modal]:pr-(--scrollbar-width) lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
   <?php include __DIR__ . '/partials/skip-link.php'; ?>
   <?php include __DIR__ . '/partials/sidebar.php'; ?>
   <div class="<?= e($content_classes); ?>">

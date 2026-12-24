@@ -73,7 +73,7 @@ $easings = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Appear and leave</h2>
   <p class="docs-section-description mt-tight text-body">
-    Menus fade. Dialogs fade and move 16px. Both leave the way they came, and change at once with reduced motion.
+    Menus fade. Dialogs fade and move 16px. Drawers slide in from their edge. All leave the way they came, and change at once with reduced motion.
   </p>
   <div class="docs-sample mt-item flex flex-wrap gap-item rounded-container border border-border bg-surface p-container">
     <?php component('menu', [
@@ -101,7 +101,7 @@ $easings = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
   <p class="docs-section-description mt-tight text-body">Motion explains a change. It is never decoration.</p>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>Animate opacity and transform. Avoid width, height, top and left.</li>
     <li>Add motion-reduce:transition-none to movement. People who ask for reduced motion then see the change at once.</li>
     <li>Color changes on hover can stay for everyone. Write transition-colors duration-fast.</li>

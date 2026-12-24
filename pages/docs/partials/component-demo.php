@@ -2,11 +2,16 @@
 /**
  * Preview and Code tabs for one example on a component page.
  * Data: $name (component), $example (items, and optional code), $demo_id and $demo_label.
- *       An example can set component, to show another component than the page's own.
+ *       An example can set component, to show another component than the page's own, and overlay, to put
+ *       the preview on the color behind a dialog.
  */
+$preview_classes = class_names(
+  'docs-preview flex min-h-48 flex-wrap content-center items-center justify-center gap-item p-container-lg',
+  !empty($example['overlay']) ? 'rounded-b-container bg-overlay' : ''
+);
 ?>
 <?php ob_start(); ?>
-<div class="docs-preview flex min-h-48 flex-wrap content-center items-center justify-center gap-item p-container-lg">
+<div class="<?= e($preview_classes); ?>">
   <?php foreach ($example['items'] as $props): ?>
     <?php component($example['component'] ?? $name, $props); ?>
   <?php endforeach; ?>

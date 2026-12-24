@@ -29,7 +29,7 @@ $sidebar = [
 <!doctype html>
 <html class="scrollbar-thin scrollbar-thumb-border pointer-fine:not-hover:scrollbar-thumb-transparent" lang="en">
 <?php include __DIR__ . '/partials/head.php'; ?>
-<body class="dashboard-body min-h-screen bg-background font-sans text-base text-body has-[dialog:modal]:overflow-hidden lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+<body class="dashboard-body min-h-screen bg-background font-sans text-base text-body has-[dialog:modal]:overflow-hidden has-[dialog:modal]:pr-(--scrollbar-width) lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
   <?php include __DIR__ . '/partials/skip-link.php'; ?>
   <?php include __DIR__ . '/partials/sidebar.php'; ?>
   <main class="dashboard-main w-full min-w-0 max-w-wide px-gutter py-section outline-hidden lg:px-gutter-lg" id="main" tabindex="-1">

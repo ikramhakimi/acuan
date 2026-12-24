@@ -227,7 +227,7 @@ $rules = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
   <p class="docs-section-description mt-tight text-body">Every divider uses --color-border.</p>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <?php foreach ($rules as $rule): ?>
       <li><?= e($rule); ?></li>
     <?php endforeach; ?>
@@ -237,7 +237,7 @@ $rules = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Meaning</h2>
   <p class="docs-section-description mt-tight text-body">Most dividers are decoration, so CSS is enough.</p>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>Use border or divide utilities when a heading or list already shows the structure.</li>
     <li>Use &lt;hr class="border-border"&gt; when the topic changes and no heading says so. Screen readers announce it.</li>
     <li>Add aria-hidden="true" to lines drawn with an empty span.</li>

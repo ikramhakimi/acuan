@@ -47,7 +47,7 @@ CODE,
       ],
     ],
   ],
-  'related'       => ['alert', 'card', 'button'],
+  'related'       => ['status', 'alert', 'card', 'button'],
   'props'         => [
     ['label', 'string', "''", 'Badge text.'],
     ['variant', 'string', "'neutral'", 'neutral, info, success, warning or danger.'],

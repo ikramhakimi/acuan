@@ -188,7 +188,7 @@ $type_sizes = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Line length and tracking</h2>
   <p class="docs-section-description mt-tight text-body">Two details that keep text easy to read.</p>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>Limit paragraphs to max-w-reading (672px).</li>
     <li>Use tracking-tight on page titles only. Everything else keeps the default.</li>
   </ul>

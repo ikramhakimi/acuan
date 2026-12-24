@@ -31,7 +31,7 @@ $icon_names = array_map(
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
   <p class="docs-section-description mt-tight text-body">Icons support text. They rarely replace it.</p>
-  <ul class="mt-item grid list-disc gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>Pair an icon with text unless its meaning is obvious, such as close or search.</li>
     <li>For an icon-only action, label the button, not the icon. The button component does this with icon_only.</li>
     <li>Icons beside text are decoration, so screen readers skip them.</li>

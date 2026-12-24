@@ -7,6 +7,7 @@
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Menlo", ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-mono--font-feature-settings: "calt" 0; /* No ligatures, so => stays as typed. */
+  --font-mask: "Password Mask", var(--font-sans); /* Hidden passwords show as asterisks. */
 
   /* Type scale. Body text is text-base (14px). Every line height is a multiple of 4px.
      Named ratios such as leading-tight are removed; leading-5 (20px) and similar still work. */
@@ -39,6 +40,7 @@
   --color-inverse: var(--color-zinc-900);
   --text-color-on-inverse: var(--color-white);
   --color-overlay: color-mix(in oklab, var(--color-zinc-950) 50%, transparent); /* zinc-950 at 50% */
+  --color-overlay-strong: color-mix(in oklab, var(--color-zinc-950) 95%, transparent); /* zinc-950 at 95% */
 
   /* Interaction: neutral fills that stay visible on both background and surface. */
   --color-hover: var(--color-zinc-200);
@@ -52,8 +54,10 @@
 
   /* Borders */
   --color-border: var(--color-zinc-200);
+  --color-field: var(--color-zinc-300);
   --color-control: var(--color-zinc-400);
   --color-ring: var(--color-indigo-600);
+  --color-ring-soft: var(--color-indigo-200);
 
   /* Actions */
   --color-primary: var(--color-indigo-600);
@@ -108,6 +112,9 @@
   --spacing-indent-list: 1.25rem; /* 20px */
   --spacing-indent-choice: 1.75rem; /* 28px */
   --spacing-indent-icon: 2.5rem; /* 40px */
+
+  /* Lists: list-square is the bullet for every list. */
+  --list-style-type-square: square;
 
   /* Gaps and margins: gap-item, mt-section and so on. */
   --spacing-tight: 0.25rem; /* 4px */

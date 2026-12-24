@@ -10,5 +10,6 @@ return [
   '/docs/overview'           => ['page' => 'docs/overview', 'layout' => 'docs'],
   '/docs/foundations'        => ['page' => 'docs/foundations', 'layout' => 'docs'],
   '/docs/foundations/{slug}' => ['page' => 'docs/foundation', 'layout' => 'docs'],
+  '/docs/components'         => ['page' => 'docs/components', 'layout' => 'docs'],
   '/docs/components/{slug}'  => ['page' => 'docs/component', 'layout' => 'docs'],
 ];

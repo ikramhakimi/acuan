@@ -9,6 +9,7 @@
  *            A group has links (link props), or sections that each have a title and links.
  *            A group with a title folds, as do sections. Only one per level is open at a time, because
  *            <details> elements with the same name close each other. Those with the current page start open.
+ *            Optional finder is the label of a field that filters the links by name. It needs sidebar.js.
  */
 $sidebar_classes = class_names(
   'sidebar border-b border-border bg-surface',
@@ -20,7 +21,8 @@ $nav_classes = class_names(
   'sidebar-nav fixed inset-y-0 right-auto left-0 h-full w-72 max-w-full overflow-y-auto border-r border-border',
   'bg-surface p-gutter text-strong shadow-modal backdrop:bg-overlay',
   'scrollbar-thin scrollbar-thumb-border',
-  'lg:static lg:block lg:h-auto lg:w-auto lg:overflow-visible lg:border-r-0 lg:pt-0 lg:shadow-none'
+  'lg:static lg:block lg:h-auto lg:w-auto lg:overflow-visible lg:border-r-0 lg:pt-0 lg:shadow-none',
+  'js-sidebar-nav'
 );
 
 $has_current = fn (array $links): bool => in_array(true, array_column($links, 'current'), true);
@@ -50,6 +52,17 @@ $has_current = fn (array $links): bool => in_array(true, array_column($links, 'c
       'class'      => 'mb-item lg:hidden',
       'attributes' => ['popovertarget' => $sidebar['id'], 'popovertargetaction' => 'hide'],
     ]); ?>
+    <?php if (!empty($sidebar['finder'])): ?>
+      <?php component('input-group', [
+        'label'      => $sidebar['finder'],
+        'id'         => $sidebar['id'] . '-finder',
+        'type'       => 'search',
+        'start'      => [['icon' => 'search']],
+        'class'      => 'sidebar-finder mb-item [&>.field-label]:sr-only noscript:hidden js-sidebar-finder',
+        'attributes' => ['placeholder' => $sidebar['finder'], 'autocomplete' => 'off', 'spellcheck' => 'false'],
+      ]); ?>
+      <p class="sidebar-status text-sm text-body js-sidebar-status" role="status"></p>
+    <?php endif; ?>
     <?php // Rows reach past the text on both sides, so chevrons line up with the brand. Each level starts at its title's text. ?>
     <div class="sidebar-groups -mx-row-x grid">
       <?php foreach ($sidebar['groups'] as $group): ?>
