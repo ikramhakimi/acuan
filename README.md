@@ -24,7 +24,7 @@ php -S localhost:8000 -t public
 
 1. Copy this repo into the new project, without its `.git` folder.
 2. Note the Acuan version or commit you copied.
-3. Change the name in `package.json`, `layouts/` and `pages/home.php`, and replace `public/favicon.svg`.
+3. Change the name in `package.json`, `layouts/` and `pages/site/`, and replace `public/favicon.svg`.
 4. Set the brand colors in `styles/tokens.css`.
 
 Keep project branding, content and data in that project, not here.

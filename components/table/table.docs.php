@@ -87,7 +87,7 @@ CODE,
       ],
     ],
   ],
-  'related'       => ['card', 'code-block'],
+  'related'       => ['data-list', 'card', 'code-block'],
   'props'         => [
     ['label', 'string', "''", 'Name of the table for screen readers. Required.'],
     ['columns', 'array', '[]', 'List of columns: label, plus optional align (start or end), mono and wide.'],

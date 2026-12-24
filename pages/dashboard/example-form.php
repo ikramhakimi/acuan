@@ -18,13 +18,13 @@ $text_fields = [
   ],
   ['label' => 'Preferred date', 'name' => 'preferred_date', 'type' => 'date'],
 ];
+
+$page_header = [
+  'title'       => 'Example form',
+  'description' => 'Sample fields that show a wide form. Nothing is saved.',
+];
 ?>
-<header class="dashboard-header grid gap-tight">
-  <h1 class="dashboard-title text-3xl font-semibold tracking-tight text-strong">Example form</h1>
-  <p class="dashboard-description max-w-reading text-body">
-    Sample fields that show a wide form. Nothing is saved.
-  </p>
-</header>
+<?php include APP_ROOT . '/layouts/partials/dashboard/page-header.php'; ?>
 
 <?php ob_start(); ?>
 <div class="grid gap-group sm:grid-cols-2">

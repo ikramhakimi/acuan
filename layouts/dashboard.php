@@ -2,11 +2,7 @@
 $head_title   = ($page_title ?? 'Dashboard') . ' | Acuan';
 $head_noindex = true;
 
-// Add dashboard pages here: path => [label, icon].
-$nav_items = [
-  'dashboard'              => ['Overview', 'calendar'],
-  'dashboard/example-form' => ['Example form', 'pencil'],
-];
+$nav_items = require __DIR__ . '/partials/dashboard/nav.php';
 
 $nav_links = [];
 foreach ($nav_items as $path => [$label, $icon]) {

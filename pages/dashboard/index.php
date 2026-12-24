@@ -8,14 +8,14 @@ $cards = [
   ['title' => 'Placeholder card', 'description' => 'Sample content for the layout.'],
   ['title' => 'Placeholder card', 'description' => 'Sample content for the layout.'],
 ];
+
+$page_header = [
+  'title'       => 'Dashboard',
+  'description' => 'Placeholder page that shows the dashboard layout.',
+  'action'      => ['label' => 'View example form', 'href' => url('dashboard/example-form')],
+];
 ?>
-<header class="dashboard-header flex flex-wrap items-start justify-between gap-item">
-  <div class="grid gap-tight">
-    <h1 class="dashboard-title text-3xl font-semibold tracking-tight text-strong">Dashboard</h1>
-    <p class="dashboard-description max-w-reading text-body">Placeholder page that shows the dashboard layout.</p>
-  </div>
-  <?php component('button', ['label' => 'View example form', 'href' => url('dashboard/example-form')]); ?>
-</header>
+<?php include APP_ROOT . '/layouts/partials/dashboard/page-header.php'; ?>
 
 <section class="dashboard-section mt-section grid gap-item">
   <h2 class="dashboard-section-title text-xl font-semibold text-strong">Section title</h2>

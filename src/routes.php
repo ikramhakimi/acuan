@@ -3,7 +3,7 @@
 // URL => page file in pages/ and layout file in layouts/.
 // {slug} matches lowercase letters, numbers and hyphens, and is available as $route_params['slug'].
 return [
-  '/'                        => ['page' => 'home', 'layout' => 'site'],
+  '/'                        => ['page' => 'site/home', 'layout' => 'site'],
   '/dashboard'               => ['page' => 'dashboard/index', 'layout' => 'dashboard'],
   '/dashboard/example-form'  => ['page' => 'dashboard/example-form', 'layout' => 'dashboard'],
   '/docs'                    => ['page' => 'docs/index', 'layout' => 'docs'],

@@ -46,6 +46,7 @@ function component_groups(): array
     ],
     'Data display' => [
       'table'        => 'table',
+      'data-list'    => 'list',
       'badge'        => 'tag',
       'status'       => 'circle-check',
       'avatar'       => 'circle-user',

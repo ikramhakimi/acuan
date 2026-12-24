@@ -1,7 +1,8 @@
 <?php
-$grouping_url = url('docs/foundations/grouping');
-$dividers_url = url('docs/foundations/dividers');
-$table_url    = url('docs/components/table');
+$grouping_url  = url('docs/foundations/grouping');
+$dividers_url  = url('docs/foundations/dividers');
+$table_url     = url('docs/components/table');
+$data_list_url = url('docs/components/data-list');
 
 $rules = [
   'Use a square for every bullet, at every level. Do not use list-disc.',
@@ -12,7 +13,11 @@ $rules = [
   'Write a single item as a sentence, not as a list.',
 ];
 
-$details = ['Reference' => 'Sample 001', 'Status' => 'Waiting', 'Updated' => 'Today'];
+$details = [
+  ['label' => 'Reference', 'value' => 'Sample 001'],
+  ['label' => 'Status', 'value' => 'Waiting'],
+  ['label' => 'Updated', 'value' => 'Today'],
+];
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Types</h2>
@@ -64,17 +69,15 @@ $details = ['Reference' => 'Sample 001', 'Status' => 'Waiting', 'Updated' => 'To
     <li class="grid gap-item py-group sm:grid-cols-2">
       <div class="min-w-0">
         <h3 class="font-semibold text-strong">Labels and values</h3>
-        <p class="text-body">The details of one record.</p>
-        <p class="mt-tight font-mono text-sm wrap-break-word">&lt;dl class="grid gap-related"&gt;, with a div around each dt and dd</p>
+        <p class="text-body">
+          The details of one record. Use
+          <?php component('link', ['label' => 'Data list', 'href' => $data_list_url]); ?>.
+        </p>
+        <p class="mt-tight font-mono text-sm wrap-break-word">component('data-list', ['items' => $details])</p>
       </div>
-      <dl class="grid gap-related self-start rounded-container border border-border bg-surface p-container">
-        <?php foreach ($details as $label => $value): ?>
-          <div class="flex justify-between gap-item">
-            <dt class="text-body"><?= e($label); ?></dt>
-            <dd class="font-medium text-strong"><?= e($value); ?></dd>
-          </div>
-        <?php endforeach; ?>
-      </dl>
+      <div class="self-start rounded-container border border-border bg-surface p-container">
+        <?php component('data-list', ['items' => $details]); ?>
+      </div>
     </li>
   </ul>
   <p class="text-body">
