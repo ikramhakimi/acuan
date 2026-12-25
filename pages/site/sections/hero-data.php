@@ -3,7 +3,7 @@
 
 // AI-generated pictures for the mockup.
 $patient_avatars = [];
-foreach (['male-01', 'male-02', 'male-03'] as $index => $file) {
+foreach (['male-02', 'male-07', 'male-14'] as $index => $file) {
   $patient_avatars[] = ['name' => 'Patient ' . ($index + 1), 'src' => asset('images/avatars/' . $file . '.jpeg')];
 }
 
