@@ -59,10 +59,15 @@ ob_start();
         'items' => array_merge([['label' => 'Services', 'items' => $service_links]], $nav_links),
         'class' => 'navbar-menu col-span-2 flex justify-center',
       ]); ?>
-      <div class="navbar-actions flex items-center gap-related justify-self-end">
-        <?php foreach ($icon_actions as $action): ?>
-          <?php component('button', $action + ['variant' => 'ghost', 'size' => 'compact', 'icon_only' => true]); ?>
-        <?php endforeach; ?>
+      <div class="navbar-actions flex items-center gap-item justify-self-end">
+        <div class="navbar-icons flex items-center gap-related">
+          <?php foreach ($icon_actions as $index => $action): ?>
+            <?php if ($index > 0): ?>
+              <span class="navbar-divider h-5 w-px bg-field" aria-hidden="true"></span>
+            <?php endif; ?>
+            <?php component('button', $action + ['variant' => 'ghost', 'size' => 'compact', 'icon_only' => true]); ?>
+          <?php endforeach; ?>
+        </div>
         <?php component('button', ['label' => 'Login', 'variant' => 'dark', 'size' => 'compact']); ?>
       </div>
     </div>
