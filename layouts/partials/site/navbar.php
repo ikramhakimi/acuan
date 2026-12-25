@@ -21,7 +21,7 @@ $icon_actions = [
 // From lg: brand, centered menu and actions. The equal side columns keep the menu in the center.
 $container_classes = class_names(
   'navbar-container hidden grid-cols-4 items-center gap-item',
-  'px-inset py-row-y-sm lg:grid'
+  'py-row-y-sm lg:grid'
 );
 
 // Below lg the menu moves into a drawer. A link closes it, so a section on the same page comes into view.
@@ -43,8 +43,8 @@ ob_start();
   <?php endforeach; ?>
 </nav>
 <?php $drawer_content = ob_get_clean(); ?>
-<header class="navbar mt-related px-gutter">
-  <div class="navbar-bar mx-auto w-full max-w-page rounded-container-lg border border-border bg-surface shadow-raised">
+<header class="navbar w-full border-b border-border bg-background">
+  <div class="navbar-bar mx-auto w-full max-w-page px-gutter">
     <div class="<?= e($container_classes); ?>">
       <div class="navbar-brand justify-self-start">
         <?php component('link', [
@@ -61,12 +61,12 @@ ob_start();
       ]); ?>
       <div class="navbar-actions flex items-center gap-related justify-self-end">
         <?php foreach ($icon_actions as $action): ?>
-          <?php component('button', $action + ['variant' => 'ghost', 'icon_only' => true]); ?>
+          <?php component('button', $action + ['variant' => 'ghost', 'size' => 'compact', 'icon_only' => true]); ?>
         <?php endforeach; ?>
-        <?php component('button', ['label' => 'Login']); ?>
+        <?php component('button', ['label' => 'Login', 'size' => 'compact']); ?>
       </div>
     </div>
-    <div class="navbar-mobile flex items-center justify-between gap-item px-inset py-row-y-sm lg:hidden">
+    <div class="navbar-mobile flex items-center justify-between gap-item py-row-y-sm lg:hidden">
       <div class="navbar-brand">
         <?php component('link', [
           'label'   => 'Acuan',
@@ -77,11 +77,12 @@ ob_start();
       </div>
       <div class="navbar-actions flex items-center gap-related">
         <?php foreach ($icon_actions as $action): ?>
-          <?php component('button', $action + ['variant' => 'ghost', 'icon_only' => true]); ?>
+          <?php component('button', $action + ['variant' => 'ghost', 'size' => 'compact', 'icon_only' => true]); ?>
         <?php endforeach; ?>
         <?php component('button', [
           'label'      => 'Menu',
           'variant'    => 'ghost',
+          'size'       => 'compact',
           'icon'       => 'menu',
           'icon_only'  => true,
           'class'      => 'js-dialog-open',
