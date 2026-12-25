@@ -5,6 +5,7 @@ $spacing_values = token_values();
 $paddings = [
   'container'    => ['p-container', 'Inside a container. The default.'],
   'container-lg' => ['p-container-lg', 'Inside a large container, or one holding a form.'],
+  'container-xl' => ['p-container-xl', 'Inside a feature panel on a public page.'],
   'inset'        => ['p-inset', 'A muted area inside a container.'],
   'popover'      => ['p-popover', 'Around the items of a floating list.'],
   'page-y'       => ['py-page-y', 'Top and bottom of a public page.'],
