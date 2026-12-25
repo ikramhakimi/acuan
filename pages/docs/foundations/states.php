@@ -17,8 +17,8 @@ $tokens = [
 
 // State => [look, behavior].
 $rules = [
-  'Hover'     => ['Neutral: bg-hover. Primary and danger: their own -hover color. Tabs: text-primary, no fill. Radio and checkbox cards: border-primary, no fill.', 'Never the only way to find something.'],
-  'Pressed'   => ['Neutral: bg-pressed. Primary and danger: their own -pressed color. Tabs: text-primary-pressed.', 'Ends when the press ends.'],
+  'Hover'     => ['Neutral: bg-hover. Primary, dark and danger: their own -hover color. Tabs: text-primary, no fill. Radio and checkbox cards: border-primary, no fill.', 'Never the only way to find something.'],
+  'Pressed'   => ['Neutral: bg-pressed. Primary, dark and danger: their own -pressed color. Tabs: text-primary-pressed.', 'Ends when the press ends.'],
   'Focus'     => ['2px ring outline with a 2px gap. Fields, checkboxes, radios and switches: primary border and a soft 2px outline without a gap.', 'Shows for keyboard use, and in text fields on click too. On top of any other state.'],
   'Selected'  => ['bg-selected with a second cue.', 'Stays during hover and focus.'],
   'Checked'   => ['Primary fill with a check or dot.', 'Checkbox and radio.'],

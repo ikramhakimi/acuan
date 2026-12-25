@@ -35,6 +35,7 @@ $overlaps = [
 $seams = [
   'secondary' => '',
   'primary'   => 'gap-px',
+  'dark'      => 'gap-px',
   'danger'    => 'gap-px',
 ];
 

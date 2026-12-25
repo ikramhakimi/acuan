@@ -64,7 +64,7 @@ CODE,
   'examples'      => [
     [
       'title'       => 'Variants',
-      'description' => 'Secondary buttons share a border. Primary and danger buttons get a thin gap between them.',
+      'description' => 'Secondary buttons share a border. Primary, dark and danger buttons get a thin gap between them.',
       'items'       => [
         [
           'label' => 'Secondary example',
@@ -267,7 +267,7 @@ CODE,
         . 'item, with that component\'s props. Set only text for a short text.',
     ],
     ['orientation', 'string', "'horizontal'", 'horizontal or vertical.'],
-    ['variant', 'string', "'secondary'", 'secondary, primary or danger. Use secondary with fields and text.'],
+    ['variant', 'string', "'secondary'", 'secondary, primary, dark or danger. Use secondary with fields and text.'],
     ['size', 'string', "'md'", 'sm, compact, md or lg. Use md with fields.'],
     ['class', 'string', "''", 'Extra layout classes, such as margin or width.'],
     ['attributes', 'array', '[]', 'Extra HTML attributes.'],
