@@ -46,7 +46,7 @@ CODE,
   'examples'      => [
     [
       'title'       => 'Variants',
-      'description' => 'Use one primary button per section. Keep danger for destructive actions.',
+      'description' => 'Use one primary button per section. Keep danger for destructive actions. Secondary also works on colors and pictures.',
       'items'       => [
         ['label' => 'Save changes', 'variant' => 'primary'],
         ['label' => 'Cancel', 'variant' => 'secondary'],
@@ -55,9 +55,11 @@ CODE,
       ],
     ],
     [
-      'title' => 'Sizes',
-      'items' => [
+      'title'       => 'Sizes',
+      'description' => '28, 32, 36 and 44px high. Compact keeps the text and icon size of medium.',
+      'items'       => [
         ['label' => 'Small', 'size' => 'sm'],
+        ['label' => 'Compact', 'size' => 'compact'],
         ['label' => 'Medium', 'size' => 'md'],
         ['label' => 'Large', 'size' => 'lg'],
       ],
@@ -99,7 +101,7 @@ CODE,
   'props'         => [
     ['label', 'string', "''", 'Button text. Required, also with icon_only.'],
     ['variant', 'string', "'primary'", 'primary, secondary, ghost or danger.'],
-    ['size', 'string', "'md'", 'sm, md or lg.'],
+    ['size', 'string', "'md'", 'sm, compact, md or lg.'],
     ['type', 'string', "'button'", 'button, submit or reset.'],
     ['href', 'string', "''", 'Renders a link to this URL.'],
     ['icon', 'string', "''", 'Icon name.'],

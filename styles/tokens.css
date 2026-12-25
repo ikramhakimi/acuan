@@ -85,6 +85,7 @@
 
   /* Control heights: h-control-md, or size-control-md for a square. */
   --spacing-control-sm: 1.75rem; /* 28px */
+  --spacing-control-compact: 2rem; /* 32px */
   --spacing-control-md: 2.25rem; /* 36px */
   --spacing-control-lg: 2.75rem; /* 44px */
 
@@ -138,7 +139,7 @@
   --radius-container: 0.5rem; /* 8px */
   --radius-container-lg: 0.75rem; /* 12px */
 
-  /* Shadows: only for elements that float above the page. */
+  /* Shadows: only for elements that float above the page, and for white buttons. Translucent, so they suit any color. */
   --shadow-raised: 0 1px 2px rgb(24 24 27 / 0.1);
   --shadow-popover: 0 1px 3px rgb(24 24 27 / 0.08), 0 4px 12px rgb(24 24 27 / 0.1);
   --shadow-modal: 0 4px 12px rgb(24 24 27 / 0.08), 0 16px 40px rgb(24 24 27 / 0.18);

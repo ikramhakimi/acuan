@@ -21,30 +21,55 @@ $props = array_merge([
   'attributes'    => [],
 ], $props);
 
+// The secondary border is translucent and bg-clip-padding keeps the fill from under it, so the edge takes its shade
+// from whatever is behind the button: a white page, a color or a picture.
 $variants = [
   'primary'   => 'border-transparent bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-pressed',
-  'secondary' => 'border-control bg-surface text-strong hover:bg-hover active:bg-pressed',
+  'secondary' => class_names(
+    'border-border-overlay bg-surface bg-clip-padding text-strong shadow-raised hover:bg-hover active:bg-pressed',
+    'disabled:shadow-none'
+  ),
   'ghost'     => 'border-transparent bg-transparent text-strong hover:bg-hover active:bg-pressed',
   'danger'    => 'border-transparent bg-danger text-on-danger hover:bg-danger-hover active:bg-danger-pressed',
 ];
 
 // The after: layer extends the hit area to 44px on touch screens without changing the visible size.
 $sizes = [
-  'sm' => 'h-control-sm text-sm pointer-coarse:after:-inset-y-2.25',
-  'md' => 'h-control-md text-base pointer-coarse:after:-inset-y-1.25',
-  'lg' => 'h-control-lg text-lg',
+  'sm'      => 'h-control-sm text-sm pointer-coarse:after:-inset-y-2.25',
+  'compact' => 'h-control-compact text-base pointer-coarse:after:-inset-y-1.75',
+  'md'      => 'h-control-md text-base pointer-coarse:after:-inset-y-1.25',
+  'lg'      => 'h-control-lg text-lg',
 ];
 
 $paddings = [
-  'sm' => 'px-control-x-sm',
-  'md' => 'px-control-x-md',
-  'lg' => 'px-control-x-lg',
+  'sm'      => 'px-control-x-sm',
+  'compact' => 'px-control-x-sm',
+  'md'      => 'px-control-x-md',
+  'lg'      => 'px-control-x-lg',
 ];
 
 $squares = [
-  'sm' => 'w-control-sm pointer-coarse:after:-inset-x-2.25',
-  'md' => 'w-control-md pointer-coarse:after:-inset-x-1.25',
-  'lg' => 'w-control-lg',
+  'sm'      => 'w-control-sm pointer-coarse:after:-inset-x-2.25',
+  'compact' => 'w-control-compact pointer-coarse:after:-inset-x-1.75',
+  'md'      => 'w-control-md pointer-coarse:after:-inset-x-1.25',
+  'lg'      => 'w-control-lg',
+];
+
+// Icons have empty space inside their box. Beside a label, a negative margin moves them out by about that much,
+// so both sides of the button look equally padded.
+$icon_nudges = [
+  'start' => [
+    'sm'      => '-ml-0.5',
+    'compact' => '-ml-tight',
+    'md'      => '-ml-tight',
+    'lg'      => '-ml-tight',
+  ],
+  'end'   => [
+    'sm'      => '-mr-0.5',
+    'compact' => '-mr-tight',
+    'md'      => '-mr-tight',
+    'lg'      => '-mr-tight',
+  ],
 ];
 
 $is_link     = $props['href'] !== '' && !$props['disabled'];
@@ -73,27 +98,36 @@ $button_attributes = [
 
 $link_attributes = ['aria-label' => $props['icon_only'] ? $props['label'] : ''] + $props['attributes'];
 
+// Compact has the same text size as medium, so it has the same icon size too.
+$icon_size   = $props['size'] === 'compact' ? 'md' : $props['size'];
+$start_nudge = $props['icon_only'] ? '' : variant($icon_nudges['start'], $props['size']);
+$end_nudge   = $props['icon_only'] ? '' : variant($icon_nudges['end'], $props['size']);
+$is_icon_end = !$props['icon_only'] && $props['icon_position'] === 'end';
+
 $icon_props = [
   'name'  => $props['icon'],
-  'size'  => $props['size'],
-  'class' => 'group-aria-busy/button:hidden',
+  'size'  => $icon_size,
+  'class' => class_names('group-aria-busy/button:hidden', $is_icon_end ? $end_nudge : $start_nudge),
 ];
 ?>
 <?php ob_start(); ?>
 <?php if ($has_spinner): ?>
   <?php component('icon', [
     'name'  => 'loader-circle',
-    'size'  => $props['size'],
-    'class' => 'hidden animate-spin group-aria-busy/button:block motion-reduce:animate-none',
+    'size'  => $icon_size,
+    'class' => class_names(
+      'hidden animate-spin group-aria-busy/button:block motion-reduce:animate-none',
+      $start_nudge
+    ),
   ]); ?>
 <?php endif; ?>
-<?php if ($has_icon && ($props['icon_only'] || $props['icon_position'] === 'start')): ?>
+<?php if ($has_icon && !$is_icon_end): ?>
   <?php component('icon', $icon_props); ?>
 <?php endif; ?>
 <?php if (!$props['icon_only']): ?>
   <?= e($props['label']); ?>
 <?php endif; ?>
-<?php if ($has_icon && !$props['icon_only'] && $props['icon_position'] === 'end'): ?>
+<?php if ($has_icon && $is_icon_end): ?>
   <?php component('icon', $icon_props); ?>
 <?php endif; ?>
 <?php $button_content = ob_get_clean(); ?>

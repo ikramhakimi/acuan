@@ -2,10 +2,13 @@
 $tokens = [
   'border'         => ['bg-border', 'Cards and other containers.'],
   'field'          => ['bg-field', 'Inputs, selects, textareas, checkboxes and radios. Darker than border, lighter than control. Below 3:1 contrast.'],
-  'control'        => ['bg-control', 'Secondary buttons and switches. Darker than field, so they are easier to find. Below 3:1 contrast.'],
+  'control'        => ['bg-control', 'Switches. Darker than field, so they are easier to find. Below 3:1 contrast.'],
+  'border-overlay' => ['bg-border-overlay', 'Secondary buttons and the edge of a picture. Translucent, so it takes its shade from what is behind it.'],
   'ring'           => ['bg-ring', 'Keyboard focus outline. Indigo, the accent, so it stands out from zinc.'],
   'ring-soft'      => ['bg-ring-soft', 'Focus outline of fields, checkboxes, radios and switches. Always together with a primary border, because it is too light alone.'],
 ];
+
+$backdrops = ['bg-surface', 'bg-muted', 'bg-selected', 'bg-warning-border', 'bg-primary'];
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Usage</h2>
@@ -17,6 +20,25 @@ $tokens = [
     <div class="rounded-container border border-primary p-container inset-ring-1 inset-ring-primary">Selected: primary border and inset ring</div>
     <div class="rounded-control border border-control p-container outline-2 outline-offset-2 outline-ring">Focus: 2px ring</div>
     <div class="rounded-control border border-primary p-container outline-2 outline-ring-soft">Field focus: primary border and soft ring</div>
+  </div>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-xl font-semibold text-strong">On colors and pictures</h2>
+  <p class="docs-section-description mt-tight text-body">
+    A gray border looks dirty on a color. Secondary buttons use border-border-overlay with bg-clip-padding and
+    shadow-raised instead. Both are translucent, so they darken whatever is behind them.
+  </p>
+  <div class="docs-sample mt-item grid grid-cols-2 overflow-hidden rounded-container border border-border sm:grid-cols-3">
+    <?php foreach ($backdrops as $backdrop_class): ?>
+      <div class="flex items-center justify-center p-container-lg <?= e($backdrop_class); ?>">
+        <?php component('button', ['label' => 'Next', 'variant' => 'secondary', 'icon' => 'arrow-right', 'icon_position' => 'end']); ?>
+      </div>
+    <?php endforeach; ?>
+    <div class="relative flex items-center justify-center p-container-lg">
+      <img class="absolute inset-0 size-full object-cover object-bottom" src="<?= e(asset('images/avatars/male-02.jpeg')); ?>" alt="">
+      <?php component('button', ['label' => 'Next', 'variant' => 'secondary', 'icon' => 'arrow-right', 'icon_position' => 'end']); ?>
+    </div>
   </div>
 </section>
 

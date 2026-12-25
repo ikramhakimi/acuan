@@ -1,10 +1,10 @@
 <?php
 // Static copies of each state, because hover and press cannot be shown side by side otherwise.
 $state_samples = [
-  'Default'     => 'border-control bg-surface text-strong',
-  'Hover'       => 'border-control bg-hover text-strong',
-  'Pressed'     => 'border-control bg-pressed text-strong',
-  'Focus'       => 'border-control bg-surface text-strong outline-2 outline-offset-2 outline-ring',
+  'Default'     => 'border-border-overlay bg-surface bg-clip-padding text-strong shadow-raised',
+  'Hover'       => 'border-border-overlay bg-hover bg-clip-padding text-strong shadow-raised',
+  'Pressed'     => 'border-border-overlay bg-pressed bg-clip-padding text-strong shadow-raised',
+  'Focus'       => 'border-border-overlay bg-surface bg-clip-padding text-strong shadow-raised outline-2 outline-offset-2 outline-ring',
   'Field focus' => 'border-primary bg-surface text-strong outline-2 outline-ring-soft',
   'Disabled'    => 'border-border bg-muted text-body',
 ];
