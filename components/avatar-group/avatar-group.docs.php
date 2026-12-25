@@ -1,11 +1,11 @@
 <?php
 
 $sample_people = [
-  ['name' => 'Alex Tan', 'src' => url('samples/square.svg')],
-  ['name' => 'Sam Lee'],
-  ['name' => 'Kim Wong', 'src' => url('samples/landscape-1.svg')],
-  ['name' => 'Robin Shah'],
-  ['name' => 'Jamie Lim'],
+  ['name' => 'Alex Tan', 'src' => url('images/avatars/female-01.jpeg')],
+  ['name' => 'Sam Lee', 'src' => url('images/avatars/male-01.jpeg')],
+  ['name' => 'Kim Wong', 'src' => url('images/avatars/female-02.jpeg')],
+  ['name' => 'Robin Shah', 'src' => url('images/avatars/male-02.jpeg')],
+  ['name' => 'Jamie Lim', 'src' => url('images/avatars/female-03.jpeg')],
 ];
 
 return [
@@ -38,7 +38,7 @@ CODE,
   'anatomy'       => [
     'root'  => ['avatar-group', '<ul> that sets the overlap.'],
     'parts' => [
-      ['item', '<li> with one avatar and a line in the surface color around it.'],
+      ['item', '<li> with one avatar.'],
       ['count', 'Optional last item, such as +2.'],
     ],
   ],

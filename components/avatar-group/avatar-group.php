@@ -28,7 +28,7 @@ if ($remaining > 0) {
   <?= attributes(['aria-label' => $props['label']]); ?>
 >
   <?php foreach ($items as $item): ?>
-    <li class="avatar-group-item relative flex rounded-full ring-2 ring-surface">
+    <li class="avatar-group-item relative flex rounded-full">
       <?php component('avatar', ['size' => $props['size']] + $item); ?>
     </li>
   <?php endforeach; ?>

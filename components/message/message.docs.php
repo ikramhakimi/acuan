@@ -1,7 +1,7 @@
 <?php
 
 // Sample content based on the shadcn/ui message and bubble examples.
-$sample_photo = url('samples/square.svg');
+$sample_photo = url('images/avatars/female-01.jpeg');
 
 $long_text = <<<'TEXT'
 The accessibility review found two focus states that are too subtle.
