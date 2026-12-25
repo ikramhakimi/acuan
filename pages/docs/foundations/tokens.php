@@ -38,7 +38,7 @@ $built_in = [
   'font-normal, -medium, -semibold'    => ['400, 500, 600', 'Weights. See Fonts.'],
   'tracking-tight'                     => ['-0.025em', 'Page titles.'],
   'tabular-nums'                       => ['Even digit widths', 'Times, prices and table columns.'],
-  'rounded-full'                       => ['Pill or circle', 'Badges and radio buttons.'],
+  'rounded-full'                       => ['Pill or circle', 'Badges, pill buttons and radio buttons.'],
   'sm, lg, xl'                         => ['640, 1024, 1280px', 'Breakpoints. See Layout.'],
   'leading-*'                          => ['Named ratios removed', 'leading-5 and similar still work.'],
 ];
