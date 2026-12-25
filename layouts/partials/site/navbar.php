@@ -63,7 +63,7 @@ ob_start();
         <?php foreach ($icon_actions as $action): ?>
           <?php component('button', $action + ['variant' => 'ghost', 'size' => 'compact', 'icon_only' => true]); ?>
         <?php endforeach; ?>
-        <?php component('button', ['label' => 'Login', 'size' => 'compact']); ?>
+        <?php component('button', ['label' => 'Login', 'variant' => 'dark', 'size' => 'compact']); ?>
       </div>
     </div>
     <div class="navbar-mobile flex items-center justify-between gap-item py-row-y-sm lg:hidden">
@@ -97,6 +97,6 @@ ob_start();
   'id'                => 'site-drawer',
   'title'             => 'Menu',
   'content'           => $drawer_content,
-  'actions'           => [['label' => 'Login', 'class' => 'w-full']],
+  'actions'           => [['label' => 'Login', 'variant' => 'dark', 'class' => 'w-full']],
   'close_on_backdrop' => true,
 ]); ?>
