@@ -108,6 +108,7 @@
   --spacing-inset: 0.75rem; /* 12px */
   --spacing-container: 1rem; /* 16px */
   --spacing-container-lg: 1.5rem; /* 24px */
+  --spacing-container-xl: 2rem; /* 32px */
   --spacing-page-y: 4rem; /* 64px */
   --spacing-gutter: 1.5rem; /* 24px */
   --spacing-gutter-lg: 3rem; /* 48px */

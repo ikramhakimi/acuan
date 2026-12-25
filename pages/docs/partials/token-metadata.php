@@ -91,6 +91,7 @@ return [
   '--spacing-indent-icon'              => ['pr-indent-icon', 'Room for the icon inside a field.', 'grouping'],
   '--spacing-container'                => ['p-container', 'Inside a container. The default.', 'grouping'],
   '--spacing-container-lg'             => ['p-container-lg', 'Inside a large container, or one holding a form.', 'grouping'],
+  '--spacing-container-xl'             => ['p-container-xl', 'Inside a feature panel on a public page.', 'grouping'],
   '--spacing-gutter'                   => ['px-gutter', 'Space beside the page content.', 'layout'],
   '--spacing-gutter-lg'                => ['px-gutter-lg', 'The same in docs and dashboard, from lg.', 'layout'],
   '--spacing-tight'                    => ['gap-tight', 'Between a title and its description. Also mt-tight.', 'grouping'],
