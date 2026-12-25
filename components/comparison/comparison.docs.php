@@ -125,6 +125,29 @@ CODE,
 CODE,
     ],
     [
+      'title'       => 'Ratio on desktop',
+      'description' => 'Taller on phones, wider from 1024px. Resize the window to see it change.',
+      'items'       => [
+        [
+          'before'        => $sample_before,
+          'after'         => $sample_after,
+          'label'         => 'Divider between gray and indigo, with two ratios',
+          'ratio'         => 'photo',
+          'ratio_desktop' => 'video',
+          'class'         => 'max-w-medium',
+        ],
+      ],
+      'code'        => <<<'CODE'
+<?php component('comparison', [
+  'before'        => ['src' => $before_src, 'alt' => $before_alt],
+  'after'         => ['src' => $after_src, 'alt' => $after_alt],
+  'label'         => 'Divider between gray and indigo',
+  'ratio'         => 'photo',
+  'ratio_desktop' => 'video',
+]); ?>
+CODE,
+    ],
+    [
       'title'       => 'With tabs',
       'description' => 'Each tab swaps the right picture and its label. The left picture stays.',
       'items'       => [
@@ -228,6 +251,7 @@ CODE,
     ['mode', 'string', "'drag'", 'drag or hover. Touch always drags.'],
     ['caption', 'string', "''", 'Text under the frame.'],
     ['ratio', 'string', "'video'", 'video, photo, square or portrait.'],
+    ['ratio_desktop', 'string', "''", 'Another ratio from 1024px (lg), with the same options. Leave empty to keep ratio.'],
     ['variant', 'string', "'default'", 'default has rounded corners. flush has none.'],
     ['class', 'string', "''", 'Extra layout classes, such as a width.'],
   ],

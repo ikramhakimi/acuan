@@ -57,13 +57,14 @@ function component_groups(): array
       'code-block'   => 'code',
     ],
     'Feedback'     => [
-      'alert'   => 'triangle-alert',
-      'dialog'  => 'app-window',
-      'drawer'  => 'panel-right',
-      'popover' => 'picture-in-picture-2',
-      'tooltip' => 'info',
-      'empty'   => 'inbox',
-      'shimmer' => 'loader-circle',
+      'alert'        => 'triangle-alert',
+      'announcement' => 'bell',
+      'dialog'       => 'app-window',
+      'drawer'       => 'panel-right',
+      'popover'      => 'picture-in-picture-2',
+      'tooltip'      => 'info',
+      'empty'        => 'inbox',
+      'shimmer'      => 'loader-circle',
     ],
   ];
 }

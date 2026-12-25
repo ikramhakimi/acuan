@@ -162,12 +162,12 @@ $example_fields = [
   <?php include __DIR__ . '/partials/overview-heading.php'; ?>
   <ul class="docs-text-roles mt-item divide-y divide-border rounded-container border border-border bg-surface px-container">
     <?php foreach ($typography['roles'] as $role => [$role_class, $usage]): ?>
-      <li class="docs-text-role grid items-center gap-x-group gap-y-related py-row-y-md sm:grid-cols-[14rem_minmax(0,1fr)]">
+      <li class="docs-text-role grid items-center gap-x-group gap-y-related py-row-y-md sm:grid-cols-3">
         <div>
           <p class="docs-text-role-name font-medium text-strong"><?= e($role); ?></p>
           <p class="docs-text-role-spec text-sm text-body"><?= e(text_role_spec($role_class, $typography['weights'])); ?></p>
         </div>
-        <div class="min-w-0">
+        <div class="min-w-0 sm:col-span-2">
           <span class="docs-text-role-sample <?= e($role_class); ?>">Plan your next meeting</span>
         </div>
       </li>
@@ -271,11 +271,12 @@ $example_fields = [
   </div>
   <?php $contact_content = ob_get_clean(); ?>
 
-  <div class="docs-sample mt-item grid items-start gap-item rounded-container border border-border bg-background p-container md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+  <div class="docs-sample mt-item grid items-start gap-item rounded-container border border-border bg-background p-container md:grid-cols-5">
     <?php component('card', [
       'title'       => 'Meeting request',
       'description' => 'Fill in the details, then send the request.',
       'padding'     => 'lg',
+      'class'       => 'md:col-span-3',
       'content'     => component_html('form', [
         'method'  => 'get',
         'action'  => url('docs/overview') . '#in-use',
@@ -291,7 +292,7 @@ $example_fields = [
         ],
       ]),
     ]); ?>
-    <div class="grid gap-item">
+    <div class="grid gap-item md:col-span-2">
       <?php component('alert', [
         'title'   => 'Details missing',
         'message' => 'Add a phone number to continue.',

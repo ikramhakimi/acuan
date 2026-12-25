@@ -31,9 +31,9 @@ $paddings = [
   </p>
   <ul class="docs-sizes mt-item divide-y divide-border">
     <?php foreach ($sizes as $size => [$height_class, $padding, $icon_size, $text_class, $usage]): ?>
-      <li class="grid items-center gap-x-item gap-y-related py-row-y-lg sm:grid-cols-[10rem_minmax(0,1fr)]">
+      <li class="grid items-center gap-x-item gap-y-related py-row-y-lg sm:grid-cols-4">
         <div><?php component('button', ['label' => 'Button', 'icon' => 'calendar', 'size' => $size]); ?></div>
-        <div>
+        <div class="sm:col-span-3">
           <p class="font-mono text-sm font-medium text-strong">
             <?= e($height_class); ?>
             <span class="font-normal text-body"><?= e($size_values['--spacing-control-' . $size] ?? ''); ?></span>

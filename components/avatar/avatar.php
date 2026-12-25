@@ -63,7 +63,7 @@ $avatar_attributes = ($is_hidden ? ['aria-hidden' => 'true'] : ['role' => 'img',
   class="<?= e(class_names('avatar relative inline-flex shrink-0 rounded-full', variant($sizes, $props['size']), $props['class'])); ?>"
   <?= attributes($avatar_attributes); ?>
 >
-  <span class="avatar-media relative flex size-full items-center justify-center overflow-hidden rounded-full border-overlay bg-muted font-medium text-strong uppercase select-none">
+  <span class="avatar-media relative flex size-full items-center justify-center overflow-hidden rounded-full overlay-border bg-muted font-medium text-strong uppercase select-none">
     <?php if ($initials !== ''): ?>
       <span class="avatar-initials"><?= e($initials); ?></span>
     <?php else: ?>
