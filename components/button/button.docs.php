@@ -5,14 +5,14 @@ return [
   'description'   => 'Triggers an action, or links to a page when href is set.',
   'demo'          => [
     'items' => [
-      ['label' => 'Save changes'],
+      ['label' => 'Save Changes'],
       ['label' => 'Cancel', 'variant' => 'secondary'],
     ],
   ],
   'usage'         => [
     'code'  => <<<'CODE'
 <?php component('button', [
-  'label' => 'Save changes',
+  'label' => 'Save Changes',
   'type'  => 'submit',
 ]); ?>
 
@@ -23,7 +23,8 @@ return [
 ]); ?>
 CODE,
     'notes' => [
-      'Name the action, such as “Save changes”, not “OK”.',
+      'Name the action, such as “Save Changes”, not “OK”.',
+      'Write the label in Title Case: “Save Changes”, not “Save changes”. Keep short words such as a, the and to in lowercase, unless they come first or last.',
       'Set type to submit inside a form. The default does not send it.',
       'For a link inside a sentence, use the link component.',
     ],
@@ -48,7 +49,7 @@ CODE,
       'title'       => 'Variants',
       'description' => 'Use one primary button per section. Keep danger for destructive actions. Secondary also works on colors and pictures.',
       'items'       => [
-        ['label' => 'Save changes', 'variant' => 'primary'],
+        ['label' => 'Save Changes', 'variant' => 'primary'],
         ['label' => 'Cancel', 'variant' => 'secondary'],
         ['label' => 'Skip', 'variant' => 'ghost'],
         ['label' => 'Delete', 'variant' => 'danger'],
@@ -68,7 +69,7 @@ CODE,
       'title'       => 'Link',
       'description' => 'Set href to render an anchor with the same styling.',
       'items'       => [
-        ['label' => 'View details', 'href' => '#details', 'variant' => 'secondary'],
+        ['label' => 'View Details', 'href' => '#details', 'variant' => 'secondary'],
       ],
     ],
     [
@@ -84,7 +85,7 @@ CODE,
       'title'       => 'Loading',
       'description' => 'Keeps focus and ignores clicks. A submit button starts loading by itself when its form is sent.',
       'items'       => [
-        ['label' => 'Save changes', 'loading' => true],
+        ['label' => 'Save Changes', 'loading' => true],
         ['label' => 'Export', 'loading' => true, 'icon' => 'download', 'variant' => 'secondary'],
       ],
     ],
@@ -92,7 +93,7 @@ CODE,
       'title'       => 'Disabled',
       'description' => 'Explain nearby why the action is unavailable.',
       'items'       => [
-        ['label' => 'Save changes', 'disabled' => true],
+        ['label' => 'Save Changes', 'disabled' => true],
         ['label' => 'Cancel', 'disabled' => true, 'variant' => 'secondary'],
       ],
     ],

@@ -111,6 +111,8 @@ Rules come in three tiers:
 ## Copywriting
 
 - Use plain, specific language. Labels name the action or content; errors say what is wrong and how to fix it.
+- Write visible button labels in Title Case: "Save Changes", not "Save changes". Keep short words such as a, the, to, of
+  and in lowercase, unless they come first or last. Titles, links, menu items and field labels stay in sentence case.
 - In mockups on project branches, write realistic sample copy that fits the context, not "Placeholder" text.
 - Do not present invented facts, services, prices, testimonials or claims about a real business as true. Mark sample
   copy with a code comment, and list what must be confirmed before launch when you report the change.
