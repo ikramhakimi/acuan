@@ -51,7 +51,7 @@ foreach ($products as $product) {
 }
 ?>
 <section class="home-products scroll-mt-section" id="products">
-  <div class="home-products-container mx-auto w-full max-w-page px-gutter grid grid-cols-[minmax(0,1fr)] gap-group">
+  <div class="home-products-container mx-auto w-full max-w-page px-gutter grid grid-cols-1 gap-group">
     <div class="home-products-heading grid gap-related sm:justify-items-center sm:text-center">
       <p class="text-xs text-muted uppercase">Our Products</p>
       <h2 class="max-w-reading text-3xl font-semibold tracking-tight text-balance text-strong lg:text-4xl">

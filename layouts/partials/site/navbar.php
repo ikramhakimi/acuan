@@ -20,8 +20,8 @@ $icon_actions = [
 
 // From lg: brand, centered menu and actions. The equal side columns keep the menu in the center.
 $container_classes = class_names(
-  'navbar-container mx-auto hidden min-h-16 w-full max-w-page grid-cols-[1fr_auto_1fr] items-center gap-item',
-  'px-gutter py-row-y-md lg:grid'
+  'navbar-container hidden grid-cols-4 items-center gap-item',
+  'px-inset py-row-y-sm lg:grid'
 );
 
 // Below lg the menu moves into a drawer. A link closes it, so a section on the same page comes into view.
@@ -43,49 +43,51 @@ ob_start();
   <?php endforeach; ?>
 </nav>
 <?php $drawer_content = ob_get_clean(); ?>
-<header class="navbar border-b border-border bg-surface">
-  <div class="<?= e($container_classes); ?>">
-    <div class="navbar-brand justify-self-start">
-      <?php component('link', [
-        'label'   => 'Acuan',
-        'href'    => url(),
-        'variant' => 'standalone',
-        'class'   => 'text-lg font-semibold text-strong',
+<header class="navbar mt-related px-gutter">
+  <div class="navbar-bar mx-auto w-full max-w-page rounded-container-lg border border-border bg-surface shadow-raised">
+    <div class="<?= e($container_classes); ?>">
+      <div class="navbar-brand justify-self-start">
+        <?php component('link', [
+          'label'   => 'Acuan',
+          'href'    => url(),
+          'variant' => 'standalone',
+          'class'   => 'text-lg font-semibold text-strong',
+        ]); ?>
+      </div>
+      <?php component('nav-menu', [
+        'id'    => 'site-nav',
+        'items' => array_merge([['label' => 'Services', 'items' => $service_links]], $nav_links),
+        'class' => 'navbar-menu col-span-2 flex justify-center',
       ]); ?>
+      <div class="navbar-actions flex items-center gap-related justify-self-end">
+        <?php foreach ($icon_actions as $action): ?>
+          <?php component('button', $action + ['variant' => 'ghost', 'icon_only' => true]); ?>
+        <?php endforeach; ?>
+        <?php component('button', ['label' => 'Login']); ?>
+      </div>
     </div>
-    <?php component('nav-menu', [
-      'id'    => 'site-nav',
-      'items' => array_merge([['label' => 'Services', 'items' => $service_links]], $nav_links),
-      'class' => 'navbar-menu flex justify-center',
-    ]); ?>
-    <div class="navbar-actions flex items-center gap-related justify-self-end">
-      <?php foreach ($icon_actions as $action): ?>
-        <?php component('button', $action + ['variant' => 'ghost', 'icon_only' => true]); ?>
-      <?php endforeach; ?>
-      <?php component('button', ['label' => 'Login']); ?>
-    </div>
-  </div>
-  <div class="navbar-mobile flex min-h-16 items-center justify-between gap-item px-gutter py-row-y-md lg:hidden">
-    <div class="navbar-brand">
-      <?php component('link', [
-        'label'   => 'Acuan',
-        'href'    => url(),
-        'variant' => 'standalone',
-        'class'   => 'text-lg font-semibold text-strong',
-      ]); ?>
-    </div>
-    <div class="navbar-actions flex items-center gap-related">
-      <?php foreach ($icon_actions as $action): ?>
-        <?php component('button', $action + ['variant' => 'ghost', 'icon_only' => true]); ?>
-      <?php endforeach; ?>
-      <?php component('button', [
-        'label'      => 'Menu',
-        'variant'    => 'ghost',
-        'icon'       => 'menu',
-        'icon_only'  => true,
-        'class'      => 'js-dialog-open',
-        'attributes' => ['aria-haspopup' => 'dialog', 'data-dialog' => 'site-drawer'],
-      ]); ?>
+    <div class="navbar-mobile flex items-center justify-between gap-item px-inset py-row-y-sm lg:hidden">
+      <div class="navbar-brand">
+        <?php component('link', [
+          'label'   => 'Acuan',
+          'href'    => url(),
+          'variant' => 'standalone',
+          'class'   => 'text-lg font-semibold text-strong',
+        ]); ?>
+      </div>
+      <div class="navbar-actions flex items-center gap-related">
+        <?php foreach ($icon_actions as $action): ?>
+          <?php component('button', $action + ['variant' => 'ghost', 'icon_only' => true]); ?>
+        <?php endforeach; ?>
+        <?php component('button', [
+          'label'      => 'Menu',
+          'variant'    => 'ghost',
+          'icon'       => 'menu',
+          'icon_only'  => true,
+          'class'      => 'js-dialog-open',
+          'attributes' => ['aria-haspopup' => 'dialog', 'data-dialog' => 'site-drawer'],
+        ]); ?>
+      </div>
     </div>
   </div>
 </header>
