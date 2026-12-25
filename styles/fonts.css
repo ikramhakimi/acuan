@@ -6,7 +6,6 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  size-adjust: 90%; /* Matches the x-height of Hanken Grotesk (493 / 547). Measure again when either font changes. */
   src: url("../fonts/menlo-regular.ttf") format("truetype");
 }
 
