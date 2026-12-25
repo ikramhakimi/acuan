@@ -38,7 +38,7 @@ return [
       [
         'id'           => 'demo-quiz',
         'method'       => 'get',
-        'submit_label' => 'Save plan',
+        'submit_label' => 'Save Plan',
         'class'        => 'max-w-narrow',
         'questions'    => [
           [
@@ -80,7 +80,7 @@ return [
 <?php component('quiz', [
   'id'           => 'plan-quiz',
   'action'       => url('plan'),
-  'submit_label' => 'Save plan',
+  'submit_label' => 'Save Plan',
   'questions'    => [
     [
       'name'     => 'goal',
@@ -134,7 +134,7 @@ CODE,
         [
           'id'           => 'multiple-quiz',
           'method'       => 'get',
-          'submit_label' => 'Share context',
+          'submit_label' => 'Share Context',
           'class'        => 'max-w-narrow',
           'questions'    => [
             [
@@ -160,7 +160,7 @@ CODE,
         [
           'id'           => 'other-quiz',
           'method'       => 'get',
-          'submit_label' => 'Use this approach',
+          'submit_label' => 'Use This Approach',
           'class'        => 'max-w-narrow',
           'questions'    => [
             [
@@ -182,7 +182,7 @@ CODE,
         [
           'id'           => 'skip-quiz',
           'method'       => 'get',
-          'submit_label' => 'Send brief',
+          'submit_label' => 'Send Brief',
           'class'        => 'max-w-narrow',
           'questions'    => [
             [
@@ -208,7 +208,7 @@ CODE,
         [
           'id'           => 'conditional-quiz',
           'method'       => 'get',
-          'submit_label' => 'Save plan',
+          'submit_label' => 'Save Plan',
           'class'        => 'max-w-narrow',
           'questions'    => [
             [
@@ -242,7 +242,7 @@ CODE,
           'id'           => 'saved-quiz',
           'method'       => 'get',
           'start'        => 'saved_checks',
-          'submit_label' => 'Update draft',
+          'submit_label' => 'Update Draft',
           'class'        => 'max-w-narrow',
           'questions'    => [
             [
@@ -267,7 +267,7 @@ CODE,
             ],
           ],
           'actions'      => [
-            ['label' => 'Reset changes', 'type' => 'reset', 'variant' => 'ghost'],
+            ['label' => 'Reset Changes', 'type' => 'reset', 'variant' => 'ghost'],
           ],
         ],
       ],
@@ -280,7 +280,7 @@ CODE,
           'id'           => 'progress-quiz',
           'method'       => 'get',
           'progress'     => 'bar',
-          'submit_label' => 'Finish plan',
+          'submit_label' => 'Finish Plan',
           'class'        => 'max-w-narrow',
           'questions'    => [
             [
@@ -339,7 +339,7 @@ CODE,
         [
           'id'           => 'error-quiz',
           'method'       => 'get',
-          'submit_label' => 'Send answers',
+          'submit_label' => 'Send Answers',
           'class'        => 'max-w-narrow',
           'questions'    => [
             [
@@ -369,7 +369,7 @@ CODE,
         [
           'id'           => 'check-quiz',
           'method'       => 'get',
-          'submit_label' => 'Send answers',
+          'submit_label' => 'Send Answers',
           'class'        => 'max-w-narrow',
           'questions'    => [
             [
@@ -384,7 +384,7 @@ CODE,
 <?php component('quiz', [
   'id'           => 'check-quiz',
   'method'       => 'get',
-  'submit_label' => 'Send answers',
+  'submit_label' => 'Send Answers',
   'class'        => 'max-w-narrow',
   'questions'    => [
     [
@@ -422,7 +422,7 @@ CODE,
           'content'     => component_html('quiz', [
             'id'           => 'card-quiz',
             'method'       => 'get',
-            'submit_label' => 'Create task',
+            'submit_label' => 'Create Task',
             'questions'    => $task_questions,
           ]),
         ],
@@ -436,7 +436,7 @@ CODE,
   'content'     => component_html('quiz', [
     'id'           => 'card-quiz',
     'method'       => 'get',
-    'submit_label' => 'Create task',
+    'submit_label' => 'Create Task',
     'questions'    => $task_questions,
   ]),
 ]); ?>
@@ -450,11 +450,11 @@ CODE,
         [
           'id'      => 'quiz-dialog',
           'title'   => 'Before we start',
-          'trigger' => ['label' => 'Answer questions', 'variant' => 'secondary'],
+          'trigger' => ['label' => 'Answer Questions', 'variant' => 'secondary'],
           'content' => component_html('quiz', [
             'id'           => 'dialog-quiz',
             'method'       => 'dialog',
-            'submit_label' => 'Send answers',
+            'submit_label' => 'Send Answers',
             'questions'    => $dialog_questions,
             'actions'      => [
               ['label' => 'Cancel', 'variant' => 'ghost', 'class' => 'js-dialog-close'],
@@ -467,11 +467,11 @@ CODE,
 <?php component('dialog', [
   'id'      => 'quiz-dialog',
   'title'   => 'Before we start',
-  'trigger' => ['label' => 'Answer questions', 'variant' => 'secondary'],
+  'trigger' => ['label' => 'Answer Questions', 'variant' => 'secondary'],
   'content' => component_html('quiz', [
     'id'           => 'dialog-quiz',
     'method'       => 'dialog',
-    'submit_label' => 'Send answers',
+    'submit_label' => 'Send Answers',
     'questions'    => $dialog_questions,
     'actions'      => [
       ['label' => 'Cancel', 'variant' => 'ghost', 'class' => 'js-dialog-close'],
@@ -490,7 +490,7 @@ CODE,
     ['start', 'string', "''", 'Name of the question to open first. Empty opens the first one. A question with an error comes before it.'],
     ['progress', 'string', "'text'", 'text or bar.'],
     ['lock_next', 'bool', 'false', 'Turns off Next and the submit button until the question is answered.'],
-    ['submit_label', 'string', "'Submit'", 'Text of the button on the last question. Name the action, such as Save plan.'],
+    ['submit_label', 'string', "'Submit'", 'Text of the button on the last question. Name the action, such as Save Plan.'],
     ['actions', 'array', '[]', 'More buttons after the built-in ones, such as reset or cancel. Same props as Button.'],
     ['class', 'string', "''", 'Extra layout classes, such as margin or width.'],
     ['attributes', 'array', '[]', 'Extra HTML attributes on the form.'],

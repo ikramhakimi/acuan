@@ -23,8 +23,8 @@ return [
         'description'   => 'Create your first project, or import one you already have.',
         'icon'          => 'folder',
         'actions'       => [
-          ['label' => 'Create project'],
-          ['label' => 'Import project', 'variant' => 'secondary'],
+          ['label' => 'Create Project'],
+          ['label' => 'Import Project', 'variant' => 'secondary'],
         ],
       ],
     ],
@@ -37,7 +37,7 @@ return [
     'description' => 'Create your first project to get started.',
     'icon'        => 'folder',
     'actions'     => [
-      ['label' => 'Create project', 'href' => url('projects/new')],
+      ['label' => 'Create Project', 'href' => url('projects/new')],
     ],
   ]); ?>
 <?php endif; ?>
@@ -79,7 +79,7 @@ CODE,
           'description'   => 'Create your first project to get started.',
           'icon'          => 'folder',
           'actions'       => [
-            ['label' => 'Create project', 'icon' => 'plus'],
+            ['label' => 'Create Project', 'icon' => 'plus'],
           ],
         ],
       ],
@@ -95,7 +95,7 @@ CODE,
           'icon'          => 'upload',
           'variant'       => 'outline',
           'actions'       => [
-            ['label' => 'Upload files', 'variant' => 'secondary'],
+            ['label' => 'Upload Files', 'variant' => 'secondary'],
           ],
         ],
       ],
@@ -123,7 +123,7 @@ CODE,
           'description'   => 'Leave a message for Alex to read later.',
           'media'         => component_html('avatar', ['name' => 'Alex Tan', 'size' => 'lg', 'decorative' => true]),
           'actions'       => [
-            ['label' => 'Leave a message'],
+            ['label' => 'Leave a Message'],
           ],
         ],
       ],
@@ -133,7 +133,7 @@ CODE,
   'description' => 'Leave a message for Alex to read later.',
   'media'       => component_html('avatar', ['name' => 'Alex Tan', 'size' => 'lg', 'decorative' => true]),
   'actions'     => [
-    ['label' => 'Leave a message'],
+    ['label' => 'Leave a Message'],
   ],
 ]); ?>
 CODE,
@@ -152,7 +152,7 @@ CODE,
             'size'  => 'lg',
           ]),
           'actions'       => [
-            ['label' => 'Invite people', 'icon' => 'plus'],
+            ['label' => 'Invite People', 'icon' => 'plus'],
           ],
         ],
       ],
@@ -166,7 +166,7 @@ CODE,
     'size'  => 'lg',
   ]),
   'actions'     => [
-    ['label' => 'Invite people', 'icon' => 'plus'],
+    ['label' => 'Invite People', 'icon' => 'plus'],
   ],
 ]); ?>
 CODE,

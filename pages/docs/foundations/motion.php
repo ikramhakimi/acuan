@@ -78,13 +78,13 @@ $easings = [
   <div class="docs-sample mt-item flex flex-wrap gap-item rounded-container border border-border bg-surface p-container">
     <?php component('menu', [
       'id'      => 'motion-menu',
-      'trigger' => ['label' => 'Fade: menu'],
+      'trigger' => ['label' => 'Fade: Menu'],
       'items'   => [['label' => 'First item'], ['label' => 'Second item']],
     ]); ?>
     <?php component('dialog', [
       'id'      => 'motion-dialog',
       'title'   => 'Fade and move',
-      'trigger' => ['label' => 'Fade and move: dialog', 'variant' => 'secondary'],
+      'trigger' => ['label' => 'Fade and Move: Dialog', 'variant' => 'secondary'],
       'content' => '<p>Close this to see it leave.</p>',
     ]); ?>
   </div>

@@ -34,7 +34,7 @@ $page_rules = [
 ];
 
 $form_actions = [
-  ['label' => 'Save changes'],
+  ['label' => 'Save Changes'],
   ['label' => 'Cancel', 'variant' => 'secondary'],
 ];
 ?>

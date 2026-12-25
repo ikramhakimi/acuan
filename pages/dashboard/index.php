@@ -12,7 +12,7 @@ $cards = [
 $page_header = [
   'title'       => 'Dashboard',
   'description' => 'Placeholder page that shows the dashboard layout.',
-  'action'      => ['label' => 'View example form', 'href' => url('dashboard/example-form')],
+  'action'      => ['label' => 'View Example Form', 'href' => url('dashboard/example-form')],
 ];
 ?>
 <?php include APP_ROOT . '/layouts/partials/dashboard/page-header.php'; ?>

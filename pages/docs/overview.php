@@ -60,7 +60,7 @@ $sections = [
     'link'        => ['Font rules', 'docs/foundations/fonts'],
   ],
   'shape'      => [
-    'nav'         => 'Radius, spacing, shadows',
+    'nav'         => 'Radius, Spacing, Shadows',
     'title'       => 'Radius, spacing and shadows',
     'description' => 'Corners grow with the element. Shadows are for floating elements only.',
     'link'        => ['Grouping rules', 'docs/foundations/grouping'],
@@ -72,12 +72,12 @@ $sections = [
     'link'        => ['All components', 'docs/components'],
   ],
   'in-use'     => [
-    'nav'         => 'In use',
+    'nav'         => 'In Use',
     'title'       => 'In use',
     'description' => 'A sample request screen made only of the components above. Nothing is saved.',
   ],
   'more'       => [
-    'nav'         => 'More docs',
+    'nav'         => 'More Docs',
     'title'       => 'More docs',
     'description' => 'Rules, variants and code for everything on this page.',
     'link'        => ['All foundations', 'docs/foundations'],
@@ -282,7 +282,7 @@ $example_fields = [
         'action'  => url('docs/overview') . '#in-use',
         'content' => $request_fields,
         'actions' => [
-          ['label' => 'Send request', 'type' => 'submit'],
+          ['label' => 'Send Request', 'type' => 'submit'],
           [
             'label'      => 'Discard',
             'variant'    => 'secondary',
@@ -306,9 +306,9 @@ $example_fields = [
       'title'       => 'Discard this request?',
       'description' => 'You cannot undo this.',
       'actions'     => [
-        ['label' => 'Discard request', 'variant' => 'danger', 'class' => 'js-dialog-close'],
+        ['label' => 'Discard Request', 'variant' => 'danger', 'class' => 'js-dialog-close'],
         [
-          'label'      => 'Keep editing',
+          'label'      => 'Keep Editing',
           'variant'    => 'secondary',
           'class'      => 'js-dialog-close',
           'attributes' => ['autofocus' => true],

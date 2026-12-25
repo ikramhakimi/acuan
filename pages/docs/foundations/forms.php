@@ -1,6 +1,6 @@
 <?php
 $sample_actions = [
-  ['label' => 'Send request', 'type' => 'submit'],
+  ['label' => 'Send Request', 'type' => 'submit'],
   ['label' => 'Clear', 'type' => 'reset', 'variant' => 'ghost'],
 ];
 ?>
