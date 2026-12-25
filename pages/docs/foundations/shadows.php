@@ -2,7 +2,7 @@
 $shadow_values = token_values();
 
 $shadows = [
-  'raised'  => ['shadow-raised', 'Sticky headers and dragged items, on surface. Layer: z-sticky.'],
+  'raised'  => ['shadow-raised', 'Sticky headers and dragged items, on surface. Layer: z-sticky. Also secondary buttons, without a layer.'],
   'popover' => ['shadow-popover', 'Menus and date pickers, on surface. Layer: native popover, or z-dropdown.'],
   'modal'   => ['shadow-modal', 'Dialogs and drawers, on surface over overlay. Layer: native dialog, or z-dialog.'],
 ];
@@ -26,5 +26,6 @@ $shadows = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">When to use one</h2>
-  <p class="docs-section-description mt-tight text-body">Use a shadow only when the element covers other content. Cards on the page use a border and no shadow.</p>
+  <p class="docs-section-description mt-tight text-body">Use a shadow only when the element covers other content. Cards on the page use a border and no shadow.
+    Secondary buttons are the exception: shadow-raised keeps a white button visible on colors and pictures.</p>
 </section>

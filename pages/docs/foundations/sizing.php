@@ -3,14 +3,15 @@ $size_values = token_values();
 
 // Size => [height class, padding, icon, text, usage].
 $sizes = [
-  'sm' => ['h-control-sm', 'px-control-x-sm', '16px', 'text-sm', 'Compact places such as table rows.'],
-  'md' => ['h-control-md', 'px-control-x-md', '20px', 'text-base', 'Default. Fields use this height too.'],
-  'lg' => ['h-control-lg', 'px-control-x-lg', '24px', 'text-lg', 'Main action on a public page.'],
+  'sm'      => ['h-control-sm', 'px-control-x-sm', '16px', 'text-sm', 'Tight places such as table rows.'],
+  'compact' => ['h-control-compact', 'px-control-x-sm', '20px', 'text-base', 'Buttons only, in bars such as a navbar.'],
+  'md'      => ['h-control-md', 'px-control-x-md', '20px', 'text-base', 'Default. Fields use this height too.'],
+  'lg'      => ['h-control-lg', 'px-control-x-lg', '24px', 'text-lg', 'Main action on a public page.'],
 ];
 
 // Padding inside controls: token name => [class, usage].
 $paddings = [
-  'control-x-sm' => ['px-control-x-sm', 'Left and right in a small control.'],
+  'control-x-sm' => ['px-control-x-sm', 'Left and right in a small or compact control.'],
   'control-x-md' => ['px-control-x-md', 'Left and right in a medium control.'],
   'control-x-lg' => ['px-control-x-lg', 'Left and right in a large control.'],
   'field-x'      => ['px-field-x', 'Input, select and textarea, left and right.'],
@@ -27,7 +28,8 @@ $paddings = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Heights</h2>
   <p class="docs-section-description mt-tight text-body">
-    Three sizes, shared by every control. The gap between icon and label is always gap-related (8px).
+    Four sizes for buttons. Other controls use small, medium and large. The gap between icon and label is always
+    gap-related (8px). Beside a label, the icon sits 2 to 4px closer to the edge, so both sides look equally padded.
   </p>
   <ul class="docs-sizes mt-item divide-y divide-border">
     <?php foreach ($sizes as $size => [$height_class, $padding, $icon_size, $text_class, $usage]): ?>
@@ -80,7 +82,7 @@ $paddings = [
   </p>
   <ul class="mt-item grid list-square gap-related pl-indent-list">
     <li>Aim for 44 × 44px on touch screens. This is our comfort target; WCAG 2.2 AA asks for 24 × 24px.</li>
-    <li>Large controls are 44px already. Small and medium buttons extend past their edge on touch screens, without looking larger.</li>
+    <li>Large controls are 44px already. Smaller buttons extend past their edge on touch screens, without looking larger.</li>
     <li>Fields grow to control-lg on touch screens.</li>
     <li>The label of a checkbox or radio is part of its hit area.</li>
     <li>Use gap-item between small buttons that can wrap, so their hit areas do not overlap.</li>

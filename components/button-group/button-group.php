@@ -26,10 +26,10 @@ $layouts = [
   'vertical'   => 'flex-col items-stretch',
 ];
 
-// Secondary buttons have a border, so neighbors overlap by 1px. Filled ones have none, so a 1px gap is the line.
+// Secondary buttons have a translucent border, so neighbors overlap by 1px and only the first one draws the shared line. Filled ones have none, so a 1px gap is the line.
 $overlaps = [
-  'horizontal' => '-ml-px',
-  'vertical'   => '-mt-px',
+  'horizontal' => '-ml-px border-l-transparent',
+  'vertical'   => '-mt-px border-t-transparent',
 ];
 
 $seams = [
@@ -72,14 +72,15 @@ $button_classes = class_names(
 $field_classes = 'relative focus-within:z-1 [&>.field-label]:sr-only';
 
 $text_sizes = [
-  'sm' => 'min-h-control-sm text-sm',
-  'md' => 'min-h-control-md text-base',
-  'lg' => 'min-h-control-lg text-lg',
+  'sm'      => 'min-h-control-sm text-sm',
+  'compact' => 'min-h-control-compact text-base',
+  'md'      => 'min-h-control-md text-base',
+  'lg'      => 'min-h-control-lg text-lg',
 ];
 
 $text_classes = class_names(
-  'button-group-text flex shrink-0 items-center rounded-control border border-control bg-muted px-field-x',
-  'whitespace-nowrap text-body pointer-coarse:min-h-control-lg',
+  'button-group-text flex shrink-0 items-center rounded-control border border-border-overlay',
+  'bg-muted bg-clip-padding px-field-x whitespace-nowrap text-body shadow-raised pointer-coarse:min-h-control-lg',
   variant($text_sizes, $props['size'])
 );
 
