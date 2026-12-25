@@ -107,7 +107,7 @@ return [
   '--radius-control'                   => ['rounded-control', 'Interactive controls, such as buttons and fields.', 'radius'],
   '--radius-container'                 => ['rounded-container', 'Contained surfaces, such as cards, alerts and menus.', 'radius'],
   '--radius-container-lg'              => ['rounded-container-lg', 'Large surfaces, such as dialogs.', 'radius'],
-  '--shadow-raised'                    => ['shadow-raised', 'Elements lifted slightly, such as a sticky header, and secondary buttons.', 'shadows'],
+  '--shadow-raised'                    => ['shadow-raised', 'Elements lifted slightly, such as a sticky header, and buttons except ghost.', 'shadows'],
   '--shadow-popover'                   => ['shadow-popover', 'Floating elements anchored to the page.', 'shadows'],
   '--shadow-modal'                     => ['shadow-modal', 'Surfaces above an overlay.', 'shadows'],
   '--transition-duration-fast'         => ['duration-fast', 'Color changes.', 'motion'],
