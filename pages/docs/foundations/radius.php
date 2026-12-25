@@ -6,7 +6,7 @@ $radii = [
   'control'      => ['rounded-control', 'Interactive controls, such as buttons and fields.'],
   'container'    => ['rounded-container', 'Contained surfaces, such as cards, alerts and menus.'],
   'container-lg' => ['rounded-container-lg', 'Large surfaces, such as dialogs.'],
-  'full'         => ['rounded-full', 'Pills and circles, such as badges and radio buttons.'],
+  'full'         => ['rounded-full', 'Pills and circles, such as badges, pill buttons and radio buttons.'],
 ];
 ?>
 <section class="docs-section mt-section">

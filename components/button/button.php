@@ -10,6 +10,7 @@ $props = array_merge([
   'label'         => '',
   'variant'       => 'primary',
   'size'          => 'md',
+  'shape'         => 'default',
   'type'          => 'button',
   'href'          => '',
   'icon'          => '',
@@ -37,6 +38,11 @@ $sizes = [
   'compact' => 'h-control-compact text-base pointer-coarse:after:-inset-y-1.75',
   'md'      => 'h-control-md text-base pointer-coarse:after:-inset-y-1.25',
   'lg'      => 'h-control-lg text-lg',
+];
+
+$shapes = [
+  'default' => 'rounded-control',
+  'pill'    => 'rounded-full',
 ];
 
 $paddings = [
@@ -75,11 +81,12 @@ $has_icon    = $props['icon'] !== '';
 $has_spinner = !$is_link && ($props['loading'] || $props['type'] === 'submit');
 
 $classes = class_names(
-  'button group/button relative inline-flex shrink-0 items-center justify-center gap-related rounded-control border',
+  'button group/button relative inline-flex shrink-0 items-center justify-center gap-related border',
   'cursor-pointer font-medium whitespace-nowrap transition-colors duration-fast',
   'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0',
   'outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-busy:pointer-events-none',
   'disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-body disabled:shadow-none',
+  variant($shapes, $props['shape']),
   variant($sizes, $props['size']),
   variant($props['icon_only'] ? $squares : $paddings, $props['size']),
   variant($variants, $props['variant']),
