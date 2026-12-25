@@ -15,13 +15,13 @@
   </figure>
   <div class="home-results min-w-0 self-start lg:col-span-2">
     <?php component('comparison', [
-      'id'         => $results_id,
-      'label'      => 'Divider between month 0 and the chosen month',
-      'tabs_label' => 'Treatment month',
-      'before'     => ['content' => '<div class="size-full bg-pressed"></div>', 'label' => 'Month 0'],
-      'tabs'       => $month_tabs,
-      'ratio'      => 'photo',
-      'class'      => 'lg:[&_.comparison-frame]:aspect-video', // 16:9 on desktop only.
+      'id'            => $results_id,
+      'label'         => 'Divider between month 0 and the chosen month',
+      'tabs_label'    => 'Treatment month',
+      'before'        => ['content' => '<div class="size-full bg-pressed"></div>', 'label' => 'Month 0'],
+      'tabs'          => $month_tabs,
+      'ratio'         => 'photo',
+      'ratio_desktop' => 'video',
     ]); ?>
   </div>
 </div>

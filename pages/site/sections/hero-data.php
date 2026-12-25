@@ -13,7 +13,7 @@ $testimonial = [
     . 'and now I style my hair without thinking twice.',
   'name'  => 'Amir Hakim',
   'meta'  => 'Hair transplant · 12 months on',
-  'photo' => asset('images/avatars/male-04.jpeg'),
+  'photo' => asset('images/avatars/male-12.jpeg'),
 ];
 
 // One "after" picture for each month. The placeholders are dark enough for the white tab text.
