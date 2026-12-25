@@ -126,7 +126,7 @@ CODE,
         [
           'id'      => 'video-lightbox',
           'label'   => 'Sample video',
-          'trigger' => ['label' => 'Watch the video', 'variant' => 'secondary', 'icon' => 'play'],
+          'trigger' => ['label' => 'Watch the Video', 'variant' => 'secondary', 'icon' => 'play'],
           'items'   => [$sample_video],
         ],
       ],
@@ -134,7 +134,7 @@ CODE,
 <?php component('lightbox', [
   'id'      => 'video-lightbox',
   'label'   => 'Sample video',
-  'trigger' => ['label' => 'Watch the video', 'variant' => 'secondary', 'icon' => 'play'],
+  'trigger' => ['label' => 'Watch the Video', 'variant' => 'secondary', 'icon' => 'play'],
   'items'   => [
     ['type' => 'video', 'src' => $src, 'alt' => $alt, 'poster' => $poster],
   ],

@@ -15,7 +15,7 @@ return [
           'attributes' => ['data-error' => 'Enter your full name.'],
         ]),
         'actions' => [
-          ['label' => 'Send request', 'type' => 'submit'],
+          ['label' => 'Send Request', 'type' => 'submit'],
         ],
       ],
     ],
@@ -30,7 +30,7 @@ return [
     'attributes' => ['data-error' => 'Enter your full name.'],
   ]),
   'actions' => [
-    ['label' => 'Send request', 'type' => 'submit'],
+    ['label' => 'Send Request', 'type' => 'submit'],
   ],
 ]); ?>
 CODE,
@@ -44,7 +44,7 @@ CODE,
   'action'  => url('dashboard'),
   'content' => ob_get_clean(),
   'actions' => [
-    ['label' => 'Save changes', 'type' => 'submit'],
+    ['label' => 'Save Changes', 'type' => 'submit'],
     ['label' => 'Cancel', 'variant' => 'secondary', 'href' => url('dashboard')],
   ],
 ]); ?>
@@ -122,7 +122,7 @@ CODE,
             'error' => 'Enter a full phone number.',
           ]),
           'actions' => [
-            ['label' => 'Save changes', 'type' => 'submit'],
+            ['label' => 'Save Changes', 'type' => 'submit'],
           ],
         ],
       ],
@@ -139,7 +139,7 @@ CODE,
     'error' => 'Enter a full phone number.',
   ]),
   'actions' => [
-    ['label' => 'Save changes', 'type' => 'submit'],
+    ['label' => 'Save Changes', 'type' => 'submit'],
   ],
 ]); ?>
 CODE,

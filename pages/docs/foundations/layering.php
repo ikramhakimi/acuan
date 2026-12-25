@@ -190,10 +190,10 @@ $surface_rules = [
     <?php component('dialog', [
       'id'      => 'layering-dialog',
       'title'   => 'Dialog with a menu',
-      'trigger' => ['label' => 'Open dialog', 'variant' => 'secondary'],
+      'trigger' => ['label' => 'Open Dialog', 'variant' => 'secondary'],
       'content' => component_html('menu', [
         'id'      => 'layering-menu',
-        'trigger' => ['label' => 'Open menu', 'icon' => 'chevron-down', 'icon_position' => 'end'],
+        'trigger' => ['label' => 'Open Menu', 'icon' => 'chevron-down', 'icon_position' => 'end'],
         'items'   => [
           ['label' => 'First item'],
           ['label' => 'Second item'],

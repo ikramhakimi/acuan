@@ -58,7 +58,7 @@ $page_header = [
     'method'  => 'get',
     'content' => $fields,
     'actions' => [
-      ['label' => 'Save changes', 'type' => 'submit'],
+      ['label' => 'Save Changes', 'type' => 'submit'],
       ['label' => 'Cancel', 'variant' => 'secondary', 'href' => url('dashboard')],
     ],
   ]); ?>

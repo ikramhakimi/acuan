@@ -36,7 +36,7 @@ $tokens = [
         <p class="rounded-control border border-border bg-muted px-row-x py-row-y-sm">muted with border</p>
         <p class="rounded-control bg-hover px-row-x py-row-y-sm">hover</p>
         <?php component('badge', ['label' => 'Neutral badge']); ?>
-        <?php component('button', ['label' => 'Ghost button', 'variant' => 'ghost']); ?>
+        <?php component('button', ['label' => 'Ghost Button', 'variant' => 'ghost']); ?>
       </div>
     <?php endforeach; ?>
   </div>

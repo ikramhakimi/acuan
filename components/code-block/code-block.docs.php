@@ -5,7 +5,7 @@ return [
   'description'   => 'Shows code with a button that copies it. Made for these docs.',
   'demo'          => [
     'items' => [
-      ['label' => 'Button code', 'code' => "<?php component('button', ['label' => 'Save changes']); ?>"],
+      ['label' => 'Button code', 'code' => "<?php component('button', ['label' => 'Save Changes']); ?>"],
     ],
   ],
   'usage'         => [

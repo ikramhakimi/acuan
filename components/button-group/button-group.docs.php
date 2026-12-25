@@ -132,7 +132,7 @@ CODE,
           'label'   => 'Save',
           'variant' => 'primary',
           'items'   => [
-            ['label' => 'Save changes'],
+            ['label' => 'Save Changes'],
             [
               'component' => 'menu',
               'id'        => 'split-group-menu',

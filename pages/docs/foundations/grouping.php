@@ -98,7 +98,7 @@ $indents = [
       <?php component('input', ['label' => 'Preferred date', 'name' => 'example_date', 'type' => 'date']); ?>
     </div>
     <div class="flex gap-related">
-      <?php component('button', ['label' => 'Send request']); ?>
+      <?php component('button', ['label' => 'Send Request']); ?>
       <?php component('button', ['label' => 'Cancel', 'variant' => 'secondary']); ?>
     </div>
   </div>

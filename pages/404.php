@@ -5,5 +5,5 @@ $page_current = '';
 <section class="not-found grid max-w-reading justify-items-start gap-group">
   <h1 class="not-found-title text-4xl font-semibold tracking-tight text-strong sm:text-5xl">Page not found</h1>
   <p class="not-found-description text-lg text-body">Check the address, or go back to the home page.</p>
-  <?php component('button', ['label' => 'Go to home page', 'href' => url()]); ?>
+  <?php component('button', ['label' => 'Go to Home Page', 'href' => url()]); ?>
 </section>
