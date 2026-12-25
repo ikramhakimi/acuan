@@ -92,10 +92,10 @@ $rules = [
   </p>
   <dl class="mt-item divide-y divide-border">
     <?php foreach ($rules as $state => [$look, $behavior]): ?>
-      <div class="grid gap-x-item gap-y-tight py-row-y-md sm:grid-cols-[8rem_minmax(0,1fr)_minmax(0,1fr)]">
+      <div class="grid gap-x-item gap-y-tight py-row-y-md sm:grid-cols-5">
         <dt class="font-medium text-strong"><?= e($state); ?></dt>
-        <dd><?= e($look); ?></dd>
-        <dd class="text-body"><?= e($behavior); ?></dd>
+        <dd class="sm:col-span-2"><?= e($look); ?></dd>
+        <dd class="text-body sm:col-span-2"><?= e($behavior); ?></dd>
       </div>
     <?php endforeach; ?>
   </dl>

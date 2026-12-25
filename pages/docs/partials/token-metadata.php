@@ -45,6 +45,7 @@ return [
   '--color-control'                    => ['border-control', 'Secondary buttons and switches.', 'borders'],
   '--color-ring'                       => ['outline-ring', 'Keyboard focus outline.', 'borders'],
   '--color-ring-soft'                  => ['outline-ring-soft', 'Focus outline of fields, checkboxes, radios and switches, with a primary border.', 'borders'],
+  '--color-border-overlay'             => ['overlay-border', 'Edge drawn over a picture, such as an avatar.', 'borders'],
   '--color-primary'                    => ['bg-primary', 'Main action on a page or section.', 'colors'],
   '--color-primary-hover'              => ['bg-primary-hover', 'Primary action on hover.', 'colors'],
   '--color-primary-pressed'            => ['bg-primary-pressed', 'Primary action while pressed.', 'colors'],

@@ -85,6 +85,9 @@ Rules come in three tiers:
   or `leading-<n>`, never ratios (`leading-tight`, `leading-[1.4]`).
 - Text follows the roles in `pages/docs/foundations/fonts.php` (page title, section title, card title, group title,
   label, body, supporting text, hint). A nested title is always smaller than the title around it.
+- Build layout grids with the default `grid-cols-<n>` and `col-span-<n>`, not templates such as `grid-cols-[2fr_3fr]`:
+  a 2:3 split is `grid-cols-5` with `col-span-2` and `col-span-3`. Use a template only when a track must have a fixed
+  width or fit its content, such as a sidebar.
 - Propose the smallest extension before implementing a missing pattern.
 
 ---
@@ -106,7 +109,9 @@ Rules come in three tiers:
 ## Copywriting
 
 - Use plain, specific language. Labels name the action or content; errors say what is wrong and how to fix it.
-- Do not invent facts, services, prices, or claims about a real business. Ask, or mark the copy as a placeholder.
+- In mockups on project branches, write realistic sample copy that fits the context, not "Placeholder" text.
+- Do not present invented facts, services, prices, testimonials or claims about a real business as true. Mark sample
+  copy with a code comment, and list what must be confirmed before launch when you report the change.
 - Apply only to copy within the requested scope.
 
 ---

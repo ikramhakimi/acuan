@@ -8,10 +8,10 @@ $row_classes = $sample === 'spacing' ? 'py-row-y-xs' : 'py-row-y-sm';
 $group_count = count($group_tokens);
 
 // On phones the role follows the value in the same line of text. Shadow values are long, so they always get their own.
-$body_classes  = $is_shadow ? 'sm:grid-cols-[13rem_minmax(0,1fr)]' : 'sm:grid-cols-[13rem_8rem_minmax(0,1fr)]';
-$name_classes  = $is_shadow ? 'sm:row-span-2' : '';
-$value_classes = $is_shadow ? '' : 'max-sm:mr-related max-sm:inline';
-$role_classes  = $is_shadow ? '' : 'max-sm:inline';
+$body_classes  = $is_shadow ? 'sm:grid-cols-3' : 'sm:grid-cols-5';
+$name_classes  = $is_shadow ? 'sm:row-span-2' : 'sm:col-span-2';
+$value_classes = $is_shadow ? 'sm:col-span-2' : 'max-sm:mr-related max-sm:inline';
+$role_classes  = $is_shadow ? 'sm:col-span-2' : 'max-sm:inline sm:col-span-2';
 ?>
 <div class="docs-token-group mt-group">
   <div class="docs-token-group-header flex items-baseline justify-between gap-item">

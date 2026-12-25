@@ -7,8 +7,9 @@
 @import "../components/field/field.css";
 @import "../components/shimmer/shimmer.css";
 
-/* A 1px edge drawn inside the element, on top of its picture. Takes no space. */
-@utility border-overlay {
+/* A 1px edge drawn inside the element, on top of its picture. Takes no space.
+   Not named border-overlay or outline-overlay: Tailwind already makes those from --color-overlay. */
+@utility overlay-border {
   outline: 1px solid var(--color-border-overlay);
   outline-offset: -1px;
 }

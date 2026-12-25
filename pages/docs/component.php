@@ -157,7 +157,7 @@ $title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-
     <h2 class="<?= e($title_classes); ?>" id="related">Related</h2>
     <ul class="docs-related-list mt-item divide-y divide-border">
       <?php foreach ($related as $related_name): ?>
-        <li class="grid gap-x-item gap-y-tight py-row-y-md sm:grid-cols-[8rem_minmax(0,1fr)]">
+        <li class="grid gap-x-item gap-y-tight py-row-y-md sm:grid-cols-4">
           <span>
             <?php component('link', [
               'label' => $all_docs[$related_name]['title'],
@@ -165,7 +165,7 @@ $title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-
               'class' => 'font-medium text-strong',
             ]); ?>
           </span>
-          <span><?= e($all_docs[$related_name]['description']); ?></span>
+          <span class="sm:col-span-3"><?= e($all_docs[$related_name]['description']); ?></span>
         </li>
       <?php endforeach; ?>
     </ul>

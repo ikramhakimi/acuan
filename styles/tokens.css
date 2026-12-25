@@ -58,7 +58,7 @@
   --color-control: var(--color-zinc-400);
   --color-ring: var(--color-indigo-600);
   --color-ring-soft: var(--color-indigo-200);
-  --color-border-overlay: rgb(0 0 0 / 10%); /* edge drawn over pictures */
+  --color-border-overlay: rgb(0 0 0 / 10%); /* black at 10% */
 
   /* Actions */
   --color-primary: var(--color-indigo-600);

@@ -9,20 +9,21 @@
  *            switches tabs. Without JavaScript the divider stays where it starts and the first tab stays shown.
  */
 $props = array_merge([
-  'id'         => '',
-  'before'     => [],
-  'after'      => [],
-  'tabs'       => [],
-  'tabs_label' => 'Version',
-  'info'       => [],
-  'label'      => 'Divider position',
-  'value'      => 50,
-  'step'       => 1,
-  'mode'       => 'drag',
-  'caption'    => '',
-  'ratio'      => 'video',
-  'variant'    => 'default',
-  'class'      => '',
+  'id'            => '',
+  'before'        => [],
+  'after'         => [],
+  'tabs'          => [],
+  'tabs_label'    => 'Version',
+  'info'          => [],
+  'label'         => 'Divider position',
+  'value'         => 50,
+  'step'          => 1,
+  'mode'          => 'drag',
+  'caption'       => '',
+  'ratio'         => 'video',
+  'ratio_desktop' => '',
+  'variant'       => 'default',
+  'class'         => '',
 ], $props);
 
 $ratios = [
@@ -30,6 +31,14 @@ $ratios = [
   'photo'    => 'aspect-4/3',
   'square'   => 'aspect-square',
   'portrait' => 'aspect-3/4',
+];
+
+// Optional second ratio from the lg breakpoint. Empty keeps the same ratio on every screen.
+$desktop_ratios = [
+  'video'    => 'lg:aspect-video',
+  'photo'    => 'lg:aspect-4/3',
+  'square'   => 'lg:aspect-square',
+  'portrait' => 'lg:aspect-3/4',
 ];
 
 $variants = [
@@ -64,6 +73,7 @@ $value = max(0, min(100, $props['value']));
 $frame_classes = class_names(
   'comparison-frame group/comparison relative w-full touch-pan-y overflow-hidden bg-muted select-none',
   variant($ratios, $props['ratio']),
+  $props['ratio_desktop'] === '' ? '' : variant($desktop_ratios, $props['ratio_desktop']),
   variant($variants, $props['variant']),
   variant($frame_modes, $props['mode']),
   'js-comparison'

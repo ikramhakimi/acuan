@@ -54,7 +54,7 @@ CODE,
       ],
     ],
   ],
-  'related'       => ['badge', 'form', 'dialog'],
+  'related'       => ['announcement', 'badge', 'form', 'dialog'],
   'props'         => [
     ['title', 'string', "''", 'Short summary.'],
     ['message', 'string', "''", 'Details or next step.'],

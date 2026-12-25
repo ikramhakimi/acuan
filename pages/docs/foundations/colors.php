@@ -188,9 +188,9 @@ $status_tokens = [
   <p class="docs-section-description mt-tight text-body">Primary uses the indigo accent, so the main action stands out from the zinc interface.</p>
   <ul class="docs-sample mt-item divide-y divide-border rounded-container border border-border bg-surface px-container">
     <?php foreach ($action_recipes as $action_variant => $recipe): ?>
-      <li class="grid items-center gap-related py-row-y-lg sm:grid-cols-[8rem_minmax(0,1fr)]">
+      <li class="grid items-center gap-related py-row-y-lg sm:grid-cols-4">
         <div><?php component('button', ['label' => ucfirst($action_variant), 'variant' => $action_variant]); ?></div>
-        <p class="font-mono text-sm wrap-break-word"><?= e($recipe); ?></p>
+        <p class="min-w-0 font-mono text-sm wrap-break-word sm:col-span-3"><?= e($recipe); ?></p>
       </li>
     <?php endforeach; ?>
   </ul>
