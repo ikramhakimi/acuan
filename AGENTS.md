@@ -78,9 +78,10 @@ Rules come in three tiers:
 - Use semantic tokens, not raw values: `bg-primary` not `bg-zinc-900`, `rounded-control` not `rounded-lg`,
   `shadow-popover` not `shadow-md`, `z-dialog` not `z-50`, `duration-fast` not `duration-150`.
   Usage rules are in `pages/docs/foundations/`.
-- Use a border before a shadow; shadows are only for floating elements. The exception is secondary buttons,
-  which use `shadow-raised` with a translucent border to stay visible on colors and pictures. Movement needs
-  `motion-reduce:transition-none` (`motion-safe:transition-*` is not enough: `duration-*` alone still animates).
+- Use a border before a shadow; shadows are only for floating elements. The exception is buttons:
+  all but ghost use `shadow-raised`, and secondary adds a translucent border to stay visible on colors and pictures.
+  Movement needs `motion-reduce:transition-none` (`motion-safe:transition-*` is not enough: `duration-*` alone still
+  animates).
 - Preserve component typography, padding, radius, and colors. Use font-size tokens only.
 - Body text is `text-base` (14px / 20px). Line heights stay on the 4px grid: use the token's own line height
   or `leading-<n>`, never ratios (`leading-tight`, `leading-[1.4]`).

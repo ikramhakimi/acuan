@@ -24,13 +24,10 @@ $props = array_merge([
 // The secondary border is translucent and bg-clip-padding keeps the fill from under it, so the edge takes its shade
 // from whatever is behind the button: a white page, a color or a picture.
 $variants = [
-  'primary'   => 'border-transparent bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-pressed',
-  'secondary' => class_names(
-    'border-border-overlay bg-surface bg-clip-padding text-strong shadow-raised hover:bg-hover active:bg-pressed',
-    'disabled:shadow-none'
-  ),
+  'primary'   => 'border-transparent bg-primary text-on-primary shadow-raised hover:bg-primary-hover active:bg-primary-pressed',
+  'secondary' => 'border-border-overlay bg-surface bg-clip-padding text-strong shadow-raised hover:bg-hover active:bg-pressed',
   'ghost'     => 'border-transparent bg-transparent text-strong hover:bg-hover active:bg-pressed',
-  'danger'    => 'border-transparent bg-danger text-on-danger hover:bg-danger-hover active:bg-danger-pressed',
+  'danger'    => 'border-transparent bg-danger text-on-danger shadow-raised hover:bg-danger-hover active:bg-danger-pressed',
 ];
 
 // The after: layer extends the hit area to 44px on touch screens without changing the visible size.
@@ -81,7 +78,7 @@ $classes = class_names(
   'cursor-pointer font-medium whitespace-nowrap transition-colors duration-fast',
   'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0',
   'outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-busy:pointer-events-none',
-  'disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-body',
+  'disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-body disabled:shadow-none',
   variant($sizes, $props['size']),
   variant($props['icon_only'] ? $squares : $paddings, $props['size']),
   variant($variants, $props['variant']),
