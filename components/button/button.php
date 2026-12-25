@@ -26,6 +26,7 @@ $props = array_merge([
 $variants = [
   'primary'   => 'border-transparent bg-primary text-on-primary shadow-raised hover:bg-primary-hover active:bg-primary-pressed',
   'secondary' => 'border-border-overlay bg-surface bg-clip-padding text-strong shadow-raised hover:bg-hover active:bg-pressed',
+  'dark'      => 'border-transparent bg-inverse text-on-inverse shadow-raised hover:bg-inverse-hover active:bg-inverse-pressed',
   'ghost'     => 'border-transparent bg-transparent text-strong hover:bg-hover active:bg-pressed',
   'danger'    => 'border-transparent bg-danger text-on-danger shadow-raised hover:bg-danger-hover active:bg-danger-pressed',
 ];

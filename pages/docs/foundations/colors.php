@@ -112,10 +112,11 @@ $action_tokens = [
   '--text-color-on-primary' => ['bg-(--text-color-on-primary)', 'Text on primary.'],
 ];
 
-// variant => recipe. Secondary and ghost have no color of their own; they use shared roles.
+// variant => recipe. Secondary, dark and ghost have no color of their own; they use shared roles.
 $action_recipes = [
   'primary'   => 'bg-primary text-on-primary shadow-raised hover:bg-primary-hover active:bg-primary-pressed',
   'secondary' => 'border-border-overlay bg-surface bg-clip-padding text-strong shadow-raised hover:bg-hover active:bg-pressed',
+  'dark'      => 'bg-inverse text-on-inverse shadow-raised hover:bg-inverse-hover active:bg-inverse-pressed',
   'ghost'     => 'bg-transparent text-strong hover:bg-hover active:bg-pressed',
   'danger'    => 'bg-danger text-on-danger shadow-raised hover:bg-danger-hover active:bg-danger-pressed',
 ];

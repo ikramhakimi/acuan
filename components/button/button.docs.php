@@ -47,10 +47,11 @@ CODE,
   'examples'      => [
     [
       'title'       => 'Variants',
-      'description' => 'Use one primary button per section. Keep danger for destructive actions. Secondary also works on colors and pictures.',
+      'description' => 'Use one primary button per section. Keep danger for destructive actions. Use dark for a strong action that should not compete with primary, such as Log In in a navbar. Secondary also works on colors and pictures.',
       'items'       => [
         ['label' => 'Save Changes', 'variant' => 'primary'],
         ['label' => 'Cancel', 'variant' => 'secondary'],
+        ['label' => 'Log In', 'variant' => 'dark'],
         ['label' => 'Skip', 'variant' => 'ghost'],
         ['label' => 'Delete', 'variant' => 'danger'],
       ],
@@ -101,7 +102,7 @@ CODE,
   'related'       => ['button-group', 'link', 'menu', 'form'],
   'props'         => [
     ['label', 'string', "''", 'Button text. Required, also with icon_only.'],
-    ['variant', 'string', "'primary'", 'primary, secondary, ghost or danger.'],
+    ['variant', 'string', "'primary'", 'primary, secondary, dark, ghost or danger.'],
     ['size', 'string', "'md'", 'sm, compact, md or lg.'],
     ['type', 'string', "'button'", 'button, submit or reset.'],
     ['href', 'string', "''", 'Renders a link to this URL.'],

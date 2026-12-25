@@ -38,6 +38,8 @@
   --color-surface: var(--color-white);
   --color-muted: var(--color-zinc-100);
   --color-inverse: var(--color-zinc-900);
+  --color-inverse-hover: var(--color-zinc-700);
+  --color-inverse-pressed: var(--color-zinc-600);
   --text-color-on-inverse: var(--color-white);
   --color-overlay: color-mix(in oklab, var(--color-zinc-950) 50%, transparent); /* zinc-950 at 50% */
   --color-overlay-strong: color-mix(in oklab, var(--color-zinc-950) 95%, transparent); /* zinc-950 at 95% */
