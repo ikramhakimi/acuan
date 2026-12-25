@@ -15,7 +15,7 @@ $nav_links = [
 
 $icon_actions = [
   ['label' => 'Search', 'icon' => 'search'],
-  ['label' => 'Cart', 'icon' => 'shopping-cart'],
+  ['label' => 'Cart', 'icon' => 'shopping-bag'],
 ];
 
 // From lg: brand, centered menu and actions. The equal side columns keep the menu in the center.
