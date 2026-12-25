@@ -17,7 +17,7 @@
   <link rel="icon" href="<?= e(asset('favicon.svg')); ?>" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= e(asset('build/app.css')); ?>">
   <script src="<?= e(asset('build/app.js')); ?>" defer></script>
 </head>

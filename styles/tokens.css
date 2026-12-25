@@ -4,7 +4,7 @@
    The docs pages read values and same-line comments from this file. A comment on its own line starts a group:
    the text before the first colon or full stop is the group title on /docs/overview. */
 @theme {
-  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Google Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Menlo", ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-mono--font-feature-settings: "calt" 0; /* No ligatures, so => stays as typed. */
   --font-mask: "Password Mask", var(--font-sans); /* Hidden passwords show as asterisks. */
@@ -58,6 +58,7 @@
   --color-control: var(--color-zinc-400);
   --color-ring: var(--color-indigo-600);
   --color-ring-soft: var(--color-indigo-200);
+  --color-border-overlay: rgb(0 0 0 / 10%); /* edge drawn over pictures */
 
   /* Actions */
   --color-primary: var(--color-indigo-600);

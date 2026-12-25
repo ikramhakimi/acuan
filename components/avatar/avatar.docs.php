@@ -1,13 +1,17 @@
 <?php
 
+$alex_photo = url('images/avatars/female-01.jpeg');
+$sam_photo  = url('images/avatars/male-01.jpeg');
+$kim_photo  = url('images/avatars/female-02.jpeg');
+
 return [
   'title'         => 'Avatar',
   'description'   => 'Small round picture of a person, with initials when there is no picture.',
   'demo'          => [
     'items' => [
-      ['name' => 'Alex Tan', 'src' => url('samples/square.svg')],
+      ['name' => 'Alex Tan', 'src' => $alex_photo],
       ['name' => 'Alex Tan'],
-      ['name' => 'Alex Tan', 'status' => ['label' => 'online', 'variant' => 'success']],
+      ['name' => 'Alex Tan', 'src' => $alex_photo, 'status' => ['label' => 'online', 'variant' => 'success']],
     ],
   ],
   'usage'         => [
@@ -47,9 +51,9 @@ CODE,
       'title'       => 'Sizes',
       'description' => 'The same heights as buttons and fields: 28, 36 and 44px.',
       'items'       => [
-        ['name' => 'Alex Tan', 'src' => url('samples/square.svg'), 'size' => 'sm'],
-        ['name' => 'Alex Tan', 'src' => url('samples/square.svg'), 'size' => 'md'],
-        ['name' => 'Alex Tan', 'src' => url('samples/square.svg'), 'size' => 'lg'],
+        ['name' => 'Alex Tan', 'src' => $alex_photo, 'size' => 'sm'],
+        ['name' => 'Alex Tan', 'src' => $alex_photo, 'size' => 'md'],
+        ['name' => 'Alex Tan', 'src' => $alex_photo, 'size' => 'lg'],
       ],
     ],
     [
@@ -66,17 +70,19 @@ CODE,
       'title'       => 'Status',
       'description' => 'The color is only a cue, so always set a label.',
       'items'       => [
-        ['name' => 'Alex Tan', 'status' => ['label' => 'online', 'variant' => 'success']],
-        ['name' => 'Sam Lee', 'status' => ['label' => 'away', 'variant' => 'warning']],
-        ['name' => 'Kim Wong', 'status' => ['label' => 'offline', 'variant' => 'neutral']],
+        ['name' => 'Alex Tan', 'src' => $alex_photo, 'status' => ['label' => 'online', 'variant' => 'success']],
+        ['name' => 'Sam Lee', 'src' => $sam_photo, 'status' => ['label' => 'away', 'variant' => 'warning']],
+        ['name' => 'Kim Wong', 'src' => $kim_photo, 'status' => ['label' => 'offline', 'variant' => 'neutral']],
       ],
     ],
     [
       'title'       => 'Status with icon',
       'description' => 'An icon tells the statuses apart without color. Use the medium or large size.',
       'items'       => [
-        ['name' => 'Alex Tan', 'size' => 'lg', 'status' => ['label' => 'verified', 'variant' => 'success', 'icon' => 'check']],
-        ['name' => 'Sam Lee', 'size' => 'lg', 'status' => ['label' => 'new', 'variant' => 'primary', 'icon' => 'plus']],
+        ['name' => 'Alex Tan', 'src' => $alex_photo, 'size' => 'lg',
+          'status' => ['label' => 'verified', 'variant' => 'success', 'icon' => 'check']],
+        ['name' => 'Sam Lee', 'src' => $sam_photo, 'size' => 'lg',
+          'status' => ['label' => 'new', 'variant' => 'primary', 'icon' => 'plus']],
       ],
     ],
     [
@@ -90,7 +96,7 @@ CODE,
           'class'         => 'w-full max-w-xs',
           'header_action' => component_html('avatar', [
             'name'       => 'Alex Tan',
-            'src'        => url('samples/square.svg'),
+            'src'        => $alex_photo,
             'decorative' => true,
           ]),
         ],
