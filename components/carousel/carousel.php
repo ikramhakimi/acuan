@@ -22,8 +22,9 @@ $columns = [
 ];
 
 // The gap is padding on each item, so the widths add up to whole columns. The list takes back the first gap.
+// relative keeps hidden text in items out of view inside the list. Without it, that text makes the page scroll sideways.
 $list_classes = class_names(
-  'carousel-list -ml-item flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth',
+  'carousel-list relative -ml-item flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth',
   '[scrollbar-width:none] motion-reduce:scroll-auto',
   'outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 js-carousel-list'
 );

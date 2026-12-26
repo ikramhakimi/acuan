@@ -20,7 +20,7 @@ $has_many    = $count > 1;
 $lightbox_id = $props['id'] . '-lightbox';
 
 $list_classes = class_names(
-  'gallery-list flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-container scroll-smooth',
+  'gallery-list relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-container scroll-smooth',
   '[scrollbar-width:none] motion-reduce:scroll-auto js-gallery-list'
 );
 
