@@ -1,14 +1,19 @@
 <?php
 $tokens = [
-  'background'              => ['bg-background', 'The page itself.'],
-  'surface'                 => ['bg-surface', 'Cards, inputs, sidebars, menus and dialogs.'],
-  'muted'                   => ['bg-muted', 'Inset areas inside a surface: code, and read-only or disabled fields.'],
-  'inverse'                 => ['bg-inverse', 'Tooltips, toasts and dark buttons that must stand out from any surface.'],
-  'inverse-hover'           => ['bg-inverse-hover', 'Dark button on hover. Lighter, because inverse is almost black.'],
-  'inverse-pressed'         => ['bg-inverse-pressed', 'Dark button while pressed.'],
-  '--text-color-on-inverse' => ['bg-(--text-color-on-inverse)', 'Text on inverse.'],
-  'overlay'                 => ['bg-overlay', 'Dims the page behind a dialog.'],
-  'overlay-strong'          => ['bg-overlay-strong', 'Hides the page behind an image or video in a lightbox.'],
+  'background'               => ['bg-background', 'The page itself.'],
+  'surface'                  => ['bg-surface', 'Cards, inputs, sidebars, menus and dialogs.'],
+  'muted'                    => ['bg-muted', 'Inset areas inside a surface: code, and read-only or disabled fields.'],
+  'inverse'                  => ['bg-inverse', 'Tooltips, toasts and dark buttons that must stand out from any surface.'],
+  'inverse-hover'            => ['bg-inverse-hover', 'Dark button on hover. Lighter, because inverse is almost black.'],
+  'inverse-pressed'          => ['bg-inverse-pressed', 'Dark button while pressed.'],
+  '--text-color-on-inverse'  => ['bg-(--text-color-on-inverse)', 'Text on inverse.'],
+  'overlay'                  => ['bg-overlay', 'Dims the page behind a dialog.'],
+  'overlay-strong'           => ['bg-overlay-strong', 'Hides the page behind an image or video in a lightbox.'],
+  'mist'                     => ['bg-mist', 'Light section on a public page.'],
+  'ink'                      => ['bg-ink', 'Dark section on a public page.'],
+  'ink-accent'               => ['bg-ink-accent', 'Accent text and icons on ink.'],
+  '--text-color-on-ink'      => ['bg-(--text-color-on-ink)', 'Titles and important text on ink.'],
+  '--text-color-on-ink-body' => ['bg-(--text-color-on-ink-body)', 'Body text on ink.'],
 ];
 ?>
 <section class="docs-section mt-section">
@@ -53,6 +58,26 @@ $tokens = [
     </div>
     <div class="grid place-items-center p-container">
       <p class="rounded-control bg-inverse px-row-x py-row-y-sm text-sm text-on-inverse">Tooltip on inverse</p>
+    </div>
+  </div>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-xl font-semibold text-strong">Scenes</h2>
+  <p class="docs-section-description mt-tight text-body">
+    Public pages can give a whole section one color. Mist and ink are mixed from primary, so they follow a rebrand.
+    The dashboard does not use them.
+  </p>
+  <div class="docs-sample mt-item grid gap-item sm:grid-cols-2">
+    <div class="grid gap-tight rounded-scene bg-mist p-container-xl">
+      <p class="font-medium text-primary">text-primary</p>
+      <p class="text-lg font-semibold text-strong">Mist, with text-strong</p>
+      <p class="text-body">Body text uses text-body. Do not use text-muted here.</p>
+    </div>
+    <div class="grid gap-tight rounded-scene bg-ink p-container-xl">
+      <p class="font-medium text-ink-accent">text-ink-accent</p>
+      <p class="text-lg font-semibold text-on-ink">Ink, with text-on-ink</p>
+      <p class="text-on-ink-body">Body text uses text-on-ink-body.</p>
     </div>
   </div>
 </section>

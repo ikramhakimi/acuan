@@ -78,7 +78,11 @@ Rules come in three tiers:
 - Use semantic tokens, not raw values: `bg-primary` not `bg-zinc-900`, `rounded-control` not `rounded-lg`,
   `shadow-popover` not `shadow-md`, `z-dialog` not `z-50`, `duration-fast` not `duration-150`.
   Usage rules are in `pages/docs/foundations/`.
-- Use a border before a shadow; shadows are only for floating elements. The exception is buttons:
+- If the branch has a `DESIGN.md`, read it before designing a public page. It sets the look of public pages: composition,
+  color, depth and imagery. Accessibility, tokens and component behavior still follow this file.
+- On public pages, separate cards and sections with space, scene colors (`bg-mist`, `bg-ink`) and overlap before lines.
+  Use `shadow-lifted` only for a card that overlaps something, and the card tones `plain` and `scene` instead of overrides.
+- In docs and dashboard, use a border before a shadow; shadows are only for floating elements. The exception is buttons:
   all but ghost use `shadow-raised`, and secondary adds a translucent border to stay visible on colors and pictures.
   Movement needs `motion-reduce:transition-none` (`motion-safe:transition-*` is not enough: `duration-*` alone still
   animates).

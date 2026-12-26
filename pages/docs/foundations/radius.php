@@ -6,6 +6,8 @@ $radii = [
   'control'      => ['rounded-control', 'Interactive controls, such as buttons and fields.'],
   'container'    => ['rounded-container', 'Contained surfaces, such as cards, alerts and menus.'],
   'container-lg' => ['rounded-container-lg', 'Large surfaces, such as dialogs.'],
+  'tile'         => ['rounded-tile', 'Cards and pictures on public pages.'],
+  'scene'        => ['rounded-scene', 'Large section panels on public pages.'],
   'full'         => ['rounded-full', 'Pills and circles, such as badges, pill buttons and radio buttons.'],
 ];
 ?>

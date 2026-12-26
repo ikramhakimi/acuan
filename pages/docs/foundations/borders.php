@@ -12,7 +12,7 @@ $backdrops = ['bg-surface', 'bg-muted', 'bg-selected', 'bg-warning-border', 'bg-
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Usage</h2>
-  <p class="docs-section-description mt-tight text-body">Use a border before you reach for a shadow. Borders are 1px. A selected container adds a 1px inset ring in the same color, so its size does not change.</p>
+  <p class="docs-section-description mt-tight text-body">In docs and dashboard, use a border before you reach for a shadow. On public pages, separate cards and sections with space and color first. Borders are 1px. A selected container adds a 1px inset ring in the same color, so its size does not change.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-surface p-container sm:grid-cols-2">
     <div class="rounded-container border border-border p-container">Container: border</div>
     <div class="rounded-control border border-field p-container">Field: field</div>

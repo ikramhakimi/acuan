@@ -4,6 +4,7 @@
  * Purpose:   Groups related content and actions about one subject.
  * Structure: Wrapper > media, header (title, description, header action), content, actions.
  *            Empty parts are not rendered. --card-spacing sets the padding, the gaps and the side inset of each part.
+ *            The tone sets the surface, the corners and the text color.
  * Data:      See card.docs.php. `media`, `header_action` and `content` are raw HTML: escape dynamic values with e().
  */
 $props = array_merge([
@@ -15,6 +16,7 @@ $props = array_merge([
   'content'       => '',
   'actions'       => [],
   'padding'       => 'md',
+  'tone'          => 'outline',
   'class'         => '',
 ], $props);
 
@@ -24,6 +26,24 @@ $paddings = [
   'lg' => '[--card-spacing:var(--spacing-container-lg)]',
 ];
 
+$tones = [
+  'outline' => 'rounded-container border border-border bg-surface',
+  'plain'   => 'rounded-tile bg-surface',
+  'scene'   => 'rounded-tile bg-current/8',
+];
+
+// The inner corner of the outline is 1px smaller than the outer one.
+$media_radii = [
+  'outline' => 'rounded-t-[calc(var(--radius-container)-1px)]',
+  'plain'   => 'rounded-t-tile',
+  'scene'   => 'rounded-t-tile',
+];
+
+// A scene card takes the text color of the scene around it.
+$is_scene     = $props['tone'] === 'scene';
+$strong_class = $is_scene ? '' : 'text-strong';
+$body_class   = $is_scene ? '' : 'text-body';
+
 $has_heading = $props['title'] !== '' || $props['description'] !== '';
 $has_header  = $has_heading || $props['header_action'] !== '';
 $has_media   = $props['media'] !== '';
@@ -31,7 +51,8 @@ $has_body    = $has_header || $props['content'] !== '' || $props['actions'] !== 
 
 // Media sits flush with the card edge, so it takes the place of the top padding.
 $card_classes = class_names(
-  'card grid w-full content-start gap-(--card-spacing) rounded-container border border-border bg-surface',
+  'card grid w-full content-start gap-(--card-spacing)',
+  variant($tones, $props['tone']),
   variant($paddings, $props['padding']),
   $has_media ? '' : 'pt-(--card-spacing)',
   $has_media && !$has_body ? '' : 'pb-(--card-spacing)',
@@ -39,13 +60,14 @@ $card_classes = class_names(
 );
 
 $title_classes = class_names(
-  'card-title font-semibold text-strong',
+  'card-title font-semibold',
+  $strong_class,
   $props['padding'] === 'sm' ? 'text-base' : 'text-lg'
 );
 ?>
 <div class="<?= e($card_classes); ?>">
   <?php if ($has_media): ?>
-    <div class="card-media overflow-hidden rounded-t-[calc(var(--radius-container)-1px)]"><?= $props['media']; ?></div>
+    <div class="<?= e(class_names('card-media overflow-hidden', variant($media_radii, $props['tone']))); ?>"><?= $props['media']; ?></div>
   <?php endif; ?>
   <?php if ($has_header): ?>
     <div class="card-header flex items-start justify-between gap-item px-(--card-spacing)">
@@ -58,7 +80,7 @@ $title_classes = class_names(
           <h3 class="<?= e($title_classes); ?>"><?= e($props['title']); ?></h3>
         <?php endif; ?>
         <?php if ($props['description'] !== ''): ?>
-          <p class="card-description text-base text-body"><?= e($props['description']); ?></p>
+          <p class="<?= e(class_names('card-description text-base', $body_class)); ?>"><?= e($props['description']); ?></p>
         <?php endif; ?>
       </div>
       <?php if ($props['header_action'] !== ''): ?>
@@ -67,7 +89,7 @@ $title_classes = class_names(
     </div>
   <?php endif; ?>
   <?php if ($props['content'] !== ''): ?>
-    <div class="card-content px-(--card-spacing) text-base text-body"><?= $props['content']; ?></div>
+    <div class="<?= e(class_names('card-content px-(--card-spacing) text-base', $body_class)); ?>"><?= $props['content']; ?></div>
   <?php endif; ?>
   <?php if ($props['actions'] !== []): ?>
     <div class="card-actions flex flex-wrap gap-related px-(--card-spacing)">

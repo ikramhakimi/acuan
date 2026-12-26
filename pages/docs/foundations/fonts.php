@@ -14,6 +14,8 @@ $text_colors = [
   'background' => ['bg-background', 'text-strong', 'text-body', 'text-muted'],
   'surface'    => ['bg-surface', 'text-strong', 'text-body', 'text-muted'],
   'muted'      => ['bg-muted', 'text-strong', 'text-body', ''],
+  'mist'       => ['bg-mist', 'text-strong', 'text-body', ''],
+  'ink'        => ['bg-ink', 'text-on-ink', 'text-on-ink-body', ''],
   'primary'    => ['bg-primary', 'text-on-primary', '', ''],
   'inverse'    => ['bg-inverse', 'text-on-inverse', '', ''],
   'danger'     => ['bg-danger', 'text-on-danger', '', ''],
@@ -38,6 +40,8 @@ $type_sizes = [
   '4xl'  => 'text-4xl',
   '5xl'  => 'text-5xl',
   '6xl'  => 'text-6xl',
+  '7xl'  => 'text-7xl',
+  '8xl'  => 'text-8xl',
 ];
 ?>
 <section class="docs-section mt-section">
@@ -84,7 +88,7 @@ $type_sizes = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Color</h2>
   <p class="docs-section-description mt-tight text-body">
-    The surface decides the text color. Background and surface have three levels, muted has two, and dark and status surfaces have one.
+    The surface decides the text color. Background and surface have three levels, muted, mist and ink have two, and the others have one.
   </p>
   <ul class="docs-text-colors mt-item grid gap-item sm:grid-cols-2">
     <?php foreach ($text_colors as $surface => [$surface_class, $main_class, $supporting_class, $subtle_class]): ?>

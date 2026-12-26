@@ -62,7 +62,7 @@ $sections = [
   'shape'      => [
     'nav'         => 'Radius, Spacing, Shadows',
     'title'       => 'Radius, spacing and shadows',
-    'description' => 'Corners grow with the element. Shadows are for floating elements only.',
+    'description' => 'Corners grow with the element. Shadows are for elements that float or overlap.',
     'link'        => ['Grouping rules', 'docs/foundations/grouping'],
   ],
   'components' => [
