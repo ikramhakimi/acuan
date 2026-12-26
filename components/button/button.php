@@ -94,14 +94,17 @@ $classes = class_names(
   'js-button'
 );
 
+// An icon needs the label as its name. With text, attributes can set a longer one, such as “Remove Alex”.
+$aria_label = $props['icon_only'] ? $props['label'] : ($props['attributes']['aria-label'] ?? '');
+
 $button_attributes = [
   'disabled'      => $props['disabled'],
-  'aria-label'    => $props['icon_only'] ? $props['label'] : '',
+  'aria-label'    => $aria_label,
   'aria-disabled' => $props['loading'] ? 'true' : '',
   'aria-busy'     => $props['loading'] ? 'true' : '',
 ] + $props['attributes'];
 
-$link_attributes = ['aria-label' => $props['icon_only'] ? $props['label'] : ''] + $props['attributes'];
+$link_attributes = ['aria-label' => $aria_label] + $props['attributes'];
 
 // Compact has the same text size as medium, so it has the same icon size too.
 $icon_size   = $props['size'] === 'compact' ? 'md' : $props['size'];
