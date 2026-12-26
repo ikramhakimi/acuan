@@ -13,6 +13,7 @@ function component_groups(): array
       'link'         => 'link',
       'menu'         => 'square-menu',
       'nav-menu'     => 'menu',
+      'breadcrumb'   => 'chevron-right',
     ],
     'Forms'        => [
       'form'           => 'clipboard-list',
@@ -36,12 +37,14 @@ function component_groups(): array
       'frame'     => 'frame',
       'tabs'      => 'folder',
       'accordion' => 'list-collapse',
+      'carousel'  => 'gallery-horizontal',
       'separator' => 'separator-horizontal',
       'sidebar'   => 'panel-left',
     ],
     'Media'        => [
       'image'      => 'image',
       'video'      => 'square-play',
+      'gallery'    => 'images',
       'lightbox'   => 'maximize',
       'comparison' => 'columns-2',
     ],
