@@ -46,7 +46,7 @@ CODE,
     ],
   ],
   'anatomy'       => [
-    'root'  => ['card', 'Bordered box. Parts without content are not rendered.'],
+    'root'  => ['card', 'Box with an outline by default. Parts without content are not rendered.'],
     'parts' => [
       ['media', 'Optional. Flush with the top edge.'],
       ['header', 'Title, description and header_action.'],
@@ -123,6 +123,36 @@ CODE,
       ],
     ],
     [
+      'title'       => 'Plain tone',
+      'description' => 'No outline and 24px corners, for public pages. Needs a color behind it, such as bg-mist: on '
+        . 'bg-surface it disappears. Add shadow-lifted to class only when the card overlaps something.',
+      'scene'       => 'mist',
+      'items'       => [
+        [
+          'title'       => 'Sample title',
+          'description' => 'Sample content.',
+          'padding'     => 'lg',
+          'tone'        => 'plain',
+          'class'       => 'max-w-narrow',
+        ],
+      ],
+    ],
+    [
+      'title'       => 'Scene tone',
+      'description' => 'A light fill made from the text color around it, for a card on bg-ink or bg-mist. Set the text '
+        . 'color on the scene, such as text-on-ink. Avoid ghost buttons here: their text stays dark.',
+      'scene'       => 'ink',
+      'items'       => [
+        [
+          'title'       => 'Sample title',
+          'description' => 'Sample content.',
+          'padding'     => 'lg',
+          'tone'        => 'scene',
+          'class'       => 'max-w-narrow',
+        ],
+      ],
+    ],
+    [
       'title'       => 'Edge to edge',
       'description' => 'Content can reach the card edges with -mx-(--card-spacing) and px-(--card-spacing).',
       'items'       => [
@@ -187,6 +217,7 @@ CODE,
     ['content', 'HTML string', "''", 'Raw HTML body. Escape dynamic values with e() first.'],
     ['actions', 'array', '[]', 'List of button props.'],
     ['padding', 'string', "'md'", 'sm (12px), md (16px) or lg (24px). Sets the gaps too. sm has a smaller title.'],
+    ['tone', 'string', "'outline'", 'outline, plain or scene. Use outline in docs and dashboard.'],
     ['class', 'string', "''", 'Extra layout classes.'],
   ],
 ];

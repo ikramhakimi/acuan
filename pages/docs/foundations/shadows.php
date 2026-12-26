@@ -5,6 +5,7 @@ $shadows = [
   'raised'  => ['shadow-raised', 'Sticky headers and dragged items, on surface. Layer: z-sticky. Also buttons, except ghost, without a layer.'],
   'popover' => ['shadow-popover', 'Menus and date pickers, on surface. Layer: native popover, or z-dropdown.'],
   'modal'   => ['shadow-modal', 'Dialogs and drawers, on surface over overlay. Layer: native dialog, or z-dialog.'],
+  'lifted'  => ['shadow-lifted', 'Public pages only: a card that overlaps an object or a panel. Without a layer.'],
 ];
 ?>
 <section class="docs-section mt-section">
@@ -28,5 +29,6 @@ $shadows = [
   <h2 class="docs-section-title text-xl font-semibold text-strong">When to use one</h2>
   <p class="docs-section-description mt-tight text-body">Use a shadow only when the element covers other content. Cards on the page use a border and no shadow.
     Buttons are the exception: all but ghost use shadow-raised, so they look like one family. It also keeps a white
-    button visible on colors and pictures.</p>
+    button visible on colors and pictures. On public pages, a card that overlaps an object or a panel uses
+    shadow-lifted and no border.</p>
 </section>
