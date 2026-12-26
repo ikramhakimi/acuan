@@ -57,7 +57,7 @@ Rules come in three tiers:
 - Shared tokens live in `styles/tokens.css` (Tailwind v4 `@theme`; there is no `tailwind.config.js`).
 - Preserve import order and cascade layers. Scope styles to component blocks. Remove obsolete CSS when
   markup changes.
-- New CSS rules/files need explicit user approval (except prototypes, see below).
+- New CSS rules/files need explicit user approval (except in Prototype mode, see below).
 - **Change notice**: before adding CSS or JS (new files, additions, inline styles/scripts), tell the user
   which files change, what the code does, and why. Reuse existing utilities/behavior first. The notice is
   informational; continue unless the user asked to approve first. Moving code unchanged needs only a brief note.
@@ -130,16 +130,22 @@ Rules come in three tiers:
 - Suggesting better UX, copy, accessibility improvements, or component variants (propose, don't silently expand scope).
 - Adding variables, loops, or small helpers when they make the requested change clearer or safer.
 
-### Prototype Exploration
+### Prototype mode
 
-Inside an isolated prototype surface you may freely change markup, content order, layout, grouping, and
-utility classes, and add prototype-specific CSS after a change notice (no separate approval).
-- Constraints given in the request override this freedom and are strict for that prototype
-  (e.g. "reuse existing navbar and footer", "keep page layout, explore content only").
-- Keep typography tokens and design-system component styles.
-- Keep prototype CSS isolated from production and shared components.
-- Do not touch production during exploration. Integrate only the variant the user selects, following the
-  design system closely; the exploration exception ends at integration.
+Applies to pages made for exploration, such as `home-2`. Inside them, this section overrides the Strict and Default rules
+above on design and copy. The aim is a bold design, so do not use a rule from this file as a reason for a plain one.
+
+- **Free**: composition, content order, colors, type sizes and weights, line heights, radius, shadows, grid templates,
+  motion, and the look of components such as buttons. Raw values are fine, and prototype CSS and JS need no approval.
+- **Free copy**: write what the design needs. Do not wait for confirmation, mark sample copy or list copy to confirm.
+- **Still strict**:
+  - Accessibility: semantic HTML, keyboard use, visible focus, reduced motion, and 4.5:1 contrast for body text.
+  - Code: the project structure, PHP 7.4, formatting, escaping with `e()`, and no new dependencies.
+  - Isolation: scope the CSS and JS to the prototype. Do not change shared components, tokens or production pages for it.
+  - Branch, Delivery and Git rules.
+- Constraints given in the request are strict for that prototype (e.g. "keep the navbar", "explore content only").
+- The mode ends when the user selects a variant. Integrate only that one, with tokens and component variants in place of
+  raw values, and apply the copywriting rules again.
 
 ## Documentation (Only When Needed)
 
