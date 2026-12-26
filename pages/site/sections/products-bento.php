@@ -1,0 +1,92 @@
+<?php
+// Copy of products-compare.php with a bento: testimonials and the Google rating on the left, a product quiz on the right.
+require_once __DIR__ . '/../data/data.php';
+
+$products     = site_data('products');
+$testimonials = site_data('testimonials');
+$product_quiz = require __DIR__ . '/../data/product-quiz.php';
+$in_stock     = array_filter($products, fn (array $item): bool => $item['stock'] > 0);
+
+// Four single products, then the three sets of the Care Collections.
+$featured_products = array_slice(array_filter($in_stock, fn (array $item): bool => $item['type'] === 'single'), 0, 4);
+$routine_sets      = array_slice(
+  array_filter($products, fn (array $item): bool => $item['category'] === 'Care Collections'),
+  0,
+  3
+);
+
+// Sample rating, review count and pictures: replace with the real Google figures and approved photos before launch.
+$google_reviews   = ['rating' => 5, 'total' => '500+'];
+$google_reviewers = array_map(fn (string $photo): array => ['src' => asset('images/avatars/' . $photo . '.jpeg')], [
+  'female-04',
+  'male-03',
+  'female-07',
+  'male-06',
+  'female-10',
+]);
+?>
+<section class="home-products scroll-mt-section md:mx-inset md:rounded-container-lg md:bg-surface md:py-page-y" id="products-bento">
+  <div class="home-products-container mx-auto w-full max-w-page px-gutter grid grid-cols-1 gap-section lg:gap-page-y">
+    <div class="home-products-featured grid gap-section">
+      <div class="home-products-heading grid gap-item sm:justify-items-center sm:text-center">
+        <p class="text-xs text-muted uppercase">Our Products</p>
+        <h2 class="max-w-reading text-3xl font-semibold tracking-tight text-balance text-strong lg:text-5xl">
+          Shop everyday hair care on its own or save more with a routine set
+        </h2>
+      </div>
+      <ul class="home-products-list grid grid-cols-2 gap-x-inset gap-y-group lg:grid-cols-4">
+        <?php foreach ($featured_products as $product): ?>
+          <li class="home-products-item min-w-0">
+            <?php
+            $product_label = $product['category'];
+            $product_level = 3;
+            include __DIR__ . '/../partials/product-card.php';
+            ?>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+
+    <div class="home-products-bento mx-auto grid w-full max-w-content gap-inset md:grid-cols-2">
+      <div class="home-products-reviews flex min-w-0 flex-col gap-inset">
+        <div class="home-products-testimonials grid flex-1 [&>.testimonials]:rounded-container">
+          <?php include __DIR__ . '/../partials/testimonials.php'; ?>
+        </div>
+        <div class="google-rating flex items-center justify-between gap-item rounded-container bg-muted p-container-lg sm:p-container-xl md:max-lg:p-container-lg">
+          <div class="google-rating-summary grid min-w-0 gap-related">
+            <?php
+            $star_rating = $google_reviews['rating'];
+            include __DIR__ . '/../partials/rating-stars.php';
+            ?>
+            <p class="text-xs text-pretty">From <?= e($google_reviews['total']); ?> verified Google Reviews</p>
+          </div>
+          <div class="google-rating-reviewers shrink-0" aria-hidden="true">
+            <?php component('avatar-group', ['items' => $google_reviewers]); ?>
+          </div>
+        </div>
+      </div>
+      <div class="home-products-quiz grid min-w-0">
+        <?php include __DIR__ . '/../partials/product-quiz.php'; ?>
+      </div>
+    </div>
+
+    <div class="home-sets grid gap-group">
+      <div class="home-sets-heading flex flex-wrap items-baseline justify-between gap-x-item gap-y-tight border-b border-border pb-row-y-md">
+        <h3 class="text-lg font-semibold text-strong">Routine Sets</h3>
+        <p class="text-muted">Pair your daily essentials and save on your routine.</p>
+      </div>
+      <ul class="home-sets-list grid gap-x-inset gap-y-group sm:grid-cols-3">
+        <?php foreach ($routine_sets as $product): ?>
+          <li class="home-sets-item min-w-0">
+            <?php
+            $product_label = 'Save RM ' . ($product['regular_price'] - $product['price'])
+              . ' · ' . count($product['items']) . ' items';
+            $product_level = 4;
+            include __DIR__ . '/../partials/product-card.php';
+            ?>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+  </div>
+</section>

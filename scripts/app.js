@@ -18,6 +18,9 @@ import { init_sliders } from "../components/slider/slider.js";
 import { init_tabs } from "../components/tabs/tabs.js";
 import { init_tooltips } from "../components/tooltip/tooltip.js";
 import { init_sidebar_finders } from "../layouts/partials/sidebar.js";
+import { init_marquees } from "../pages/site/partials/marquee.js";
+import { init_product_quizzes } from "../pages/site/partials/product-quiz.js";
+import { init_testimonials } from "../pages/site/partials/testimonials.js";
 
 // Order matters: forms before buttons, so an invalid form does not start loading, and menus before dialogs.
 init_alerts();
@@ -40,3 +43,6 @@ init_input_groups();
 init_input_numbers();
 init_input_passwords();
 init_sidebar_finders();
+init_testimonials();
+init_marquees();
+init_product_quizzes();

@@ -28,7 +28,7 @@ foreach ([3, 6, 12] as $month) {
       <div class="home-hero-proof flex flex-wrap items-center justify-center gap-item">
         <?php component('avatar-group', ['label' => 'Patients', 'items' => $patient_avatars, 'size' => 'sm']); ?>
         <p class="flex items-center gap-related">
-          <?php component('icon', ['name' => 'star', 'size' => 'sm', 'class' => 'fill-current']); ?>
+          <?php include __DIR__ . '/../partials/rating-star.php'; ?>
           <span><span class="font-semibold text-strong">4.9</span> · 500+ Google reviews</span>
         </p>
       </div>
@@ -39,24 +39,26 @@ foreach ([3, 6, 12] as $month) {
       <div class="home-hero-actions flex flex-wrap justify-center gap-related">
         <?php component('button', [
           'label'         => 'Start Free Assessment',
-          'icon'          => 'arrow-right',
+          'icon'          => 'arrow-up-right',
           'icon_position' => 'end',
           'size'          => 'lg',
+          'shape'         => 'pill',
         ]); ?>
         <?php component('button', [
           'label'   => 'Shop Hair Care',
           'href'    => '#products',
           'variant' => 'secondary',
           'size'    => 'lg',
+          'shape'   => 'pill',
         ]); ?>
       </div>
     </div>
 
     <div class="home-hero-media grid gap-inset lg:grid-cols-3">
       <?php // No set height: the grid stretches it to the comparison beside it. ?>
-      <figure class="home-testimonial flex flex-col justify-between gap-group rounded-container-lg bg-muted p-container-lg">
-        <blockquote class="home-testimonial-quote text-2xl font-semibold text-balance text-strong">
-          <p>“<?= e($testimonial['quote']); ?>”</p>
+      <figure class="home-testimonial flex flex-col justify-between gap-group rounded-container-lg bg-muted p-container-xl">
+        <blockquote class="home-testimonial-quote text-3xl font-normal text-pretty text-strong">
+          <p><?= e($testimonial['quote']); ?></p>
         </blockquote>
         <figcaption class="home-testimonial-author flex items-center gap-related">
           <?php component('avatar', ['name' => $testimonial['name'], 'src' => $testimonial['photo'], 'decorative' => true]); ?>
