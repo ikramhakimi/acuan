@@ -1,6 +1,6 @@
 <?php
 
-// Content shared by the home page prototypes, from the Wireland project. Each prototype writes its own headlines.
+// Content shared by the hero explorations, from the Wireland project. Each hero writes its own headlines.
 // Products and treatments come from products.php and treatments.php.
 return [
   'proof'      => ['rating' => '4.9', 'reviews' => '500+ Google reviews'],

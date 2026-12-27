@@ -1,0 +1,434 @@
+.hero-1 {
+  --logo: var(--ink);
+  --ink: #231942;
+  --quiet: #574d73;
+  --room: #e3daf8;
+  --glow: #fff;
+  --tint: #e3daf8;
+  --pill: rgb(255 255 255 / .65);
+  --hover: #f3effd;
+  --thread: #a797d2;
+  --ring: #f4f0fd;
+  --shade: 35 25 66;
+
+  background: radial-gradient(44rem 34rem at 50% 78%, var(--glow), transparent), var(--room);
+  color: var(--ink);
+
+  /* Version 1b: a white room with zinc around the person. Dark notes stand out where white ones would disappear. */
+  &.is-zinc {
+    --ink: #18181b;
+    --quiet: #52525b;
+    --room: #fff;
+    --glow: #d4d4d8;
+    --tint: #e4e4e7;
+    --pill: #f4f4f5;
+    --hover: #f4f4f5;
+    --thread: #a1a1aa;
+    --ring: #fff;
+    --shade: 24 24 27;
+  }
+
+  &.is-zinc .button-light {
+    box-shadow: 0 0 0 1px #d4d4d8, 0 .75rem 1.5rem -.75rem rgb(var(--shade) / .3);
+  }
+
+  /* The red light on this photo is the only strong color in the ring. */
+  &.is-zinc .face[src*="hair-macro"] {
+    filter: grayscale(1);
+  }
+
+  &.is-zinc .face-note {
+    border-color: #18181b;
+    background: #18181b;
+    color: #d4d4d8;
+  }
+
+  &.is-zinc .face-note strong {
+    color: #fff;
+  }
+
+  &.is-zinc .face-note .icon {
+    background: #3f3f46;
+    color: #fff;
+  }
+
+  & .links {
+    padding: .25rem;
+    border-radius: 99rem;
+    background: var(--pill);
+  }
+
+  & .button {
+    padding-right: .3125rem;
+  }
+
+  & .button span {
+    display: grid;
+    place-items: center;
+    width: 2.375rem;
+    height: 2.375rem;
+    border-radius: 50%;
+    transition: rotate 300ms var(--ease);
+  }
+
+  & .button-dark:hover span {
+    rotate: 45deg;
+  }
+
+  & .button-dark {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  & .button-dark span {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  & .button-light {
+    background: #fff;
+
+    &:hover {
+      background: var(--hover);
+    }
+  }
+
+  & .button-light span {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  & .button-bar {
+    display: none;
+    margin-left: auto;
+  }
+
+  & .intro {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    justify-items: center;
+    padding: clamp(.5rem, 2.5vh, 2rem) 1.5rem 0;
+    text-align: center;
+  }
+
+  & h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 7.2vw, 7rem);
+    font-weight: 400;
+    line-height: .92;
+    letter-spacing: -.035em;
+  }
+
+  & h1 em {
+    display: block;
+  }
+
+  & .actions {
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+
+  /* --u scales the person and the ring together. The ring leans forward, so its front passes the chest and its back
+     passes behind the hair: the face stays free. */
+  & .stage {
+    --u: 1px;
+    --radius: calc(370 * var(--u));
+
+    position: relative;
+    flex: 1;
+    min-height: calc(500 * var(--u));
+    margin-top: 1rem;
+    perspective: calc(1300 * var(--u));
+    perspective-origin: 50% calc(230 * var(--u));
+  }
+
+  & .thread {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: none;
+    width: 75rem;
+    stroke: var(--thread);
+    stroke-width: 1.5;
+    translate: -50% 0;
+  }
+
+  & .person {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 2;
+    width: calc(600 * var(--u));
+    max-width: none;
+    filter: grayscale(1) contrast(1.08);
+    pointer-events: none;
+    translate: -50% 0;
+  }
+
+  /* In color, unlike hero 1. His head is slightly right of the middle of this photo. */
+  &.is-zinc .person {
+    filter: none;
+    translate: -52% 0;
+  }
+
+  & .orbiter {
+    position: absolute;
+    top: calc(250 * var(--u));
+    left: 50%;
+    width: calc(196 * var(--u));
+    height: calc(132 * var(--u));
+    margin: calc(-66 * var(--u)) 0 0 calc(-98 * var(--u));
+    animation: hero-1-orbit 48s linear infinite, hero-1-depth 48s linear infinite;
+    animation-delay: calc((var(--i) + .4) * -6s);
+  }
+
+  & .face {
+    width: 100%;
+    height: 100%;
+    border: calc(4 * var(--u)) solid #fff;
+    border-radius: calc(20 * var(--u));
+    box-shadow: 0 calc(18 * var(--u)) calc(36 * var(--u)) calc(-14 * var(--u)) rgb(var(--shade) / .45);
+    object-fit: cover;
+    animation: hero-1-flip 48s linear infinite;
+    animation-delay: calc((var(--i) + .4) * -6s);
+  }
+
+  & .face-product {
+    position: relative;
+    overflow: hidden;
+  }
+
+  & .face-product img {
+    position: absolute;
+    top: 9%;
+    left: 50%;
+    width: 36%;
+    translate: -50% 0;
+  }
+
+  & .face-note {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(14 * var(--u));
+    background: #fff;
+    color: var(--quiet);
+    font-size: calc(14 * var(--u));
+    line-height: 1.4;
+  }
+
+  & .face-note .icon {
+    width: calc(36 * var(--u));
+    height: calc(36 * var(--u));
+    padding: calc(8 * var(--u));
+    border-radius: calc(11 * var(--u));
+    background: var(--tint);
+    color: var(--ink);
+  }
+
+  & .face-note strong {
+    color: var(--ink);
+    font-size: calc(17 * var(--u));
+  }
+
+  & .print,
+  & .services,
+  & .aside {
+    display: none;
+  }
+
+  & .trust {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    order: 1;
+    padding-top: 1.25rem;
+    font-size: .9375rem;
+    line-height: 1.25rem;
+  }
+
+  & .stage {
+    order: 2;
+  }
+
+  & .faces {
+    display: flex;
+  }
+
+  & .faces img {
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid var(--ring);
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  & .faces img + img {
+    margin-left: -.625rem;
+  }
+
+  @media (max-width: 39.99rem) {
+    & .stage {
+      --u: .8px;
+      --radius: calc(270 * var(--u));
+    }
+
+    & .orbiter {
+      width: calc(150 * var(--u));
+      height: calc(112 * var(--u));
+      margin: calc(-56 * var(--u)) 0 0 calc(-75 * var(--u));
+    }
+  }
+
+  @media (min-width: 40rem) {
+    & .button-bar {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    & .button-bar {
+      margin-left: 0;
+    }
+  }
+
+  @media (min-width: 75rem) {
+    & .thread {
+      display: block;
+    }
+
+    & .print,
+    & .services {
+      position: absolute;
+      z-index: 2;
+      display: block;
+      background: #fff;
+      box-shadow: 0 2rem 3.5rem -1.25rem rgb(var(--shade) / .35);
+    }
+
+    & .print {
+      top: 19rem;
+      left: max(2.5rem, calc(50% - 40rem));
+      width: 15.5rem;
+      padding: .5rem;
+      border-radius: 1.5rem;
+      rotate: -7deg;
+    }
+
+    & .print img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: 92% 100%;
+      border-radius: 1.125rem;
+    }
+
+    & .services {
+      top: 21rem;
+      right: max(4.5rem, calc(50% - 38rem));
+      width: 15.5rem;
+      padding: .5rem;
+      border-radius: 1.5rem;
+      rotate: 4deg;
+    }
+
+    & .services a {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding: .625rem;
+      border-radius: 1rem;
+      color: var(--quiet);
+      font-size: .875rem;
+      line-height: 1.25rem;
+
+      &:hover {
+        background: var(--hover);
+      }
+    }
+
+    & .services strong {
+      color: var(--ink);
+      font-size: .9375rem;
+    }
+
+    & .services a > .icon {
+      margin-left: auto;
+    }
+
+    & .service-icon {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: var(--tint);
+      color: var(--ink);
+    }
+
+    & .trust {
+      position: absolute;
+      bottom: 2.5rem;
+      left: max(2.5rem, calc(50% - 38.5rem));
+      z-index: 2;
+      display: grid;
+      justify-content: start;
+      gap: .75rem;
+    }
+
+    & .aside {
+      position: absolute;
+      right: max(5rem, calc(50% - 37rem));
+      bottom: 2.5rem;
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-style: italic;
+      line-height: 1.625rem;
+    }
+  }
+}
+
+@keyframes hero-1-orbit {
+  from {
+    transform: rotateX(-17deg) rotateY(0deg) translateZ(var(--radius));
+  }
+
+  to {
+    transform: rotateX(-17deg) rotateY(360deg) translateZ(var(--radius));
+  }
+}
+
+/* In front of the person for the near half of the turn, behind and faded for the far half. */
+@keyframes hero-1-depth {
+  0%, 25% {
+    z-index: 3;
+    opacity: 1;
+  }
+
+  25.01%, 74.99% {
+    z-index: 1;
+  }
+
+  35%, 65% {
+    opacity: .55;
+  }
+
+  75%, 100% {
+    z-index: 3;
+    opacity: 1;
+  }
+}
+
+/* Mirrors the far cards, which show their back, so pictures and words still read the right way round. */
+@keyframes hero-1-flip {
+  0%, 25%, 75%, 100% {
+    transform: none;
+  }
+
+  25.01%, 74.99% {
+    transform: scaleX(-1);
+  }
+}

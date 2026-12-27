@@ -1,0 +1,242 @@
+.hero-4 {
+  --logo: #10243a;
+  --navy: #10243a;
+  --quiet: #3d5268;
+
+  background: radial-gradient(46rem 40rem at 72% 48%, #f6fbff, transparent), #d3e4f0;
+  color: var(--navy);
+
+  & .find {
+    display: none;
+    align-items: center;
+    gap: .75rem;
+    border-radius: 99rem;
+    font-size: .9375rem;
+    font-weight: 600;
+  }
+
+  & .find span {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    transition: rotate 300ms var(--ease);
+  }
+
+  & .find:hover span {
+    rotate: 90deg;
+  }
+
+  & .layout {
+    display: grid;
+    flex: 1;
+    align-items: center;
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding: 1rem 1.5rem;
+  }
+
+  & .intro {
+    position: relative;
+    z-index: 2;
+  }
+
+  & .label {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    font-size: .9375rem;
+
+    &::before {
+      content: "";
+      width: .5rem;
+      height: .5rem;
+      border-radius: 50%;
+      background: #e2582a;
+    }
+  }
+
+  & h1 {
+    max-width: 7.5em;
+    margin-top: 1.25rem;
+    font-size: clamp(3rem, 5.4vw, 5.125rem);
+    line-height: .98;
+    letter-spacing: -.055em;
+  }
+
+  & .lead {
+    max-width: 26rem;
+    margin: 1.5rem 0 1.75rem;
+    color: var(--quiet);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    text-wrap: pretty;
+  }
+
+  & .button-main {
+    background: var(--navy);
+    color: #fff;
+
+    &:hover {
+      background: #274768;
+    }
+  }
+
+  & .button-light {
+    background: #fff;
+
+    &:hover {
+      background: #f0f6fb;
+    }
+  }
+
+  & .stage {
+    position: relative;
+    width: min(100%, 26rem);
+    margin: 1.5rem auto 0;
+    aspect-ratio: 1;
+    perspective: 70rem;
+  }
+
+  & .orbit {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  & .object {
+    position: absolute;
+    inset: 17% 11% auto;
+    aspect-ratio: 1200 / 992;
+    filter: drop-shadow(0 3rem 2.5rem rgb(16 36 58 / .28));
+    will-change: transform;
+  }
+
+  & .object img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  & .readout {
+    position: absolute;
+    bottom: 7%;
+    left: 50%;
+    display: grid;
+    padding: .75rem 1.25rem;
+    border-radius: 1.125rem;
+    background: #fff;
+    box-shadow: 0 1.5rem 3rem -1rem rgb(16 36 58 / .3);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+    translate: -50% 0;
+  }
+
+  & .readout > span {
+    color: var(--quiet);
+    font-size: .875rem;
+    line-height: 1.25rem;
+  }
+
+  & .readout strong {
+    font-size: 1.25rem;
+    line-height: 1.625rem;
+    letter-spacing: -.02em;
+  }
+
+  & .months {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .5rem;
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding: 1.5rem 1.5rem 5.5rem;
+  }
+
+  & .months button {
+    display: grid;
+    align-content: start;
+    padding: .75rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 150ms;
+
+    &:hover {
+      background: rgb(255 255 255 / .5);
+    }
+
+    &[aria-pressed="true"] {
+      background: #fff;
+    }
+  }
+
+  & .months span,
+  & .months p {
+    color: var(--quiet);
+    font-size: .875rem;
+    line-height: 1.25rem;
+  }
+
+  & .months p {
+    grid-column: 1 / -1;
+    padding-inline: .75rem;
+  }
+
+  @media (min-width: 64rem) {
+    & .find {
+      display: inline-flex;
+    }
+
+    & .layout {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      padding-block: 0;
+    }
+
+    & .intro {
+      grid-area: 1 / 1 / 2 / 7;
+    }
+
+    & .stage {
+      grid-area: 1 / 6 / 2 / 13;
+      justify-self: end;
+      width: min(100%, 68svh, 43rem);
+      margin: 0;
+    }
+
+    & .months {
+      display: flex;
+      align-items: center;
+      padding: 0 1.5rem 5rem;
+    }
+
+    & .months button {
+      padding: .75rem 1.25rem;
+    }
+
+    & .months p {
+      margin-left: auto;
+    }
+  }
+
+  @media (min-width: 88rem) {
+    & .stage {
+      width: min(100%, 78svh, 43rem);
+    }
+
+    & .months {
+      padding-bottom: 1.5rem;
+    }
+  }
+}

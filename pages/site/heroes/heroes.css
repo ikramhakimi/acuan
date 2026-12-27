@@ -1,0 +1,201 @@
+/* Shared by the hero explorations: the frame, the menu bar, the logo and the switcher. Looks belong to each hero. */
+.hero {
+  --ease: cubic-bezier(.22, .8, .2, 1);
+  --serif: "Instrument Serif", "Times New Roman", serif;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100svh, 46rem);
+  overflow: clip;
+  font-size: 1rem;
+  line-height: 1.5rem;
+
+  & [hidden] {
+    display: none;
+  }
+
+  & :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  & h1 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  & .bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding: 1.25rem 1.5rem;
+  }
+
+  & .links {
+    display: none;
+    gap: .25rem;
+  }
+
+  & .links a {
+    display: block;
+    padding: .5rem 1rem;
+    border-radius: 99rem;
+    font-size: .9375rem;
+    font-weight: 500;
+    transition: background-color 150ms;
+
+    &:hover {
+      background: color-mix(in oklab, currentColor 10%, transparent);
+    }
+  }
+
+  & .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    border-radius: 99rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+  }
+
+  & .logo span {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--logo, currentColor);
+    color: var(--logo-text, #fff);
+    font-size: .9375rem;
+    font-weight: 700;
+  }
+
+  & .menu-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  & .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .625rem;
+    height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: 99rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms;
+  }
+
+  & .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+
+  @media (min-width: 64rem) {
+    & .links {
+      display: flex;
+    }
+
+    & .menu-button {
+      display: none;
+    }
+  }
+}
+
+.switcher {
+  position: fixed;
+  bottom: .75rem;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  gap: .125rem;
+  padding: .25rem;
+  border-radius: 99rem;
+  background: rgb(20 18 28 / .88);
+  color: #fff;
+  font-size: .8125rem;
+  font-weight: 600;
+  translate: -50% 0;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .16);
+  backdrop-filter: blur(12px);
+
+  & :is(a, button) {
+    display: grid;
+    place-items: center;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 99rem;
+    cursor: pointer;
+
+    &:hover {
+      background: rgb(255 255 255 / .16);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: -3px;
+    }
+  }
+
+  & [aria-current] {
+    background: #fff;
+    color: #14121c;
+
+    &:hover {
+      background: #fff;
+    }
+
+    &:focus-visible {
+      outline-color: #14121c;
+    }
+  }
+
+  & [aria-pressed="false"] .play-shape,
+  & [aria-pressed="true"] .pause-shape {
+    display: none;
+  }
+
+  @media (min-width: 88rem) {
+    top: 50%;
+    right: .75rem;
+    bottom: auto;
+    left: auto;
+    flex-direction: column;
+    translate: 0 -50%;
+  }
+}
+
+/* Movement stops when it is out of view, when the visitor pauses it, and when the system asks for less of it. */
+.hero.is-away *,
+.motion-paused .hero * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero * {
+    animation-play-state: paused !important;
+    transition: none !important;
+  }
+
+  .switcher .js-motion {
+    display: none;
+  }
+}

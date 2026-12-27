@@ -4,9 +4,8 @@
 // {slug} matches lowercase letters, numbers and hyphens, and is available as $route_params['slug'].
 return [
   '/'                         => ['page' => 'site/home', 'layout' => 'site'],
-  '/home-2'                   => ['page' => 'site/home-2', 'layout' => 'prototype'],
-  '/home-3'                   => ['page' => 'site/home-3', 'layout' => 'prototype'],
-  '/home-4'                   => ['page' => 'site/home-4', 'layout' => 'prototype'],
+  '/hero'                     => ['page' => 'site/hero', 'layout' => 'hero'],
+  '/hero-{number}'            => ['page' => 'site/hero', 'layout' => 'hero'],
   '/assessment-quiz'          => ['page' => 'site/assessment-quiz', 'layout' => 'assessment'],
   '/assessment-quiz-register' => ['page' => 'site/assessment-quiz-register', 'layout' => 'assessment'],
   '/assessment-quiz-complete' => ['page' => 'site/assessment-quiz-complete', 'layout' => 'site'],
