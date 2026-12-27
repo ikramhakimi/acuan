@@ -15,6 +15,7 @@ $props = array_merge([
   'trigger'           => [],
   'side'              => 'right',
   'size'              => 'sm',
+  'inset'             => false,
   'close_button'      => true,
   'close_on_backdrop' => false,
   'class'             => '',
@@ -33,6 +34,18 @@ $sides = [
   'bottom' => 'mt-auto mb-0 border-t translate-y-full open:translate-y-0 starting:open:translate-y-full',
 ];
 
+// Inset drawers float with a gap on every side. The slide covers the gap too, so they leave the screen completely.
+$inset_sides = [
+  'right'  => 'my-(--drawer-gap) mr-(--drawer-gap) ml-auto translate-x-[calc(100%+var(--drawer-gap))]'
+    . ' open:translate-x-0 starting:open:translate-x-[calc(100%+var(--drawer-gap))]',
+  'left'   => 'my-(--drawer-gap) mr-auto ml-(--drawer-gap) translate-x-[calc(-100%-var(--drawer-gap))]'
+    . ' open:translate-x-0 starting:open:translate-x-[calc(-100%-var(--drawer-gap))]',
+  'top'    => 'mx-(--drawer-gap) mt-(--drawer-gap) mb-auto translate-y-[calc(-100%-var(--drawer-gap))]'
+    . ' open:translate-y-0 starting:open:translate-y-[calc(-100%-var(--drawer-gap))]',
+  'bottom' => 'mx-(--drawer-gap) mt-auto mb-(--drawer-gap) translate-y-[calc(100%+var(--drawer-gap))]'
+    . ' open:translate-y-0 starting:open:translate-y-[calc(100%+var(--drawer-gap))]',
+];
+
 // The same widths as dialog. Top and bottom drawers are always as wide as the screen.
 $sizes = [
   'sm' => 'max-w-narrow',
@@ -45,10 +58,20 @@ $frame_classes = $is_vertical
   ? 'h-fit max-h-[calc(100dvh-4rem)] w-full max-w-none'
   : class_names('h-dvh max-h-none w-[calc(100%-2rem)]', variant($sizes, $props['size']));
 
+if ($props['inset']) {
+  $frame_classes = class_names(
+    'rounded-tile [--drawer-gap:var(--spacing-related)] sm:[--drawer-gap:var(--spacing-item)]',
+    'w-[calc(100%-2*var(--drawer-gap))]',
+    $is_vertical
+      ? 'h-fit max-h-[calc(100dvh-4rem)] max-w-none'
+      : 'h-[calc(100dvh-2*var(--drawer-gap))] max-h-none ' . variant($sizes, $props['size'])
+  );
+}
+
 $drawer_classes = class_names(
   'drawer group/drawer flex-col open:flex',
   $frame_classes,
-  variant($sides, $props['side']),
+  variant($props['inset'] ? $inset_sides : $sides, $props['side']),
   'overflow-hidden border-border bg-surface text-base text-body shadow-modal backdrop:bg-overlay',
   'transition-[translate,overlay,display] transition-discrete duration-slow ease-exit open:ease-enter',
   'backdrop:opacity-0 open:backdrop:opacity-100 starting:open:backdrop:opacity-0',

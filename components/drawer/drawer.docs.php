@@ -44,6 +44,20 @@ foreach ($size_texts as $size => [$size_title, $size_description]) {
   ];
 }
 
+$inset_items = [];
+foreach ($side_texts as $side => [$side_title]) {
+  $inset_items[] = [
+    'id'          => 'inset-' . $side . '-drawer',
+    'title'       => $side_title,
+    'description' => 'Floats with a gap on every side.',
+    'side'        => $side,
+    'inset'       => true,
+    'trigger'     => ['label' => $side_title, 'variant' => 'secondary'],
+    'content'     => '<p>Sample content.</p>',
+    'actions'     => $close_actions,
+  ];
+}
+
 $profile_form = component_html('form', [
   'method'     => 'dialog',
   'attributes' => ['id' => 'drawer-profile-form'],
@@ -186,6 +200,20 @@ CODE,
 CODE,
     ],
     [
+      'title'       => 'Inset',
+      'description' => 'Rounded corners, with a gap on every side: 8px on a phone, 16px on wider screens.',
+      'items'       => $inset_items,
+      'code'        => <<<'CODE'
+<?php component('drawer', [
+  'id'      => 'inset-drawer',
+  'title'   => 'Right',
+  'inset'   => true,
+  'trigger' => ['label' => 'Right', 'variant' => 'secondary'],
+  'content' => '<p>Sample content.</p>',
+]); ?>
+CODE,
+    ],
+    [
       'title'       => 'Long content',
       'description' => 'The content scrolls between the title and the buttons. Lines appear when there is more to see.',
       'items'       => [
@@ -250,6 +278,7 @@ CODE,
     ['trigger', 'array', '[]', 'Button props. To open it from elsewhere, use js-dialog-open and data-dialog.'],
     ['side', 'string', "'right'", 'right, left, top or bottom.'],
     ['size', 'string', "'sm'", 'sm (448px), md (512px) or lg (672px). For left and right only.'],
+    ['inset', 'bool', 'false', 'Rounded corners and a gap on every side.'],
     ['close_button', 'bool', 'true', 'Shows the close button. Without it, add an action that closes the drawer.'],
     ['close_on_backdrop', 'bool', 'false', 'Closes the drawer on a click outside it.'],
     ['class', 'string', "''", 'Extra classes on the drawer.'],
