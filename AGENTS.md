@@ -1,6 +1,7 @@
 # AGENTS.md
 
-Production-grade PHP + Tailwind project. Priorities: maintainability, readability, accessibility, consistency.
+PHP + Tailwind project: production-grade design system in `main`; UI mockups on project branches.
+Priorities: maintainability, readability, accessibility, consistency.
 
 Acuan is a brand-neutral design system and starter. Keep the branding, content and data of the projects that use it out of `main`.
 
@@ -57,10 +58,10 @@ Rules come in three tiers:
 - Shared tokens live in `styles/tokens.css` (Tailwind v4 `@theme`; there is no `tailwind.config.js`).
 - Preserve import order and cascade layers. Scope styles to component blocks. Remove obsolete CSS when
   markup changes.
-- New CSS rules/files need explicit user approval (except in Prototype mode, see below).
-- **Change notice**: before adding CSS or JS (new files, additions, inline styles/scripts), tell the user
-  which files change, what the code does, and why. Reuse existing utilities/behavior first. The notice is
-  informational; continue unless the user asked to approve first. Moving code unchanged needs only a brief note.
+- In core code on `main`, new CSS rules/files need explicit user approval. Project branches need no approval.
+- **Change notice** (core code on `main` only): before adding CSS or JS (new files, additions, inline
+  styles/scripts), tell the user which files change, what the code does, and why. Reuse existing utilities/behavior
+  first. The notice is informational; continue unless the user asked to approve first. Moving code unchanged needs only a brief note.
 - JS hooks use `.js-component-block-name` and go last in the `class` attribute
   (a single-class element may use the hook alone).
 
@@ -77,7 +78,8 @@ Rules come in three tiers:
   Docs pages are found automatically from `components/*/*.docs.php`; every component must have one.
 - Use semantic tokens, not raw values: `bg-primary` not `bg-zinc-900`, `rounded-control` not `rounded-lg`,
   `shadow-popover` not `shadow-md`, `z-dialog` not `z-50`, `duration-fast` not `duration-150`.
-  Usage rules are in `pages/docs/foundations/`.
+  Usage rules are in `pages/docs/foundations/`. This is strict for components. Mockup pages on project branches may use
+  a raw value when no token fits.
 - If the branch has a `DESIGN.md`, read it before designing a public page. It sets the look of public pages: composition,
   color, depth and imagery. Accessibility, tokens and component behavior still follow this file.
 - On public pages, separate cards and sections with space, scene colors (`bg-mist`, `bg-ink`) and overlap before lines.
@@ -97,6 +99,16 @@ Rules come in three tiers:
 - Propose the smallest extension before implementing a missing pattern.
 
 ---
+
+## Default — Mockups
+
+Project branches are UI mockups until the user says "make this production".
+
+- Fake the backend with sample data, session state and simulated payment, email and login. Every flow must be
+  clickable from start to finish.
+- Do not wait for, ask about or list databases, merchant accounts, API keys, legal, privacy or launch tasks.
+- Use fake personal data only. Never take real payments.
+- Choose a sensible default instead of asking, and state it in one line.
 
 ## Default — Code & Markup
 
@@ -118,8 +130,9 @@ Rules come in three tiers:
 - Write visible button labels in Title Case: "Save Changes", not "Save changes". Keep short words such as a, the, to, of
   and in lowercase, unless they come first or last. Titles, links, menu items and field labels stay in sentence case.
 - In mockups on project branches, write realistic sample copy that fits the context, not "Placeholder" text.
-- Do not present invented facts, services, prices, testimonials or claims about a real business as true. Mark sample
-  copy with a code comment, and list what must be confirmed before launch when you report the change.
+- Only when the user asks to make a page production-ready: do not present invented facts, services, prices, testimonials
+  or claims about a real business as true. Mark sample copy with a code comment, and list what must be confirmed before
+  launch. Mockups need no marks and no list.
 - Apply only to copy within the requested scope.
 
 ---
