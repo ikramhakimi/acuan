@@ -94,18 +94,30 @@ $highlights = [
 ];
 ?>
 <section class="home-hero relative isolate grid grid-cols-1 gap-section lg:gap-page-y">
-  <?php // Starts under the navbar and fades to white behind the lower half of the marquee. On phones it stands below the text. ?>
+  <?php // Mist scene. It starts and ends in white, so it meets the navbar and the next section without an edge. ?>
+  <div
+    class="home-hero-scene pointer-events-none absolute inset-x-0 -top-page-y bottom-0 -z-2 bg-linear-to-b from-background via-mist via-25% to-background"
+  ></div>
+  <?php // Starts under the navbar and fades out behind the lower half of the marquee. On phones it stands below the text. ?>
   <div
     class="home-hero-person pointer-events-none absolute inset-x-0 bottom-0 -z-1 h-160 overflow-hidden mask-[linear-gradient(to_bottom,black_calc(100%-11rem),transparent)] md:-top-page-y md:h-auto"
   >
-    <img
-      class="home-hero-person-image absolute top-0 right-0 h-auto w-108 max-w-none md:-right-10 md:w-144 lg:right-0 lg:w-148 xl:w-184"
-      src="<?= e(asset('images/home/hero-man-three-quarter.png')); ?>"
-      alt=""
-      width="1024"
-      height="1536"
-      fetchpriority="high"
-    >
+    <?php // Follows the page width, so the person stays near the title on wide screens. ?>
+    <div class="home-hero-person-frame relative mx-auto h-full max-w-page">
+      <?php // The light behind the head. Its top fades in, because the section cuts it off there. ?>
+      <div
+        class="home-hero-glow absolute -top-20 -right-40 size-160 bg-radial from-primary/35 via-primary/15 via-40% to-transparent to-70% mask-[linear-gradient(to_bottom,transparent_5rem,black_18rem)] md:size-200 lg:-top-40 lg:-right-60 lg:size-280 lg:mask-[linear-gradient(to_bottom,transparent_10rem,black_26rem)]"
+      ></div>
+      <?php // From lg the image runs up to 9rem past the page width. Its cut shoulder fades out on the right. ?>
+      <img
+        class="home-hero-person-image absolute top-0 right-0 h-auto w-108 max-w-none md:-right-10 md:w-144 lg:right-[max(-9rem,calc((100%-100vw)/2))] lg:w-148 lg:mask-[linear-gradient(to_left,transparent,black_9%)] xl:w-184 2xl:w-200"
+        src="<?= e(asset('images/home/hero-man-three-quarter.webp')); ?>"
+        alt=""
+        width="1024"
+        height="1536"
+        fetchpriority="high"
+      >
+    </div>
   </div>
   <div class="home-hero-container mx-auto w-full max-w-page px-gutter max-md:pb-65">
     <div class="home-hero-intro grid justify-items-start gap-group mb-10">
@@ -119,7 +131,7 @@ $highlights = [
       <h1 class="home-hero-title max-w-4xl text-4xl md:max-w-88 lg:max-w-lg xl:max-w-2xl font-medium text-balance text-strong sm:text-5xl lg:text-6xl">
         Hair Transplant &amp; Hair Loss Treatment in Malaysia
       </h1>
-      <p class="home-hero-note text-muted">Free Online Assessment · Doctor review within 24 hours</p>
+      <p class="home-hero-note">Free Online Assessment · Doctor review within 24 hours</p>
       <div class="home-hero-actions flex flex-wrap gap-related">
         <?php component('button', [
           'label'         => 'Start Free Assessment',
