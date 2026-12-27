@@ -1,6 +1,6 @@
 <?php
 // Navbar of the public site. Section links point to the home page, so they work from every site page.
-// Search, cart and Login are placeholders: they do nothing yet.
+// Search is a placeholder: it does nothing yet.
 $service_links = [
   ['label' => 'First service', 'href' => url('#services')],
   ['label' => 'Second service', 'href' => url('#services')],
@@ -8,15 +8,48 @@ $service_links = [
 ];
 
 $nav_links = [
+  ['label' => 'Shop', 'href' => url('shop')],
   ['label' => 'How it works', 'href' => url('#how-it-works')],
   ['label' => 'Contact', 'href' => url('#contact')],
   ['label' => 'Design system', 'href' => url('docs')],
 ];
 
-$icon_actions = [
-  ['label' => 'Search', 'icon' => 'search'],
-  ['label' => 'Cart', 'icon' => 'shopping-bag'],
+$search_action = [
+  'label'     => 'Search',
+  'variant'   => 'ghost',
+  'size'      => 'compact',
+  'icon'      => 'search',
+  'icon_only' => true,
 ];
+
+$account_action = site_account() === null
+  ? ['label' => 'Login', 'href' => url('login')]
+  : ['label' => 'Account', 'href' => url('account')];
+
+// Opens the cart drawer. On the cart page, and without JavaScript, it is a link to the cart.
+$cart_count = cart_count();
+
+ob_start();
+?>
+<span class="navbar-cart relative inline-flex js-cart-button">
+  <?php component('button', [
+    'label'      => cart_label($cart_count),
+    'variant'    => 'ghost',
+    'size'       => 'compact',
+    'href'       => url('cart'),
+    'icon'       => 'shopping-bag',
+    'icon_only'  => true,
+    'class'      => 'js-dialog-open js-cart-open',
+    'attributes' => ['data-dialog' => 'cart-drawer'],
+  ]); ?>
+  <span
+    class="navbar-cart-count pointer-events-none absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-on-primary tabular-nums js-cart-count"
+    aria-hidden="true"
+    <?= attributes(['hidden' => $cart_count === 0]); ?>
+  ><?= $cart_count; ?></span>
+</span>
+<?php
+$cart_button = ob_get_clean();
 
 // From lg: brand, centered menu and actions. The equal side columns keep the menu in the center.
 $container_classes = class_names(
@@ -61,14 +94,11 @@ ob_start();
       ]); ?>
       <div class="navbar-actions flex items-center gap-item justify-self-end">
         <div class="navbar-icons flex items-center gap-related">
-          <?php foreach ($icon_actions as $index => $action): ?>
-            <?php if ($index > 0): ?>
-              <span class="navbar-divider h-5 w-px bg-field" aria-hidden="true"></span>
-            <?php endif; ?>
-            <?php component('button', $action + ['variant' => 'ghost', 'size' => 'compact', 'icon_only' => true]); ?>
-          <?php endforeach; ?>
+          <?php component('button', $search_action); ?>
+          <span class="navbar-divider h-5 w-px bg-field" aria-hidden="true"></span>
+          <?= $cart_button; ?>
         </div>
-        <?php component('button', ['label' => 'Login', 'variant' => 'dark', 'size' => 'compact']); ?>
+        <?php component('button', $account_action + ['variant' => 'dark', 'size' => 'compact']); ?>
       </div>
     </div>
     <div class="navbar-mobile flex items-center justify-between gap-item py-row-y-sm lg:hidden">
@@ -81,9 +111,8 @@ ob_start();
         ]); ?>
       </div>
       <div class="navbar-actions flex items-center gap-related">
-        <?php foreach ($icon_actions as $action): ?>
-          <?php component('button', $action + ['variant' => 'ghost', 'size' => 'compact', 'icon_only' => true]); ?>
-        <?php endforeach; ?>
+        <?php component('button', $search_action); ?>
+        <?= $cart_button; ?>
         <?php component('button', [
           'label'      => 'Menu',
           'variant'    => 'ghost',
@@ -102,6 +131,6 @@ ob_start();
   'id'                => 'site-drawer',
   'title'             => 'Menu',
   'content'           => $drawer_content,
-  'actions'           => [['label' => 'Login', 'variant' => 'dark', 'class' => 'w-full']],
+  'actions'           => [$account_action + ['variant' => 'dark', 'class' => 'w-full']],
   'close_on_backdrop' => true,
 ]); ?>

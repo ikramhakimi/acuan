@@ -4,7 +4,7 @@ $page_current = 'home';
 ?>
 <div class="home grid grid-cols-1 gap-10">
   <?php include __DIR__ . '/sections/hero-marquee.php'; ?>
-  <?php include __DIR__ . '/sections/products-compare.php'; ?>
+  <?php // include __DIR__ . '/sections/products-compare.php'; ?>
   <?php include __DIR__ . '/sections/products-bento.php'; ?>
   <?php include __DIR__ . '/sections/growth.php'; ?>
 </div>

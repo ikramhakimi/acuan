@@ -1,4 +1,9 @@
-<?php $head_title = $page_title ?? 'Acuan'; ?>
+<?php
+require_once APP_ROOT . '/pages/site/data/account.php';
+cart_start();
+
+$head_title = $page_title ?? 'Acuan';
+?>
 <!doctype html>
 <html lang="en">
 <?php include __DIR__ . '/partials/head.php'; ?>
@@ -6,8 +11,14 @@
   <?php include __DIR__ . '/partials/skip-link.php'; ?>
   <?php include __DIR__ . '/partials/site/promo.php'; ?>
   <?php include __DIR__ . '/partials/site/navbar.php'; ?>
+  <?php if (!in_array($page_current, ['cart', 'checkout'], true)): ?>
+    <?php include __DIR__ . '/partials/site/cart-drawer.php'; ?>
+  <?php endif; ?>
   <main class="site-main w-full flex-1 py-page-y outline-hidden" id="main" tabindex="-1">
     <?= $content; ?>
   </main>
+  <?php if ($page_current === 'product'): ?>
+    <?php include __DIR__ . '/partials/site/footer.php'; ?>
+  <?php endif; ?>
 </body>
 </html>

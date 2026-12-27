@@ -21,7 +21,9 @@ import { init_tabs } from "../components/tabs/tabs.js";
 import { init_tooltips } from "../components/tooltip/tooltip.js";
 import { init_sidebar_finders } from "../layouts/partials/sidebar.js";
 import { init_assessments } from "../pages/site/partials/assessment.js";
+import { init_cart } from "../pages/site/partials/cart.js";
 import { init_marquees } from "../pages/site/partials/marquee.js";
+import { init_products } from "../pages/site/partials/product.js";
 import { init_product_quizzes } from "../pages/site/partials/product-quiz.js";
 import { init_testimonials } from "../pages/site/partials/testimonials.js";
 
@@ -52,3 +54,5 @@ init_testimonials();
 init_marquees();
 init_product_quizzes();
 init_assessments();
+init_cart();
+init_products();

@@ -2,7 +2,9 @@
 // Required hooks: .js-assessment on the form, .js-assessment-step on each fieldset with data-name, and
 // .js-assessment-title inside. In the header: .js-assessment-back, -progress, -step-label, -percent and -ring.
 // Optional: .js-assessment-next on buttons, data-optional on a step, data-exclusive on a checkbox that clears the
-// others, and .js-assessment-exit on links that clear the answers.
+// others, .js-assessment-exit on links that clear the answers, and .js-assessment-complete on the page after sending,
+// which also clears them so the next assessment starts at the first question. On other pages: .js-assessment-answers on
+// a hidden field that sends the answers, and .js-assessment-start on a button that says Continue when there are any.
 const STORAGE_KEY = "rr-assessment";
 const ADVANCE_DELAY = 180; // Long enough to see the chosen answer before the next question.
 
@@ -30,6 +32,14 @@ function clear_saved() {
   } catch {
     // Nothing was saved.
   }
+}
+
+// The cart calls this too, after it replaces its contents.
+export function refresh_assessment_links() {
+  if (read_saved().index === 0) return;
+  document.querySelectorAll(".js-assessment-start").forEach((link) => {
+    link.textContent = "Continue Assessment";
+  });
 }
 
 function get_inputs(step) {
@@ -150,4 +160,10 @@ function init_assessment(form) {
 export function init_assessments() {
   document.querySelectorAll(".js-assessment").forEach(init_assessment);
   document.querySelectorAll(".js-assessment-exit").forEach((link) => link.addEventListener("click", clear_saved));
+  if (document.querySelector(".js-assessment-complete")) clear_saved();
+  document.querySelectorAll(".js-assessment-answers").forEach((input) => {
+    const { answers } = read_saved();
+    if (Object.keys(answers).length > 0) input.value = JSON.stringify(answers);
+  });
+  refresh_assessment_links();
 }

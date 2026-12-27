@@ -38,7 +38,7 @@
   --text-8xl--line-height: 5.25rem;
 
   /* Surfaces */
-  --color-background: var(--color-zinc-50);
+  --color-background: var(--color-white);
   --color-surface: var(--color-white);
   --color-muted: var(--color-zinc-100);
   --color-inverse: var(--color-zinc-900);
