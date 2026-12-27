@@ -58,7 +58,7 @@ This is a clickable mockup. Everything a visitor enters stays in their own PHP s
 | Empty, assessment unfinished | The button says Continue Assessment |
 | Empty, with the doctor | A note that the answers are being reviewed, and View Assessment |
 | Empty, reviewed | The doctor's picks, ready to add |
-| Has products | Lines, quantity, Remove, total and Checkout |
+| Has products | Lines, quantity and Remove. In the drawer, the total and Checkout stay in view while the rest scrolls |
 | A set fits the cart | An offer to swap single products for the set, with the saving |
 | Other suggestions | "Complete your routine", or "You may also like" when no routine fits |
 | Not enough stock | "Only 15 left. Choose a lower quantity." The cart does not change |

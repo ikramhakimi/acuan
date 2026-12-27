@@ -12,6 +12,15 @@ $cart_removed_name = site_data('products')[$cart_removed['id'] ?? '']['name'] ??
 
 $cart_shop_action = ['label' => 'Browse Products', 'href' => url('shop'), 'class' => 'w-full max-w-narrow'];
 
+$cart_summary_classes = class_names(
+  'cart-summary grid gap-item pt-item',
+  'in-[.drawer]:relative in-[.drawer]:-bottom-container-lg in-[.drawer]:-mx-container-lg in-[.drawer]:mt-auto',
+  'in-[.drawer]:-mb-container-lg in-[.drawer]:bg-surface in-[.drawer]:px-container-lg in-[.drawer]:pb-container-lg',
+  '[@media(min-height:30rem)]:in-[.drawer]:sticky',
+  'before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:hidden before:h-group',
+  'before:bg-linear-to-t before:from-surface before:to-transparent in-[.drawer]:before:block'
+);
+
 // What an empty cart offers depends on the assessment: not sent, with the doctor, or reviewed.
 $cart_empty_states = [
   'none'     => [
@@ -61,10 +70,10 @@ $cart_empty_states = [
   ]); ?>
   <?php include __DIR__ . '/cart-suggestions.php'; ?>
 <?php else: ?>
-  <ul class="cart-lines divide-y divide-border border-b border-border">
+  <ul class="cart-lines grid gap-related" role="list">
     <?php foreach ($cart_lines as ['product' => $line_product, 'quantity' => $line_quantity, 'amount' => $line_amount]): ?>
       <?php $line_id = $line_product['id']; ?>
-      <li class="cart-line flex gap-item py-row-y-lg first:pt-0">
+      <li class="cart-line flex gap-inset rounded-container-lg bg-mist p-inset">
         <div class="cart-line-photo w-16 shrink-0">
           <?php component('image', ['src' => asset(product_photo($line_id)), 'ratio' => 'square']); ?>
         </div>
@@ -82,7 +91,7 @@ $cart_empty_states = [
             <form class="cart-line-quantity flex items-center gap-related js-cart-form js-cart-quantity" method="post" action="<?= e(url('cart')); ?>">
               <input type="hidden" name="action" value="update">
               <input type="hidden" name="id" value="<?= e($line_id); ?>">
-              <div class="w-36">
+              <div class="w-32">
                 <?php component('input-number', [
                   'label' => 'Quantity of ' . $line_product['name'],
                   'name'  => 'quantity',
@@ -117,12 +126,21 @@ $cart_empty_states = [
       </li>
     <?php endforeach; ?>
   </ul>
-  <div class="cart-summary mt-item grid gap-item">
+  <?php include __DIR__ . '/cart-suggestions.php'; ?>
+  <?php // In the drawer the summary stays in view while the products scroll, unless the screen is too short for both. ?>
+  <div class="<?= e($cart_summary_classes); ?>">
     <p class="cart-delivery flex items-baseline justify-between gap-item">Delivery, 1–2 working days <span>Free</span></p>
     <p class="cart-total flex items-baseline justify-between gap-item text-lg font-semibold text-strong">
       Total <span class="tabular-nums"><?= e(site_price($cart_total)); ?></span>
     </p>
-    <?php component('button', ['label' => 'Checkout', 'size' => 'lg', 'href' => url('checkout'), 'class' => 'w-full']); ?>
+    <?php component('button', [
+      'label'         => 'Proceed to Checkout',
+      'size'          => 'lg',
+      'shape'         => 'pill',
+      'href'          => url('checkout'),
+      'icon'          => 'arrow-right',
+      'icon_position' => 'end',
+      'class'         => 'w-full',
+    ]); ?>
   </div>
-  <?php include __DIR__ . '/cart-suggestions.php'; ?>
 <?php endif; ?>
