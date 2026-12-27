@@ -1,7 +1,7 @@
 // Moves a row of items sideways in an endless loop. It pauses under the mouse, on keyboard focus and out of view.
 // On small screens, on touch screens, with reduced motion and without JavaScript, the row scrolls by hand instead.
 // Required hooks: .js-marquee (scrolls, and can take focus) > .js-marquee-track > one list of items.
-// The list needs the same space after its last item as between the items.
+// The list needs the same space after its last item as between the items. Items can hold links.
 const PIXELS_PER_SECOND = 18;
 
 function init_marquee(marquee) {
@@ -12,18 +12,23 @@ function init_marquee(marquee) {
   let is_hovered = false;
   let is_visible = false;
 
+  function has_keyboard_focus() {
+    return marquee.matches(":focus-visible") || marquee.querySelector(":focus-visible") !== null;
+  }
+
   function update_playback() {
     if (!animation) return;
-    if (is_hovered || !is_visible || marquee.matches(":focus-visible")) animation.pause();
+    if (is_hovered || !is_visible || has_keyboard_focus()) animation.pause();
     else animation.play();
   }
 
-  // Copies of the list fill the screen while the first one moves out. They are hidden from screen readers.
+  // Copies of the list fill the screen while the first one moves out. Screen readers and the Tab key skip them,
+  // but their links still work with the mouse.
   function add_copies(count) {
     for (let index = 0; index < count; index += 1) {
       const copy = list.cloneNode(true);
       copy.setAttribute("aria-hidden", "true");
-      copy.inert = true;
+      copy.querySelectorAll("a, button").forEach((control) => control.setAttribute("tabindex", "-1"));
       track.append(copy);
     }
   }
@@ -60,6 +65,16 @@ function init_marquee(marquee) {
     animation.currentTime = (animation.currentTime + direction * step + duration) % duration;
   }
 
+  // Brings the item of a link that takes keyboard focus to the start of the row.
+  function show_focused_item() {
+    const item = [...list.children].find((child) => child.querySelector(":focus-visible"));
+    if (!animation || !item) return;
+
+    const list_box = list.getBoundingClientRect();
+    const offset = item.getBoundingClientRect().left - list_box.left;
+    animation.currentTime = (offset / list_box.width) * animation.effect.getTiming().duration;
+  }
+
   marquee.addEventListener("pointerenter", () => {
     is_hovered = true;
     update_playback();
@@ -68,8 +83,15 @@ function init_marquee(marquee) {
     is_hovered = false;
     update_playback();
   });
-  marquee.addEventListener("focus", update_playback);
-  marquee.addEventListener("blur", update_playback);
+  marquee.addEventListener("focusin", () => {
+    show_focused_item();
+    update_playback();
+  });
+  marquee.addEventListener("focusout", update_playback);
+  // The browser scrolls to a focused link. The animation already shows it, so the row must not scroll as well.
+  marquee.addEventListener("scroll", () => {
+    if (animation) marquee.scrollLeft = 0;
+  });
   marquee.addEventListener("keydown", move_with_keys);
   can_move.addEventListener("change", refresh);
   new ResizeObserver(refresh).observe(marquee);

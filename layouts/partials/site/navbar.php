@@ -76,7 +76,7 @@ ob_start();
   <?php endforeach; ?>
 </nav>
 <?php $drawer_content = ob_get_clean(); ?>
-<header class="navbar w-full border-b border-border bg-background">
+<header class="navbar w-full bg-background">
   <div class="navbar-bar mx-auto w-full max-w-page px-gutter">
     <div class="<?= e($container_classes); ?>">
       <div class="navbar-brand justify-self-start">
