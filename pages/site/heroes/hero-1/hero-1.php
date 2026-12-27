@@ -2,8 +2,9 @@
 // Hero 1, "The Orbit". The care circles the person: in front of his chest, then behind his hair.
 // Each card is a picture (photo or product) or a note with an icon.
 // Version 1b has the same content in white and zinc.
+// Data: optional $show_bar, false on a page that has its own navbar, and optional $orbit_cards, which replaces $cards.
 $is_zinc  = $item === '1b';
-$cards    = [
+$cards    = $orbit_cards ?? [
   ['photo' => 'treatment-prp'],
   ['note' => 'Regrowth plan', 'text' => 'Set by a doctor', 'icon' => 'clipboard-list'],
   ['product' => 'shampoo', 'color' => $is_zinc ? '#e4e4e7' : '#ffb8a1'],
@@ -24,18 +25,20 @@ $services = [
 $faces    = ['male-07', 'female-12', 'male-12', 'female-10'];
 ?>
 <section class="<?= e(class_names('hero hero-1', $is_zinc ? 'is-zinc' : '')); ?>" id="hero-<?= e($item); ?>">
-  <header class="bar">
-    <a class="logo" href="<?= e(url()); ?>"><span>RR</span> HairClinic</a>
-    <nav class="links" aria-label="Main, hero <?= e($item); ?>">
-      <?php foreach ($hero_links as $link): ?>
-        <a href="<?= e($link['href']); ?>"><?= e($link['label']); ?></a>
-      <?php endforeach; ?>
-    </nav>
-    <a class="button button-dark button-bar" href="<?= e($assessment_url); ?>">
-      Get Started <span><?php component('icon', ['name' => 'arrow-up-right', 'size' => 'sm']); ?></span>
-    </a>
-    <?php include __DIR__ . '/../menu-button.php'; ?>
-  </header>
+  <?php if ($show_bar ?? true): ?>
+    <header class="bar">
+      <a class="logo" href="<?= e(url()); ?>"><span>RR</span> HairClinic</a>
+      <nav class="links" aria-label="Main, hero <?= e($item); ?>">
+        <?php foreach ($hero_links as $link): ?>
+          <a href="<?= e($link['href']); ?>"><?= e($link['label']); ?></a>
+        <?php endforeach; ?>
+      </nav>
+      <a class="button button-dark button-bar" href="<?= e($assessment_url); ?>">
+        Get Started <span><?php component('icon', ['name' => 'arrow-up-right', 'size' => 'sm']); ?></span>
+      </a>
+      <?php include __DIR__ . '/../menu-button.php'; ?>
+    </header>
+  <?php endif; ?>
 
   <div class="intro">
     <h1<?= $title_level; ?>>A closer look <em>at your best hair.</em></h1>

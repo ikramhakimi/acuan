@@ -2,7 +2,7 @@
 require_once APP_ROOT . '/pages/site/data/account.php';
 cart_start();
 
-$head_title = $page_title ?? 'Acuan';
+$head_title = $page_title ?? 'RR HairClinic';
 ?>
 <!doctype html>
 <html lang="en">

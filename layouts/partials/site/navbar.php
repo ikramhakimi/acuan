@@ -1,6 +1,9 @@
 <?php
 // Navbar of the public site. Section links point to the home page, so they work from every site page.
 // Search is a placeholder: it does nothing yet.
+// Data: optional $navbar_links, set by a page to replace the menu with a pill of links: label, href and current.
+$navbar_links = $navbar_links ?? [];
+
 $service_links = [
   ['label' => 'First service', 'href' => url('#services')],
   ['label' => 'Second service', 'href' => url('#services')],
@@ -51,14 +54,29 @@ ob_start();
 <?php
 $cart_button = ob_get_clean();
 
+// The logo: RR in a box, then the name.
+$brand_classes = class_names(
+  'navbar-brand-link inline-flex items-center gap-related rounded-control text-lg font-semibold whitespace-nowrap text-strong',
+  'outline-ring focus-visible:outline-2 focus-visible:outline-offset-2'
+);
+
+ob_start();
+?>
+<a class="<?= e($brand_classes); ?>" href="<?= e(url()); ?>">
+  <span class="navbar-brand-mark flex size-8 items-center justify-center rounded-control bg-inverse text-base text-on-inverse">RR</span>
+  HairClinic
+</a>
+<?php
+$brand_link = ob_get_clean();
+
 // From lg: brand, centered menu and actions. The equal side columns keep the menu in the center.
 $container_classes = class_names(
   'navbar-container hidden grid-cols-4 items-center gap-item',
-  'py-row-y-sm lg:grid'
+  'py-row-y-lg lg:grid'
 );
 
 // Below lg the menu moves into a drawer. A link closes it, so a section on the same page comes into view.
-$drawer_groups = [
+$drawer_groups = $navbar_links !== [] ? ['Pages' => $navbar_links] : [
   'Services' => $service_links,
   'Pages'    => $nav_links,
 ];
@@ -80,18 +98,37 @@ ob_start();
   <div class="navbar-bar mx-auto w-full max-w-page px-gutter">
     <div class="<?= e($container_classes); ?>">
       <div class="navbar-brand justify-self-start">
-        <?php component('link', [
-          'label'   => 'Acuan',
-          'href'    => url(),
-          'variant' => 'standalone',
-          'class'   => 'text-lg font-semibold text-strong',
-        ]); ?>
+        <?= $brand_link; ?>
       </div>
-      <?php component('nav-menu', [
-        'id'    => 'site-nav',
-        'items' => array_merge([['label' => 'Services', 'items' => $service_links]], $nav_links),
-        'class' => 'navbar-menu col-span-2 flex justify-center',
-      ]); ?>
+      <?php if ($navbar_links !== []): ?>
+        <nav class="navbar-pill col-span-2 flex justify-center" aria-label="Main">
+          <ul class="navbar-pill-list flex items-center gap-tight rounded-full border border-border bg-surface p-popover">
+            <?php foreach ($navbar_links as $link): ?>
+              <?php
+              $is_current   = $link['current'] ?? false;
+              $link_classes = class_names(
+                'navbar-pill-link block rounded-full px-control-x-md py-1.5 font-medium whitespace-nowrap text-strong outline-ring',
+                'focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:py-row-y-md',
+                $is_current ? 'bg-muted' : 'hover:bg-muted/60'
+              );
+              ?>
+              <li>
+                <a
+                  class="<?= e($link_classes); ?>"
+                  href="<?= e($link['href']); ?>"
+                  <?= attributes(['aria-current' => $is_current ? 'page' : '']); ?>
+                ><?= e($link['label']); ?></a>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        </nav>
+      <?php else: ?>
+        <?php component('nav-menu', [
+          'id'    => 'site-nav',
+          'items' => array_merge([['label' => 'Services', 'items' => $service_links]], $nav_links),
+          'class' => 'navbar-menu col-span-2 flex justify-center',
+        ]); ?>
+      <?php endif; ?>
       <div class="navbar-actions flex items-center gap-item justify-self-end">
         <div class="navbar-icons flex items-center gap-related">
           <?php component('button', $search_action); ?>
@@ -103,12 +140,7 @@ ob_start();
     </div>
     <div class="navbar-mobile flex items-center justify-between gap-item py-row-y-sm lg:hidden">
       <div class="navbar-brand">
-        <?php component('link', [
-          'label'   => 'Acuan',
-          'href'    => url(),
-          'variant' => 'standalone',
-          'class'   => 'text-lg font-semibold text-strong',
-        ]); ?>
+        <?= $brand_link; ?>
       </div>
       <div class="navbar-actions flex items-center gap-related">
         <?php component('button', $search_action); ?>
