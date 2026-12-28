@@ -20,7 +20,7 @@ $head_title = $page_title ?? 'RR HairClinic';
   <main class="site-main w-full flex-1 py-page-y outline-hidden" id="main" tabindex="-1">
     <?= $content; ?>
   </main>
-  <?php if (in_array($page_current, ['product', 'treatment'], true)): ?>
+  <?php if (in_array($page_current, ['product', 'treatment', 'doctors', 'contact'], true)): ?>
     <?php include __DIR__ . '/partials/site/footer.php'; ?>
   <?php endif; ?>
 </body>

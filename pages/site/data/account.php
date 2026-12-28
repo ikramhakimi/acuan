@@ -19,6 +19,14 @@ function save_account(string $name, string $email, string $phone = ''): void
   $_SESSION['account'] = ['name' => $name, 'email' => $email, 'phone' => $phone];
 }
 
+/** Logs in with an email address alone. There is no list of accounts, so the name comes from the email. */
+function log_in(string $email): void
+{
+  cart_start(true);
+  // aina.rahman@... => Aina Rahman.
+  save_account(ucwords(trim(preg_replace('/[^a-z]+/i', ' ', strstr($email, '@', true)))) ?: 'Guest', $email);
+}
+
 /** Assessment answers from a form, as question => list of values. Leaves out anything that is not a real answer. */
 function clean_answers(array $answers): array
 {

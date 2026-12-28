@@ -5,9 +5,9 @@ $page_current = 'home';
 $navbar_links = [
   ['label' => 'Home', 'href' => url('home-2'), 'current' => true],
   ['label' => 'Products', 'href' => url('shop')],
-  ['label' => 'Treatments', 'href' => url('home-2#treatments')],
-  ['label' => 'Doctors', 'href' => url('home-2#doctors')],
-  ['label' => 'Contact', 'href' => url('home-2#contact')],
+  ['label' => 'Treatments', 'href' => url('treatments')],
+  ['label' => 'Doctors', 'href' => url('doctors')],
+  ['label' => 'Contact', 'href' => url('contact')],
 ];
 ?>
 <div class="home home-2 grid grid-cols-1 gap-10">

@@ -1,16 +1,25 @@
 <?php
 /**
- * Footer of the public site: clinic details and links. From the Wireland project: confirm the address, phone number,
- * email and opening hours before launch. Links to "#" are placeholders until those pages exist.
+ * Footer of the public site: clinic details and links. The details come from data/clinic.php.
+ * Links to "#" are placeholders until those pages exist.
+ * Products come from the shop catalogue. Prescription products show an Rx label.
  */
+require_once APP_ROOT . '/pages/site/data/data.php';
+
+// Sizes of the same capsules share one link, to the first size in the catalogue: "Finas Blue, 30 Capsules" => "Finas Blue".
+$product_links = [];
+foreach (shop_products() as $product) {
+  $product_name = product_base_name($product);
+
+  $product_links[$product_name] = $product_links[$product_name] ?? [
+    'label'        => $product_name,
+    'href'         => product_url($product['id']),
+    'prescription' => $product['prescription'],
+  ];
+}
+
 $footer_links = [
-  'Products'   => [
-    ['label' => 'RR Volumizing Shampoo', 'href' => product_url('RR-001')],
-    ['label' => 'RR Root Activator Solution', 'href' => product_url('RR-002')],
-    ['label' => 'RR Performance Styling Powder', 'href' => product_url('RR-003')],
-    ['label' => 'RR Duo Signature', 'href' => product_url('RR-004')],
-    ['label' => 'RR Hair Complete Trio', 'href' => product_url('RR-005')],
-  ],
+  'Products'   => $product_links,
   'Treatments' => [
     ['label' => 'Hair regrowth treatment', 'href' => url('treatments/hair-regrowth-treatment')],
     ['label' => 'PRP hair treatment', 'href' => url('treatments/prp-hair-treatment')],
@@ -20,12 +29,15 @@ $footer_links = [
   ],
   'Clinic'     => [
     ['label' => 'Free assessment', 'href' => url('assessment-quiz')],
-    ['label' => 'Our doctors', 'href' => '#'],
+    ['label' => 'Our doctors', 'href' => url('doctors')],
     ['label' => 'Results and case studies', 'href' => '#'],
     ['label' => 'Book a consultation', 'href' => '#'],
-    ['label' => 'Contact us', 'href' => '#'],
+    ['label' => 'Contact us', 'href' => url('contact')],
   ],
 ];
+
+// The link groups in each column.
+$footer_columns = [['Products', 'Treatments'], ['Clinic']];
 
 $policy_links = [
   ['label' => 'Privacy policy', 'href' => '#'],
@@ -34,11 +46,8 @@ $policy_links = [
   ['label' => 'Terms and conditions', 'href' => '#'],
 ];
 
-$opening_hours = [
-  ['label' => 'Mon–Fri', 'value' => '9:00 AM–6:00 PM'],
-  ['label' => 'Sat', 'value' => '9:00 AM–1:00 PM'],
-  ['label' => 'Sun', 'value' => 'Closed'],
-];
+$clinic        = require APP_ROOT . '/pages/site/data/clinic.php';
+$opening_hours = $clinic['hours'];
 ?>
 <?php // The space at the bottom keeps the last line clear of the bar with Add to Cart. ?>
 <footer class="site-footer mx-auto grid w-full max-w-page gap-section px-gutter pb-28">
@@ -47,10 +56,10 @@ $opening_hours = [
       <div class="grid content-start gap-item">
         <p class="text-2xl font-semibold tracking-tight text-strong">RR HairClinic</p>
         <address class="grid gap-item not-italic">
-          <span>C-03-03 Blok C, Tamarind Square,<br>63000 Cyberjaya, Selangor</span>
+          <span><?= implode('<br>', array_map('e', $clinic['address'])); ?></span>
           <span class="grid justify-items-start gap-tight">
-            <?php component('link', ['label' => '+6011-1674 1858', 'href' => 'tel:+601116741858', 'variant' => 'standalone', 'class' => 'font-medium text-strong']); ?>
-            <?php component('link', ['label' => 'support@rrhairclinic.com', 'href' => 'mailto:support@rrhairclinic.com', 'variant' => 'standalone', 'class' => 'font-medium text-strong']); ?>
+            <?php component('link', ['label' => $clinic['phone'], 'href' => $clinic['phone_href'], 'variant' => 'standalone', 'class' => 'font-medium text-strong']); ?>
+            <?php component('link', ['label' => $clinic['email'], 'href' => 'mailto:' . $clinic['email'], 'variant' => 'standalone', 'class' => 'font-medium text-strong']); ?>
           </span>
         </address>
       </div>
@@ -59,16 +68,23 @@ $opening_hours = [
         <?php component('data-list', ['items' => $opening_hours]); ?>
       </div>
     </div>
-    <div class="grid grid-cols-2 gap-section sm:grid-cols-3 lg:col-span-7">
-      <?php foreach ($footer_links as $title => $links): ?>
-        <nav class="grid content-start gap-inset" aria-label="<?= e($title); ?>">
-          <h2 class="text-base font-semibold text-strong"><?= e($title); ?></h2>
-          <ul class="grid justify-items-start gap-related pointer-coarse:gap-item">
-            <?php foreach ($links as $link): ?>
-              <li><?php component('link', $link + ['variant' => 'standalone']); ?></li>
-            <?php endforeach; ?>
-          </ul>
-        </nav>
+    <div class="grid grid-cols-2 gap-section lg:col-span-7">
+      <?php foreach ($footer_columns as $titles): ?>
+        <div class="grid content-start gap-group">
+          <?php foreach ($titles as $title): ?>
+            <nav class="grid content-start gap-inset" aria-label="<?= e($title); ?>">
+              <h2 class="text-base font-semibold text-strong"><?= e($title); ?></h2>
+              <ul class="grid justify-items-start gap-related pointer-coarse:gap-item">
+                <?php foreach ($footer_links[$title] as $link): ?>
+                  <li>
+                    <?php // No line break before Rx: with &nbsp; it stays on the same line as the end of the name. ?>
+                    <?php component('link', ['label' => $link['label'], 'href' => $link['href'], 'variant' => 'standalone']); ?><?php if ($link['prescription'] ?? false): ?>&nbsp;<sup class="font-medium text-primary">Rx</sup><?php endif; ?>
+                  </li>
+                <?php endforeach; ?>
+              </ul>
+            </nav>
+          <?php endforeach; ?>
+        </div>
       <?php endforeach; ?>
     </div>
   </div>

@@ -210,7 +210,7 @@ $render_groups = function (array $groups) use ($tile_classes, $icon_row_classes,
               'href'    => '#' . $id,
               'variant' => 'nav',
               'icon'    => $section_icons[$id],
-              'class'   => '[&>.icon]:size-4! [&>.icon]:opacity-60 [&:target-current>.icon]:opacity-100 border-l-0! px-0! py-row-y-sm! pointer-coarse:py-row-y-md! hover:bg-transparent! hover:text-strong [&:target-current]:font-medium [&:target-current]:text-primary',
+              'class'   => '[&>.icon]:size-4! [&>.icon]:opacity-60 [&:target-current>.icon]:opacity-100 gap-3! border-l-0! px-0! py-row-y-sm! pointer-coarse:py-row-y-md! hover:bg-transparent! hover:text-strong [&:target-current]:font-medium [&:target-current]:text-primary',
             ]); ?>
           </li>
         <?php endforeach; ?>
@@ -372,7 +372,7 @@ $render_groups = function (array $groups) use ($tile_classes, $icon_row_classes,
           <?php component('image', ['src' => asset($all_details[$item['id']]['photo']['src']), 'ratio' => 'square']); ?>
           <div>
             <p class="mb-1 text-xs text-muted"><?= e($item['type']); ?></p>
-            <h3 class="font-bold text-pretty text-strong">
+            <h3 class="font-bold text-lg text-pretty text-strong">
               <?php component('link', [
                 'label'   => $item['name'],
                 'href'    => url('treatments/' . $item['slug']),

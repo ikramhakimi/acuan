@@ -5,9 +5,9 @@
 $navbar_links = $navbar_links ?? [
   ['label' => 'Home', 'href' => url(), 'current' => $page_current === 'home'],
   ['label' => 'Products', 'href' => url('shop'), 'current' => $page_current === 'shop'],
-  ['label' => 'Treatments', 'href' => url('#treatments')],
-  ['label' => 'Doctors', 'href' => url('#doctors')],
-  ['label' => 'Contact', 'href' => url('#contact')],
+  ['label' => 'Treatments', 'href' => url('treatments'), 'current' => $page_current === 'treatments'],
+  ['label' => 'Doctors', 'href' => url('doctors'), 'current' => $page_current === 'doctors'],
+  ['label' => 'Contact', 'href' => url('contact'), 'current' => $page_current === 'contact'],
   ['label' => 'Flows', 'href' => url('flows'), 'current' => $page_current === 'flows'],
 ];
 
