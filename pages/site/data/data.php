@@ -38,6 +38,23 @@ function product_url(string $id): string
   return url('product') . '?id=' . rawurlencode($id);
 }
 
+/** Product name without its pack size: "Finas Blue, 30 Capsules" => "Finas Blue". Other names stay as they are. */
+function product_base_name(array $product): string
+{
+  return preg_replace('/, \d+ Capsules$/', '', $product['name']);
+}
+
+/** The pack sizes of a product, itself included, in catalogue order. One record means there is no size to choose. */
+function product_sizes(array $product): array
+{
+  $base_name = product_base_name($product);
+
+  return array_values(array_filter(
+    shop_products(),
+    fn (array $item): bool => product_base_name($item) === $base_name
+  ));
+}
+
 /** WhatsApp chat with a message filled in. */
 function whatsapp_url(string $number, string $message): string
 {

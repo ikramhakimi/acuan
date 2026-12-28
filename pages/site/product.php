@@ -103,7 +103,7 @@ $render_card = function (array $product): string {
   <div class="product-main mx-auto -mt-section grid w-full max-w-page grid-cols-1 gap-item px-gutter">
     <?php component('breadcrumb', ['items' => $breadcrumb]); ?>
     <?php // The buy column spans both rows on large screens, so it stays in view until the information cards end. ?>
-    <div class="product-layout grid grid-cols-1 gap-group lg:grid-cols-12 lg:gap-x-section">
+    <div class="product-layout grid grid-cols-1 gap-group lg:grid-cols-12">
       <div class="product-media relative min-w-0 self-start lg:col-span-7">
         <?php component('gallery', [
           'id'    => 'product-gallery',

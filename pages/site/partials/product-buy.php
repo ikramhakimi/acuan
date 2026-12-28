@@ -1,10 +1,11 @@
 <?php
 /**
- * Buy column of the product page: name, rating, price, quantity, Add to Cart with short assurances, and benefits.
+ * Buy column of the product page: name, rating, price, pack size, quantity, Add to Cart with short assurances, and benefits.
  * product.js shows the sticky bar while .js-product-buy is out of view, and handles Share.
  * Data: $product, $details, $reviews, $rating (average), $shop, $can_buy, $whatsapp_href and $mark_classes.
  */
 $review_count  = count($reviews);
+$sizes         = product_sizes($product);
 $has_low_stock = $can_buy && $product['stock'] <= $shop['low_stock'];
 
 // Short promises below the button. The full terms are in Delivery and returns: keep both in step.
@@ -53,6 +54,35 @@ $assurances = [
   </div>
 
   <?php include __DIR__ . '/product-price.php'; ?>
+
+  <?php if (count($sizes) > 1): ?>
+    <?php // Each size is its own product, so a choice is a link to that page. ?>
+    <nav class="product-sizes grid gap-related" aria-labelledby="product-sizes-title">
+      <p class="font-medium text-strong" id="product-sizes-title">Pack size</p>
+      <ul class="grid grid-cols-2 gap-inset">
+        <?php foreach ($sizes as $size): ?>
+          <?php
+          $is_current   = $size['id'] === $product['id'];
+          $size_classes = class_names(
+            'product-size grid rounded-container border p-inset text-strong outline-ring',
+            'focus-visible:outline-2 focus-visible:outline-offset-2',
+            $is_current ? 'border-primary bg-selected' : 'border-field bg-surface hover:bg-hover active:bg-pressed'
+          );
+          ?>
+          <li>
+            <a
+              class="<?= e($size_classes); ?>"
+              href="<?= e(product_url($size['id'])); ?>"
+              <?= attributes(['aria-current' => $is_current ? 'page' : '']); ?>
+            >
+              <span class="font-medium"><?= e($size['size']); ?></span>
+              <span class="text-sm tabular-nums"><?= e(site_price($size['price'])); ?></span>
+            </a>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </nav>
+  <?php endif; ?>
 
   <?php if ($can_buy): ?>
     <form class="product-form grid gap-item js-cart-form" id="product-form" method="post" action="<?= e(url('cart')); ?>">
