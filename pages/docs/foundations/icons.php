@@ -29,6 +29,21 @@ $icon_names = array_map(
 </section>
 
 <section class="docs-section mt-section">
+  <h2 class="docs-section-title text-xl font-semibold text-strong">Quieter icons</h2>
+  <p class="docs-section-description mt-tight text-body">In a list or menu where every row has an icon, add opacity-60 to the icon so the label reads first. The icon keeps the text color, so it follows the label on hover and when current.</p>
+  <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-surface p-container">
+    <p class="flex items-center gap-related"><?php component('icon', ['name' => 'calendar', 'size' => 'sm', 'class' => 'opacity-60']); ?> Default, opacity-60</p>
+    <p class="flex items-center gap-related font-medium text-primary"><?php component('icon', ['name' => 'calendar', 'size' => 'sm']); ?> Current, full opacity</p>
+  </div>
+  <ul class="mt-item grid list-square gap-related pl-indent-list">
+    <li>Use opacity-60, not text-muted. A muted icon stays gray when the label changes color.</li>
+    <li>Return the icon to full opacity on the current item.</li>
+    <li>Do not use it beside text-muted, where the icon becomes too faint, or on an icon without text.</li>
+    <li>Keep status icons, such as success and danger, at full opacity.</li>
+  </ul>
+</section>
+
+<section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
   <p class="docs-section-description mt-tight text-body">Icons support text. They rarely replace it.</p>
   <ul class="mt-item grid list-square gap-related pl-indent-list">
