@@ -58,7 +58,8 @@ A scene sets the background, the glow, the text color and the accent together. E
 
 - Use at least three scenes on a landing page, and two on a product page.
 - Never put the same scene and the same layout next to each other.
-- Tint every gray towards the primary color. Pure gray panels look unfinished.
+- Light panels are neutral: Mist is zinc-50, the lightest step of the gray used across the site. Let the object on it bring
+  the color.
 - Keep one saturated moment per page. More than one, and none stands out.
 
 ### 3. Start from an object

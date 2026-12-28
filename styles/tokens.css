@@ -48,8 +48,8 @@
   --color-overlay: color-mix(in oklab, var(--color-zinc-950) 50%, transparent); /* zinc-950 at 50% */
   --color-overlay-strong: color-mix(in oklab, var(--color-zinc-950) 95%, transparent); /* zinc-950 at 95% */
 
-  /* Scenes: section colors for public pages. Mixed from primary, so they follow a rebrand. */
-  --color-mist: color-mix(in oklab, var(--color-primary) 6%, var(--color-surface)); /* primary at 6% on surface */
+  /* Scenes: section colors for public pages. Mist is neutral. Ink is mixed from primary, so it follows a rebrand. */
+  --color-mist: var(--color-zinc-50);
   --color-ink: color-mix(in oklab, var(--color-primary) 14%, var(--color-inverse)); /* primary at 14% on inverse */
   --color-ink-accent: color-mix(in oklab, var(--color-primary) 45%, var(--color-white)); /* primary at 45% on white */
   --text-color-on-ink: var(--color-white);
