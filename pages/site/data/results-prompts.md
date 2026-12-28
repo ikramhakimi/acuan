@@ -12,6 +12,15 @@ Ten sample clients, four pictures each: month 0, 3, 6 and 12. The records are in
 
 Convert a PNG: `cwebp -q 82 -resize 1600 1600 input.png -o month-00.webp`
 
+## Clean the background of a finished picture
+
+The background of every picture is zinc-100, `#F4F4F5`. If a picture has a window, a wall or another object behind the
+person, attach it and run this prompt. Run it once for each month, always on the original picture.
+
+```text
+Edit the attached picture. Remove the window, window frame and every other object behind the person. Replace the whole background with one flat, solid, very light neutral gray, hex #F4F4F5, the same color from edge to edge, with no gradient, texture, shadow, vignette, wall lines or corners. Do not change the person in any way: keep the same hair, hair density, visible scalp, ears, neck, skin tone, clothes, position, size, crop and light on the person. The hair and scalp must match the original picture strand for strand. Keep the fine flyaway hairs along the outline of the head, with clean natural edges and no halo, blur or leftover color from the old background. Square 1:1 picture, same framing as the original. No text, logo or watermark.
+```
+
 ---
 
 ## RST-001: Thinning at the Crown
@@ -21,7 +30,7 @@ Male, 34. Hair Regrowth Treatment. Office worker who noticed the thin spot in a 
 **Month 0**: `public/images/results/rst-001-crown/month-00.webp`
 
 ```text
-Realistic candid photo of a 34-year-old Malay man with short black hair and tan skin, wearing a plain navy T-shirt. Seen from behind and slightly above, head tilted forward so the crown faces the camera. Plain light gray clinic wall, soft window light from the left. The hair shows a round thinning patch about 7 cm wide at the crown, with scalp clearly visible through sparse, fine hairs. Shot on a phone camera, natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with simple background at the edges and the bottom. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
+Realistic photo of a 34-year-old Malay man with short black hair and tan skin, wearing a plain navy T-shirt. Seen from behind and slightly above, head tilted forward so the crown faces the camera. Studio photo on a flat, solid, very light neutral gray background, hex #F4F4F5, the same color from edge to edge, with no objects, furniture, windows, wall lines, gradient or shadow behind the person. Soft, even light from the front. The hair shows a round thinning patch about 7 cm wide at the crown, with scalp clearly visible through sparse, fine hairs. Natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with empty background around it. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
 ```
 
 **Month 3**: `public/images/results/rst-001-crown/month-03.webp`
@@ -51,7 +60,7 @@ Male, 29. Hair Regrowth Treatment. Young professional whose hairline moved back 
 **Month 0**: `public/images/results/rst-002-hairline/month-00.webp`
 
 ```text
-Realistic candid photo of a 29-year-old Malaysian Chinese man with straight black hair pushed back off his forehead, wearing a white crew-neck T-shirt. Straight-on front view from the chest up, chin slightly down, one hand holding his hair back. Bright home bathroom with pale tiles, soft daylight from the right. The hair shows a receding M-shaped hairline with a high forehead and sparse, fine hairs along the front edge. Shot on a phone camera, natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with simple background at the edges and the bottom. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
+Realistic photo of a 29-year-old Malaysian Chinese man with straight black hair pushed back off his forehead, wearing a white crew-neck T-shirt. Straight-on front view from the chest up, chin slightly down, one hand holding his hair back. Studio photo on a flat, solid, very light neutral gray background, hex #F4F4F5, the same color from edge to edge, with no objects, furniture, windows, wall lines, gradient or shadow behind the person. Soft, even light from the front. The hair shows a receding M-shaped hairline with a high forehead and sparse, fine hairs along the front edge. Natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with empty background around it. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
 ```
 
 **Month 3**: `public/images/results/rst-002-hairline/month-03.webp`
@@ -81,7 +90,7 @@ Female, 46. PRP Hair Treatment. Mother of three whose hair slowly lost volume ov
 **Month 0**: `public/images/results/rst-003-overall/month-00.webp`
 
 ```text
-Realistic candid photo of a 46-year-old Malay woman with shoulder-length dark brown hair worn down and light tan skin, wearing a beige linen blouse. High three-quarter view looking down at the top of her head, face partly visible and looking down. Warm living room, soft afternoon light from the left, blurred background. The hair shows thin, flat hair across the whole top of the head, with scalp visible between the strands. Shot on a phone camera, natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with simple background at the edges and the bottom. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
+Realistic photo of a 46-year-old Malay woman with shoulder-length dark brown hair worn down and light tan skin, wearing a beige linen blouse. High three-quarter view looking down at the top of her head, face partly visible and looking down. Studio photo on a flat, solid, very light neutral gray background, hex #F4F4F5, the same color from edge to edge, with no objects, furniture, windows, wall lines, gradient or shadow behind the person. Soft, even light from the front. The hair shows thin, flat hair across the whole top of the head, with scalp visible between the strands. Natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with empty background around it. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
 ```
 
 **Month 3**: `public/images/results/rst-003-overall/month-03.webp`
@@ -111,7 +120,7 @@ Male, 26. Hair Regrowth Treatment. Fresh graduate who kept hiding his temples un
 **Month 0**: `public/images/results/rst-004-temples/month-00.webp`
 
 ```text
-Realistic candid photo of a 26-year-old Malaysian Indian man with short wavy black hair, brown skin and light stubble, wearing an olive T-shirt. Three-quarter view of the left side of his face, hair brushed back from the temple. Balcony in open shade, soft even daylight, blurred greenery. The hair shows a deep, sparse recession at the temple, with bare skin and only a few wispy hairs. Shot on a phone camera, natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with simple background at the edges and the bottom. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
+Realistic photo of a 26-year-old Malaysian Indian man with short wavy black hair, brown skin and light stubble, wearing an olive T-shirt. Three-quarter view of the left side of his face, hair brushed back from the temple. Studio photo on a flat, solid, very light neutral gray background, hex #F4F4F5, the same color from edge to edge, with no objects, furniture, windows, wall lines, gradient or shadow behind the person. Soft, even light from the front. The hair shows a deep, sparse recession at the temple, with bare skin and only a few wispy hairs. Natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with empty background around it. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
 ```
 
 **Month 3**: `public/images/results/rst-004-temples/month-03.webp`
@@ -141,7 +150,7 @@ Female, 38. Hair Regrowth Treatment. Teacher who saw her parting get wider each 
 **Month 0**: `public/images/results/rst-005-parting/month-00.webp`
 
 ```text
-Realistic candid photo of a 38-year-old Malaysian Chinese woman with long straight black hair in a middle parting and fair skin, wearing a pale blue shirt. View from above and in front, head bowed so the full parting runs vertically through the middle of the picture. Clean clinic room, diffuse overhead light. The hair shows a wide middle parting, about 2 cm at its widest, with pale scalp and thin hair on both sides. Shot on a phone camera, natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with simple background at the edges and the bottom. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
+Realistic photo of a 38-year-old Malaysian Chinese woman with long straight black hair in a middle parting and fair skin, wearing a pale blue shirt. View from above and in front, head bowed so the full parting runs vertically through the middle of the picture. Studio photo on a flat, solid, very light neutral gray background, hex #F4F4F5, the same color from edge to edge, with no objects, furniture, windows, wall lines, gradient or shadow behind the person. Soft, even light from the front. The hair shows a wide middle parting, about 2 cm at its widest, with pale scalp and thin hair on both sides. Natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with empty background around it. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
 ```
 
 **Month 3**: `public/images/results/rst-005-parting/month-03.webp`
@@ -171,7 +180,7 @@ Male, 49. Sapphire FUE Hair Transplant. Business owner who chose a transplant af
 **Month 0**: `public/images/results/rst-006-transplant/month-00.webp`
 
 ```text
-Realistic candid photo of a 49-year-old Malay man with short black hair going gray at the sides, tan skin and a trimmed goatee, wearing a charcoal polo shirt. Front three-quarter view, slightly from above, head tipped forward. Clinic consultation room, neutral wall, soft light from the left. The hair shows a bald front and mid-scalp with smooth skin, and hair left only at the sides and back. Shot on a phone camera, natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with simple background at the edges and the bottom. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
+Realistic photo of a 49-year-old Malay man with short black hair going gray at the sides, tan skin and a trimmed goatee, wearing a charcoal polo shirt. Front three-quarter view, slightly from above, head tipped forward. Studio photo on a flat, solid, very light neutral gray background, hex #F4F4F5, the same color from edge to edge, with no objects, furniture, windows, wall lines, gradient or shadow behind the person. Soft, even light from the front. The hair shows a bald front and mid-scalp with smooth skin, and hair left only at the sides and back. Natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with empty background around it. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
 ```
 
 **Month 3**: `public/images/results/rst-006-transplant/month-03.webp`
@@ -201,7 +210,7 @@ Female, 31. Hair Mesotherapy. New mother with heavy shedding a few months after 
 **Month 0**: `public/images/results/rst-007-postpartum/month-00.webp`
 
 ```text
-Realistic candid photo of a 31-year-old Malaysian Indian woman with long wavy black hair tied back in a low ponytail and brown skin, wearing a mustard cotton top. Front three-quarter view from the shoulders up, hair pulled back from the hairline. Bedroom by a window, soft morning light from the right. The hair shows sparse patches along the front hairline and temples, with skin visible through thin hair. Shot on a phone camera, natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with simple background at the edges and the bottom. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
+Realistic photo of a 31-year-old Malaysian Indian woman with long wavy black hair tied back in a low ponytail and brown skin, wearing a mustard cotton top. Front three-quarter view from the shoulders up, hair pulled back from the hairline. Studio photo on a flat, solid, very light neutral gray background, hex #F4F4F5, the same color from edge to edge, with no objects, furniture, windows, wall lines, gradient or shadow behind the person. Soft, even light from the front. The hair shows sparse patches along the front hairline and temples, with skin visible through thin hair. Natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with empty background around it. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
 ```
 
 **Month 3**: `public/images/results/rst-007-postpartum/month-03.webp`
@@ -231,7 +240,7 @@ Male, 61. Low-Level Laser Therapy. Retiree who wanted more cover on top without 
 **Month 0**: `public/images/results/rst-008-mature/month-00.webp`
 
 ```text
-Realistic candid photo of a 61-year-old Malaysian Chinese man with short salt-and-pepper hair, light tan skin and thin metal glasses, wearing a light checked shirt. Front view from slightly above, head tipped forward to show the top. Home study with wooden shelves blurred behind him, warm light from the left. The hair shows thin gray hair combed over the top, with a lot of scalp showing through. Shot on a phone camera, natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with simple background at the edges and the bottom. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
+Realistic photo of a 61-year-old Malaysian Chinese man with short salt-and-pepper hair, light tan skin and thin metal glasses, wearing a light checked shirt. Front view from slightly above, head tipped forward to show the top. Studio photo on a flat, solid, very light neutral gray background, hex #F4F4F5, the same color from edge to edge, with no objects, furniture, windows, wall lines, gradient or shadow behind the person. Soft, even light from the front. The hair shows thin gray hair combed over the top, with a lot of scalp showing through. Natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with empty background around it. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
 ```
 
 **Month 3**: `public/images/results/rst-008-mature/month-03.webp`
@@ -261,7 +270,7 @@ Female, 35. PRP Hair Treatment. Flight attendant who wore a tight bun for more t
 **Month 0**: `public/images/results/rst-009-traction/month-00.webp`
 
 ```text
-Realistic candid photo of a 35-year-old woman from Sabah with straight dark brown hair in a loose low bun and warm tan skin, wearing a soft gray knit top. Side profile facing left, with the temple and the hairline above the ear in the center. Dressing area with a plain cream wall, soft light from the front. The hair shows a thin band about 2 cm wide along the temple and above the ear, with sparse broken hairs and visible skin. Shot on a phone camera, natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with simple background at the edges and the bottom. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
+Realistic photo of a 35-year-old woman from Sabah with straight dark brown hair in a loose low bun and warm tan skin, wearing a soft gray knit top. Side profile facing left, with the temple and the hairline above the ear in the center. Studio photo on a flat, solid, very light neutral gray background, hex #F4F4F5, the same color from edge to edge, with no objects, furniture, windows, wall lines, gradient or shadow behind the person. Soft, even light from the front. The hair shows a thin band about 2 cm wide along the temple and above the ear, with sparse broken hairs and visible skin. Natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with empty background around it. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
 ```
 
 **Month 3**: `public/images/results/rst-009-traction/month-03.webp`
@@ -291,7 +300,7 @@ Male, 32. Beard & Eyebrow Transplant. Groom-to-be who wanted an even beard befor
 **Month 0**: `public/images/results/rst-010-beard/month-00.webp`
 
 ```text
-Realistic candid photo of a 32-year-old Malay man with neat short black hair and tan skin, wearing a plain black T-shirt. Three-quarter view of the right side of his face, cheek and jaw in the center, neutral expression. Barbershop with a dark blurred background, soft light from the right. The face shows a patchy short beard with bare gaps on the cheek and along the jaw. Shot on a phone camera, natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with simple background at the edges and the bottom. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
+Realistic photo of a 32-year-old Malay man with neat short black hair and tan skin, wearing a plain black T-shirt. Three-quarter view of the right side of his face, cheek and jaw in the center, neutral expression. Studio photo on a flat, solid, very light neutral gray background, hex #F4F4F5, the same color from edge to edge, with no objects, furniture, windows, wall lines, gradient or shadow behind the person. Soft, even light from the front. The face shows a patchy short beard with bare gaps on the cheek and along the jaw. Natural color, real skin texture with pores and small imperfections, sharp focus on the hair and individual strands. Square 1:1 picture. Keep the head and the thinning area inside the central 70% of the frame, with empty background around it. A fictional adult who does not look like any known person. No text, logo, watermark, collage or split screen.
 ```
 
 **Month 3**: `public/images/results/rst-010-beard/month-03.webp`
