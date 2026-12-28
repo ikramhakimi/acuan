@@ -1,6 +1,12 @@
 .DS_Store
 node_modules/
 public/build/
+
+# Local skills and UI prototypes
+.agents/
+.claude/
+/prototypes/
+
 # Apple font without a redistribution license. Keep it local.
 public/fonts/menlo-regular.ttf
 
@@ -12,3 +18,6 @@ public/fonts/menlo-regular.ttf
 # PHP and npm logs
 error_log
 *.log
+
+# Original files kept before compressing
+.backup/

@@ -2,9 +2,10 @@
   "name": "acuan",
   "private": true,
   "scripts": {
-    "dev": "npm run dev:css & npm run dev:js & wait",
+    "dev": "npm run dev:css & npm run dev:js & npm run dev:proto & wait",
     "dev:css": "tailwindcss -i styles/app.css -o public/build/app.css --watch=always",
     "dev:js": "esbuild scripts/app.js --bundle --sourcemap --outfile=public/build/app.js --watch=forever",
+    "dev:proto": "test ! -f prototypes/_kit/prototype.css || tailwindcss -i prototypes/_kit/prototype.css -o public/build/prototype.css --watch=always",
     "build": "npm run build:css && npm run build:js",
     "build:css": "tailwindcss -i styles/app.css -o public/build/app.css --minify",
     "build:js": "esbuild scripts/app.js --bundle --minify --target=es2020 --outfile=public/build/app.js"
