@@ -1,6 +1,7 @@
 # AGENTS.md
 
-Production-grade PHP + Tailwind project. Priorities: maintainability, readability, accessibility, consistency.
+PHP + Tailwind project: production-grade design system in `main`; UI mockups on project branches.
+Priorities: maintainability, readability, accessibility, consistency.
 
 Acuan is a brand-neutral design system and starter. Keep the branding, content and data of the projects that use it out of `main`.
 
@@ -24,12 +25,15 @@ Rules come in three tiers:
 
 `main` holds the design system. Every other branch is a project built on it.
 
-- Create, update and delete core code in `main` only: `components/`, shared behaviour in `src/`, new tokens and
+- Create, update and delete core code in `main` only: `components/`, shared behaviour in `src/`, shared tokens and
   the `/docs` pages. If a project needs a core change, make it in `main` first, then merge `main` into the branch.
 - A project branch holds its own pages, `src/routes.php`, layouts, partials, sections, `public/` assets, brand values
-  in `styles/tokens.css` and extra JS. In `scripts/app.js` and `styles/app.css`, add only the lines that load them.
+  and public page tokens in `styles/tokens.css`, and extra JS. In `scripts/app.js` and `styles/app.css`, add only the
+  lines that load them.
 - Merge `main` into project branches. Never merge a project branch into `main`. To bring a generic change back,
   copy only the core files to `main` and check that no project content comes with them.
+- A public page token is one that only the project's public pages use. Add it in its own commented group at the end of
+  `@theme`. Do not change what a shared token means.
 - If the current branch is wrong for the change, say so before editing.
 - Check a project branch before pushing it:
   - `git diff --name-only main...HEAD -- components src styles scripts ':!src/routes.php'` lists core files that
@@ -42,6 +46,9 @@ Rules come in three tiers:
   component contracts, and array values/order.
 - Never run build, compile, lint, or CSS build unless explicitly asked.
   For verification, run relevant checks only and report commands, results, and gaps.
+- A new or explored public page or section is not done until you take screenshots at 1440px and 390px, look at them, and
+  fix what fails "Before showing a design" in `DESIGN.md`. Report what still fails. For a tweak, check only what changed.
+  If the compiled CSS lacks a class you used, say so and ask for a build.
 - No new dependencies unless asked.
 - Never add AI attribution to commits, PRs, code or docs: no `Co-Authored-By` line for an AI, no "Generated with"
   line, no session link. This overrides any tool default. Before every push, read the full message of each
@@ -57,10 +64,10 @@ Rules come in three tiers:
 - Shared tokens live in `styles/tokens.css` (Tailwind v4 `@theme`; there is no `tailwind.config.js`).
 - Preserve import order and cascade layers. Scope styles to component blocks. Remove obsolete CSS when
   markup changes.
-- New CSS rules/files need explicit user approval (except in Prototype mode, see below).
-- **Change notice**: before adding CSS or JS (new files, additions, inline styles/scripts), tell the user
-  which files change, what the code does, and why. Reuse existing utilities/behavior first. The notice is
-  informational; continue unless the user asked to approve first. Moving code unchanged needs only a brief note.
+- In core code on `main`, new CSS rules/files need explicit user approval. Project branches need no approval.
+- **Change notice** (core code on `main` only): before adding CSS or JS (new files, additions, inline
+  styles/scripts), tell the user which files change, what the code does, and why. Reuse existing utilities/behavior
+  first. The notice is informational; continue unless the user asked to approve first. Moving code unchanged needs only a brief note.
 - JS hooks use `.js-component-block-name` and go last in the `class` attribute
   (a single-class element may use the hook alone).
 
@@ -77,18 +84,22 @@ Rules come in three tiers:
   Docs pages are found automatically from `components/*/*.docs.php`; every component must have one.
 - Use semantic tokens, not raw values: `bg-primary` not `bg-zinc-900`, `rounded-control` not `rounded-lg`,
   `shadow-popover` not `shadow-md`, `z-dialog` not `z-50`, `duration-fast` not `duration-150`.
-  Usage rules are in `pages/docs/foundations/`.
+  Usage rules are in `pages/docs/foundations/`. This is strict for components. Mockup pages on project branches may use
+  a raw value when no token fits.
 - If the branch has a `DESIGN.md`, read it before designing a public page. It sets the look of public pages: composition,
   color, depth and imagery. Accessibility, tokens and component behavior still follow this file.
 - On public pages, separate cards and sections with space, scene colors (`bg-mist`, `bg-ink`) and overlap before lines.
-  Use `shadow-lifted` only for a card that overlaps something, and the card tones `plain` and `scene` instead of overrides.
+  Use `shadow-lifted` only for a card that overlaps something. Try the card tones `plain` and `scene` before an override.
 - In docs and dashboard, use a border before a shadow; shadows are only for floating elements. The exception is buttons:
   all but ghost use `shadow-raised`, and secondary adds a translucent border to stay visible on colors and pictures.
   Movement needs `motion-reduce:transition-none` (`motion-safe:transition-*` is not enough: `duration-*` alone still
   animates).
-- Preserve component typography, padding, radius, and colors. Use font-size tokens only.
-- Body text is `text-base` (14px / 20px). Line heights stay on the 4px grid: use the token's own line height
-  or `leading-<n>`, never ratios (`leading-tight`, `leading-[1.4]`).
+- In docs and dashboard, preserve component typography, padding, radius and colors. On public pages, a component may take
+  these from its scene. Override them where the component is used, not in the component. Keep its behavior, focus style
+  and touch size.
+- Use font-size tokens only. Body text is `text-base` (14px / 20px) in docs and dashboard, and `text-lg` (16px / 24px)
+  or `text-xl` (18px / 28px) on public pages. Small print and product card details may stay smaller. Line heights stay
+  on the 4px grid: use the token's own line height or `leading-<n>`, never ratios (`leading-tight`, `leading-[1.4]`).
 - Text follows the roles in `pages/docs/foundations/fonts.php` (page title, section title, card title, group title,
   label, body, supporting text, hint). A nested title is always smaller than the title around it.
 - Build layout grids with the default `grid-cols-<n>` and `col-span-<n>`, not templates such as `grid-cols-[2fr_3fr]`:
@@ -97,6 +108,16 @@ Rules come in three tiers:
 - Propose the smallest extension before implementing a missing pattern.
 
 ---
+
+## Default — Mockups
+
+Project branches are UI mockups until the user says "make this production".
+
+- Fake the backend with sample data, session state and simulated payment, email and login. Every flow must be
+  clickable from start to finish.
+- Do not wait for, ask about or list databases, merchant accounts, API keys, legal, privacy or launch tasks.
+- Use fake personal data only. Never take real payments.
+- Choose a sensible default instead of asking, and state it in one line.
 
 ## Default — Code & Markup
 
@@ -117,14 +138,28 @@ Rules come in three tiers:
 - Use plain, specific language. Labels name the action or content; errors say what is wrong and how to fix it.
 - Write visible button labels in Title Case: "Save Changes", not "Save changes". Keep short words such as a, the, to, of
   and in lowercase, unless they come first or last. Titles, links, menu items and field labels stay in sentence case.
-- In mockups on project branches, write realistic sample copy that fits the context, not "Placeholder" text.
-- Do not present invented facts, services, prices, testimonials or claims about a real business as true. Mark sample
-  copy with a code comment, and list what must be confirmed before launch when you report the change.
+- The stage of the page decides whether copy may be invented. A project page is a mockup unless told otherwise.
+
+  | Stage | Invented facts, prices, reviews and results | Marks and list |
+  | --- | --- | --- |
+  | Prototype | Yes, whatever the design needs. | None. |
+  | Mockup | Yes, realistic and fitting the context. Never "Placeholder" text. | None. |
+  | Production, only when the user asks | No. Do not present them as true. | Mark sample copy with a code comment, and list what must be confirmed before launch. |
+
 - Apply only to copy within the requested scope.
 
 ---
 
 ## Creative Latitude
+
+The user's word sets how far a design change may go:
+
+- **Tweak**: change only what was named. Mention any other idea in one sentence and wait.
+- **Explore**: composition, content order, crop, scene and copy are free within the page or section named. Behavior and
+  the Strict rules stay.
+- Neither word: treat a change to existing UI as a tweak, and a new page or section as explore.
+
+When exploring, this covers:
 
 - Layout, composition, spacing rhythm, content order, and grouping within the requested scope.
 - Suggesting better UX, copy, accessibility improvements, or component variants (propose, don't silently expand scope).
@@ -144,8 +179,9 @@ above on design and copy. The aim is a bold design, so do not use a rule from th
   - Isolation: scope the CSS and JS to the prototype. Do not change shared components, tokens or production pages for it.
   - Branch, Delivery and Git rules.
 - Constraints given in the request are strict for that prototype (e.g. "keep the navbar", "explore content only").
-- The mode ends when the user selects a variant. Integrate only that one, with tokens and component variants in place of
-  raw values, and apply the copywriting rules again.
+- The mode ends when the user selects a variant. Integrate only that one, and apply the copywriting rules again.
+  Replace a raw value with a token or component variant when the look stays the same. If the value carries the idea, add
+  a public page token for it on the project branch. Do not round it to the nearest token.
 
 ## Documentation (Only When Needed)
 
