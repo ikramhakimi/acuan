@@ -183,7 +183,10 @@ $tab_classes = class_names(
           </div>
         <?php endif; ?>
         <?php if ($props['tabs'] !== []): ?>
-          <fieldset class="comparison-tabs pointer-events-auto ml-auto flex max-w-full flex-wrap justify-end">
+          <?php // Dark see-through bar, so the white tab text is readable on light pictures. ?>
+          <fieldset
+            class="comparison-tabs pointer-events-auto ml-auto flex max-w-full flex-wrap justify-end rounded-container bg-inverse/60 p-tight"
+          >
             <legend class="sr-only"><?= e($props['tabs_label']); ?></legend>
             <?php foreach (array_values($props['tabs']) as $index => $tab): ?>
               <label class="comparison-tab relative cursor-pointer">
