@@ -14,10 +14,13 @@ $head_title = $page_title ?? 'RR HairClinic';
   <?php if (!in_array($page_current, ['cart', 'checkout'], true)): ?>
     <?php include __DIR__ . '/partials/site/cart-drawer.php'; ?>
   <?php endif; ?>
+  <?php if (in_array($page_current, ['shop', 'product'], true)): ?>
+    <?php include __DIR__ . '/partials/site/rx-dialog.php'; ?>
+  <?php endif; ?>
   <main class="site-main w-full flex-1 py-page-y outline-hidden" id="main" tabindex="-1">
     <?= $content; ?>
   </main>
-  <?php if ($page_current === 'product'): ?>
+  <?php if (in_array($page_current, ['product', 'treatment'], true)): ?>
     <?php include __DIR__ . '/partials/site/footer.php'; ?>
   <?php endif; ?>
 </body>

@@ -47,6 +47,7 @@ return [
     ['PR-001', 'PR-003', 'PR-011'],
     ['PR-013', 'PR-014', 'PR-016'],
     ['PR-001', 'PR-003', 'PR-017'],
+    ['RR-001', 'RR-002', 'RR-003'],
   ],
   // What each ingredient or material is for, by its name in product-details.php.
   'ingredients'  => [

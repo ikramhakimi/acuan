@@ -14,13 +14,6 @@ $quiz_kits = array_map(fn (array $concern): array => array_values(array_filter(
   fn (array $item): bool => $item !== [] && $item['stock'] > 0
 )), $quiz_concerns);
 
-// Sample photos: replace with real product photos before launch.
-$quiz_photos = [
-  'images/products/white-supplement-bottle.png',
-  'images/products/airless-pump-bottle.png',
-  'images/products/white-cosmetic-bottle.png',
-];
-
 $screen_classes = 'product-quiz-screen col-start-1 row-start-1 flex min-w-0 flex-col';
 $title_classes  = 'product-quiz-title text-2xl font-semibold tracking-tight text-pretty text-strong outline-none';
 $answer_classes = class_names(
@@ -126,7 +119,7 @@ $answer_classes = class_names(
               <?php ob_start(); ?>
               <h4 class="sr-only">Suggested products</h4>
               <ul class="product-quiz-products divide-y divide-border">
-                <?php foreach ($kit as $index => $item): ?>
+                <?php foreach ($kit as $item): ?>
                   <li class="product-quiz-product py-row-y-md first:pt-0 last:pb-0">
                     <a
                       class="group/product flex items-center gap-inset rounded-item outline-ring focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -134,7 +127,7 @@ $answer_classes = class_names(
                     >
                       <div class="w-12 shrink-0">
                         <?php component('image', [
-                          'src'   => asset($quiz_photos[$index % count($quiz_photos)]),
+                          'src'   => asset(product_photo($item['id'])),
                           'ratio' => 'square',
                         ]); ?>
                       </div>

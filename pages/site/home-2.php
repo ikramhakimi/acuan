@@ -14,5 +14,6 @@ $navbar_links = [
   <?php include __DIR__ . '/sections/hero-orbit.php'; ?>
   <?php // include __DIR__ . '/sections/products-compare.php'; ?>
   <?php include __DIR__ . '/sections/products-bento.php'; ?>
-  <?php include __DIR__ . '/sections/growth.php'; ?>
+  <?php include __DIR__ . '/sections/hair-cycle.php'; ?>
+  <?php include __DIR__ . '/sections/treatments.php'; ?>
 </div>

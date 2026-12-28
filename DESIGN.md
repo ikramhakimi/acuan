@@ -8,9 +8,9 @@ look like. It covers public pages only. The dashboard and `/docs` keep the exist
 Prototypes follow the idea and the principles below, not the values. See Prototype mode in `AGENTS.md`.
 
 - Each prototype chooses its own colors. Paper, Mist and Ink are for finished pages, not a limit.
-- Type may go past 80px, body text may be 16px to 18px, and buttons may take the scene's color.
+- Type may go past 80px, and buttons may take the scene's color.
 - The memorable movement may be longer than 300ms, and may be there for atmosphere. Respect reduced motion.
-- Write the copy, numbers and quotes the design needs. The last rule in principle 7 applies to finished pages only.
+- Write the copy, numbers and quotes the design needs. See the stages under Copywriting in `AGENTS.md`.
 - If an image is missing, ask for it with a file name, size and prompt, and build the rest meanwhile.
 
 ## The idea
@@ -82,7 +82,8 @@ Shadows are wide, soft and tinted (`shadow-lifted`). Never use a small, dark, gr
 ### 5. Use strong contrast in scale
 
 - One headline per screen is clearly the largest thing. Keep it to about eight words.
-- Make supporting text much smaller, not slightly smaller.
+- Make supporting text much smaller than the headline, not slightly smaller. Body text stays at 16px to 18px
+  (`text-lg` or `text-xl`).
 - Mix one large tile with small ones. A row of equal cards is the last choice, not the first.
 - Large panels have large corners, and the small parts inside them have smaller corners.
 
@@ -97,7 +98,8 @@ This is healthcare. Depth and color must never make a page harder to read or a c
 
 - Body text has at least 4.5:1 contrast, including over photos and translucent cards.
 - Prices, dosage, warnings and doctor credentials sit on a plain, solid background.
-- Do not invent results, reviews, credentials or medical claims.
+- On production pages, do not invent results, reviews, credentials or medical claims. Mockups and prototypes may use
+  realistic samples.
 
 ## Signs that it has gone wrong
 
@@ -109,7 +111,8 @@ This is healthcare. Depth and color must never make a page harder to read or a c
 
 ## Before showing a design
 
-Take screenshots at 1440px and 390px, look at them, and fix what fails.
+Required for every new or explored public page or section. Take screenshots at 1440px and 390px, look at them, and fix what
+fails. Say what still fails when you show the design.
 
 1. Cover the text. Is it still clear what the page is about?
 2. Count the outlined boxes, not counting fields, tables and buttons. The target is zero.
@@ -120,6 +123,7 @@ Take screenshots at 1440px and 390px, look at them, and fix what fails.
 ## Brief template
 
 ```text
+Tweak or explore:
 Page or section:
 The visitor should:            (one action)
 The object:                    (file path, or the interface piece to build)
@@ -142,5 +146,8 @@ Check each one against "Before showing a design", then show me the screenshots.
 | Display title | `text-6xl sm:text-7xl`, for one headline per page. `text-8xl` from `lg` when it is a few words. |
 | Overlapping card | `shadow-lifted`, with no border. |
 | Card without an outline | `card` with `tone` set to `plain` or `scene`. |
+| Body text | `text-lg` (16px) or `text-xl` (18px). |
+| A component that must match its scene | Override its type, padding, radius or color where it is used. |
+| A value that no token has | A public page token in `styles/tokens.css` on the project branch. |
 
 Not chosen yet: the color of the Warm scene. Use Paper, Mist and Ink until it is.

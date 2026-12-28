@@ -1,20 +1,14 @@
 <?php
 // Navbar of the public site. Section links point to the home page, so they work from every site page.
 // Search is a placeholder: it does nothing yet.
-// Data: optional $navbar_links, set by a page to replace the menu with a pill of links: label, href and current.
-$navbar_links = $navbar_links ?? [];
-
-$service_links = [
-  ['label' => 'First service', 'href' => url('#services')],
-  ['label' => 'Second service', 'href' => url('#services')],
-  ['label' => 'Third service', 'href' => url('#services')],
-];
-
-$nav_links = [
-  ['label' => 'Shop', 'href' => url('shop')],
-  ['label' => 'How it works', 'href' => url('#how-it-works')],
+// Data: $page_current, and optional $navbar_links, set by a page to replace the links: label, href and current.
+$navbar_links = $navbar_links ?? [
+  ['label' => 'Home', 'href' => url(), 'current' => $page_current === 'home'],
+  ['label' => 'Products', 'href' => url('shop'), 'current' => $page_current === 'shop'],
+  ['label' => 'Treatments', 'href' => url('#treatments')],
+  ['label' => 'Doctors', 'href' => url('#doctors')],
   ['label' => 'Contact', 'href' => url('#contact')],
-  ['label' => 'Design system', 'href' => url('docs')],
+  ['label' => 'Flows', 'href' => url('flows'), 'current' => $page_current === 'flows'],
 ];
 
 $search_action = [
@@ -76,22 +70,15 @@ $container_classes = class_names(
 );
 
 // Below lg the menu moves into a drawer. A link closes it, so a section on the same page comes into view.
-$drawer_groups = $navbar_links !== [] ? ['Pages' => $navbar_links] : [
-  'Services' => $service_links,
-  'Pages'    => $nav_links,
-];
-
 ob_start();
 ?>
 <nav class="navbar-drawer-menu grid gap-group" aria-label="Main">
-  <?php foreach ($drawer_groups as $group => $links): ?>
-    <div class="grid gap-tight">
-      <p class="navbar-drawer-title font-semibold text-strong"><?= e($group); ?></p>
-      <?php foreach ($links as $link): ?>
-        <?php component('link', $link + ['variant' => 'nav', 'class' => 'js-dialog-close']); ?>
-      <?php endforeach; ?>
-    </div>
-  <?php endforeach; ?>
+  <div class="grid gap-tight">
+    <p class="navbar-drawer-title font-semibold text-strong">Pages</p>
+    <?php foreach ($navbar_links as $link): ?>
+      <?php component('link', $link + ['variant' => 'nav', 'class' => 'js-dialog-close']); ?>
+    <?php endforeach; ?>
+  </div>
 </nav>
 <?php $drawer_content = ob_get_clean(); ?>
 <header class="navbar w-full bg-background">
@@ -100,35 +87,27 @@ ob_start();
       <div class="navbar-brand justify-self-start">
         <?= $brand_link; ?>
       </div>
-      <?php if ($navbar_links !== []): ?>
-        <nav class="navbar-pill col-span-2 flex justify-center" aria-label="Main">
-          <ul class="navbar-pill-list flex items-center gap-tight rounded-full border border-border bg-surface p-popover">
-            <?php foreach ($navbar_links as $link): ?>
-              <?php
-              $is_current   = $link['current'] ?? false;
-              $link_classes = class_names(
-                'navbar-pill-link block rounded-full px-control-x-md py-1.5 font-medium whitespace-nowrap text-strong outline-ring',
-                'focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:py-row-y-md',
-                $is_current ? 'bg-muted' : 'hover:bg-muted/60'
-              );
-              ?>
-              <li>
-                <a
-                  class="<?= e($link_classes); ?>"
-                  href="<?= e($link['href']); ?>"
-                  <?= attributes(['aria-current' => $is_current ? 'page' : '']); ?>
-                ><?= e($link['label']); ?></a>
-              </li>
-            <?php endforeach; ?>
-          </ul>
-        </nav>
-      <?php else: ?>
-        <?php component('nav-menu', [
-          'id'    => 'site-nav',
-          'items' => array_merge([['label' => 'Services', 'items' => $service_links]], $nav_links),
-          'class' => 'navbar-menu col-span-2 flex justify-center',
-        ]); ?>
-      <?php endif; ?>
+      <nav class="navbar-pill col-span-2 flex justify-center" aria-label="Main">
+        <ul class="navbar-pill-list flex items-center gap-tight rounded-full border border-border bg-surface p-popover">
+          <?php foreach ($navbar_links as $link): ?>
+            <?php
+            $is_current   = $link['current'] ?? false;
+            $link_classes = class_names(
+              'navbar-pill-link block rounded-full px-control-x-md py-1.5 font-medium whitespace-nowrap text-strong outline-ring',
+              'focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:py-row-y-md',
+              $is_current ? 'bg-muted' : 'hover:bg-muted/60'
+            );
+            ?>
+            <li>
+              <a
+                class="<?= e($link_classes); ?>"
+                href="<?= e($link['href']); ?>"
+                <?= attributes(['aria-current' => $is_current ? 'page' : '']); ?>
+              ><?= e($link['label']); ?></a>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </nav>
       <div class="navbar-actions flex items-center gap-item justify-self-end">
         <div class="navbar-icons flex items-center gap-related">
           <?php component('button', $search_action); ?>

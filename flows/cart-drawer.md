@@ -14,28 +14,47 @@ Let people add and change products without leaving the page, and give an empty c
 
 ## Flow
 
+### Opening the cart
+
+An empty cart offers products, a link to the shop and a free assessment.
+
 ```mermaid
 flowchart TD
   open[Open the cart] --> has{Products in cart?}
+  has -->|No| empty[Empty cart]
+  empty -->|Start assessment| quiz[10 questions]
+  empty -->|Browse products| shop[Shop]
+  shop -->|Add to Cart| lines[Cart lines and total]
+  empty -->|Add| lines
+  has -->|Yes| lines
+```
 
-  has -- No --> empty[Empty cart]
-  empty -- Start Free Assessment --> quiz[10 questions]
-  quiz --> register[Sign up, Google or log in]
+### From assessment to cart
+
+Clients can browse while they wait for the doctor's picks in the empty cart and account.
+
+```mermaid
+flowchart TD
+  quiz[10 questions] --> register[Sign up, Google or log in]
   register --> complete[Answers sent]
-  complete -- Browse Products --> shop[Shop]
-  complete -. after the review .-> picks[Doctor's picks in the empty cart and account]
-  empty -- Browse Products --> shop
-  empty -- Add --> lines
-  picks -- Add --> lines
-  shop -- Add to Cart --> lines
+  complete -->|Browse products| shop[Shop]
+  complete -->|After review| picks[Doctor's picks in the empty cart and account]
+  picks -->|Add| lines[Cart lines and total]
+  shop -->|Add to Cart| lines
+```
 
-  has -- Yes --> lines[Cart lines and total]
-  lines -- Remove, with Undo --> has
-  lines -- Swap to Set or Add --> lines
-  lines -- Checkout --> checkout[Contact, delivery, payment method]
-  checkout --> payment[Atome in 3 payments, or pay in full]
-  payment -- Confirm Payment --> done[Order confirmed]
-  done --> account[Account: assessment and latest order]
+### Changing the cart and checking out
+
+Removing a product leaves an Undo option and takes the cart back to the check for remaining products.
+
+```mermaid
+flowchart TD
+  lines[Cart lines and total] -->|Remove with Undo| has{Products in cart?}
+  lines -->|Checkout| checkout[Contact, delivery, payment method]
+  lines -->|Swap to Set or Add| updated[Updated cart lines and total]
+  checkout --> payment[Atome in 3 payments or pay in full]
+  payment -->|Confirm Payment| done[Order confirmed]
+  done --> account[Account · Assessment and latest order]
 ```
 
 ## Mockup
@@ -46,7 +65,7 @@ This is a clickable mockup. Everything a visitor enters stays in their own PHP s
 - Any email and password log in. Passwords are not read or kept. Google logs in as a sample person.
 - The assessment counts as reviewed 60 seconds after it is sent, so both states can be shown.
   Change `REVIEW_SECONDS` in `pages/site/data/account.php`.
-- Doctor's picks follow a sample rule: scalp care for scalp concerns, otherwise hair care.
+- Doctor's picks follow a sample rule: no styling powder for scalp concerns, otherwise all three single products.
 - The 10% banner is sample copy. The cart does not apply it.
 - Log Out clears the account, assessment and order, and keeps the cart.
 
@@ -69,7 +88,7 @@ This is a clickable mockup. Everything a visitor enters stays in their own PHP s
 
 | URL | Purpose | Status |
 | --- | --- | --- |
-| `/product?id=PR-001` | Product page | Works, with sample content |
+| `/product?id=RR-001` | Product page | Works, with sample content |
 | `/shop` | All products by category, then sets | Works, with sample content |
 | `/cart` | Cart as a page, and where cart forms post | Works |
 | `/assessment-quiz` | 10 questions, saved in the browser | Works |
@@ -106,4 +125,5 @@ This is a clickable mockup. Everything a visitor enters stays in their own PHP s
 - Quantity cannot go above stock.
 - Every cart form also works without JavaScript, through `/cart`.
 - Saved assessment answers are cleared on Exit and on the complete page.
-- The product photo is `public/images/products/<id>.jpg`, in lowercase.
+- The product photo is the `photo` field of its record in `pages/site/data/clinic-products.php`.
+- Rx products cannot go in the cart.

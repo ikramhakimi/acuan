@@ -16,7 +16,12 @@ $assurances = [
 <div class="product-buy grid gap-group">
   <div class="product-heading grid gap-inset">
     <div class="flex min-h-control-md items-center justify-between gap-item">
-      <p class="product-category"><?= e($product['category']); ?></p>
+      <div class="flex items-center gap-related">
+        <p class="product-category"><?= e($product['category']); ?></p>
+        <?php if ($product['prescription']): ?>
+          <?php include __DIR__ . '/prescription-label.php'; ?>
+        <?php endif; ?>
+      </div>
       <div class="product-share flex items-center gap-inset noscript:hidden">
         <p class="text-sm js-product-share-status" role="status"></p>
         <?php component('button', [
@@ -88,6 +93,17 @@ $assurances = [
         <?php endforeach; ?>
       </ul>
     </form>
+  <?php elseif ($product['prescription']): ?>
+    <div class="product-prescription grid gap-item"<?= attributes(rx_attributes($product, false)); ?>>
+      <p>This product needs a prescription. Answer 10 short questions, and a doctor will tell you if it suits you.</p>
+      <?php component('button', [
+        'label'      => 'Start Free Assessment',
+        'href'       => url('assessment-quiz'),
+        'size'       => 'lg',
+        'class'      => 'w-full js-assessment-start js-rx-open',
+        'attributes' => ['aria-haspopup' => 'dialog'],
+      ]); ?>
+    </div>
   <?php else: ?>
     <div class="product-sold-out grid gap-item">
       <?php component('status', ['label' => 'Sold out', 'variant' => 'neutral']); ?>
@@ -106,7 +122,7 @@ $assurances = [
   <?php if (!empty($details['benefits'])): ?>
     <div class="product-benefits grid gap-inset border-t border-border pt-group">
       <h2 class="text-lg font-semibold text-strong">Key Benefits</h2>
-      <ul class="grid gap-row-y-md leading-6">
+      <ul class="grid gap-row-y-sm leading-6">
         <?php foreach ($details['benefits'] as $benefit): ?>
           <li class="group/benefit flex gap-inset">
             <?php // The circle lines up with the title above. Its ring sits just outside the column. ?>
@@ -115,7 +131,7 @@ $assurances = [
               'size'  => 'sm',
               'class' => class_names($mark_classes, 'mt-1 bg-success ring-success/15'),
             ]); ?>
-            <span class="min-w-0 flex-1 border-b border-dashed border-field pb-row-y-md group-last/benefit:border-b-0 group-last/benefit:pb-0">
+            <span class="min-w-0 flex-1 border-b border-dashed border-field pb-row-y-sm group-last/benefit:border-b-0 group-last/benefit:pb-0">
               <?= e($benefit); ?>
             </span>
           </li>

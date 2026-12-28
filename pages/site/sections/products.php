@@ -1,16 +1,16 @@
 <?php
 require_once __DIR__ . '/../data/data.php';
 
-$products     = site_data('products');
+$products     = shop_products();
 $testimonials = site_data('testimonials');
 $in_stock     = array_filter($products, fn (array $item): bool => $item['stock'] > 0);
 
-// Four single products, then the three sets of the Care Collections.
-$featured_products = array_slice(array_filter($in_stock, fn (array $item): bool => $item['type'] === 'single'), 0, 4);
+// Up to three single products, then up to two sets.
+$featured_products = array_slice(array_filter($in_stock, fn (array $item): bool => $item['type'] === 'single'), 0, 3);
 $routine_sets      = array_slice(
-  array_filter($products, fn (array $item): bool => $item['category'] === 'Care Collections'),
+  array_filter($products, fn (array $item): bool => $item['type'] === 'set'),
   0,
-  3
+  2
 );
 
 // Not links yet: the shop and treatment pages do not exist.
@@ -36,7 +36,7 @@ $browse_cards = [
           Shop everyday hair care on its own or save more with a routine set
         </h2>
       </div>
-      <ul class="home-products-list grid grid-cols-2 gap-x-inset gap-y-group lg:grid-cols-4">
+      <ul class="home-products-list grid grid-cols-2 gap-x-inset gap-y-group lg:grid-cols-3">
         <?php foreach ($featured_products as $product): ?>
           <li class="home-products-item min-w-0">
             <?php
@@ -69,7 +69,7 @@ $browse_cards = [
         <h3 class="text-lg font-semibold text-strong">Routine Sets</h3>
         <p class="text-muted">Pair your daily essentials and save on your routine.</p>
       </div>
-      <ul class="home-sets-list grid gap-x-inset gap-y-group sm:grid-cols-3">
+      <ul class="home-sets-list grid gap-x-inset gap-y-group sm:grid-cols-2">
         <?php foreach ($routine_sets as $product): ?>
           <li class="home-sets-item min-w-0">
             <?php

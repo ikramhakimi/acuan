@@ -11,13 +11,28 @@ function site_data(string $name): array
   return array_column($published, null, 'id');
 }
 
+/** Published products of the shop, keyed by ID: shop_products()['RR-001']. The one place that picks the catalogue. */
+function shop_products(): array
+{
+  static $products = null;
+  $products = $products ?? site_data('clinic-products');
+
+  return $products;
+}
+
+/** Whether people can buy a product themselves. Prescription products need a doctor first. */
+function can_add_to_cart(array $product): bool
+{
+  return $product['stock'] > 0 && !$product['prescription'];
+}
+
 /** Formats an amount in RM: 68 => "RM 68.00". */
 function site_price(float $amount): string
 {
   return 'RM ' . number_format($amount, 2);
 }
 
-/** Address of a product page: product_url('PR-001') => "/acuan/product?id=PR-001". */
+/** Address of a product page: product_url('RR-001') => "/acuan/product?id=RR-001". */
 function product_url(string $id): string
 {
   return url('product') . '?id=' . rawurlencode($id);
@@ -29,10 +44,25 @@ function whatsapp_url(string $number, string $message): string
   return 'https://wa.me/' . $number . '?text=' . rawurlencode($message);
 }
 
-/** Photo of a product, named after its ID: PR-001 => pr-001.jpg. A path in public/. Sample photos until launch. */
+/** Attributes that give rx-dialog.js the product to show. Leave out the link on the page of the product itself. */
+function rx_attributes(array $product, bool $has_link = true): array
+{
+  if (!$product['prescription']) {
+    return [];
+  }
+
+  return [
+    'data-rx-name'  => $product['name'],
+    'data-rx-price' => site_price($product['price']),
+    'data-rx-photo' => asset(product_photo($product['id'])),
+    'data-rx-href'  => $has_link ? product_url($product['id']) : '',
+  ];
+}
+
+/** Photo of a product, from its record. A path in public/. Sample photos until launch. */
 function product_photo(string $id): string
 {
-  $path = 'images/products/' . strtolower($id) . '.jpg';
+  $path = shop_products()[$id]['photo'] ?? '';
 
-  return is_file(APP_ROOT . '/public/' . $path) ? $path : 'images/products/white-cosmetic-bottle.png';
+  return $path !== '' ? $path : 'images/products/pr-013.jpg';
 }

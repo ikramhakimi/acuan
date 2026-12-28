@@ -1,12 +1,12 @@
 <?php
 /**
- * Product page: /product?id=PR-001. The buy column stays in view beside the gallery and the information cards.
+ * Product page: /product?id=RR-001. The buy column stays in view beside the gallery and the information cards.
  * Order: gallery, buy column, information cards, reviews, routine, questions, related.
  * Sample reviews, doctor's note and product facts: confirm or replace them with the clinic before launch.
  */
 require_once __DIR__ . '/data/data.php';
 
-$products   = site_data('products');
+$products   = shop_products();
 $product_id = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
 $product    = $products[$product_id] ?? null;
 
@@ -21,11 +21,10 @@ $page_description = $product['summary'];
 $page_current     = 'product';
 
 $shop         = require __DIR__ . '/data/shop.php';
-$all_details  = require __DIR__ . '/data/product-details.php';
-$details      = $all_details[$product_id] ?? [];
+$details      = $product;
 $reviews      = (require __DIR__ . '/data/product-reviews.php')[$product_id] ?? [];
 $rating       = $reviews === [] ? 0 : array_sum(array_column($reviews, 'rating')) / count($reviews);
-$can_buy      = $product['stock'] > 0;
+$can_buy      = can_add_to_cart($product);
 $is_accessory = ($details['format'] ?? '') === 'Accessory';
 $pills        = array_filter([$details['format'] ?? '', $product['size'] ?? '']);
 
@@ -37,27 +36,25 @@ $breadcrumb = [
   ['label' => $product['name']],
 ];
 
-// The product's own photo, then sample photos: replace with real product photos before launch.
-$sample_photos = [
-  'images/products/white-cosmetic-bottle.png'    => 'Sample photo of a white bottle with a cap',
-  'images/products/airless-pump-bottle.png'      => 'Sample photo of a white pump bottle',
-  'images/products/white-supplement-bottle.png'  => 'Sample photo of a white jar',
-  'images/products/product-lineup.webp'          => 'Sample photo of four products side by side',
-  'images/products/pexels-supliful-13779113.jpg' => 'Sample photo of a white jar in warm light',
+// The product's own photo, then the texture of its format. Formats without a texture show one photo.
+// Sample photos: replace with real product photos before launch.
+$texture_photos = [
+  'Liquid' => ['src' => 'images/products/texture-liquid.jpg', 'alt' => 'Pool of clear liquid with a few bubbles'],
+  'Serum'  => ['src' => 'images/products/texture-serum.jpg', 'alt' => 'Three clear drops of serum'],
+  'Cream'  => ['src' => 'images/products/texture-cream.jpg', 'alt' => 'Swipe of thick white cream'],
+  'Foam'   => ['src' => 'images/products/texture-foam.jpg', 'alt' => 'Mound of fine white foam'],
 ];
-$sample_photos = [product_photo($product_id) => 'Sample photo of ' . $product['name']] + $sample_photos;
 
-$photos = $details['photos'] ?? array_map(
-  fn (string $src, string $alt): array => ['src' => $src, 'alt' => $alt],
-  array_keys($sample_photos),
-  $sample_photos
-);
+$photos = $details['photos'] ?? array_values(array_filter([
+  ['src' => product_photo($product_id), 'alt' => 'Sample photo of ' . $product['name']],
+  $texture_photos[$details['format'] ?? ''] ?? [],
+]));
 $photos = array_map(fn (array $photo): array => ['src' => asset($photo['src'])] + $photo, $photos);
 
 // The smallest set in stock with this product in it.
 $sets = array_filter(
   $products,
-  fn (array $item): bool => $item['type'] === 'set' && $item['stock'] > 0 && in_array($product_id, $item['items'], true)
+  fn (array $item): bool => $item['type'] === 'set' && can_add_to_cart($item) && in_array($product_id, $item['items'], true)
 );
 usort($sets, fn (array $a, array $b): int => count($a['items']) <=> count($b['items']));
 $set = $sets[0] ?? null;
@@ -74,13 +71,24 @@ $same    = array_filter($related, fn (array $item): bool => $item['category'] ==
 $related = array_slice($same + $related, 0, 8);
 
 $faqs = array_map(
-  fn (array $faq): array => ['title' => $faq['question'], 'content' => '<p class="max-w-reading text-pretty">' . e($faq['answer']) . '</p>'],
+  fn (array $faq): array => ['title' => $faq['question'], 'content' => '<p class="max-w-reading text-pretty">' . e($faq['answer']) . '</p>', 'open' => true],
   array_merge($details['faqs'] ?? [], $shop['faqs'])
 );
 
 // White icon in a circle with a soft ring, for the benefits and who the product is for. Add the colors, and a top margin that
 // centers it on the first line of text.
 $mark_classes = 'rounded-full stroke-4 p-0.75 text-on-inverse ring-3';
+
+// Makes the accordion chevron look like a small secondary icon button. The whole heading row stays the click target.
+// The chevron turns upside down when open, so its shadow is flipped to still fall downwards.
+$accordion_classes = class_names(
+  '[&_.accordion-trigger]:items-center [&_.accordion-trigger]:py-row-y-md',
+  '[&_.accordion-chevron]:mt-0 [&_.accordion-chevron]:size-control-sm [&_.accordion-chevron]:p-1.25',
+  '[&_.accordion-chevron]:rounded-control [&_.accordion-chevron]:border [&_.accordion-chevron]:border-border-overlay',
+  '[&_.accordion-chevron]:bg-surface [&_.accordion-chevron]:bg-clip-padding [&_.accordion-chevron]:shadow-raised',
+  '[&_[open]_.accordion-chevron]:shadow-[0_-1px_2px_rgb(24_24_27/0.1)]',
+  '[&_summary:hover_.accordion-chevron]:bg-hover [&_summary:active_.accordion-chevron]:bg-pressed'
+);
 
 $render_card = function (array $product): string {
   $product_label = $product['category'];
@@ -144,10 +152,11 @@ $render_card = function (array $product): string {
     </div>
     <div class="min-w-0 lg:col-span-8">
       <?php component('accordion', [
-        'id'      => 'product-faq',
-        'items'   => $faqs,
-        'variant' => 'bordered',
-        'class'   => '[&_.accordion-trigger]:py-row-y-lg',
+        'id'       => 'product-faq',
+        'items'    => $faqs,
+        'multiple' => true,
+        'variant'  => 'bordered',
+        'class'    => $accordion_classes,
       ]); ?>
     </div>
   </section>

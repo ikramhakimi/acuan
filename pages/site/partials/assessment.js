@@ -39,6 +39,9 @@ export function refresh_assessment_links() {
   if (read_saved().index === 0) return;
   document.querySelectorAll(".js-assessment-start").forEach((link) => {
     link.textContent = "Continue Assessment";
+    // A longer name, such as "Start Assessment for ...", must match the text.
+    const name = link.getAttribute("aria-label");
+    if (name) link.setAttribute("aria-label", name.replace(/^Start/, "Continue"));
   });
 }
 

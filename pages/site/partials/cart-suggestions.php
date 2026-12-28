@@ -4,7 +4,7 @@
  * then products that go with the cart. An empty cart gets a few single products to start with.
  * Data: $cart_lines (from cart_lines()). Variables start with suggest_ so they do not replace those of the page.
  */
-$suggest_products = site_data('products');
+$suggest_products = shop_products();
 $suggest_shop     = require __DIR__ . '/../data/shop.php';
 $suggest_cart     = array_column(array_column($cart_lines, 'product'), 'id');
 
@@ -34,7 +34,7 @@ if ($suggest_offer !== null) {
   $suggest_price = site_price(abs($suggest_extra)) . ($suggest_extra < 0 ? ' less' : ' more');
 }
 
-$suggest_can_buy = fn (array $item): bool => $item['stock'] > 0 && !in_array($item['id'], $suggest_owned, true);
+$suggest_can_buy = fn (array $item): bool => can_add_to_cart($item) && !in_array($item['id'], $suggest_owned, true);
 
 // The rest of the first routine with a product of the cart in it. Without one, other single products.
 $suggest_routines = array_filter(

@@ -3,7 +3,7 @@
  * Products that go together, in order of use, beside a picture with the offer of a set.
  * On the page of a set it lists the products in that set.
  * Data: $product, $routine (records in order), $set (record of a set to offer, or null), $set_products,
- *       $products (all records) and $all_details (data/product-details.php).
+ *       and $products (all records).
  */
 $is_set     = $set_products !== [];
 $offer      = $is_set ? $product : $set;
@@ -23,7 +23,7 @@ $saving     = $offer === null ? 0 : $offer_cost - $offer['price'];
       <div class="product-routine-offer relative flex min-h-100 flex-col justify-end overflow-hidden rounded-container bg-muted p-inset">
         <img
           class="absolute inset-0 size-full object-cover"
-          src="<?= e(asset('images/products/product-lineup.webp')); ?>"
+          src="<?= e(asset(product_photo($offer['id'] ?? $product['id']))); ?>"
           alt=""
           loading="lazy"
           decoding="async"
@@ -44,7 +44,7 @@ $saving     = $offer === null ? 0 : $offer_cost - $offer['price'];
               <?php if (!$is_set): ?>
                 <?php component('button', ['label' => 'View Set', 'variant' => 'secondary', 'href' => product_url($offer['id'])]); ?>
               <?php endif; ?>
-              <?php if ($offer['stock'] > 0): ?>
+              <?php if (can_add_to_cart($offer)): ?>
                 <form class="js-cart-form" method="post" action="<?= e(url('cart')); ?>">
                   <input type="hidden" name="action" value="add">
                   <input type="hidden" name="id" value="<?= e($offer['id']); ?>">
@@ -58,8 +58,7 @@ $saving     = $offer === null ? 0 : $offer_cost - $offer['price'];
       <ol class="product-routine-steps grid gap-inset" role="list">
         <?php foreach ($routine as $index => $item): ?>
           <?php
-          $item_details = $all_details[$item['id']] ?? [];
-          $is_current   = $item['id'] === $product['id'];
+          $is_current = $item['id'] === $product['id'];
           ?>
           <li class="product-routine-step flex items-center gap-item rounded-container border p-inset <?= $is_current ? 'border-primary' : 'border-border'; ?>">
             <div class="w-24 shrink-0 sm:w-28">
@@ -67,7 +66,7 @@ $saving     = $offer === null ? 0 : $offer_cost - $offer['price'];
             </div>
             <div class="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-item gap-y-inset">
               <div class="grid min-w-0">
-                <p class="text-xs">Step <?= $index + 1; ?><?= empty($item_details['step']) ? '' : ' · ' . e($item_details['step']); ?></p>
+                <p class="text-xs">Step <?= $index + 1; ?><?= empty($item['step']) ? '' : ' · ' . e($item['step']); ?></p>
                 <h3 class="text-lg font-semibold text-strong">
                   <?php if ($is_current): ?>
                     <?= e($item['name']); ?>
@@ -84,6 +83,8 @@ $saving     = $offer === null ? 0 : $offer_cost - $offer['price'];
               </div>
               <?php if ($is_current): ?>
                 <?php component('badge', ['label' => 'Viewing now']); ?>
+              <?php elseif ($item['prescription']): ?>
+                <?php include __DIR__ . '/prescription-label.php'; ?>
               <?php elseif ($item['stock'] < 1): ?>
                 <?php component('badge', ['label' => 'Sold out']); ?>
               <?php else: ?>

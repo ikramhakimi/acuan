@@ -22,7 +22,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     header('Content-Type: application/json; charset=utf-8');
     http_response_code($result['ok'] ? 200 : 422);
-    echo json_encode($result + ['count' => cart_count(), 'label' => cart_label(cart_count()), 'html' => $html]);
+    echo json_encode($result + [
+      'count'           => cart_count(),
+      'label'           => cart_label(cart_count()),
+      'html'            => $html,
+      'rx_alternatives' => rx_alternatives(),
+    ]);
     exit;
   }
 

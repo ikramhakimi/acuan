@@ -1,10 +1,10 @@
 <?php
 /**
- * Information cards below the gallery: doctor's note, who the product is for, assessment (help for accessories),
- * and two cards with an accordion.
+ * Information cards below the gallery: doctor's note, one card with who the product is for and the assessment
+ * (help for accessories), and two cards with an accordion.
  * Parts without content are left out.
  * Data: $product, $details, $shop, $set_products (records in a set, empty for a single product), $is_accessory,
- *       $can_buy, $whatsapp_href and $mark_classes.
+ *       $can_buy, $whatsapp_href, $mark_classes and $accordion_classes.
  */
 $is_doctor_note = !empty($details['doctor_note']);
 $note           = $is_doctor_note ? $details['doctor_note'] : ($details['note'] ?? '');
@@ -55,18 +55,20 @@ $steps       = $details['steps'] ?? [];
 $inside = $set_products !== []
   ? array_map(fn (array $item): array => ['label' => $item['name'], 'value' => $item['size'] ?? ''], $set_products)
   : array_map(
-    fn (string $name): array => ['label' => $name, 'value' => $shop['ingredients'][$name] ?? ''],
+    fn (string $name, string $purpose): array => ['label' => $name, 'value' => $purpose],
+    array_keys($details['ingredients'] ?? []),
     $details['ingredients'] ?? []
   );
 $inside_title = $set_products !== [] ? 'In this set' : ($is_accessory ? 'Materials' : 'Ingredients');
 
 // The notification number is for cosmetics, so sets and accessories have none.
-$is_cosmetic = !$is_accessory && $set_products === [];
+$is_cosmetic = !$is_accessory && $set_products === [] && !$product['prescription'];
 $set_size    = $set_products === [] ? '' : count($set_products) . ' products';
 
 $facts = array_values(array_filter([
   ['label' => 'Size', 'value' => $product['size'] ?? $set_size],
   ['label' => 'Format', 'value' => $details['format'] ?? ''],
+  ['label' => 'Supply', 'value' => $details['supply'] ?? ''],
   ['label' => 'Product code', 'value' => $product['id']],
   ['label' => 'KKM notification no.', 'value' => $is_cosmetic ? $details['registration'] ?? $shop['registration'] : ''],
   ['label' => 'Manufacturer', 'value' => $is_cosmetic ? $details['manufacturer'] ?? $shop['manufacturer'] : ''],
@@ -81,7 +83,6 @@ $accordion_cards = [
       [
         'title'   => 'Description',
         'content' => $description === '' ? '' : '<div class="grid gap-inset text-pretty">' . $description . '</div>',
-        'open'    => true,
       ],
       [
         'title'   => 'How to use',
@@ -99,6 +100,7 @@ $accordion_cards = [
   'before' => [
     'title' => 'Before You Buy',
     'items' => [
+      ['title' => 'Possible side effects', 'content' => $html_list($details['side_effects'] ?? [])],
       ['title' => 'Safety information', 'content' => $html_list($details['precautions'] ?? [])],
       ['title' => 'Product information', 'content' => component_html('data-list', ['items' => $facts, 'divided' => true, 'columns' => 'split'])],
       ['title' => 'Delivery and returns', 'content' => $html_list($shop['returns'])],
@@ -127,40 +129,41 @@ $accordion_cards = [
     </figure>
   <?php endif; ?>
 
-  <?php if ($fit_groups !== []): ?>
-    <div class="product-fit grid grid-cols-1 gap-inset sm:grid-cols-2">
-      <?php foreach ($fit_groups as $title => $group): ?>
-        <?php ob_start(); ?>
-        <ul class="grid gap-inset leading-6">
-          <?php foreach ($group['lines'] as $line): ?>
-            <li class="flex gap-inset">
-              <?php component('icon', [
-                'name'  => $group['icon'],
-                'size'  => 'sm',
-                'class' => class_names($mark_classes, 'mt-1', $group['icon_class']),
-              ]); ?>
-              <?= e($line); ?>
-            </li>
-          <?php endforeach; ?>
-        </ul>
-        <?php component('card', [
-          'title'         => $title,
-          'heading_level' => 2,
-          'padding'       => 'lg',
-          'content'       => ob_get_clean(),
-        ]); ?>
+  <?php ob_start(); ?>
+  <div class="product-fit grid gap-container-lg">
+    <?php if ($fit_groups !== []): ?>
+      <div class="product-fit-groups grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <?php foreach ($fit_groups as $title => $group): ?>
+          <section class="grid content-start gap-container-lg py-container-lg first:pt-0 last:pb-0 sm:py-0 sm:first:pr-container-lg sm:last:pl-container-lg">
+            <h2 class="text-lg font-semibold text-strong"><?= e($title); ?></h2>
+            <ul class="grid gap-related leading-6">
+              <?php foreach ($group['lines'] as $line): ?>
+                <li class="flex gap-inset">
+                  <?php component('icon', [
+                    'name'  => $group['icon'],
+                    'size'  => 'sm',
+                    'class' => class_names($mark_classes, 'mt-1', $group['icon_class']),
+                  ]); ?>
+                  <?= e($line); ?>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+          </section>
+        <?php endforeach; ?>
+      </div>
+    <?php endif; ?>
+    <?php // The negative margins leave 8px around the box, the same as the accordion tiles below. ?>
+    <section class="product-help -mx-container -mb-container grid justify-items-start gap-container rounded-container bg-muted p-container">
+      <div class="grid gap-tight">
+        <h2 class="text-lg font-semibold text-strong"><?= e($help['title']); ?></h2>
+        <p class="leading-6"><?= e($help['text']); ?></p>
+      </div>
+      <?php foreach ($help['actions'] as $action): ?>
+        <?php component('button', $action); ?>
       <?php endforeach; ?>
-    </div>
-  <?php endif; ?>
-
-  <?php component('card', [
-    'title'         => $help['title'],
-    'heading_level' => 2,
-    'description'   => $help['text'],
-    'padding'       => 'lg',
-    'class'         => '[&_.card-description]:leading-6',
-    'actions'       => $help['actions'],
-  ]); ?>
+    </section>
+  </div>
+  <?php component('card', ['padding' => 'lg', 'content' => ob_get_clean()]); ?>
 
   <?php foreach ($accordion_cards as $key => $accordion_card): ?>
     <?php $accordion_items = array_values(array_filter($accordion_card['items'], fn (array $item): bool => $item['content'] !== '')); ?>
@@ -170,10 +173,11 @@ $accordion_cards = [
       <?php foreach ($accordion_items as $index => $item): ?>
         <?php component('accordion', [
           'id'    => 'product-' . $key . '-' . ($index + 1),
-          'items' => [$item],
+          'items' => [['open' => true] + $item],
           'class' => class_names(
             'rounded-container bg-muted [&_.accordion-panel]:px-container [&_.accordion-panel]:leading-6',
-            '[&_.accordion-trigger]:px-container [&_.accordion-trigger]:py-row-y-lg'
+            '[&_.accordion-trigger]:px-container',
+            $accordion_classes
           ),
         ]); ?>
       <?php endforeach; ?>

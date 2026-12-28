@@ -1,18 +1,19 @@
 <?php
 // Copy of products-compare.php with a bento: testimonials and the Google rating on the left, a product quiz on the right.
+// Routine sets and what comes with a treatment follow below.
 require_once __DIR__ . '/../data/data.php';
 
-$products     = site_data('products');
+$products     = shop_products();
 $testimonials = site_data('testimonials');
 $product_quiz = require __DIR__ . '/../data/product-quiz.php';
 $in_stock     = array_filter($products, fn (array $item): bool => $item['stock'] > 0);
 
-// Four single products, then the three sets of the Care Collections.
-$featured_products = array_slice(array_filter($in_stock, fn (array $item): bool => $item['type'] === 'single'), 0, 4);
+// Up to three single products, then up to two sets.
+$featured_products = array_slice(array_filter($in_stock, fn (array $item): bool => $item['type'] === 'single'), 0, 3);
 $routine_sets      = array_slice(
-  array_filter($products, fn (array $item): bool => $item['category'] === 'Care Collections'),
+  array_filter($products, fn (array $item): bool => $item['type'] === 'set'),
   0,
-  3
+  2
 );
 
 // Sample rating, review count and pictures: replace with the real Google figures and approved photos before launch.
@@ -24,6 +25,23 @@ $google_reviewers = array_map(fn (string $photo): array => ['src' => asset('imag
   'male-06',
   'female-10',
 ]);
+
+// What comes with a treatment: four picture cards, then a checklist.
+// The cards hold the place of pictures, so each one shows an icon and names its topic for screen readers.
+$support_cards = [
+  ['label' => 'Doctor care', 'icon' => 'shield-check'],
+  ['label' => 'Personalised plan', 'icon' => 'calendar'],
+  ['label' => 'Messages with your doctor', 'icon' => 'message-square'],
+  ['label' => 'Delivery', 'icon' => 'package'],
+];
+
+$support_benefits = [
+  'Prescribed by Malaysian-registered doctors',
+  'New growth often shows within 4–8 months',
+  'A personalised treatment plan',
+  'Message your doctor, with replies within 24 hours',
+  'Fast delivery across Malaysia',
+];
 ?>
 <section class="home-products scroll-mt-section md:mx-inset md:rounded-container-lg md:bg-surface md:py-page-y" id="products-bento">
   <div class="home-products-container mx-auto w-full max-w-page px-gutter grid grid-cols-1 gap-section lg:gap-page-y">
@@ -34,7 +52,7 @@ $google_reviewers = array_map(fn (string $photo): array => ['src' => asset('imag
           Shop everyday hair care on its own or save more with a routine set
         </h2>
       </div>
-      <ul class="home-products-list grid grid-cols-2 gap-x-inset gap-y-group lg:grid-cols-4">
+      <ul class="home-products-list grid grid-cols-2 gap-x-inset gap-y-group lg:grid-cols-3">
         <?php foreach ($featured_products as $product): ?>
           <li class="home-products-item min-w-0">
             <?php
@@ -75,7 +93,7 @@ $google_reviewers = array_map(fn (string $photo): array => ['src' => asset('imag
         <h3 class="text-lg font-semibold text-strong">Routine Sets</h3>
         <p class="text-muted">Pair your daily essentials and save on your routine.</p>
       </div>
-      <ul class="home-sets-list grid gap-x-inset gap-y-group sm:grid-cols-3">
+      <ul class="home-sets-list grid gap-x-inset gap-y-group sm:grid-cols-2">
         <?php foreach ($routine_sets as $product): ?>
           <li class="home-sets-item min-w-0">
             <?php
@@ -87,6 +105,31 @@ $google_reviewers = array_map(fn (string $photo): array => ['src' => asset('imag
           </li>
         <?php endforeach; ?>
       </ul>
+    </div>
+
+    <div class="home-products-support grid gap-section">
+      <ul class="home-products-support-cards mx-auto grid w-full max-w-content grid-cols-4 gap-related">
+        <?php foreach ($support_cards as $card): ?>
+          <li class="home-products-support-card grid aspect-3/4 place-items-center rounded-container-lg bg-muted text-muted">
+            <?php component('icon', ['name' => $card['icon'], 'size' => 'lg']); ?>
+            <span class="sr-only"><?= e($card['label']); ?></span>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+      <div class="home-products-support-content mx-auto grid w-full max-w-reading gap-item">
+        <h3 class="home-products-support-title text-center text-2xl font-semibold tracking-tight text-pretty text-strong lg:text-4xl">
+          Everything that comes with your treatment
+        </h3>
+        <p class="home-products-support-intro text-center">Along with medication, if eligible, you get:</p>
+        <ul class="home-products-support-benefits grid gap-related">
+          <?php foreach ($support_benefits as $benefit): ?>
+            <li class="home-products-support-benefit flex items-center justify-between gap-item rounded-container bg-muted px-container-lg py-row-y-lg">
+              <span><?= e($benefit); ?></span>
+              <span class="shrink-0 text-success"><?php component('icon', ['name' => 'circle-check', 'size' => 'lg']); ?></span>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

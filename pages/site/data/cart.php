@@ -7,6 +7,9 @@ require_once __DIR__ . '/data.php';
 // The cart, the account and the last order stay for 30 days.
 const SESSION_DAYS = 30;
 
+// Products without a prescription to offer in the dialog of an Rx product, best offer first.
+const RX_ALTERNATIVES = ['RR-004', 'RR-001', 'RR-002'];
+
 /** Opens the session. Without $create it does so only for people who have a cart, so others get no cookie. */
 function cart_start(bool $create = false): void
 {
@@ -56,7 +59,7 @@ function redirect_to(string $path): void
 /** Lines of the cart: [product, quantity, amount]. Leaves out products that can no longer be bought. */
 function cart_lines(): array
 {
-  $products = site_data('products');
+  $products = shop_products();
   $lines    = [];
 
   foreach ($_SESSION['cart'] ?? [] as $id => $quantity) {
@@ -69,6 +72,23 @@ function cart_lines(): array
   }
 
   return $lines;
+}
+
+/** IDs of RX_ALTERNATIVES that people can buy and the cart does not cover yet, on its own or in a set. */
+function rx_alternatives(): array
+{
+  $products = shop_products();
+  $covered  = [];
+
+  foreach (cart_lines() as $line) {
+    $covered = array_merge($covered, [$line['product']['id']], $line['product']['items'] ?? []);
+  }
+
+  return array_values(array_filter(RX_ALTERNATIVES, function (string $id) use ($products, $covered): bool {
+    $ids = array_merge([$id], $products[$id]['items'] ?? []);
+
+    return isset($products[$id]) && can_add_to_cart($products[$id]) && array_intersect($ids, $covered) === [];
+  }));
 }
 
 /** Number of items in the cart, for the navbar. */
@@ -90,7 +110,7 @@ function cart_label(int $count): string
  */
 function cart_set_offer(): ?array
 {
-  $products = site_data('products');
+  $products = shop_products();
   $in_cart  = array_column(array_column(cart_lines(), 'product'), 'id');
   $covered  = array_merge([], ...array_map(fn (string $id): array => $products[$id]['items'] ?? [], $in_cart));
   $price_of = fn (array $ids): float => (float) array_sum(array_map(fn (string $id): float => $products[$id]['price'], $ids));
@@ -101,7 +121,7 @@ function cart_set_offer(): ?array
     $owned = array_values(array_intersect($items, $in_cart));
 
     // Leaves out sets that repeat a product of a set in the cart, and sets with a product that is not published.
-    if ($set['type'] !== 'set' || $set['stock'] < 1 || $owned === [] || array_intersect($items, $covered) !== []
+    if ($set['type'] !== 'set' || !can_add_to_cart($set) || $owned === [] || array_intersect($items, $covered) !== []
       || array_diff($items, array_keys($products)) !== []) {
       continue;
     }
@@ -152,7 +172,7 @@ function cart_swap(array $set): array
 /** Adds, updates or removes a product, or swaps products for a set. Returns ['ok' => bool, 'message' => text for the person]. */
 function cart_change(string $action, string $id, int $quantity): array
 {
-  $product = site_data('products')[$id] ?? null;
+  $product = shop_products()[$id] ?? null;
   $current = 0;
 
   foreach (cart_lines() as $line) {
@@ -170,6 +190,10 @@ function cart_change(string $action, string $id, int $quantity): array
 
   if ($product === null || $product['stock'] < 1 || !in_array($action, ['add', 'update', 'swap'], true)) {
     return ['ok' => false, 'message' => 'This product is not available right now.'];
+  }
+
+  if ($product['prescription']) {
+    return ['ok' => false, 'message' => 'This product needs a prescription. Start with the free assessment.'];
   }
 
   if ($action === 'swap') {

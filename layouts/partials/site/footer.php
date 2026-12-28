@@ -5,18 +5,18 @@
  */
 $footer_links = [
   'Products'   => [
-    ['label' => 'Daily Balance Shampoo', 'href' => product_url('PR-001')],
-    ['label' => 'Gentle Scalp Shampoo', 'href' => product_url('PR-002')],
-    ['label' => 'Scalp Hydration Serum', 'href' => product_url('PR-004')],
-    ['label' => 'Daily Care Duo', 'href' => product_url('PR-019')],
-    ['label' => 'Complete Routine', 'href' => product_url('PR-023')],
+    ['label' => 'RR Volumizing Shampoo', 'href' => product_url('RR-001')],
+    ['label' => 'RR Root Activator Solution', 'href' => product_url('RR-002')],
+    ['label' => 'RR Performance Styling Powder', 'href' => product_url('RR-003')],
+    ['label' => 'RR Duo Signature', 'href' => product_url('RR-004')],
+    ['label' => 'RR Hair Complete Trio', 'href' => product_url('RR-005')],
   ],
   'Treatments' => [
-    ['label' => 'Hair transplant', 'href' => '#'],
-    ['label' => 'Sapphire FUE', 'href' => '#'],
-    ['label' => 'PRP hair treatment', 'href' => '#'],
-    ['label' => 'Scalp treatment', 'href' => '#'],
-    ['label' => 'Hair regrowth treatment', 'href' => '#'],
+    ['label' => 'Hair regrowth treatment', 'href' => url('treatments/hair-regrowth-treatment')],
+    ['label' => 'PRP hair treatment', 'href' => url('treatments/prp-hair-treatment')],
+    ['label' => 'Sapphire FUE hair transplant', 'href' => url('treatments/sapphire-fue-hair-transplant')],
+    ['label' => 'Scalp micropigmentation', 'href' => url('treatments/scalp-micropigmentation')],
+    ['label' => 'All treatments', 'href' => url('treatments')],
   ],
   'Clinic'     => [
     ['label' => 'Free assessment', 'href' => url('assessment-quiz')],

@@ -57,7 +57,7 @@ function assessment_status(): string
   return time() - $_SESSION['assessment']['sent_at'] < REVIEW_SECONDS ? 'pending' : 'reviewed';
 }
 
-/** Products the doctor picked, once the review is done. Sample rule: scalp care for scalp concerns, else hair care. */
+/** Products the doctor picked, once the review is done. Sample rule: scalp concerns get no styling powder. */
 function doctor_picks(): array
 {
   if (assessment_status() !== 'reviewed') {
@@ -66,9 +66,9 @@ function doctor_picks(): array
 
   $answers   = $_SESSION['assessment']['answers'];
   $has_scalp = ($answers['goal'] ?? []) === ['scalp'] || array_diff($answers['scalp'] ?? [], ['normal']) !== [];
-  $ids       = $has_scalp ? ['PR-002', 'PR-004', 'PR-015'] : ['PR-001', 'PR-003', 'PR-015'];
+  $ids       = $has_scalp ? ['RR-001', 'RR-002'] : ['RR-001', 'RR-002', 'RR-003'];
 
-  return array_values(array_intersect_key(site_data('products'), array_flip($ids)));
+  return array_values(array_intersect_key(shop_products(), array_flip($ids)));
 }
 
 /** Turns the cart into an order and empties the cart. $details are the fields of the checkout form. */

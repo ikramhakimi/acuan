@@ -8,7 +8,7 @@ $cart_removed = $_SESSION['cart_removed'] ?? null;
 if ($cart_removed !== null) {
   unset($_SESSION['cart_removed']);
 }
-$cart_removed_name = site_data('products')[$cart_removed['id'] ?? '']['name'] ?? '';
+$cart_removed_name = shop_products()[$cart_removed['id'] ?? '']['name'] ?? '';
 
 $cart_shop_action = ['label' => 'Browse Products', 'href' => url('shop'), 'class' => 'w-full max-w-narrow'];
 

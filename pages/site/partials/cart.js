@@ -6,6 +6,7 @@
 // to show its error there instead of in the cart.
 import { set_button_loading } from "../../../components/button/button.js";
 import { refresh_assessment_links } from "./assessment.js";
+import { close_rx_dialog, refresh_rx_others } from "./rx-dialog.js";
 
 const OFFLINE = "Could not update your cart. Check your connection and try again.";
 
@@ -58,6 +59,7 @@ function show_error(form, message) {
 }
 
 function open_cart() {
+  close_rx_dialog();
   const drawer = document.querySelector("#cart-drawer");
   if (drawer?.open) return;
   // The button that shows at this screen width. dialog.js opens the drawer.
@@ -80,6 +82,7 @@ async function handle_submit(event) {
 
     show_count(result);
     show_contents(result.html);
+    refresh_rx_others(result.rx_alternatives);
     show_error(form, result.ok ? "" : result.message);
 
     if (!result.ok) {

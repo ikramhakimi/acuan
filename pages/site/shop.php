@@ -6,10 +6,10 @@
 require_once __DIR__ . '/data/data.php';
 
 $page_title       = 'Shop | RR HairClinic';
-$page_description = 'Everyday hair care, scalp care and accessories, on their own or as a set.';
+$page_description = 'Hair care and scalp care, on their own or as a set.';
 $page_current     = 'shop';
 
-$products    = site_data('products');
+$products    = shop_products();
 $in_category = fn (string $category): array => array_filter(
   $products,
   fn (array $item): bool => $item['type'] === 'single' && $item['category'] === $category
@@ -19,13 +19,13 @@ $shop_groups = [
   [
     'id'       => 'hair-care',
     'title'    => 'Hair care',
-    'text'     => 'Wash, condition and look after your lengths.',
+    'text'     => 'Wash, style and treat. Rx products need a doctor’s review first.',
     'products' => $in_category('Hair Care'),
   ],
   [
     'id'       => 'scalp-care',
     'title'    => 'Scalp care',
-    'text'     => 'Cleansers and leave-in care for your scalp.',
+    'text'     => 'Leave-in care for your scalp.',
     'products' => $in_category('Scalp Care'),
   ],
   [
@@ -42,6 +42,9 @@ $shop_groups = [
     'is_scene' => true,
   ],
 ];
+
+// A category without products does not show.
+$shop_groups = array_filter($shop_groups, fn (array $group): bool => $group['products'] !== []);
 ?>
 <div class="shop grid grid-cols-1 gap-page-y">
   <header class="shop-header mx-auto grid w-full max-w-page gap-group px-gutter">
