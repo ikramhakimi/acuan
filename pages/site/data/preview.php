@@ -43,6 +43,8 @@ function preview_url(string $key): string
   $path = request_path();
   if ($path === '/contact' || $path === '/forgot-password') {
     unset($query['sent'], $query['doctor'], $query['topic']);
+  } elseif ($path === '/account/consultation') {
+    unset($query['change']);
   }
 
   $href = url($path);

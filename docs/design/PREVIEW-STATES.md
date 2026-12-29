@@ -134,10 +134,26 @@ The answers saved in the browser stay as they are in every preview.
 
 The home, treatment, doctor and 404 pages got Guest, Logged In and Items in Cart in TASK-009.
 
+### TASK-015: consultation
+
+**Client journey**, on every account page, after Prescription Expired:
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `consult-offer` | Consultation Offered | Free, no time chosen yet |
+| `consult-booked` | Consultation Booked | At the clinic |
+| `consult-video` | Video Call Booked | The link comes on WhatsApp |
+| `consult-change` | Change Requested | Waiting for our clinic team |
+| `consult-done` | Consultation Done | With the doctor's result |
+| `consult-missed` | Consultation Missed | Can book again, still free |
+
+**Consultation**: `/account/consultation` lists only Live, New Client ("No consultation offered yet"), these six, and `consult-errors`, With
+Errors, "Nothing chosen".
+
 ### Later tasks
 
 A task that adds a state to a page also adds it to `preview-states.php`: TASK-023 and TASK-024 for the shop and product with an active
-prescription, which look the same as without one until then, TASK-015 for the consultation, TASK-021 and TASK-022 for the doctor's
+prescription, which look the same as without one until then, TASK-021 and TASK-022 for the doctor's
 decision, and TASK-031 to TASK-035 for follow-ups, check-in and renewal.
 
 ## Left out

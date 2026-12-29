@@ -143,20 +143,30 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-015 · Consultation booking
 
-- Status: Backlog
+- Status: Completed
 - Priority: High
 - Size: L
 - Assignee: Developer
 - Model: claude-opus-5-6
 - Effort: high
-- Approved: No
+- Approved: 2026-12-30, owner: "ok proceed TASK-015"
 - Depends on: None
-- Description: Consultation: pick a time, then booked, done, or missed and book again
+- Description: A client whose doctor offers a free consultation books the clinic or a video call at `/account/consultation`, then sees it as booked, done, or missed and book again. A change waits for the clinic team's approval
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
-- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - In Live, a logged in client sees the offer on `/account`. Its button opens `/account/consultation`, with the doctor's message and why it is free.
+  - The form shows five days, all Monday to Friday and none before tomorrow in Malaysia, four times, and a choice between the clinic and a video call.
+  - Pressing Book Consultation books at once, without approval. The same day and time show on the page, the overview card and once in What's Next. The clinic choice shows the address. The video choice shows how the link arrives, and no address. Reload does not book again.
+  - Sending without a place, a day or a time, or with a value that is not in the lists shows the error at that field and saves nothing.
+  - Send Request keeps the current booking on the page, the card and in What's Next, and shows the requested one as waiting. Request a Change is gone. The form mentions the 24 hours. After 60 seconds and a refresh, the new booking shows everywhere, once. Keep This Booking and sending the same choices change nothing.
+  - With the time set in the past, the page shows done and See Care Plan opens A-1042. With the result missed, it shows missed, and Book Again leads to booked. Before the start plus 30 minutes it is still booked, but Request a Change is gone once it starts. A request still waiting at the start has no effect.
+  - A post while the state is none, changing or done, or after a booking has started, changes nothing. A post from another origin gets 403.
+  - After Log Out and a new log in, the consultation is offered again, without a time. A guest who opens the page goes to `/login`.
+  - Each state shows only its next step from part 2, and the state is clear without color.
+  - Two clicks open each of the nine entries on `/account/consultation`, and each of the six new states on the other account pages. The account menu keeps the state. No preview sends a form, sets a cookie or changes the live booking.
+  - In every preview, the check-in and offer dates come before the consultation, and done and missed are on a working day, whatever day today is.
+  - No PHP warning on 7.4 and 8.x, no JavaScript error, and nothing overflows at 1440px and 390px. The switcher covers no control at the end of the page.
+- Relevant files: `src/routes.php`, `pages/site/account-consultation.php`, `pages/site/data/consultation.php`, `pages/site/data/account.php`, `pages/site/data/account-sample.php`, `pages/site/account.php`, `pages/site/data/preview-states.php`, `pages/site/data/preview.php`. Spec: `docs/management/NEXT-TASK.md`
+- Verification: Checked on 30 December 2026, all 12 criteria met: the full Live flow with the time and result set in a test session, 403 from another origin, repeated and old forms, Log Out, all nine entries and the six states on every account page with no redirect, cookie or POST, dates on 401 days in a row, no JavaScript error, overflow or covered control at 1440px and 390px, no PHP warning on 7.4.33 and 8.2.0. Not used: a real screen reader, and a browser with JavaScript off. Code review passed, one minor finding fixed, in `docs/reviews/CODE-REVIEW.md`. The owner accepted the UI: "UI ni OK"
 
 ### TASK-016 · Profile page
 

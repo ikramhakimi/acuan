@@ -105,6 +105,22 @@ function preview_states(string $page): array
     return ['title' => 'General', 'result' => false, 'states' => $states];
   }
 
+  $consultations = [
+    'consult-offer'  => $state('Consultation Offered', 'Free, no time chosen yet', 'A-1042'),
+    'consult-booked' => $state('Consultation Booked', 'At the clinic', 'A-1042'),
+    'consult-video'  => $state('Video Call Booked', 'The link comes on WhatsApp', 'A-1042'),
+    'consult-change' => $state('Change Requested', 'Waiting for our clinic team', 'A-1042'),
+    'consult-done'   => $state('Consultation Done', "With the doctor's result", 'A-1042'),
+    'consult-missed' => $state('Consultation Missed', 'Can book again, still free', 'A-1042'),
+  ];
+  if ($page === 'site/account-consultation') {
+    $states += ['new' => $state('New Client', 'No consultation offered yet')] + $consultations + [
+      'consult-errors' => $state('With Errors', 'Nothing chosen') + ['account' => 'consult-offer'],
+    ];
+
+    return ['title' => 'Consultation', 'result' => false, 'states' => $states];
+  }
+
   $result  = $page === 'site/account-assessment';
   $profile = $page === 'site/account-profile';
   if (!$result) {
@@ -122,7 +138,7 @@ function preview_states(string $page): array
     'using'    => $state('On Treatment', 'Delivered, enough left', 'A-1042'),
     'refill'   => $state('Refill Due', '7 days left', 'A-1042'),
     'expired'  => $state('Prescription Expired', 'A new review is needed to order', 'A-1042'),
-  ];
+  ] + $consultations;
 
   if ($profile) {
     $states['saved']  = $state('Saved', 'Personal Details saved');
@@ -173,7 +189,10 @@ function preview_session(string $key, array $state): array
   $sample      = require __DIR__ . '/account-sample.php';
   $assessments = array_column($sample['assessments'], null, 'number');
   $rx          = array_column($sample['prescriptions'], null, 'number')['RX-2318'];
-  if (in_array($key, ['ordered', 'shipped', 'using', 'refill', 'expired', 'saved', 'errors', 'logged-in'], true)) {
+
+  $has_consultation = strpos($key, 'consult-') === 0;
+  $treatment_keys   = ['ordered', 'shipped', 'using', 'refill', 'expired', 'saved', 'errors', 'logged-in'];
+  if ($has_consultation || in_array($key, $treatment_keys, true)) {
     $session = [
       'account'         => $sample['profile'] + [
         'id'            => SAMPLE_EMAIL,
@@ -185,6 +204,8 @@ function preview_session(string $key, array $state): array
     ];
     if ($key === 'saved') {
       $session['profile_saved'] = 'details';
+    } elseif ($has_consultation) {
+      $session['preview_records']['consultation'] = preview_consultation($key, $sample['consultation']);
     }
 
     return $session;
@@ -233,6 +254,28 @@ function preview_session(string $key, array $state): array
   }
 
   return ['account' => $account, 'assessment' => $assessment, 'preview_records' => $records];
+}
+
+/** The sample offer in one state. The check-in and the offer are always earlier than a consultation in the past. */
+function preview_consultation(string $key, array $offer): array
+{
+  $doctor  = (require __DIR__ . '/doctors.php')[$offer['doctor']];
+  $days    = consultation_days($doctor, 2);
+  $is_over = $key === 'consult-done' || $key === 'consult-missed';
+
+  if ($key === 'consult-offer' || $key === 'consult-errors') {
+    return $offer;
+  }
+
+  $offer['place'] = $key === 'consult-video' ? 'video' : 'clinic';
+  $offer['at']    = consultation_at($is_over ? consultation_days($doctor, 1, '-1 day')[0] : $days[0], '10:00');
+  if ($is_over) {
+    $offer['result'] = $key === 'consult-done' ? 'done' : 'missed';
+  } elseif ($key === 'consult-change') {
+    $offer['change'] = ['place' => 'clinic', 'at' => consultation_at($days[1], '14:30'), 'sent_at' => time()];
+  }
+
+  return $offer;
 }
 
 /** Use the same client and records as the account links, without opening or changing a live cart. */

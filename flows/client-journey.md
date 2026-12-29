@@ -144,6 +144,11 @@ For Not Yet, the client picks the next contact date.
 | Doctor has a question | Doctor chose Ask Client | The question, with a reply box | Reply | Planned |
 | Reviewed | Doctor saved a care plan | The doctor's picks | Add to Cart | Mockup, sample rule |
 | Doctor's advice | Doctor chose Not Suitable | The doctor's message | WhatsApp or clinic visit | Planned |
+| Consultation offered | The doctor offers a free one after a check-in | The doctor's message | Pick a Time | Mockup, sample offer |
+| Consultation booked | A time is chosen | Where, day and time | Request a Change | Mockup |
+| Change requested | The client asked for another time or place | The current booking and the requested one | Wait for the clinic team | Mockup, 60 seconds |
+| Consultation done | The time is over | The doctor's result | See Care Plan | Mockup |
+| Consultation missed | The client did not attend | The missed time, and that it is still free | Book Again | Mockup, in the preview |
 | Order placed | Checkout is complete | Your latest order | Wait for delivery | Mockup |
 | On its way | The team marks it shipped | Courier and tracking | Wait for delivery | Planned |
 | Follow-up soon | Delivered, contact not due yet | The date we will message | None | Planned |
@@ -180,6 +185,7 @@ For Not Yet, the client picks the next contact date.
 | --- | --- | --- |
 | `pages/site/account.php` | Assessment, doctor's picks and latest order | Works. Needs the product cards |
 | `pages/site/data/account.php` | Account, assessment and order mockup | Works. Needs the new states |
+| `pages/site/account-consultation.php` | Free consultation, at `/account/consultation` | Mockup |
 | `pages/site/checkout-complete.php` | Order confirmation | Works |
 | `pages/site/account-checkin.php` | Client check-in, at `/account/checkin` | Planned |
 | `pages/site/account-renewal.php` | Prescription renewal, at `/account/renewal` | Planned |

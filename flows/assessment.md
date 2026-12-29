@@ -84,6 +84,14 @@ flowchart TD
    Pending Consult, to be booked again. The plan's doctor can hand it over at any time. After 3 days without a result, any doctor can take it over.
 5. **The client sees the result on `/account`.** After an order, [Follow-ups](follow-ups.md) take over.
 
+### Booking a consultation
+
+- A doctor offers a free consultation only after an assessment and a check-in. A walk-in consultation is paid, and is not booked online.
+- The client picks the clinic or a video call, a day and a time at `/account/consultation`. It is 30 minutes. The first booking needs no approval.
+- The client can request a change until it starts. The current booking stays valid until the clinic team approves the change. A request that is
+  not approved before the start has no effect. We ask for at least 24 hours, as the refund policy does.
+- After a missed one the client books again. It is still free.
+
 ## Coming back to the doctor
 
 A client has one assessment. Later check-ins reopen it as a new round, instead of starting a second case.
@@ -130,7 +138,7 @@ Wireland agreed most of these, but its demo does not have them yet. Here they ar
 | New | Any doctor | Open | With our doctor | Claim | Mockup, `pending` |
 | In Review | The doctor who claimed it | Mine | With our doctor | Ask, decide or release | Planned |
 | Awaiting Client | Client | Mine, or Open after a release | Doctor has a question | Reply | Planned |
-| Reviewed, consultation pending | The plan's doctor | Mine, Pending Consult | Reviewed, with a booking button | Record the outcome | Planned |
+| Reviewed, consultation pending | The plan's doctor | Mine, Pending Consult | A free consultation to book, on `/account` | Record the outcome | Client side is a mockup |
 | Reviewed | None | Reviewed, last 14 days | Doctor's picks | Order | Mockup, `reviewed` |
 | Closed, no reply | None | Reviewed, last 14 days | Assessment closed, with a restart button | Restart | Planned |
 | Not Suitable | None | Reviewed, last 14 days | Doctor's advice | WhatsApp or clinic visit | Planned |
@@ -148,7 +156,9 @@ Wireland agreed most of these, but its demo does not have them yet. Here they ar
 ## Mockup
 
 - No doctor reads the answers. The review ends after 60 seconds: `REVIEW_SECONDS` in `pages/site/data/account.php`.
-- The decision follows a sample rule. The queue, claiming, questions and consultations are not built here.
+- The decision follows a sample rule. The queue, claiming and the doctor's side of a consultation are not built here.
+- Every client sees one sample consultation offer. A change is approved after 60 seconds, and a booking is done 30 minutes after it starts.
+  A missed one shows only in the preview.
 - Try the doctor side in the Wireland demo until the dashboard pages exist in this project.
 
 ## Files
@@ -158,6 +168,7 @@ Wireland agreed most of these, but its demo does not have them yet. Here they ar
 | `pages/site/assessment-quiz.php`, `assessment-quiz-register.php`, `assessment-quiz-complete.php` | Questions, account and confirmation | Works |
 | `pages/site/data/assessment.php` | The 10 questions | Works |
 | `pages/site/data/account.php` | Saves the answers, and gives the sample decision | Works. Needs rounds and statuses |
+| `pages/site/account-consultation.php`, `pages/site/data/consultation.php` | Booking a consultation, its states and sample times | Mockup |
 | `pages/dashboard/assessments.php` | The queue: Mine, Open, All Active and Reviewed | Planned |
 | `pages/dashboard/assessment.php` | One case: answers, photos, history and the decision | Planned |
 

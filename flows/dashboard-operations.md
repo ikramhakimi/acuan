@@ -95,6 +95,7 @@ prescription no longer covers a refill, or an everyday product is not working.
 | --- | --- | --- | --- | --- |
 | Product | `/dashboard/products` | Set everyday or Rx, stock and the follow-up interval | Order | Planned. Products are in a data file |
 | Assessment | `/dashboard/assessments` | Claim, ask, record a care plan | Order | Planned. The client side works |
+| Consultation change | Not decided | Clinic team approves or declines a change the client asked for | Doctor, at the new time | Planned. The client side is a mockup |
 | Order | `/dashboard/orders` | Pack, mark shipped, mark delivered | Follow-up | Planned. Checkout works as a mockup |
 | Follow-up, clinic team | `/dashboard/follow-ups` | Message the client and record the outcome | Doctor, refill or close | Planned |
 | Follow-up, doctor | `/dashboard/follow-ups` | Review problems and approve refills | Order or renewal | Planned |
@@ -107,6 +108,7 @@ prescription no longer covers a refill, or an everyday product is not working.
 | Order | Follow-up | Staff mark it delivered | One follow-up per product, due after its interval |
 | Clinic team | Doctor | Needs Doctor, or a check-in with a problem | Due today, with the team's note |
 | Follow-up | Order | Going Well, and the client wants more | Everyday products only |
+| Client | Clinic team | Request a Change on a booked consultation | The current booking stays until the team approves. Answer within one working day |
 | Check-in | Refill request | Client wants an Rx refill | A doctor must approve it |
 | Refill request | Order | Approve Refill | Reserves one order of the prescription, and the paid order uses it |
 | Refill request | Assessment | Needs Renewal | Reopens the client's one assessment |

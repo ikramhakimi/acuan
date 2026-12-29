@@ -4,6 +4,7 @@
 // no payment, no email, and any email and password log in. Passwords are never read or kept.
 require_once __DIR__ . '/cart.php';
 require_once __DIR__ . '/product-state.php';
+require_once __DIR__ . '/consultation.php';
 
 // How long the pretend doctor takes, so both states can be shown in a demo.
 const REVIEW_SECONDS = 60;
@@ -112,6 +113,8 @@ function log_out(): void
     $_SESSION['assessment'],
     $_SESSION['assessment_replies'],
     $_SESSION['reply_sent'],
+    $_SESSION['consultation'],
+    $_SESSION['consultation_notice'],
     $_SESSION['order'],
     $_SESSION['orders'],
     $_SESSION['follow_ups'],
@@ -212,6 +215,11 @@ function account_events(bool $with_demo = false): array
       'title' => 'Order ' . $order['number'] . ' arrives',
       'text'  => 'We’ll message you when it leaves the clinic. It comes in a plain box.',
     ];
+  }
+
+  $consultation = isset($records['consultation']) ? consultation_event() : null;
+  if ($consultation !== null) {
+    $events[] = $consultation;
   }
 
   usort($events, fn (array $a, array $b): int => $a['at'] <=> $b['at']);

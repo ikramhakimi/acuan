@@ -2,6 +2,15 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-015, attempt 1 · 30 December 2026 · Passed
+
+Reviewed: `.agents/runs/TASK-015/attempt-1/task.diff`, by the `code-reviewer` agent. Claude built it. The master ran the checks that reading cannot
+prove.
+
+- Minor, fixed after the review: a change form that was open while the client logged out and in again, or missed the consultation, booked a
+  time without approval. `pages/site/account-consultation.php`. The master tested the fix. The reviewer did not read it.
+- Note: a post from another site by a guest goes to `/login`, not 403, as on the assessment page. Nothing is saved.
+
 ## TASK-074, attempt 1 · 30 December 2026 · Passed
 
 Reviewed: `.agents/runs/TASK-074/attempt-1/task.diff`, by the `code-reviewer` agent. The master ran the checks that reading cannot prove.

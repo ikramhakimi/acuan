@@ -18,6 +18,8 @@ $review        = assessment_status();
 $outcome       = assessment_outcome();
 $questions     = array_filter(account_assessments(), fn (array $item): bool => $item['outcome'] === 'question');
 $question      = reset($questions) ?: null;
+$consultation  = consultation();
+$consult_state = consultation_state($consultation);
 $shop          = require __DIR__ . '/data/shop.php';
 $doctor        = (require __DIR__ . '/data/doctors.php')['rujhan'];
 $whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question about my order.');
@@ -104,6 +106,40 @@ if ($question !== null) {
       <?php
     }
   );
+}
+if ($consultation !== null) {
+  $consult_doctor = (require __DIR__ . '/data/doctors.php')[$consultation['doctor']]['short_name'];
+  $consult_time   = $consultation['at'] === null ? '' : consultation_label($consultation) . '.';
+  $consult_cards  = [
+    'offered'  => [
+      'Your Doctor Offers a Free Consultation',
+      'Talk to ' . $consult_doctor . ' for ' . CONSULTATION_MINUTES . ' minutes, at the clinic or by video call.',
+      'Pick a Time',
+    ],
+    'booked'   => ['Your Consultation Is Booked', $consult_time, 'See Booking'],
+    'changing' => [
+      'Your Consultation Is Booked',
+      $consult_time . ' The change you asked for is waiting for our clinic team.',
+      'See Booking',
+    ],
+    'done'     => ['Your Consultation Is Done', 'Read what ' . $consult_doctor . ' said.', 'See Result'],
+    'missed'   => ['You Missed Your Consultation', 'It was on ' . $consult_time . ' You can book again for free.', 'Book Again'],
+  ];
+  [$consult_title, $consult_text, $consult_label] = $consult_cards[$consult_state];
+
+  page_section_card('consultation', $consult_title, $consult_text, function () use ($consult_label, $consult_state): void {
+    ?>
+    <div class="<?= e(ACCOUNT_TILE); ?>">
+      <div class="py-row-y-md">
+        <?php component('button', [
+          'label'   => $consult_label,
+          'href'    => preview_account_url(url('account/consultation')),
+          'variant' => in_array($consult_state, ['offered', 'missed'], true) ? 'primary' : 'secondary',
+        ]); ?>
+      </div>
+    </div>
+    <?php
+  }, '', component_html('status', CONSULTATION_STATUSES[$consult_state]));
 }
 if ($events !== []) {
   page_section_card('next', 'What’s Next', 'Dates to remember, soonest first.', $render_events);

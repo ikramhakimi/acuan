@@ -10,6 +10,8 @@
 // assessments:   outcome is a key of SAMPLE_NOTES in account.php. picks are product IDs. reviewed is the closing date of a closed one.
 //                question, asked and reply_by are only for one that waits for a reply. reply_by is 14 days after asked.
 // prescriptions: valid for 6 months. refills is how many packs are left before any order made in this session.
+// consultation:  one free consultation that the doctor offers after a check-in. place, at, result and change are for a booking.
+//                result is '', 'done' or 'missed'. See consultation.php.
 $clinic  = require __DIR__ . '/clinic.php';
 $today   = new DateTimeImmutable('today', new DateTimeZone($clinic['timezone']));
 $date    = fn (string $change): string => $today->modify($change)->format('j F Y');
@@ -115,6 +117,21 @@ return [
       'directions' => 'One capsule a day, at the same time each day.',
       'assessment' => 'A-0871',
     ],
+  ],
+  'consultation'  => [
+    'number'      => 'C-0318',
+    'doctor'      => 'rujhan',
+    'assessment'  => 'A-1042',
+    'checked_in'  => $date('-5 days'),
+    'offered'     => $date('-4 days'),
+    'message'     => 'Thank you for your check-in. You told me you’re not sure the treatment is working at the crown. Let’s look at '
+      . 'it together and talk about what comes next. A video call works too.',
+    'place'       => '',
+    'at'          => null,
+    'result'      => '',
+    'result_note' => 'We looked at your crown together, and the thinning is not spreading. Keep the same care plan, and message us if '
+      . 'anything feels wrong.',
+    'change'      => null,
   ],
   'assessments'   => [
     [

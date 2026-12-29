@@ -29,6 +29,7 @@ return [
   '/account/assessments'          => ['page' => 'site/account-assessments', 'layout' => 'site'],
   '/account/assessments/{number}' => ['page' => 'site/account-assessment', 'layout' => 'site'],
   '/account/prescriptions'        => ['page' => 'site/account-prescriptions', 'layout' => 'site'],
+  '/account/consultation'         => ['page' => 'site/account-consultation', 'layout' => 'site'],
   '/account/profile'              => ['page' => 'site/account-profile', 'layout' => 'site'],
   '/logout'                       => ['page' => 'site/logout', 'layout' => 'site'],
   '/flows'                        => ['page' => 'site/flows', 'layout' => 'site'],
