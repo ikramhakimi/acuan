@@ -430,20 +430,20 @@ all three.
 
 ### TASK-020 · Add the missing health answers
 
-- Status: Backlog
+- Status: In Review
 - Priority: Medium
 - Size: S
-- Assignee: Developer
+- Assignee: Claude
 - Model: gpt-6.2-sol
 - Effort: low
-- Approved: No
+- Approved: 2026-12-30, owner: "This is a direct request from me, so build them yourself without Codex or the runner"
 - Depends on: None
 - Description: Add the missing health answers: heart, blood pressure, liver, kidney, mood, prostate, medicines and allergies
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `pages/site/data/assessment.php`, `flows/rx-product.md`
+- Verification: Checked on 30 December 2026: 8 new answers before "None of these", old keys and order kept, still 10 questions. "None of these" clears them, and sent answers show in the account. Not checked: the milestone check, which needs the other tasks of M4. The sample decision does not use the new answers yet, see TASK-021. Built by Claude at the owner's direct request, commit 6f20a50. Waits for an independent code review and the owner's OK
 
 ## M4b. Rx: doctor's decision
 
@@ -727,54 +727,54 @@ all three.
 
 ### TASK-037 · Footer link to book a consultation
 
-- Status: Backlog
+- Status: In Review
 - Priority: Low
 - Size: S
-- Assignee: Developer
+- Assignee: Claude
 - Model: gpt-6.2-sol
 - Effort: low
-- Approved: No
+- Approved: 2026-12-30, owner: "This is a direct request from me, so build them yourself without Codex or the runner"
 - Depends on: None
 - Description: Point Book a consultation in the footer to the contact form with its topic chosen. Today it goes nowhere
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: no link on the client side goes to `#`.
-- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `layouts/partials/site/footer.php`
+- Verification: Checked on 30 December 2026: the link opens `/contact?topic=appointment` with Visiting the clinic chosen. Built by Claude at the owner's direct request, commit 6f20a50. Waits for an independent code review and the owner's OK
 
 ### TASK-038 · Results and case studies link
 
-- Status: Backlog
+- Status: In Review
 - Priority: Low
 - Size: S
-- Assignee: Developer
+- Assignee: Claude
 - Model: gpt-6.2-sol
 - Effort: low
-- Approved: No
+- Approved: 2026-12-30, owner: "This is a direct request from me, so build them yourself without Codex or the runner"
 - Depends on: None
 - Description: Give Results and case studies in the footer a page, or remove it. Today it goes nowhere
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: no link on the client side goes to `#`.
-- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `layouts/partials/site/footer.php`
+- Verification: Checked on 30 December 2026: the link was removed, because it has no page. No link in the footer goes to `#`. Built by Claude at the owner's direct request, commit 6f20a50. Waits for an independent code review and the owner's OK
 
 ### TASK-039 · Privacy, shipping, refund and terms pages
 
-- Status: Backlog
+- Status: In Review
 - Priority: Low
 - Size: M
-- Assignee: Developer
+- Assignee: Claude
 - Model: gpt-6.2-sol
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, owner: "This is a direct request from me, so build them yourself without Codex or the runner"
 - Depends on: None
 - Description: Privacy, shipping, refund and terms pages from one template, linked in the footer and on `/register`
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: no link on the client side goes to `#`.
-- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `pages/site/policy.php`, `pages/site/data/policies.php`, `layouts/partials/site/footer.php`, `layouts/site.php`, `src/routes.php`. Still to change: `pages/site/register.php`
+- Verification: Checked on 30 December 2026: four pages at `/policies/<slug>`, linked in the footer, with no PHP error and no overflow at 1440px and 390px. Still to do: the privacy link on `/register`, left out at the owner's request while TASK-074 changes that page. The copy is a mockup that the clinic must confirm. Built by Claude at the owner's direct request, commit 6f20a50. Waits for an independent code review and the owner's OK
 
 ## M7. Final check
 

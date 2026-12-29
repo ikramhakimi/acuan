@@ -20,6 +20,7 @@ Updated: 30 December 2026. **Client side: 67 of 112 points, 60%.**
 
 Newest first: date, task, result, and where the proof is.
 
+- 30 December 2026: TASK-020, 037, 038 and 039 built by Claude at the owner's direct request, and merged. They are In Review: the code review and the owner's OK are still open, and TASK-039 still needs the privacy link on `/register`. Proof in TASKS.
 - 30 December 2026: TASK-074, preview states of the assessment, log in, register, forgot password and contact pages, completed on the first attempt. Built by Codex with effort high. The code review passed with one minor finding, which the owner accepted. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-073, preview states of the shop, cart and checkout, completed. Built by Codex with effort high, after the spec got one missing file. The code review passed. Claude fixed an older fault that broke the product pages on PHP 8.x. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-009, preview switcher and the account states, completed on the first attempt. Built by Codex with effort high. Claude made the text smaller and fixed three small points after the review. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.

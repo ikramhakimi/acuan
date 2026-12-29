@@ -105,7 +105,13 @@ $tile_accordion = [
 
 $milestone_items = [];
 foreach ($milestones as $milestone) {
-  $is_current = $milestone['number'] === $current_number;
+  $is_current       = $milestone['number'] === $current_number;
+  $is_done          = count_completed($milestone['tasks']) === count($milestone['tasks']);
+  $milestone_points = project_points($milestone['tasks']);
+  // A tick takes the place of the number once every task is done.
+  $milestone_start  = $is_done
+    ? component_html('status', ['label' => 'Done', 'label_hidden' => true, 'variant' => 'success', 'icon' => 'check'])
+    : '<span class="w-4 text-center tabular-nums">' . e($milestone['number']) . '</span>';
   ob_start();
   ?>
   <p class="max-w-reading"><span class="font-medium text-strong">Finished when:</span> <?= flow_inline_html($milestone['done_when']); ?>.</p>
@@ -127,8 +133,9 @@ foreach ($milestones as $milestone) {
   </ul>
   <?php
   $milestone_items[] = [
-    'title'   => $milestone['number'] . '. ' . $milestone['title'] . ' (' . count_completed($milestone['tasks']) . ' of '
-      . count($milestone['tasks']) . ' done)',
+    'title'   => $milestone['title'],
+    'start'   => $milestone_start,
+    'meta'    => $milestone_points['done'] . ' of ' . $milestone_points['total'] . ' points',
     'content' => ob_get_clean(),
     'open'    => $is_current,
   ];
