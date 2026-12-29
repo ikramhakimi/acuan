@@ -3,8 +3,8 @@
  * Component: auth
  * Purpose:   Shared screen of /login and /register: a product panel beside Google, Apple and the email form.
  * Structure: Section > panel (from lg), then heading, provider buttons, separator, form and the link to the other page.
- * Data:      $auth: action, title, intro, errors, fields (HTML), submit, note (HTML), switch_text, switch_label,
- *            switch_href.
+ * Data:      $auth: action, title, intro, errors, fields (HTML), hidden (HTML, sent by the provider buttons and the email
+ *            form), submit, note (HTML), switch_text, switch_label, switch_href.
  */
 $providers = ['google' => 'Continue with Google', 'apple' => 'Continue with Apple'];
 ?>
@@ -22,6 +22,7 @@ $providers = ['google' => 'Continue with Google', 'apple' => 'Continue with Appl
       <p class="text-base text-pretty"><?= e($auth['intro']); ?></p>
     </div>
     <form class="auth-providers grid gap-related" method="post" action="<?= e($auth['action']); ?>">
+      <?= $auth['hidden']; ?>
       <?php foreach ($providers as $provider => $label): ?>
         <?php component('button', [
           'label'      => $label,
@@ -36,7 +37,7 @@ $providers = ['google' => 'Continue with Google', 'apple' => 'Continue with Appl
     <?php component('separator', ['label' => 'or continue with email']); ?>
     <?php component('form', [
       'action'  => $auth['action'],
-      'content' => '<div class="auth-fields grid gap-item">' . $auth['fields'] . '</div>' . $auth['note'],
+      'content' => '<div class="auth-fields grid gap-item">' . $auth['fields'] . '</div>' . $auth['hidden'] . $auth['note'],
       'errors'  => $auth['errors'],
       'actions' => [['label' => $auth['submit'], 'type' => 'submit', 'size' => 'lg', 'class' => 'w-full']],
     ]); ?>

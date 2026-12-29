@@ -27,8 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   } else {
     log_in($email);
 
-    // The Google and Apple buttons are a separate form, so they carry no answers.
-    if ($from === 'assessment' && !$provider) {
+    if ($from === 'assessment') {
       save_assessment($fields['answers'] ?? '');
     }
     redirect_to($next);
@@ -52,9 +51,6 @@ component('input-password', [
   'required'     => true,
   'attributes'   => ['minlength' => '8', 'data-error' => 'Enter a password with at least 8 characters.'],
 ]);
-if ($from === 'assessment') {
-  echo '<input class="js-assessment-answers" type="hidden" name="answers" value="">';
-}
 
 $auth = [
   'action'       => url('register') . $query,
@@ -62,6 +58,7 @@ $auth = [
   'intro'        => 'Get started with your RR HairClinic account.',
   'errors'       => $errors,
   'fields'       => ob_get_clean(),
+  'hidden'       => $from === 'assessment' ? '<input class="js-assessment-answers" type="hidden" name="answers" value="">' : '',
   'note'         => '<p class="auth-consent text-center text-sm text-pretty">'
     . 'By creating an account, you agree to our Privacy Policy.</p>',
   'submit'       => 'Create Account',
