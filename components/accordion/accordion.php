@@ -2,10 +2,10 @@
 /**
  * Component: accordion
  * Purpose:   Stacked headings that each open a section of content below them.
- * Structure: Wrapper > one native <details> per item > <summary> (heading, chevron), then the panel.
+ * Structure: Wrapper > one native <details> per item > <summary> (start, heading, meta, chevron), then the panel.
  *            Items share a name, so the browser closes the others when one opens. No JavaScript.
  *            <details> cannot be disabled, so a disabled item is a heading with a disabled button and no panel.
- * Data:      See accordion.docs.php. Item `content` is raw HTML: escape dynamic values with e().
+ * Data:      See accordion.docs.php. Item `start`, `meta` and `content` are raw HTML: escape dynamic values with e().
  */
 $props = array_merge([
   'id'            => '',
@@ -18,6 +18,8 @@ $props = array_merge([
 
 $items = array_map(fn ($item) => array_merge([
   'title'    => '',
+  'start'    => '',
+  'meta'     => '',
   'content'  => '',
   'open'     => false,
   'disabled' => false,
@@ -64,7 +66,9 @@ $panel_classes = class_names(
   variant($panel_variants, $props['variant'])
 );
 
-$title_classes   = 'accordion-title min-w-0 wrap-anywhere';
+$title_classes   = 'accordion-title mr-auto min-w-0 wrap-anywhere';
+$start_classes   = 'accordion-start flex h-5 shrink-0 items-center';
+$meta_classes    = 'accordion-meta flex shrink-0 font-normal';
 $chevron_classes = 'accordion-chevron mt-0.5 transition-transform duration-normal ease-move motion-reduce:transition-none';
 ?>
 <div
@@ -75,7 +79,13 @@ $chevron_classes = 'accordion-chevron mt-0.5 transition-transform duration-norma
     <?php if ($item['disabled']): ?>
       <?php ob_start(); ?>
       <button class="<?= e(class_names($trigger_classes, 'cursor-not-allowed text-muted')); ?>" type="button" disabled>
+        <?php if ($item['start'] !== ''): ?>
+          <span class="<?= e($start_classes); ?>"><?= $item['start']; ?></span>
+        <?php endif; ?>
         <span class="<?= e($title_classes); ?>"><?= e($item['title']); ?></span>
+        <?php if ($item['meta'] !== ''): ?>
+          <span class="<?= e($meta_classes); ?>"><?= $item['meta']; ?></span>
+        <?php endif; ?>
         <?php component('icon', ['name' => 'chevron-down', 'size' => 'sm', 'class' => 'accordion-chevron mt-0.5']); ?>
       </button>
       <?php $disabled_trigger = ob_get_clean(); ?>
@@ -95,12 +105,18 @@ $chevron_classes = 'accordion-chevron mt-0.5 transition-transform duration-norma
       <?= attributes(['name' => $props['multiple'] ? '' : $props['id'], 'open' => $item['open']]); ?>
     >
       <summary class="<?= e($summary_classes); ?>">
+        <?php if ($item['start'] !== ''): ?>
+          <span class="<?= e($start_classes); ?>"><?= $item['start']; ?></span>
+        <?php endif; ?>
         <?php if ($props['heading_level'] === 2): ?>
           <h2 class="<?= e($title_classes); ?>"><?= e($item['title']); ?></h2>
         <?php elseif ($props['heading_level'] === 4): ?>
           <h4 class="<?= e($title_classes); ?>"><?= e($item['title']); ?></h4>
         <?php else: ?>
           <h3 class="<?= e($title_classes); ?>"><?= e($item['title']); ?></h3>
+        <?php endif; ?>
+        <?php if ($item['meta'] !== ''): ?>
+          <span class="<?= e($meta_classes); ?>"><?= $item['meta']; ?></span>
         <?php endif; ?>
         <?php component('icon', ['name' => 'chevron-down', 'size' => 'sm', 'class' => $chevron_classes]); ?>
       </summary>
