@@ -3,9 +3,14 @@
  * Hair assessment, one question per screen. A single answer moves on by itself; several answers use Continue.
  * Behaviour is in partials/assessment.js. Without JavaScript every question shows at once, with one button at the end.
  * A client who already sent one sees that first, because new answers replace it. See can_start_assessment().
+ * While the doctor waits for a reply, the page of that question opens instead.
  */
 require_once __DIR__ . '/data/account.php';
 cart_start();
+
+if (assessment_status() === 'question') {
+  redirect_to('account/assessments/' . strtolower(own_assessment_number()));
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   require_same_origin();

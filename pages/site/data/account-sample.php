@@ -8,6 +8,7 @@
 // orders:        newest first. lines are product ID => quantity. Prices come from the catalogue.
 // supply:        product ID => [days left, days in one pack], for products in use.
 // assessments:   outcome is a key of SAMPLE_NOTES in account.php. picks are product IDs. reviewed is the closing date of a closed one.
+//                question, asked and reply_by are only for one that waits for a reply. reply_by is 14 days after asked.
 // prescriptions: valid for 6 months. refills is how many packs are left before any order made in this session.
 $clinic  = require __DIR__ . '/clinic.php';
 $today   = new DateTimeImmutable('today', new DateTimeZone($clinic['timezone']));
@@ -116,6 +117,32 @@ return [
     ],
   ],
   'assessments'   => [
+    [
+      'number'       => 'A-1126',
+      'outcome'      => 'question',
+      'picks'        => [],
+      'sent'         => $date('-2 days'),
+      'doctor'       => 'rujhan',
+      'reviewed'     => '',
+      'note'         => '',
+      'question'     => 'You told us your scalp feels dry or tight. Did this start after you changed a product, and where do you feel '
+        . 'it most? If you can, add a photo of that area in daylight.',
+      'asked'        => $date('-1 day'),
+      'reply_by'     => $date('+13 days'),
+      'prescription' => '',
+      'answers'      => [
+        'sex'      => ['male'],
+        'age'      => ['25-34'],
+        'changes'  => ['crown'],
+        'duration' => ['6-12m'],
+        'progress' => ['stable'],
+        'family'   => ['father'],
+        'scalp'    => ['dry'],
+        'tried'    => ['shampoo', 'finasteride'],
+        'health'   => ['none'],
+        'goal'     => ['scalp'],
+      ],
+    ],
     [
       'number'       => 'A-1042',
       'outcome'      => 'plan',

@@ -3,6 +3,15 @@
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
 ```text
+## TASK-014 · 30 December 2026 · Passed after one correction
+
+Reviewed: `.agents/runs/TASK-014/attempt-2/task.diff`, by the `code-reviewer` agent. Claude built it.
+
+- Major, fixed: the browser cut a pasted reply at 1,000 characters without a word, so the error never showed.
+- Minor, fixed: a care plan could show a review date before the client's reply. One line was too long.
+- Note: after an error the browser empties the photo field, so the client chooses the photo again. The page does not say so.
+- Note: with a form over 8 MB, PHP 8.2 on MAMP prints its own warning above the page, because `display_startup_errors` is on. PHP 7.4 does not.
+
 ## TASK-000, attempt 1 · date · Passed or Changes required
 Reviewed: path to task.diff
 Findings: [Blocker | Major | Minor] file:line, problem, fix

@@ -4,6 +4,7 @@ Newest first. Only decisions the owner made or approved.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 30 December 2026 | While a client's own question from the doctor is open, a new assessment opens that question instead. A reply needs text, and a photo is a JPG or PNG up to 5 MB. In the mockup, a recent illness or surgery makes the doctor ask | One assessment at a time, and replying is quicker than 10 questions. Approved with the spec of TASK-014 |
 | 29 December 2026 | Build the account pages and demo controls first, then bugs that disturb a demo. Edge cases go last (M8) | The project is a mockup: what people see matters most |
 | 29 December 2026 | `docs/management/TASKS.md` is the only task list. The task files in `flows/` moved into it | One source of truth for all agents |
 | 29 December 2026 | The code review skill is named `task-code-review` | Claude Code already has a built-in `/code-review` |

@@ -23,14 +23,15 @@ $render_assessment = function (array $item) use ($ordered_ids): void {
     account_assessment_picks($item['picks'], $ordered_ids);
   }
   account_assessment_answers($item);
-  $label = $item['outcome'] === '' ? 'See Assessment' : 'See Result';
+  $labels = ['' => 'See Assessment', 'question' => 'Reply to Doctor'];
+  $label  = $labels[$item['outcome']] ?? 'See Result';
   ?>
   <div class="<?= e(ACCOUNT_TILE); ?>">
     <div class="py-row-y-md">
       <?php component('button', [
         'label'      => $label,
-        'href'       => assessment_url($item),
-        'variant'    => 'secondary',
+        'href'       => assessment_url($item['number']),
+        'variant'    => $item['outcome'] === 'question' ? 'primary' : 'secondary',
         'attributes' => ['aria-label' => $label . ': ' . $item['number']],
       ]); ?>
     </div>

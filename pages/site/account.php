@@ -16,6 +16,8 @@ $items         = account_products(true);
 $events        = account_events(true);
 $review        = assessment_status();
 $outcome       = assessment_outcome();
+$questions     = array_filter(account_assessments(), fn (array $item): bool => $item['outcome'] === 'question');
+$question      = reset($questions) ?: null;
 $shop          = require __DIR__ . '/data/shop.php';
 $doctor        = (require __DIR__ . '/data/doctors.php')['rujhan'];
 $whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question about my order.');
@@ -84,6 +86,22 @@ $render_products = function () use ($items): void {
 };
 
 ob_start();
+if ($question !== null) {
+  page_section_card(
+    'question',
+    'Your Doctor Has a Question',
+    'Hair Assessment ' . $question['number'] . '. Please reply by ' . $question['reply_by'] . '.',
+    function () use ($question): void {
+      ?>
+      <div class="<?= e(ACCOUNT_TILE); ?>">
+        <div class="py-row-y-md">
+          <?php component('button', ['label' => 'Reply to Doctor', 'href' => assessment_url($question['number'])]); ?>
+        </div>
+      </div>
+      <?php
+    }
+  );
+}
 page_section_card('next', 'What’s Next', 'Dates to remember, soonest first.', $render_events);
 page_section_card(
   'products',
@@ -100,8 +118,8 @@ if (account_orders() === []) {
   });
 }
 
-// The sample client already has a reviewed assessment on its own page.
-if (account_sample() === null || $review !== 'none') {
+// The sample client already has a reviewed assessment on its own page. An open question has its own card, at the top.
+if ($review !== 'question' && (account_sample() === null || $review !== 'none')) {
   $review_text = $review_texts[$outcome] ?? $review_texts[$review];
   page_section_card('assessment', 'Your Assessment', $review_text['text'], function () use ($review, $review_text): void {
     ?>

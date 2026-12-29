@@ -42,8 +42,8 @@ $render_prescription = function (array $item) use ($doctors, $review): void {
       <?php else: ?>
         <?php component('button', [
           'label'      => 'Renew Prescription',
-          // A new assessment would replace one that a doctor is still reading.
-          'href'       => url($review === 'pending' ? 'account/assessments' : 'assessment-quiz'),
+          // A new assessment would replace one that is with the doctor or waits for a reply.
+          'href'       => url(in_array($review, ['pending', 'question'], true) ? 'account/assessments' : 'assessment-quiz'),
           'variant'    => 'secondary',
           'attributes' => ['aria-label' => 'Renew Prescription ' . $item['number']],
         ]); ?>

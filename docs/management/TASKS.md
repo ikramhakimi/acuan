@@ -120,20 +120,26 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-014 · Doctor has a question
 
-- Status: Backlog
+- Status: Completed
 - Priority: High
 - Size: M
-- Assignee: Developer
+- Assignee: Claude
 - Model: claude-opus-5-6
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-014"
 - Depends on: None
 - Description: Doctor has a question: the question, a reply box and an optional photo
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
-- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - Every client can open the demo assessment A-1126 with a question, and the four older demo cards are unchanged
+  - The page shows the question and the date to reply by, 14 days after it was asked, in words that agree with the closed state
+  - A reply, with or without a photo, puts the assessment back with the doctor and says when the client will hear from us
+  - There is one reply per question, and the reply box is gone after it
+  - An empty reply and a wrong photo type or size show an error, and no photo is stored
+  - The list, the overview and the empty cart show an open question and lead to it
+  - While the client's own question is open, a new assessment opens the question instead
+  - States are clear without color, and nothing overflows at 1440px and 390px
+- Relevant files: `pages/site/account-assessment.php` and `pages/site/data/account.php`. The full list is in `docs/management/NEXT-TASK.md`
+- Verification: Checked on 30 December 2026: the demo question and an own one from question to care plan, a reply with and without a photo, a second post, the errors except an upload that breaks off, no stored photo, Log Out, guest, another origin, and no overflow at 1440px and 390px. Review passed after one correction, in `docs/reviews/CODE-REVIEW.md`. A real screen reader was not used. The owner accepted the UI
 
 ### TASK-015 · Consultation booking
 

@@ -8,11 +8,18 @@ require_once __DIR__ . '/product-state.php';
 // How long the pretend doctor takes, so both states can be shown in a demo.
 const REVIEW_SECONDS = 60;
 
+// How long a client has to reply to a question before the clinic closes the assessment. Nothing closes by itself here.
+const REPLY_DAYS = 14;
+
+// The photo a client can add to a reply.
+const REPLY_PHOTO_BYTES = 5 * 1024 * 1024;
+
 // What the pretend doctor writes for each outcome of an assessment. A closed one has no message.
 const SAMPLE_NOTES = [
-  'plan'   => 'I read your answers. These products suit what you told me. Use them every day, and message us if anything feels wrong.',
-  'advice' => 'Thank you for your answers. I’d like to see your scalp in person before you start any treatment.',
-  'closed' => '',
+  'question' => 'You told us about a recent illness or surgery. What was it, when did it happen, and which medicines do you take now?',
+  'plan'     => 'I read your answers. These products suit what you told me. Use them every day, and message us if anything feels wrong.',
+  'advice'   => 'Thank you for your answers. I’d like to see your scalp in person before you start any treatment.',
+  'closed'   => '',
 ];
 
 // The person who logs in with Google or Apple. Everything they have is in account-sample.php.
@@ -99,6 +106,8 @@ function log_out(): void
   unset(
     $_SESSION['account'],
     $_SESSION['assessment'],
+    $_SESSION['assessment_replies'],
+    $_SESSION['reply_sent'],
     $_SESSION['order'],
     $_SESSION['orders'],
     $_SESSION['follow_ups'],
@@ -341,53 +350,135 @@ function answer_items(array $answers): array
   return $items;
 }
 
-/** 'none', 'pending' (with the doctor) or 'reviewed', for the assessment sent in this session. */
+/** Number of the assessment sent in this session. */
+function own_assessment_number(): string
+{
+  return $_SESSION['assessment']['number'] ?? 'Latest';
+}
+
+function assessment_url(string $number): string
+{
+  return url('account/assessments/' . strtolower($number));
+}
+
+/** The client's reply to the doctor's question, or null: [text, has_photo, at]. */
+function assessment_reply(string $number): ?array
+{
+  return $_SESSION['assessment_replies'][$number] ?? null;
+}
+
+/** Keeps a reply. Mockup: the photo itself and its file name are not kept. */
+function save_assessment_reply(string $number, string $text, bool $has_photo): void
+{
+  $_SESSION['assessment_replies'][$number] = ['text' => $text, 'has_photo' => $has_photo, 'at' => time()];
+}
+
+/** What is wrong with an optional photo, or ''. $file is an entry of $_FILES. The type comes from the content, not the name. */
+function reply_photo_error(?array $file): string
+{
+  if ($file === null || $file['error'] === UPLOAD_ERR_NO_FILE) {
+    return '';
+  }
+
+  // The form takes one photo. A list of files only comes from a form sent by hand.
+  if (!is_int($file['error'])) {
+    return 'Choose a JPG or PNG photo.';
+  }
+
+  if (in_array($file['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || $file['size'] > REPLY_PHOTO_BYTES) {
+    return 'Choose a photo smaller than 5 MB.';
+  }
+
+  if ($file['error'] !== UPLOAD_ERR_OK) {
+    return 'The photo didn’t upload. Choose it again.';
+  }
+
+  // Silent, because a damaged file is an expected answer here.
+  $type = @getimagesize($file['tmp_name'])[2] ?? 0;
+
+  return in_array($type, [IMAGETYPE_JPEG, IMAGETYPE_PNG], true) ? '' : 'Choose a JPG or PNG photo.';
+}
+
+/**
+ * What the pretend doctor decides about the assessment sent in this session: a key of SAMPLE_NOTES. Sample rule: a recent
+ * illness or surgery gets a question first. One question per round, so after the reply it is a care plan.
+ */
+function assessment_decision(): string
+{
+  $outcome = $_SESSION['assessment']['outcome'] ?? '';
+
+  if (!is_string($outcome) || !isset(SAMPLE_NOTES[$outcome])) {
+    $health  = $_SESSION['assessment']['answers']['health'] ?? [];
+    $outcome = in_array('illness', $health, true) ? 'question' : 'plan';
+  }
+
+  return $outcome === 'question' && assessment_reply(own_assessment_number()) !== null ? 'plan' : $outcome;
+}
+
+/**
+ * 'none', 'pending' (with the doctor), 'question' (the doctor waits for a reply) or 'reviewed', for the assessment sent in
+ * this session. A reply starts the review again.
+ */
 function assessment_status(): string
 {
   if (!isset($_SESSION['assessment'])) {
     return 'none';
   }
 
-  return time() - $_SESSION['assessment']['sent_at'] < REVIEW_SECONDS ? 'pending' : 'reviewed';
+  $since = assessment_reply(own_assessment_number())['at'] ?? $_SESSION['assessment']['sent_at'];
+  if (time() - $since < REVIEW_SECONDS) {
+    return 'pending';
+  }
+
+  return assessment_decision() === 'question' ? 'question' : 'reviewed';
 }
 
 /** What the doctor decided about the assessment sent in this session: a key of SAMPLE_NOTES, or '' before the review is done. */
 function assessment_outcome(): string
 {
-  if (assessment_status() !== 'reviewed') {
-    return '';
-  }
-
-  $outcome = $_SESSION['assessment']['outcome'] ?? '';
-
-  return is_string($outcome) && isset(SAMPLE_NOTES[$outcome]) ? $outcome : 'plan';
+  return in_array(assessment_status(), ['question', 'reviewed'], true) ? assessment_decision() : '';
 }
 
 /**
  * Assessments of the person, newest first, then the demo ones that every client sees:
- * [number, outcome, sent, doctor, reviewed, note, prescription, answers, picks]. picks are products.
+ * [number, outcome, sent, doctor, reviewed, note, prescription, answers, picks, asked, reply_by, question, reply].
+ * picks are products. question is '' when the doctor asked nothing. reply is that of assessment_reply().
  */
 function account_assessments(): array
 {
   $products    = shop_products();
-  $assessments = array_map(fn (array $item): array => [
-    'picks' => array_values(array_intersect_key($products, array_flip($item['picks']))),
-  ] + $item, demo_records()['assessments']);
+  $assessments = array_map(function (array $item) use ($products): array {
+    $reply = assessment_reply($item['number']);
+
+    return [
+      'picks'   => array_values(array_intersect_key($products, array_flip($item['picks']))),
+      'reply'   => $reply,
+      // A demo assessment stays with the doctor after the reply, until Log Out.
+      'outcome' => $reply === null ? $item['outcome'] : '',
+    ] + $item + ['question' => '', 'asked' => '', 'reply_by' => ''];
+  }, demo_records()['assessments']);
 
   // The review of the one sent in this session is pretend: see REVIEW_SECONDS.
   if (assessment_status() !== 'none') {
     $sent    = $_SESSION['assessment'];
+    $number  = own_assessment_number();
+    $reply   = assessment_reply($number);
     $outcome = assessment_outcome();
+    $asked   = $sent['sent_at'] + REVIEW_SECONDS;
     array_unshift($assessments, [
-      'number'       => $sent['number'] ?? 'Latest',
+      'number'       => $number,
       'outcome'      => $outcome,
       'sent'         => clinic_date('j F Y', $sent['sent_at']),
       'doctor'       => 'rujhan',
-      'reviewed'     => clinic_date('j F Y', $sent['sent_at']),
-      'note'         => SAMPLE_NOTES[$outcome] ?? '',
+      'reviewed'     => clinic_date('j F Y', $reply['at'] ?? $sent['sent_at']),
+      'note'         => $outcome === 'question' ? '' : SAMPLE_NOTES[$outcome] ?? '',
       'prescription' => '',
       'answers'      => $sent['answers'],
       'picks'        => doctor_picks(),
+      'question'     => $outcome === 'question' || $reply !== null ? SAMPLE_NOTES['question'] : '',
+      'asked'        => clinic_date('j F Y', $asked),
+      'reply_by'     => clinic_date('j F Y', $asked + REPLY_DAYS * 86400),
+      'reply'        => $reply,
     ]);
   }
 

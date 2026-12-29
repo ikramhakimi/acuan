@@ -19,10 +19,11 @@ const ACCOUNT_PAGES = [
 
 // Outcome of an assessment => its status. '' is one that the doctor has not answered yet.
 const ASSESSMENT_STATUSES = [
-  ''       => ['label' => 'With our doctor', 'variant' => 'warning'],
-  'plan'   => ['label' => 'Reviewed', 'variant' => 'success'],
-  'advice' => ['label' => 'Doctor’s advice', 'variant' => 'info'],
-  'closed' => ['label' => 'Closed', 'variant' => 'neutral'],
+  ''         => ['label' => 'With our doctor', 'variant' => 'warning'],
+  'question' => ['label' => 'Doctor has a question', 'variant' => 'info'],
+  'plan'     => ['label' => 'Reviewed', 'variant' => 'success'],
+  'advice'   => ['label' => 'Doctor’s advice', 'variant' => 'info'],
+  'closed'   => ['label' => 'Closed', 'variant' => 'neutral'],
 ];
 
 const ACCOUNT_TILE = 'account-tile rounded-container bg-muted px-container py-row-y-xs';
@@ -109,16 +110,19 @@ function account_text(string $text): void
   <?php
 }
 
-function assessment_url(array $assessment): string
-{
-  return url('account/assessments/' . strtolower($assessment['number']));
-}
-
-/** What came out of an assessment: the doctor's message, or why there is none. */
+/** What came out of an assessment: the doctor's message or question, or why there is none. */
 function account_assessment_message(array $assessment): void
 {
   if ($assessment['outcome'] === '') {
-    account_text('You will hear from us within 24 hours. There is nothing you need to do now.');
+    $start = $assessment['reply'] === null ? '' : 'Our doctor has your reply. ';
+    account_text($start . 'You will hear from us within 24 hours. There is nothing you need to do now.');
+    return;
+  }
+
+  if ($assessment['outcome'] === 'question') {
+    account_assessment_question($assessment);
+    account_text('Please reply by ' . $assessment['reply_by'] . '. If we don’t hear from you by then, we close this assessment. '
+      . 'You can start again any time. It’s free.');
     return;
   }
 
@@ -130,6 +134,31 @@ function account_assessment_message(array $assessment): void
 
   $doctors = require __DIR__ . '/../data/doctors.php';
   account_doctor_note($doctors[$assessment['doctor']], 'Reviewed ' . $assessment['reviewed'], $assessment['note']);
+}
+
+function account_assessment_question(array $assessment): void
+{
+  $doctors = require __DIR__ . '/../data/doctors.php';
+  account_doctor_note($doctors[$assessment['doctor']], 'Asked ' . $assessment['asked'], $assessment['question']);
+}
+
+/** The doctor's question and the client's reply. */
+function account_assessment_messages(array $assessment): void
+{
+  $reply = $assessment['reply'];
+  account_assessment_question($assessment);
+  ?>
+  <div class="<?= e(ACCOUNT_TILE); ?>">
+    <div class="py-row-y-md">
+      <h3 class="font-semibold text-strong">You</h3>
+      <p>Replied <?= e(clinic_date('j F Y', $reply['at'])); ?></p>
+      <p class="mt-related max-w-reading whitespace-pre-line text-pretty text-strong"><?= e($reply['text']); ?></p>
+      <?php if ($reply['has_photo']): ?>
+        <p class="mt-related">Photo added</p>
+      <?php endif; ?>
+    </div>
+  </div>
+  <?php
 }
 
 /**

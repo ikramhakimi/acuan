@@ -2,7 +2,8 @@
 // Message of an empty cart, in the drawer and on the cart page. Data: optional $cart_empty_level (2 or 3).
 $cart_shop_action = ['label' => 'Browse Products', 'href' => url('shop'), 'class' => 'w-full max-w-narrow'];
 
-// What an empty cart offers depends on the assessment: not sent, with the doctor, reviewed, or answered without products.
+// What an empty cart offers depends on the assessment: not sent, with the doctor, waiting for a
+// reply, reviewed, or answered without products.
 $cart_empty_state = assessment_status();
 if (in_array(assessment_outcome(), ['advice', 'closed'], true)) {
   $cart_empty_state = 'no_products';
@@ -20,6 +21,13 @@ $cart_empty_states = [
     'actions'     => [
       $cart_shop_action,
       ['label' => 'View Assessment', 'variant' => 'secondary', 'href' => url('account'), 'class' => 'w-full max-w-narrow'],
+    ],
+  ],
+  'question'    => [
+    'description' => 'Our doctor has a question about your assessment. Reply so they can finish the review.',
+    'actions'     => [
+      ['label' => 'Reply to Doctor', 'href' => assessment_url(own_assessment_number()), 'class' => 'w-full max-w-narrow'],
+      ['variant' => 'secondary'] + $cart_shop_action,
     ],
   ],
   'no_products' => [
