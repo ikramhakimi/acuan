@@ -2,7 +2,23 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-001, 003, 004, 005 and 006 · 30 December 2026 · Passed
+
+Reviewed: commits 1ffdd38, d5d63fd, 3c71588, 40ac6a0 and f0b3953, by the master agent, in another chat than the one that built them.
+The flows were tested with `curl` on the local site, with the uncommitted work of TASK-009 in place. No browser was used.
+
+- Minor, open: `/login?from=assessment` without any answers still sends an assessment, so the doctor gets an empty one. The cause is
+  `save_assessment()` in `pages/site/data/account.php`.
+- Minor, open: the last step of the assessment accepts any text as a phone number on the server. `/register` refuses it.
+
 ```text
+## TASK-009 · 30 December 2026 · Passed
+
+Reviewed: `.agents/runs/TASK-009/attempt-1/task.diff`, by the `code-reviewer` agent. Codex built it.
+
+- Minor, open: Download My Data in Care Plan Ready leaves out the prescription. `pages/site/account-profile.php`, the `download` part.
+- Minor, open: without JavaScript, a form in a preview is sent and changes the live session. The spec asks for the block in the script.
+
 ## TASK-014 · 30 December 2026 · Passed after one correction
 
 Reviewed: `.agents/runs/TASK-014/attempt-2/task.diff`, by the `code-reviewer` agent. Claude built it.

@@ -209,7 +209,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-009 · Preview switcher, and the account states
 
-- Status: Assigned
+- Status: In Review
 - Priority: High
 - Size: L
 - Assignee: Developer
@@ -230,7 +230,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - One setting removes the button and the previews from every page
   - It works with a keyboard, covers no control, and nothing overflows at 1440px and 390px
 - Relevant files: The spec, with the full list, is in `docs/management/NEXT-TASK.md`. States in `docs/design/PREVIEW-STATES.md`
-- Verification: Not started
+- Verification: Checked on 30 December 2026: all 11 account states on every account page as a guest, no cookie, 97 links without overflow or a covered control at 1440px and 390px, Live unchanged after every preview, no form sent in a preview, message in the drawer and the dialog, keyboard, unknown state, and the setting off. Review passed, in `docs/reviews/CODE-REVIEW.md`. A real screen reader was not used. Waits for the owner to judge the UI
 
 ### TASK-073 · Preview states of the shop, cart and checkout
 
@@ -274,7 +274,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-001 · Keep assessment answers when logging in with Google or Apple
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Developer
@@ -289,11 +289,11 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - Without `from=assessment` there is no answers field, and the redirects stay the same
   - The answers that were posted are the ones saved
 - Relevant files: `pages/site/login.php`, `pages/site/register.php`, `pages/site/partials/auth.php`
-- Verification: Bug reproduced on 29 December 2026. Not built
+- Verification: Commit 1ffdd38. Checked on 30 December 2026: Google, Apple and email on both pages end on the assessment sent page. With Google and Apple the account shows the assessment with all 10 answers. Without `from=assessment` there is no answers field, and the redirects are the same. Review in `docs/reviews/CODE-REVIEW.md`. The owner accepted the UI
 
 ### TASK-003 · Ask before a second assessment
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Developer
@@ -306,11 +306,11 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - The description is true on the local site
   - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
 - Relevant files: `flows/assessment.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Verification: Commit d5d63fd. Checked on 30 December 2026: a reviewed assessment is replaced only after Start New Assessment, also when the client logs in again with new answers. While one is pending or has an open question, a new one cannot be sent. Review in `docs/reviews/CODE-REVIEW.md`. The owner accepted the UI
 
 ### TASK-004 · Link to the account after sending and ordering
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Developer
@@ -323,11 +323,11 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - The description is true on the local site
   - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
 - Relevant files: `flows/assessment.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Verification: Commit 3c71588. Checked on 30 December 2026: the assessment sent page links to the account. After an order a guest gets Create Account, and a client who is logged in gets See Your Orders. Review in `docs/reviews/CODE-REVIEW.md`. The owner accepted the UI
 
 ### TASK-005 · Ask for name and phone on register
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Developer
@@ -340,11 +340,11 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - The description is true on the local site
   - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
 - Relevant files: `flows/assessment.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Verification: Commit 40ac6a0. Checked on 30 December 2026: an empty name and a wrong phone number or email show an error, and the values show on the profile. Review in `docs/reviews/CODE-REVIEW.md`. The owner accepted the UI
 
 ### TASK-006 · Forgot password page
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Developer
@@ -357,7 +357,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - The description is true on the local site
   - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
 - Relevant files: `flows/assessment.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Verification: Commit f0b3953. Checked on 30 December 2026: the form, its error and the "check your email" state work, and `from=assessment` stays in the links back to log in. Review in `docs/reviews/CODE-REVIEW.md`. The owner accepted the UI
 
 ## M4a. Rx: product in the assessment
 
