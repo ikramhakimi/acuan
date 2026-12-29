@@ -97,9 +97,9 @@ Rules come in three tiers:
 - In docs and dashboard, preserve component typography, padding, radius and colors. On public pages, a component may take
   these from its scene. Override them where the component is used, not in the component. Keep its behavior, focus style
   and touch size.
-- Use font-size tokens only. Body text is `text-base` (14px / 20px) in docs and dashboard, and `text-lg` (16px / 24px)
-  or `text-xl` (18px / 28px) on public pages. Small print and product card details may stay smaller. Line heights stay
-  on the 4px grid: use the token's own line height or `leading-<n>`, never ratios (`leading-tight`, `leading-[1.4]`).
+- Use font-size tokens only. Body text is `text-base` (14px / 20px) everywhere: docs, dashboard and public pages. Small
+  print and product card details may stay smaller. Line heights stay on the 4px grid: use the token's own line height
+  or `leading-<n>`, never ratios (`leading-tight`, `leading-[1.4]`).
 - Text follows the roles in `pages/docs/foundations/fonts.php` (page title, section title, card title, group title,
   label, body, supporting text, hint). A nested title is always smaller than the title around it.
 - Build layout grids with the default `grid-cols-<n>` and `col-span-<n>`, not templates such as `grid-cols-[2fr_3fr]`:
