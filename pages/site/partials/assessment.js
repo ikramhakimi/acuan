@@ -6,8 +6,13 @@
 // which also clears them so the next assessment starts at the first question. On other pages: .js-assessment-answers on
 // a hidden field that sends the answers, .js-assessment-start on a button that says Continue when there are any, and
 // .js-assessment-prefill with data-name and data-value on a link that ticks one answer before the visitor gets there.
+// In a preview, data-preview-quiz supplies the question, earlier answers and next URL. Progress stays on the page.
 const STORAGE_KEY = "rr-assessment";
 const ADVANCE_DELAY = 180; // Long enough to see the chosen answer before the next question.
+
+function is_preview() {
+  return document.querySelector(".js-preview-switcher[data-preview]") !== null;
+}
 
 // Storage can be off, for example in private windows. The questions still work without it.
 function read_saved() {
@@ -37,7 +42,7 @@ function clear_saved() {
 
 // The cart calls this too, after it replaces its contents.
 export function refresh_assessment_links() {
-  if (read_saved().index === 0) return;
+  if (is_preview() || read_saved().index === 0) return;
   document.querySelectorAll(".js-assessment-start").forEach((link) => {
     link.textContent = "Continue Assessment";
     // A longer name, such as "Start Assessment for ...", must match the text.
@@ -75,15 +80,16 @@ function clear_conflicts(input) {
   });
 }
 
-function init_assessment(form) {
+function init_assessment(form, preview) {
   const steps = [...form.querySelectorAll(".js-assessment-step")];
   const back = document.querySelector(".js-assessment-back");
   const progress = document.querySelector(".js-assessment-progress");
-  const saved = read_saved();
-  let index = Math.min(Math.max(Math.trunc(saved.index), 0), steps.length - 1);
+  const saved = preview ? JSON.parse(form.dataset.previewQuiz) : read_saved();
+  let index = preview ? saved.question - 1 : Math.min(Math.max(Math.trunc(saved.index), 0), steps.length - 1);
   let is_arrow_down = false;
 
   function save_answers() {
+    if (preview) return;
     save({ index, answers: Object.fromEntries(steps.map((step) => [step.dataset.name, get_values(step)])) });
   }
 
@@ -123,7 +129,7 @@ function init_assessment(form) {
     }
 
     save_answers();
-    window.location.href = form.action;
+    window.location.href = preview ? saved.next : form.action;
   }
 
   form.addEventListener("change", (event) => {
@@ -170,7 +176,10 @@ function init_assessment(form) {
 }
 
 export function init_assessments() {
-  document.querySelectorAll(".js-assessment").forEach(init_assessment);
+  const preview = is_preview();
+  document.querySelectorAll(".js-assessment").forEach((form) => init_assessment(form, preview));
+  if (preview) return;
+
   document.querySelectorAll(".js-assessment-exit").forEach((link) => link.addEventListener("click", clear_saved));
   if (document.querySelector(".js-assessment-complete")) clear_saved();
   document.querySelectorAll(".js-assessment-answers").forEach((input) => {

@@ -1,7 +1,8 @@
 // Only .js-preview-switcher[data-preview] blocks POST forms. The popover handles navigation and focus.
 // Keep a .js-preview-status live region inside each modal too, since the rest of the page becomes inert.
 const MESSAGE = "Preview only. Choose Live to use this page.";
-const POST_FORM = 'form[method="post" i]';
+// The quiz handles Enter as Continue and prevents the POST itself.
+const POST_FORM = 'form[method="post" i]:not(.js-assessment)';
 
 function keep_drawer_state(account_url) {
   const account = new URL(account_url, location.href);

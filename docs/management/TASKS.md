@@ -259,13 +259,13 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-074 · Preview states of the assessment, log in and other pages
 
-- Status: Backlog
+- Status: Completed
 - Priority: High
 - Size: M
 - Assignee: Developer
 - Model: gpt-6.3-astra
 - Effort: high
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-074, run Codex"
 - Depends on: TASK-009, TASK-073
 - Description: States for the assessment, log in, register, forgot password and contact pages. The home, treatment, doctor and 404 pages got theirs in TASK-009
 - Acceptance criteria:
@@ -280,8 +280,8 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - Every client page has the switcher with at least two states. The pages under "Do not change" in the spec have none.
   - At 1440px and 390px the switcher covers no control when the page is scrolled to its end, and the list works with the keyboard.
   - No PHP warning on 7.4 and 8.x, and no JavaScript error, in any state.
-- Relevant files: `pages/site/data/preview-states.php`, `pages/site/data/preview.php`, `layouts/assessment.php`, `layouts/partials/site/preview-switcher.js`, `pages/site/partials/assessment.js`, `pages/site/assessment-quiz.php`, `pages/site/assessment-quiz-register.php`, `pages/site/assessment-quiz-complete.php`, `pages/site/login.php`, `pages/site/register.php`, `pages/site/forgot-password.php`, `pages/site/contact.php`. Spec: `docs/management/TASK-074-SPEC.md`
-- Verification: Not started
+- Relevant files: `pages/site/data/preview-states.php`, `pages/site/data/preview.php`, `layouts/assessment.php`, `layouts/partials/site/preview-switcher.js`, `pages/site/partials/assessment.js`, `pages/site/assessment-quiz.php`, `pages/site/assessment-quiz-register.php`, `pages/site/assessment-quiz-complete.php`, `pages/site/login.php`, `pages/site/register.php`, `pages/site/forgot-password.php`, `pages/site/contact.php`. Spec: `docs/management/NEXT-TASK.md`
+- Verification: Checked on 30 December 2026, all 11 criteria met: all 21 states in two clicks at 1440px and 390px, status 200, no redirect, no cookie, no POST, no JavaScript error, no overflow or covered control at the end of the page. The value of `rr-assessment` stayed the same through every state, answers by mouse and keyboard, Exit and a prefill link. Live cart, account and assessment unchanged. The full Live assessment and the errors of the Live forms work as before. No PHP warning on 7.4.33 and 8.3.12. The setting off removes the switcher and every state. Review passed with one minor finding open, in `docs/reviews/CODE-REVIEW.md`. A real screen reader was not used. The owner accepted the UI: "UI OK, biarkan label tu, commit TASK-074"
 
 ## M3. Fix what gets in the way of a demo
 

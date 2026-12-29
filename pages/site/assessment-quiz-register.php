@@ -19,7 +19,7 @@ $page_current     = 'assessment-quiz-register';
 $assessment = require __DIR__ . '/data/assessment.php';
 
 $assessment_header = [
-  'back_href' => url('assessment-quiz'),
+  'back_href' => preview_state() === 'live' ? url('assessment-quiz') : preview_url('quiz-last'),
   'status'    => 'Assessment complete',
   'percent'   => 100,
   'help_href' => $assessment['help_href'],

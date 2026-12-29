@@ -9,16 +9,21 @@ cart_start();
 $from   = is_string($_GET['from'] ?? null) ? $_GET['from'] : '';
 $origin = $from === '' ? [] : ['from' => $from];
 $query  = $origin === [] ? '' : '?' . http_build_query($origin);
-$sent   = isset($_GET['sent']);
 $email  = '';
 $errors = [];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$preview_key = preview_state();
+$sent        = $preview_key === 'live' ? isset($_GET['sent']) : $preview_key === 'email-sent';
+$email_error = (require __DIR__ . '/data/checkout.php')['contact']['email']['error'];
+
+if ($preview_key === 'form-errors') {
+  $errors['email'] = $email_error;
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
   require_same_origin();
   $email = posted_fields()['email'] ?? '';
 
   if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-    $errors['email'] = 'Enter an email address, such as name@example.com.';
+    $errors['email'] = $email_error;
   } else {
     cart_start(true);
     $_SESSION['password_reset_email'] = $email;
@@ -63,7 +68,7 @@ if ($sent) {
         'required'   => true,
         'attributes' => [
           'autocomplete' => 'email',
-          'data-error'   => 'Enter an email address, such as name@example.com.',
+          'data-error'   => $email_error,
         ],
       ]),
       'errors'  => $errors,

@@ -5,7 +5,6 @@ function preview_states(string $page): array
 {
   $excluded = [
     'site/project', 'site/flows', 'site/flow', 'site/home-2', 'site/logout',
-    'site/assessment-quiz-complete',
   ];
   if (in_array($page, $excluded, true)) {
     return [];
@@ -38,12 +37,58 @@ function preview_states(string $page): array
     return ['title' => 'Cart and checkout', 'result' => false, 'states' => $states];
   }
 
+  if (in_array($page, ['site/assessment-quiz', 'site/assessment-quiz-register', 'site/assessment-quiz-complete'], true)) {
+    $step = fn (string $path, string $name, string $text, string $account = 'guest'): array =>
+      compact('path', 'name', 'text', 'account') + ['assessment' => true];
+    $states += [
+      'quiz-first'    => $step('assessment-quiz', 'First Question', 'Nothing answered yet') + ['question' => 1],
+      'quiz-half'     => $step('assessment-quiz', 'Halfway', 'Question 6 of 10') + ['question' => 6],
+      'quiz-last'     => $step('assessment-quiz', 'Last Question', 'Question 10 of 10') + ['question' => 10],
+      'quiz-sent'     => $step('assessment-quiz', 'Already Sent', 'Answers are with our doctor', 'pending'),
+      'quiz-reviewed' => $step('assessment-quiz', 'Already Reviewed', 'Asks before starting again', 'plan'),
+      'send-guest'    => $step('assessment-quiz-register', 'Send Answers, Guest', 'Creates an account first'),
+      'send-account'  => $step('assessment-quiz-register', 'Send Answers, Logged In', 'Only confirms', 'new'),
+      'sent'          => $step('assessment-quiz-complete', 'Assessment Sent', 'What happens next', 'pending'),
+    ];
+
+    return ['title' => 'Assessment', 'result' => false, 'states' => $states];
+  }
+
+  $form   = fn (string $name, string $text): array => compact('name', 'text') + ['account' => 'guest'];
+  $titles = [
+    'site/login'           => 'Log in',
+    'site/register'        => 'Register',
+    'site/forgot-password' => 'Forgot password',
+  ];
+  if (isset($titles[$page])) {
+    $reset = $page === 'site/forgot-password';
+    $states += [
+      'form-empty'  => $form('Empty Form', 'Nothing filled in'),
+      'form-errors' => $form('With Errors', $reset ? 'The email is wrong' : 'Every field is wrong'),
+    ];
+    if ($reset) {
+      $states['email-sent'] = $form('Email Sent', 'Check your email');
+    }
+
+    return ['title' => $titles[$page], 'result' => false, 'states' => $states];
+  }
+
   if (strpos($page, 'site/account') !== 0) {
     $states += [
       'guest'     => $state('Guest', 'Logged out, with an empty cart'),
       'logged-in' => $state('Logged In', 'A client with an account'),
       'cart'      => $state('Items in Cart', 'Two products ready to buy'),
     ];
+
+    if ($page === 'site/contact') {
+      $states += [
+        'contact-doctor' => $form('Doctor Chosen', 'From Ask Dr on the doctors page') + ['doctor' => 'rujhan'],
+        'contact-errors' => $form('With Errors', 'Every required field is wrong'),
+        'contact-sent'   => $form('Message Sent', 'Confirmation in place of the form'),
+      ];
+
+      return ['title' => 'Contact', 'result' => false, 'states' => $states];
+    }
 
     if ($page === 'site/product') {
       $product = fn (string $id, string $name, string $text): array =>
@@ -90,6 +135,12 @@ function preview_states(string $page): array
 /** A request-local session. Only the chosen assessment and order are visible, even on pages showing demo records. */
 function preview_session(string $key, array $state): array
 {
+  if (!empty($state['assessment'])) {
+    $account = $state['account'];
+    $client  = $account === 'guest' ? [] : preview_states('site/account')['states'][$account];
+    return preview_session($account, $client) + ['cart' => []];
+  }
+
   if (isset($state['path'])) {
     return preview_order_session($key, $state['account']);
   }
@@ -105,11 +156,15 @@ function preview_session(string $key, array $state): array
     'assessments'   => [],
   ];
 
-  if ($key === 'guest' || $key === 'cart' || isset($state['id'])) {
+  if ($key === 'guest' || $key === 'cart' || ($state['account'] ?? '') === 'guest') {
     $cart    = $key === 'cart' ? ['RR-001' => 1, 'RR-002' => 1] : [];
     $session = ['cart' => $cart, 'preview_records' => $records];
     if ($key === 'sold-out') {
       $session['preview_stock'] = [$state['id'] => 0];
+    } elseif ($key === 'email-sent') {
+      $session['password_reset_email'] = SAMPLE_EMAIL;
+    } elseif ($key === 'contact-sent') {
+      $session['contact'] = ['name' => SAMPLE_NAME, 'email' => SAMPLE_EMAIL];
     }
 
     return $session;

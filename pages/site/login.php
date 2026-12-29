@@ -16,14 +16,21 @@ $email  = '';
 $errors = [];
 $next   = ['checkout' => 'checkout', 'assessment' => 'assessment-quiz-complete'][$from] ?? 'account';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$messages = [
+  'email'    => (require __DIR__ . '/data/checkout.php')['contact']['email']['error'],
+  'password' => 'Enter your password.',
+];
+
+if (preview_state() === 'form-errors') {
+  $errors = $messages;
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
   require_same_origin();
   $fields   = posted_fields();
   $provider = in_array($fields['provider'] ?? '', ['google', 'apple'], true);
   $email    = $provider ? SAMPLE_EMAIL : ($fields['email'] ?? '');
 
   if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-    $errors['email'] = 'Enter an email address, such as name@example.com.';
+    $errors['email'] = $messages['email'];
   } else {
     log_in($email);
 
@@ -42,12 +49,13 @@ component('input', [
   'value'      => $email,
   'error'      => $errors['email'] ?? '',
   'required'   => true,
-  'attributes' => ['autocomplete' => 'email', 'data-error' => 'Enter an email address, such as name@example.com.'],
+  'attributes' => ['autocomplete' => 'email', 'data-error' => $messages['email']],
 ]);
 component('input-password', [
   'name'       => 'password',
+  'error'      => $errors['password'] ?? '',
   'required'   => true,
-  'attributes' => ['data-error' => 'Enter your password.'],
+  'attributes' => ['data-error' => $messages['password']],
 ]);
 component('link', [
   'label' => 'Forgot password?',

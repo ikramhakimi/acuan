@@ -24,8 +24,12 @@ $register_fields = [
   'phone' => $checkout['contact']['phone'],
   'email' => $checkout['contact']['email'],
 ];
+$password_error  = 'Enter a password with at least 8 characters.';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (preview_state() === 'form-errors') {
+  $errors             = array_map(fn (array $field): string => $field['error'], $register_fields);
+  $errors['password'] = $password_error;
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
   require_same_origin();
   $values   = posted_fields();
   $provider = in_array($values['provider'] ?? '', ['google', 'apple'], true);
@@ -77,8 +81,9 @@ component('input-password', [
   'name'         => 'password',
   'autocomplete' => 'new-password',
   'hint'         => 'Use at least 8 characters.',
+  'error'        => $errors['password'] ?? '',
   'required'     => true,
-  'attributes'   => ['minlength' => '8', 'data-error' => 'Enter a password with at least 8 characters.'],
+  'attributes'   => ['minlength' => '8', 'data-error' => $password_error],
 ]);
 
 $auth = [

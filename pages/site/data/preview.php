@@ -10,7 +10,7 @@ function preview_group(): array
   global $route;
   static $group = null;
 
-  if (!PREVIEW_ENABLED || ($route['layout'] ?? '') !== 'site') {
+  if (!PREVIEW_ENABLED || !in_array($route['layout'] ?? '', ['site', 'assessment'], true)) {
     return [];
   }
 
@@ -40,7 +40,12 @@ function preview_url(string $key): string
   $query = $_GET;
   unset($query['state']);
 
-  $href = url(request_path());
+  $path = request_path();
+  if ($path === '/contact' || $path === '/forgot-password') {
+    unset($query['sent'], $query['doctor'], $query['topic']);
+  }
+
+  $href = url($path);
   if ($key !== 'live' && isset($group['states'][$key])) {
     $state          = $group['states'][$key];
     $query['state'] = $key;
@@ -50,6 +55,8 @@ function preview_url(string $key): string
       $href = url($state['path']);
     } elseif (isset($state['id'])) {
       $query['id'] = $state['id'];
+    } elseif (isset($state['doctor'])) {
+      $query['doctor'] = $state['doctor'];
     }
   }
 

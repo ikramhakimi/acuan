@@ -2,6 +2,15 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-074, attempt 1 · 30 December 2026 · Passed
+
+Reviewed: `.agents/runs/TASK-074/attempt-1/task.diff`, by the `code-reviewer` agent. The master ran the checks that reading cannot prove.
+
+- Minor, accepted by the owner: with saved answers, a start button on an older preview, such as `/treatments?state=guest`, now says Start in place of Continue
+  Assessment. It still opens Live at the saved question. `refresh_assessment_links()` in `pages/site/partials/assessment.js`. The spec did
+  not ask for this change.
+- Note, older than this task: at 390px the header of the send page cuts "Assessment complete" to "Assessment com…".
+
 ## TASK-073, attempt 1 · 30 December 2026 · Passed
 
 Reviewed: `.agents/runs/TASK-073/attempt-1/task.diff`, by the `code-reviewer` agent. The master ran the checks that reading cannot prove.

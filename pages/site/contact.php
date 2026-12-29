@@ -22,8 +22,15 @@ $topics  = [
   'order'       => 'An order or delivery',
 ];
 
-$doctor_id = is_string($_GET['doctor'] ?? null) && isset($doctors[$_GET['doctor']]) ? $_GET['doctor'] : '';
-$topic     = is_string($_GET['topic'] ?? null) && isset($topics[$_GET['topic']]) ? $_GET['topic'] : '';
+$preview_key = preview_state();
+if ($preview_key === 'live') {
+  $doctor_id = is_string($_GET['doctor'] ?? null) && isset($doctors[$_GET['doctor']]) ? $_GET['doctor'] : '';
+  $topic     = is_string($_GET['topic'] ?? null) && isset($topics[$_GET['topic']]) ? $_GET['topic'] : '';
+} else {
+  $doctor_id = preview_group()['states'][$preview_key]['doctor'] ?? '';
+  $topic     = '';
+}
+
 $account   = (site_account() ?? []) + ['name' => '', 'email' => '', 'phone' => ''];
 $values    = [
   'name'    => $account['name'],
@@ -32,23 +39,31 @@ $values    = [
   'topic'   => $doctor_id !== '' ? 'hair' : $topic,
   'message' => $doctor_id !== '' ? 'I would like to ask ' . $doctors[$doctor_id]['short_name'] . ' about ' : '',
 ];
+$messages  = [
+  'name'    => 'Enter your name.',
+  'email'   => (require __DIR__ . '/data/checkout.php')['contact']['email']['error'],
+  'topic'   => 'Choose what your message is about.',
+  'message' => 'Write your message.',
+];
 $errors    = [];
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($preview_key === 'contact-errors') {
+  $errors = $messages;
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
   require_same_origin();
   $values = array_merge(array_fill_keys(array_keys($values), ''), array_intersect_key(posted_fields(), $values));
 
   if ($values['name'] === '') {
-    $errors['name'] = 'Enter your name.';
+    $errors['name'] = $messages['name'];
   }
   if (filter_var($values['email'], FILTER_VALIDATE_EMAIL) === false) {
-    $errors['email'] = 'Enter an email address, such as name@example.com.';
+    $errors['email'] = $messages['email'];
   }
   if (!isset($topics[$values['topic']])) {
-    $errors['topic'] = 'Choose what your message is about.';
+    $errors['topic'] = $messages['topic'];
   }
   if ($values['message'] === '') {
-    $errors['message'] = 'Write your message.';
+    $errors['message'] = $messages['message'];
   }
 
   if ($errors === []) {
@@ -58,7 +73,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 
-$sent = isset($_GET['sent']) ? ($_SESSION['contact'] ?? null) : null;
+$show_sent = $preview_key === 'live' ? isset($_GET['sent']) : $preview_key === 'contact-sent';
+$sent      = $show_sent ? ($_SESSION['contact'] ?? null) : null;
 
 // Open now, from the clinic's own time.
 $now   = new DateTime('now', new DateTimeZone($clinic['timezone']));
@@ -84,7 +100,7 @@ ob_start();
     'error'      => $errors['name'] ?? '',
     'required'   => true,
     'class'      => 'sm:col-span-2',
-    'attributes' => ['autocomplete' => 'name', 'data-error' => 'Enter your name.'],
+    'attributes' => ['autocomplete' => 'name', 'data-error' => $messages['name']],
   ]); ?>
   <?php component('input', [
     'label'      => 'Email',
@@ -93,7 +109,7 @@ ob_start();
     'value'      => $values['email'],
     'error'      => $errors['email'] ?? '',
     'required'   => true,
-    'attributes' => ['autocomplete' => 'email', 'data-error' => 'Enter an email address, such as name@example.com.'],
+    'attributes' => ['autocomplete' => 'email', 'data-error' => $messages['email']],
   ]); ?>
   <?php component('input', [
     'label'      => 'Phone (optional)',
@@ -111,7 +127,7 @@ ob_start();
     'error'       => $errors['topic'] ?? '',
     'required'    => true,
     'class'       => 'sm:col-span-2',
-    'attributes'  => ['data-error' => 'Choose what your message is about.'],
+    'attributes'  => ['data-error' => $messages['topic']],
   ]); ?>
   <?php component('textarea', [
     'label'      => 'Message',
@@ -121,7 +137,7 @@ ob_start();
     'required'   => true,
     'rows'       => 5,
     'class'      => 'sm:col-span-2',
-    'attributes' => ['data-error' => 'Write your message.'],
+    'attributes' => ['data-error' => $messages['message']],
   ]); ?>
 </div>
 <?php $form_content = ob_get_clean(); ?>

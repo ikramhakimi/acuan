@@ -73,7 +73,11 @@ $next_steps = [
     </ol>
   </div>
   <div class="flex flex-wrap gap-related">
-    <?php component('button', ['label' => 'Go to Your Account', 'size' => 'lg', 'href' => url('account')]); ?>
+    <?php component('button', [
+      'label' => 'Go to Your Account',
+      'size'  => 'lg',
+      'href'  => preview_account_url(url('account')),
+    ]); ?>
     <?php component('button', [
       'label'   => 'Browse Products',
       'variant' => 'secondary',

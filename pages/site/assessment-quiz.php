@@ -63,7 +63,7 @@ if (!can_start_assessment()) {
     <div class="assessment-repeat-actions grid gap-related">
       <?php component('button', [
         'label' => 'See Your Assessment',
-        'href'  => url('account/assessments/' . strtolower($sent['number'] ?? 'latest')),
+        'href'  => preview_account_url(assessment_url(own_assessment_number())),
         'size'  => 'lg',
         'class' => 'w-full',
       ]); ?>
@@ -93,6 +93,19 @@ if (!can_start_assessment()) {
   return;
 }
 
+$preview_quiz = '';
+$preview_key  = preview_state();
+if ($preview_key !== 'live') {
+  $question_number = preview_group()['states'][$preview_key]['question'];
+  $sample          = require __DIR__ . '/data/account-sample.php';
+  $answers         = array_column($sample['assessments'], 'answers', 'number')['A-1042'];
+  $preview_quiz    = json_encode([
+    'question' => $question_number,
+    'answers'  => array_intersect_key($answers, array_slice($questions, 0, $question_number - 1)),
+    'next'     => preview_url('send-guest'),
+  ]);
+}
+
 $step_classes = class_names(
   'assessment-step group/step min-w-0 [@media(scripting:enabled)]:not-data-active:hidden',
   'js-assessment-step'
@@ -112,6 +125,7 @@ $answer_classes = class_names(
     method="post"
     action="<?= e(url('assessment-quiz-register')); ?>"
     autocomplete="off"
+    <?= attributes(['data-preview-quiz' => $preview_quiz]); ?>
   >
     <?php foreach (array_keys($questions) as $index => $name): ?>
       <?php
