@@ -81,7 +81,7 @@ if ($cart_lines === []): ?>
                     'id'    => 'cart-quantity-' . $id,
                     'value' => (string) $quantity,
                     'min'   => 1,
-                    'max'   => $product['stock'],
+                    'max'   => cart_limit($product),
                     'class' => '[&_.field-label]:sr-only',
                   ]); ?>
                 </div>

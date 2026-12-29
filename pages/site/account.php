@@ -1,104 +1,168 @@
 <?php
 /**
- * Account: the assessment with the doctor's picks, and the latest order. Mockup, see data/account.php.
+ * Account overview: what happens next and every product the client uses, beside a panel with the refill and the doctor.
+ * Every client sees the demo records. One without orders also sees the empty message below them.
  */
-require_once __DIR__ . '/data/account.php';
-cart_start();
+require_once __DIR__ . '/partials/account-page.php';
 
-$head_noindex = true;
-$page_title   = 'Your Account | RR HairClinic';
-$page_current = 'account';
+$account       = account_or_login();
+$head_noindex  = true;
+$page_title    = 'Your Account | RR HairClinic';
+$page_current  = 'account';
+$page_has_band = true;
 
-$account = site_account();
+$records       = demo_records();
+$items         = account_products(true);
+$events        = account_events(true);
+$review        = assessment_status();
+$shop          = require __DIR__ . '/data/shop.php';
+$doctor        = (require __DIR__ . '/data/doctors.php')['rujhan'];
+$whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question about my order.');
 
-if ($account === null) {
-  redirect_to('login');
-}
+// The product to refill: the one with the fewest days left, when that is 10 or less and no new pack is on its way.
+$due_items = array_filter($items, fn (array $item): bool => $item['state'] === 'delivered'
+  && ($item['days_left'] ?? 99) <= 10
+  && can_order($item['product']));
+usort($due_items, fn (array $a, array $b): int => $a['days_left'] <=> $b['days_left']);
+$due_item = $due_items[0] ?? null;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  // Log out also removes the answers and the order, for shared computers. The cart stays.
-  require_same_origin();
-  unset($_SESSION['account'], $_SESSION['assessment'], $_SESSION['order'], $_SESSION['checkout']);
-  redirect_to('');
-}
-
-$status       = assessment_status();
-$order        = $_SESSION['order'] ?? null;
-$questions    = (require __DIR__ . '/data/assessment.php')['questions'];
-$answer_items = [];
-
-foreach ($_SESSION['assessment']['answers'] ?? [] as $name => $answers) {
-  $labels         = array_map(fn (string $value): string => $questions[$name]['options'][$value], $answers);
-  $answer_items[] = ['label' => $questions[$name]['title'], 'value' => implode(', ', $labels)];
-}
-
-$status_texts = [
-  'pending'  => ['label' => 'With our doctor', 'variant' => 'warning', 'text' => 'You will hear from us within 24 hours.'],
-  'reviewed' => ['label' => 'Reviewed', 'variant' => 'success', 'text' => 'Our doctor picked these products for you.'],
+$review_texts = [
+  'none'     => ['text' => 'Answer 10 short questions and a doctor will review them for free.', 'label' => 'Start Free Assessment'],
+  'pending'  => ['text' => 'Our doctor is reading your answers. You will hear from us within 24 hours.', 'label' => 'See Assessment'],
+  'reviewed' => ['text' => 'Our doctor reviewed your answers and picked products for you.', 'label' => 'See Assessment'],
 ];
-?>
-<div class="account mx-auto grid w-full max-w-page grid-cols-1 gap-section px-gutter">
-  <header class="account-header flex flex-wrap items-end justify-between gap-item">
-    <div class="grid gap-related">
-      <h1 class="text-4xl font-display font-normal text-strong">Hello, <?= e($account['name']); ?></h1>
-      <p class="text-lg wrap-anywhere"><?= e($account['email']); ?></p>
-    </div>
-    <form method="post" action="<?= e(url('account')); ?>">
-      <?php component('button', ['label' => 'Log Out', 'type' => 'submit', 'variant' => 'secondary']); ?>
-    </form>
-  </header>
-  <section class="account-assessment grid gap-group rounded-tile bg-mist p-container-lg lg:p-container-xl" aria-labelledby="account-assessment-title">
-    <?php if ($status === 'none'): ?>
-      <div class="grid gap-related">
-        <h2 class="text-2xl font-display font-normal text-strong" id="account-assessment-title">Your Assessment</h2>
-        <p>Answer 10 short questions and a doctor will review them for free.</p>
-      </div>
-      <div>
-        <?php component('button', ['label' => 'Start Free Assessment', 'href' => url('assessment-quiz'), 'class' => 'js-assessment-start']); ?>
-      </div>
-    <?php else: ?>
-      <div class="grid justify-items-start gap-related">
-        <h2 class="text-2xl font-display font-normal text-strong" id="account-assessment-title">Your Assessment</h2>
-        <?php component('status', ['label' => $status_texts[$status]['label'], 'variant' => $status_texts[$status]['variant']]); ?>
-        <p><?= e($status_texts[$status]['text']); ?></p>
-      </div>
-      <?php if ($status === 'reviewed'): ?>
-        <ul class="account-picks grid grid-cols-2 gap-x-inset gap-y-group md:grid-cols-3 lg:grid-cols-4 [&_.text-muted]:text-body" role="list">
-          <?php foreach (doctor_picks() as $product): ?>
-            <li class="min-w-0">
-              <?php
-              $product_label = $product['size'];
-              $product_level = 3;
-              include __DIR__ . '/partials/product-card.php';
-              ?>
-            </li>
-          <?php endforeach; ?>
-        </ul>
-      <?php endif; ?>
-      <?php if ($answer_items !== []): ?>
-        <?php component('accordion', [
-          'id'    => 'account-answers',
-          'items' => [[
-            'title'   => 'Your answers',
-            'content' => component_html('data-list', ['items' => $answer_items, 'orientation' => 'vertical']),
-          ]],
-        ]); ?>
-      <?php endif; ?>
-    <?php endif; ?>
-  </section>
-  <section class="account-order grid gap-group" aria-labelledby="account-order-title">
-    <h2 class="text-2xl font-display font-normal text-strong" id="account-order-title">Your Latest Order</h2>
-    <?php if ($order === null): ?>
-      <p>No orders yet. <?php component('link', ['label' => 'Browse products', 'href' => url('shop'), 'class' => 'font-medium text-strong']); ?></p>
-    <?php else: ?>
-      <div class="grid max-w-reading gap-group">
-        <p>Order <span class="font-medium text-strong"><?= e($order['number']); ?></span>, placed on <?= e($order['date']); ?></p>
-        <?php
-        $order_lines = $order['lines'];
-        $order_total = $order['total'];
-        include __DIR__ . '/partials/order-summary.php';
+
+$render_events = function () use ($events): void {
+  ?>
+  <ol class="<?= e(ACCOUNT_TILE . ' ' . ACCOUNT_ROWS); ?>" role="list">
+    <?php foreach ($events as $event): ?>
+      <li class="grid gap-x-item py-row-y-md sm:grid-cols-4">
+        <p><?= e($event['label']); ?></p>
+        <div class="min-w-0 sm:col-span-3">
+          <h3 class="font-semibold text-strong"><?= e($event['title']); ?></h3>
+          <p class="text-pretty"><?= e($event['text']); ?></p>
+        </div>
+      </li>
+    <?php endforeach; ?>
+  </ol>
+  <?php
+};
+
+$render_products = function () use ($items): void {
+  ?>
+  <ul class="<?= e(ACCOUNT_TILE . ' ' . ACCOUNT_ROWS); ?>" role="list">
+    <?php foreach ($items as $item): ?>
+      <?php
+      $is_coming = $item['state'] !== 'delivered';
+      $supply    = '';
+
+      if ($item['days_left'] !== null) {
+        ob_start();
         ?>
+        <div class="flex items-center gap-item">
+          <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-border" aria-hidden="true">
+            <div class="h-full rounded-full bg-primary" style="width: <?= e(round($item['days_left'] / $item['days_total'] * 100)); ?>%"></div>
+          </div>
+          <p class="w-24 shrink-0 text-right tabular-nums"><?= e($item['days_left']); ?> days left</p>
+        </div>
+        <?php
+        $supply = ob_get_clean();
+      }
+
+      $status = $is_coming ? component_html('status', [
+        'label'   => $item['state'] === 'shipped' ? 'On its way' : 'Order placed',
+        'variant' => 'info',
+      ]) : '';
+      account_product_row($item['product'], ($item['product']['size'] ?? '') ?: 'Set', $status, $supply);
+      ?>
+    <?php endforeach; ?>
+  </ul>
+  <?php
+};
+
+ob_start();
+page_section_card('next', 'What’s Next', 'Dates to remember, soonest first.', $render_events);
+page_section_card(
+  'products',
+  'Your Products',
+  'What you use now, and how much is left.',
+  $render_products,
+  '',
+  component_html('link', ['label' => 'See orders', 'href' => url('account/orders'), 'class' => 'font-medium text-strong'])
+);
+
+if (account_orders() === []) {
+  page_section_card('products-empty', 'No Products Yet', 'What you use now, and how much is left.', function (): void {
+    account_empty('You have no orders yet.', ['label' => 'Browse Products', 'href' => url('shop')]);
+  });
+}
+
+// The sample client already has a reviewed assessment on its own page.
+if (account_sample() === null || $review !== 'none') {
+  page_section_card('assessment', 'Your Assessment', $review_texts[$review]['text'], function () use ($review, $review_texts): void {
+    ?>
+    <div class="<?= e(ACCOUNT_TILE); ?>">
+      <div class="py-row-y-md">
+        <?php component('button', [
+          'label'   => $review_texts[$review]['label'],
+          'href'    => url($review === 'none' ? 'assessment-quiz' : 'account/assessments'),
+          'variant' => 'secondary',
+          'class'   => $review === 'none' ? 'js-assessment-start' : '',
+        ]); ?>
       </div>
-    <?php endif; ?>
-  </section>
+    </div>
+    <?php
+  });
+}
+$content = ob_get_clean();
+
+ob_start();
+?>
+<?php if ($due_item !== null): ?>
+  <?php $due_label = 'Order Refill, ' . site_price($due_item['product']['price']); ?>
+  <div class="account-refill grid gap-group">
+    <h2 class="grid">
+      <span class="text-4xl font-semibold tracking-tight text-strong"><?= e($due_item['days_left']); ?> days left</span>
+      <span class="text-base font-normal"><?= e($due_item['product']['name']); ?></span>
+    </h2>
+    <?php component('image', ['src' => asset(product_photo($due_item['product']['id'])), 'ratio' => 'square', 'class' => 'max-lg:hidden']); ?>
+    <?php account_cart_form(['action' => 'add', 'id' => $due_item['product']['id']], [
+      'label'      => $due_label,
+      'size'       => 'lg',
+      'class'      => 'w-full',
+      'attributes' => ['aria-label' => $due_label . ': ' . $due_item['product']['name']],
+    ]); ?>
+  </div>
+<?php endif; ?>
+<div class="<?= e(class_names('account-doctor grid gap-inset', $due_item === null ? '' : 'border-t border-border pt-group')); ?>">
+  <div class="flex items-center gap-inset">
+    <?php component('avatar', [
+      'name'       => str_replace('Dr ', '', $doctor['name']),
+      'src'        => asset($doctor['photo']),
+      'size'       => 'lg',
+      'decorative' => true,
+    ]); ?>
+    <div class="min-w-0">
+      <h2 class="font-semibold text-strong"><?= e($doctor['name']); ?></h2>
+      <p>Your doctor</p>
+    </div>
+  </div>
+  <p class="rounded-container rounded-tl-none bg-surface px-container py-row-y-md text-pretty text-strong"><?= e($records['note']); ?></p>
+  <?php component('button', [
+    'label'      => 'Message Us',
+    'href'       => $whatsapp_href,
+    'variant'    => 'secondary',
+    'class'      => 'w-full',
+    'attributes' => ['target' => '_blank', 'rel' => 'noopener', 'aria-label' => 'Message Us on WhatsApp (opens in a new tab)'],
+  ]); ?>
 </div>
+<?php
+$side_content = ob_get_clean();
+
+account_page([
+  'current' => 'account',
+  'title'   => 'Hello, ' . $account['name'],
+  'text'    => 'You’re in month ' . $records['month'] . ' of your treatment.',
+  'side'    => ['label' => 'Refill and doctor', 'content' => $side_content],
+  'content' => $content,
+]);

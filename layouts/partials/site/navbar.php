@@ -19,9 +19,9 @@ $search_action = [
   'icon_only' => true,
 ];
 
-$account_action = site_account() === null
-  ? ['label' => 'Login', 'href' => url('login')]
-  : ['label' => 'Account', 'href' => url('account')];
+// Guests get a button to log in. Clients get their avatar, which opens the account menu.
+$is_guest     = site_account() === null;
+$login_action = ['label' => 'Login', 'href' => url('login')];
 
 // Opens the cart drawer. On the cart page, and without JavaScript, it is a link to the cart.
 $cart_count = cart_count();
@@ -114,16 +114,25 @@ ob_start();
           <span class="navbar-divider h-5 w-px bg-field" aria-hidden="true"></span>
           <?= $cart_button; ?>
         </div>
-        <?php component('button', $account_action + ['variant' => 'dark', 'size' => 'compact']); ?>
+        <?php if ($is_guest): ?>
+          <?php component('button', $login_action + ['variant' => 'dark', 'size' => 'compact']); ?>
+        <?php else: ?>
+          <?php $account_menu_id = 'account-menu'; ?>
+          <?php include __DIR__ . '/account-menu.php'; ?>
+        <?php endif; ?>
       </div>
     </div>
     <div class="navbar-mobile flex items-center justify-between gap-item py-row-y-sm lg:hidden">
       <div class="navbar-brand">
         <?= $brand_link; ?>
       </div>
-      <div class="navbar-actions flex items-center gap-related">
+      <div class="navbar-actions flex items-center <?= $is_guest ? 'gap-related' : 'gap-tight'; ?>">
         <?php component('button', $search_action); ?>
         <?= $cart_button; ?>
+        <?php if (!$is_guest): ?>
+          <?php $account_menu_id = 'account-menu-mobile'; ?>
+          <?php include __DIR__ . '/account-menu.php'; ?>
+        <?php endif; ?>
         <?php component('button', [
           'label'      => 'Menu',
           'variant'    => 'ghost',
@@ -142,6 +151,6 @@ ob_start();
   'id'                => 'site-drawer',
   'title'             => 'Menu',
   'content'           => $drawer_content,
-  'actions'           => [$account_action + ['variant' => 'dark', 'class' => 'w-full']],
+  'actions'           => $is_guest ? [$login_action + ['variant' => 'dark', 'class' => 'w-full']] : [],
   'close_on_backdrop' => true,
 ]); ?>

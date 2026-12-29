@@ -1,0 +1,97 @@
+<?php
+/**
+ * Prescriptions of the client. An active one can be ordered, one pack at a time. An expired one needs a new review.
+ * A client without prescriptions sees the demo ones, with the empty message below them.
+ */
+require_once __DIR__ . '/partials/account-page.php';
+
+account_or_login();
+$head_noindex  = true;
+$page_title    = 'Your Prescriptions | RR HairClinic';
+$page_current  = 'account';
+$page_has_band = true;
+
+$doctors       = require __DIR__ . '/data/doctors.php';
+$prescriptions = account_prescriptions(true);
+$review        = assessment_status();
+
+$render_prescription = function (array $item) use ($doctors, $review): void {
+  $refills = $item['refills'] === 0 ? 'None' : $item['refills'] . ($item['refills'] === 1 ? ' pack' : ' packs');
+  ?>
+  <ul class="<?= e(ACCOUNT_TILE); ?>" role="list">
+    <?php account_product_row(
+      $item['product'],
+      $item['directions'],
+      '<p class="font-medium text-strong tabular-nums">' . e(site_price($item['product']['price'])) . '</p>'
+    ); ?>
+  </ul>
+  <?php account_facts([
+    ['label' => 'Prescribed by', 'value' => $doctors[$item['doctor']]['name']],
+    ['label' => $item['is_valid'] ? 'Valid until' : 'Expired on', 'value' => $item['until']],
+    ['label' => 'Left to order', 'value' => $refills],
+    ['label' => 'Assessment', 'value' => $item['assessment']],
+  ]); ?>
+  <div class="<?= e(ACCOUNT_TILE); ?>">
+    <div class="flex flex-wrap items-center gap-item py-row-y-md">
+      <?php if ($item['is_active']): ?>
+        <?php account_cart_form(['action' => 'add', 'id' => $item['product']['id']], [
+          'label'      => 'Add to Cart',
+          'attributes' => ['aria-label' => 'Add to Cart: ' . $item['product']['name']],
+        ]); ?>
+        <p>One pack at a time.</p>
+      <?php else: ?>
+        <?php component('button', [
+          'label'      => 'Renew Prescription',
+          // A new assessment would replace one that a doctor is still reading.
+          'href'       => url($review === 'pending' ? 'account/assessments' : 'assessment-quiz'),
+          'variant'    => 'secondary',
+          'attributes' => ['aria-label' => 'Renew Prescription ' . $item['number']],
+        ]); ?>
+        <p class="min-w-0">A doctor reviews you again before you can order.</p>
+      <?php endif; ?>
+    </div>
+  </div>
+  <?php
+};
+
+ob_start();
+foreach ($prescriptions as $item) {
+  $status = ['label' => 'Expired', 'variant' => 'neutral'];
+  if ($item['is_active']) {
+    $status = ['label' => 'Active', 'variant' => 'success'];
+  } elseif ($item['is_valid']) {
+    $status = ['label' => 'No packs left', 'variant' => 'warning'];
+  }
+
+  page_section_card(
+    strtolower($item['number']),
+    'Prescription ' . $item['number'],
+    'Issued ' . $item['issued'],
+    fn () => $render_prescription($item),
+    '',
+    component_html('status', $status)
+  );
+}
+if (account_prescriptions() === []) {
+  page_section_card('prescriptions-empty', 'No Prescriptions Yet', 'Only a doctor can add one, after an assessment.', function () use ($review): void {
+    if ($review === 'none') {
+      account_empty('Answer 10 short questions and a doctor will review them for free.', [
+        'label' => 'Start Free Assessment',
+        'href'  => url('assessment-quiz'),
+        'class' => 'js-assessment-start',
+      ]);
+      return;
+    }
+    account_empty('If our doctor prescribes something for you, it shows here.', [
+      'label' => 'See Assessment',
+      'href'  => url('account/assessments'),
+    ]);
+  });
+}
+
+account_page([
+  'current' => 'account/prescriptions',
+  'title'   => 'Your Prescriptions',
+  'text'    => 'Treatment our doctors prescribed for you. You can order it while the prescription is valid.',
+  'content' => ob_get_clean(),
+]);

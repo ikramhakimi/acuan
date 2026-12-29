@@ -45,7 +45,7 @@ $cart_summary_classes = class_names(
                   'id'    => 'cart-quantity-' . $line_id,
                   'value' => (string) $line_quantity,
                   'min'   => 1,
-                  'max'   => $line_product['stock'],
+                  'max'   => cart_limit($line_product),
                   'class' => '[&_.field-label]:sr-only',
                 ]); ?>
               </div>

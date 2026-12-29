@@ -1,0 +1,156 @@
+<?php
+
+// Sample client: the person who logs in with Google or Apple. Other clients see the same records as a demo on the
+// account pages, except the profile. Dates count from today at the clinic, so they never look old.
+// He is a man because every prescription product in the catalogue contains finasteride or dutasteride.
+// Fake personal data. A doctor must approve the notes, directions and refill rules before any real use.
+//
+// orders:        newest first. lines are product ID => quantity. Prices come from the catalogue.
+// supply:        product ID => [days left, days in one pack], for products in use.
+// prescriptions: valid for 6 months. refills is how many packs are left before any order made in this session.
+$clinic  = require __DIR__ . '/clinic.php';
+$today   = new DateTimeImmutable('today', new DateTimeZone($clinic['timezone']));
+$date    = fn (string $change): string => $today->modify($change)->format('j F Y');
+$short   = fn (string $change): string => $today->modify($change)->format('j F');
+$number  = fn (string $change, string $end): string => 'RR-' . $today->modify($change)->format('ymd') . '-' . $end;
+$time    = fn (string $change): int => $today->modify($change)->getTimestamp();
+$address = [
+  'address'  => '12, Jalan Datuk Sulaiman, Taman Tun Dr Ismail',
+  'postcode' => '60000',
+  'city'     => 'Kuala Lumpur',
+  'state'    => 'Kuala Lumpur',
+];
+
+return [
+  'profile'       => ['phone' => '012 345 6789', 'birthday' => '14/02/1994'] + $address,
+  'month'         => 3,
+  'note'          => 'Your scalp is calmer than at the start, and you’re shedding less. Keep the same routine until month 6.',
+  'orders'        => [
+    [
+      'number'   => $number('-1 day', '3816'),
+      'date'     => $date('-1 day'),
+      'state'    => 'shipped',
+      'arrival'  => 'Arrives ' . $short('+1 day'),
+      'tracking' => 'J&T Express, MY48231907',
+      'lines'    => ['RR-006' => 1, 'RR-003' => 2],
+      'details'  => $address,
+    ],
+    [
+      'number'   => $number('-25 days', '6142'),
+      'date'     => $date('-25 days'),
+      'state'    => 'delivered',
+      'arrival'  => 'Delivered ' . $short('-23 days'),
+      'tracking' => 'J&T Express, MY47119352',
+      'lines'    => ['RR-001' => 1, 'RR-002' => 1, 'RR-006' => 1],
+      'details'  => $address,
+    ],
+    [
+      'number'   => $number('-52 days', '2075'),
+      'date'     => $date('-52 days'),
+      'state'    => 'delivered',
+      'arrival'  => 'Delivered ' . $short('-51 days'),
+      'tracking' => 'J&T Express, MY45903418',
+      'lines'    => ['RR-001' => 1, 'RR-006' => 1],
+      'details'  => $address,
+    ],
+    [
+      'number'   => $number('-81 days', '9254'),
+      'date'     => $date('-81 days'),
+      'state'    => 'delivered',
+      'arrival'  => 'Delivered ' . $short('-80 days'),
+      'tracking' => 'J&T Express, MY44672280',
+      'lines'    => ['RR-001' => 1, 'RR-002' => 1, 'RR-006' => 1],
+      'details'  => $address,
+    ],
+  ],
+  'supply'        => ['RR-001' => [7, 30], 'RR-006' => [7, 30], 'RR-002' => [37, 60]],
+  'events'        => [
+    [
+      'at'    => $time('+1 day'),
+      'label' => 'Tomorrow',
+      'title' => 'Your order arrives',
+      'text'  => 'Finas Blue and Styling Powder, with J&T Express. It comes in a plain box.',
+    ],
+    [
+      'at'    => $time('+3 days'),
+      'label' => $short('+3 days'),
+      'title' => 'Dr Rujhan checks in',
+      'text'  => 'We’ll message you to ask how your scalp feels.',
+    ],
+    [
+      'at'      => $time('+7 days'),
+      'label'   => $short('+7 days'),
+      'title'   => 'Volumizing Shampoo runs out',
+      'text'    => 'Order by ' . $short('+5 days') . ' so the next bottle arrives in time.',
+      // Left out once this product is in an order that is on its way.
+      'product' => 'RR-001',
+    ],
+  ],
+  'prescriptions' => [
+    [
+      'number'     => 'RX-2318',
+      'product'    => 'RR-006',
+      'doctor'     => 'rujhan',
+      'issued'     => $date('-82 days'),
+      'until'      => $date('+98 days'),
+      'is_valid'   => true,
+      'refills'    => 2,
+      'directions' => 'One capsule a day, at the same time each day.',
+      'assessment' => 'A-1042',
+    ],
+    [
+      'number'     => 'RX-1187',
+      'product'    => 'RR-008',
+      'doctor'     => 'safwan',
+      'issued'     => $date('-300 days'),
+      'until'      => $date('-118 days'),
+      'is_valid'   => false,
+      'refills'    => 0,
+      'directions' => 'One capsule a day, at the same time each day.',
+      'assessment' => 'A-0871',
+    ],
+  ],
+  'assessments'   => [
+    [
+      'number'       => 'A-1042',
+      'sent'         => $date('-83 days'),
+      'doctor'       => 'rujhan',
+      'reviewed'     => $date('-82 days'),
+      'note'         => 'Early thinning at the crown, with an oily scalp. Start Finas Blue with the shampoo and Root Activator, and we’ll '
+        . 'look at your photos again in month 6.',
+      'prescription' => 'RX-2318',
+      'answers'      => [
+        'sex'      => ['male'],
+        'age'      => ['25-34'],
+        'changes'  => ['crown', 'shedding'],
+        'duration' => ['6-12m'],
+        'progress' => ['slow'],
+        'family'   => ['father'],
+        'scalp'    => ['oily', 'itchy'],
+        'tried'    => ['shampoo', 'finasteride'],
+        'health'   => ['none'],
+        'goal'     => ['regrow'],
+      ],
+    ],
+    [
+      'number'       => 'A-0871',
+      'sent'         => $date('-301 days'),
+      'doctor'       => 'safwan',
+      'reviewed'     => $date('-300 days'),
+      'note'         => 'Your hairline has moved back a little. Try Finox Red for 6 months, then send us a new assessment.',
+      'prescription' => 'RX-1187',
+      'answers'      => [
+        'sex'      => ['male'],
+        'age'      => ['25-34'],
+        'changes'  => ['hairline'],
+        'duration' => ['under-6m'],
+        'progress' => ['slow'],
+        'family'   => ['father'],
+        'scalp'    => ['oily'],
+        'tried'    => ['shampoo'],
+        'health'   => ['none'],
+        'goal'     => ['slow'],
+      ],
+    ],
+  ],
+];

@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   require_same_origin();
   $fields   = posted_fields();
   $provider = in_array($fields['provider'] ?? '', ['google', 'apple'], true);
-  $email    = $provider ? 'aina.rahman@example.com' : ($fields['email'] ?? '');
+  $email    = $provider ? SAMPLE_EMAIL : ($fields['email'] ?? '');
 
   if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
     $errors['email'] = 'Enter an email address, such as name@example.com.';

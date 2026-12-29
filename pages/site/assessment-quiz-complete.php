@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   if (($fields['provider'] ?? '') === 'google') {
     // Sample person, in place of the one Google would return.
-    save_account('Aina Rahman', 'aina.rahman@example.com', '012 345 6789');
+    save_account(SAMPLE_NAME, SAMPLE_EMAIL);
   } elseif (site_account() === null) {
     if (($fields['name'] ?? '') === '' || filter_var($fields['email'] ?? '', FILTER_VALIDATE_EMAIL) === false) {
       redirect_to('assessment-quiz-register');

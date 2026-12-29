@@ -56,6 +56,12 @@ function redirect_to(string $path): void
   exit;
 }
 
+/** The most of one product that the cart can hold. A prescription covers one pack at a time. */
+function cart_limit(array $product): int
+{
+  return $product['prescription'] ? min(1, $product['stock']) : $product['stock'];
+}
+
 /** Lines of the cart: [product, quantity, amount]. Leaves out products that can no longer be bought. */
 function cart_lines(): array
 {
@@ -64,7 +70,8 @@ function cart_lines(): array
 
   foreach ($_SESSION['cart'] ?? [] as $id => $quantity) {
     $product  = $products[$id] ?? null;
-    $quantity = min((int) $quantity, $product['stock'] ?? 0);
+    $max      = $product === null || !can_order($product) ? 0 : cart_limit($product);
+    $quantity = min((int) $quantity, $max);
 
     if ($quantity > 0) {
       $lines[] = ['product' => $product, 'quantity' => $quantity, 'amount' => $product['price'] * $quantity];
@@ -170,9 +177,16 @@ function cart_swap(array $set): array
   return ['ok' => true, 'message' => 'Swapped to ' . $set['name'] . '.'];
 }
 
-/** Adds, updates or removes a product, or swaps products for a set. Returns ['ok' => bool, 'message' => text for the person]. */
+/**
+ * Adds, updates or removes a product, swaps products for a set, or adds an earlier order again (its number is the $id).
+ * Returns ['ok' => bool, 'message' => text for the person].
+ */
 function cart_change(string $action, string $id, int $quantity): array
 {
+  if ($action === 'reorder') {
+    return order_again($id);
+  }
+
   $product = shop_products()[$id] ?? null;
   $current = 0;
 
@@ -193,7 +207,7 @@ function cart_change(string $action, string $id, int $quantity): array
     return ['ok' => false, 'message' => 'This product is not available right now.'];
   }
 
-  if ($product['prescription']) {
+  if (!can_order($product)) {
     return ['ok' => false, 'message' => 'This product needs a prescription. Start with the free assessment.'];
   }
 
@@ -206,6 +220,10 @@ function cart_change(string $action, string $id, int $quantity): array
   }
 
   $total = $action === 'add' ? $current + $quantity : $quantity;
+
+  if ($product['prescription'] && $total > cart_limit($product)) {
+    return ['ok' => false, 'message' => 'You can order one pack of a prescription product at a time.'];
+  }
 
   if ($total > $product['stock']) {
     $in_cart = $action === 'add' && $current > 0 ? ' and your cart has ' . $current : '';

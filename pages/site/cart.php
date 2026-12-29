@@ -2,8 +2,8 @@
 /**
  * Cart. Forms with .js-cart-form post here. cart.js asks for JSON and updates the drawer in place;
  * without JavaScript the browser comes back to this page, which shows the same contents.
- * Fields: action (add, update, remove or swap), id and quantity. view is 'page' for the forms of this page, so cart.js
- * gets the contents of the page back in place of those of the drawer.
+ * Fields: action (add, update, remove, swap or reorder), id (the order number for reorder) and quantity. view is 'page' for
+ * the forms of this page, so cart.js gets the contents of the page back in place of those of the drawer.
  */
 require_once __DIR__ . '/data/account.php';
 require_once __DIR__ . '/partials/page-shell.php';
