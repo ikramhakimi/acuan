@@ -45,7 +45,7 @@ function account_page(array $page): void
 {
   $links = [];
   foreach (ACCOUNT_PAGES as $path => $link) {
-    $links[$path] = $link + ['href' => url($path), 'current' => $path === $page['current']];
+    $links[$path] = $link + ['href' => preview_account_url(url($path)), 'current' => $path === $page['current']];
   }
   ?>
   <div class="account wrap-anywhere">
@@ -200,7 +200,7 @@ function account_assessment_picks(array $picks, array $ordered_ids, ?array $pres
 
       $link = component_html('link', [
         'label'      => 'See prescription',
-        'href'       => url('account/prescriptions') . '#' . strtolower($prescription['number']),
+        'href'       => preview_account_url(url('account/prescriptions')) . '#' . strtolower($prescription['number']),
         'attributes' => ['aria-label' => 'See prescription ' . $prescription['number']],
       ]);
       account_product_row(

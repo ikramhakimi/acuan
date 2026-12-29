@@ -1,7 +1,7 @@
 <?php
 /**
  * Account overview: what happens next and every product the client uses, beside a panel with the refill and the doctor.
- * Every client sees the demo records. One without orders also sees the empty message below them.
+ * In Live every client sees the demo records. One without orders also sees the empty message below them.
  */
 require_once __DIR__ . '/partials/account-page.php';
 
@@ -95,22 +95,33 @@ if ($question !== null) {
       ?>
       <div class="<?= e(ACCOUNT_TILE); ?>">
         <div class="py-row-y-md">
-          <?php component('button', ['label' => 'Reply to Doctor', 'href' => assessment_url($question['number'])]); ?>
+          <?php component('button', [
+            'label' => 'Reply to Doctor',
+            'href'  => preview_account_url(assessment_url($question['number'])),
+          ]); ?>
         </div>
       </div>
       <?php
     }
   );
 }
-page_section_card('next', 'What’s Next', 'Dates to remember, soonest first.', $render_events);
-page_section_card(
-  'products',
-  'Your Products',
-  'What you use now, and how much is left.',
-  $render_products,
-  '',
-  component_html('link', ['label' => 'See orders', 'href' => url('account/orders'), 'class' => 'font-medium text-strong'])
-);
+if ($events !== []) {
+  page_section_card('next', 'What’s Next', 'Dates to remember, soonest first.', $render_events);
+}
+if ($items !== []) {
+  page_section_card(
+    'products',
+    'Your Products',
+    'What you use now, and how much is left.',
+    $render_products,
+    '',
+    component_html('link', [
+      'label' => 'See orders',
+      'href'  => preview_account_url(url('account/orders')),
+      'class' => 'font-medium text-strong',
+    ])
+  );
+}
 
 if (account_orders() === []) {
   page_section_card('products-empty', 'No Products Yet', 'What you use now, and how much is left.', function (): void {
@@ -127,7 +138,7 @@ if ($review !== 'question' && (account_sample() === null || $review !== 'none'))
       <div class="py-row-y-md">
         <?php component('button', [
           'label'   => $review_text['label'],
-          'href'    => url($review === 'none' ? 'assessment-quiz' : 'account/assessments'),
+          'href'    => $review === 'none' ? url('assessment-quiz') : preview_account_url(url('account/assessments')),
           'variant' => 'secondary',
           'class'   => $review === 'none' ? 'js-assessment-start' : '',
         ]); ?>
@@ -156,35 +167,39 @@ ob_start();
     ]); ?>
   </div>
 <?php endif; ?>
-<div class="<?= e(class_names('account-doctor grid gap-inset', $due_item === null ? '' : 'border-t border-border pt-group')); ?>">
-  <div class="flex items-center gap-inset">
-    <?php component('avatar', [
-      'name'       => str_replace('Dr ', '', $doctor['name']),
-      'src'        => asset($doctor['photo']),
-      'size'       => 'lg',
-      'decorative' => true,
-    ]); ?>
-    <div class="min-w-0">
-      <h2 class="font-semibold text-strong"><?= e($doctor['name']); ?></h2>
-      <p>Your doctor</p>
+<?php if ($records['note'] !== ''): ?>
+  <div class="<?= e(class_names('account-doctor grid gap-inset', $due_item === null ? '' : 'border-t border-border pt-group')); ?>">
+    <div class="flex items-center gap-inset">
+      <?php component('avatar', [
+        'name'       => str_replace('Dr ', '', $doctor['name']),
+        'src'        => asset($doctor['photo']),
+        'size'       => 'lg',
+        'decorative' => true,
+      ]); ?>
+      <div class="min-w-0">
+        <h2 class="font-semibold text-strong"><?= e($doctor['name']); ?></h2>
+        <p>Your doctor</p>
+      </div>
     </div>
+    <p class="rounded-container rounded-tl-none bg-surface px-container py-row-y-md text-pretty text-strong"><?= e($records['note']); ?></p>
+    <?php component('button', [
+      'label'      => 'Message Us',
+      'href'       => $whatsapp_href,
+      'variant'    => 'secondary',
+      'class'      => 'w-full',
+      'attributes' => ['target' => '_blank', 'rel' => 'noopener', 'aria-label' => 'Message Us on WhatsApp (opens in a new tab)'],
+    ]); ?>
   </div>
-  <p class="rounded-container rounded-tl-none bg-surface px-container py-row-y-md text-pretty text-strong"><?= e($records['note']); ?></p>
-  <?php component('button', [
-    'label'      => 'Message Us',
-    'href'       => $whatsapp_href,
-    'variant'    => 'secondary',
-    'class'      => 'w-full',
-    'attributes' => ['target' => '_blank', 'rel' => 'noopener', 'aria-label' => 'Message Us on WhatsApp (opens in a new tab)'],
-  ]); ?>
-</div>
+<?php endif; ?>
 <?php
-$side_content = ob_get_clean();
+$side_content = trim(ob_get_clean());
 
 account_page([
   'current' => 'account',
   'title'   => 'Hello, ' . $account['name'],
-  'text'    => 'You’re in month ' . $records['month'] . ' of your treatment.',
-  'side'    => ['label' => 'Refill and doctor', 'content' => $side_content],
+  'text'    => $records['month'] === null
+    ? 'Your orders, assessments and prescriptions in one place.'
+    : 'You’re in month ' . $records['month'] . ' of your treatment.',
+  'side'    => $side_content === '' ? [] : ['label' => 'Refill and doctor', 'content' => $side_content],
   'content' => $content,
 ]);

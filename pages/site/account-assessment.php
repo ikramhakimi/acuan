@@ -75,7 +75,10 @@ $prescription = array_column(account_prescriptions(true), null, 'number')[$asses
 // A new assessment would replace one that is with the doctor or waits for a reply, so that one opens instead.
 $restart_button = ['label' => 'Start Again', 'href' => url('assessment-quiz'), 'class' => 'js-assessment-start'];
 if (in_array(assessment_status(), ['pending', 'question'], true)) {
-  $restart_button = ['label' => 'See Current Assessment', 'href' => assessment_url(own_assessment_number())];
+  $restart_button = [
+    'label' => 'See Current Assessment',
+    'href'  => preview_account_url(assessment_url(own_assessment_number())),
+  ];
 }
 
 // One tile with buttons. $buttons are props of the button component.
@@ -188,7 +191,7 @@ account_page([
   'text'    => 'Hair Assessment ' . $assessment['number'] . ', sent ' . $assessment['sent'] . '.',
   'actions' => component_html('link', [
     'label'   => 'Back to Assessments',
-    'href'    => url('account/assessments'),
+    'href'    => preview_account_url(url('account/assessments')),
     'variant' => 'standalone',
     'icon'    => 'arrow-left',
     'class'   => 'inline-flex items-center gap-related',

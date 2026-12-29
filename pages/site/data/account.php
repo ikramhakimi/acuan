@@ -38,10 +38,14 @@ function site_account(): ?array
   return $_SESSION['account'] ?? null;
 }
 
-/** The sample records. The account pages, except the profile, show them to every client as a demo. */
+/** In Live the account pages, except the profile, show every client the same demo records. */
 function demo_records(): array
 {
   static $records = null;
+
+  if (isset($_SESSION['preview_records'])) {
+    return $_SESSION['preview_records'];
+  }
 
   return $records = $records ?? require __DIR__ . '/account-sample.php';
 }
@@ -470,9 +474,9 @@ function account_assessments(): array
       'outcome'      => $outcome,
       'sent'         => clinic_date('j F Y', $sent['sent_at']),
       'doctor'       => 'rujhan',
-      'reviewed'     => clinic_date('j F Y', $reply['at'] ?? $sent['sent_at']),
+      'reviewed'     => $sent['reviewed'] ?? clinic_date('j F Y', $reply['at'] ?? $sent['sent_at']),
       'note'         => $outcome === 'question' ? '' : SAMPLE_NOTES[$outcome] ?? '',
-      'prescription' => '',
+      'prescription' => $sent['prescription'] ?? '',
       'answers'      => $sent['answers'],
       'picks'        => doctor_picks(),
       'question'     => $outcome === 'question' || $reply !== null ? SAMPLE_NOTES['question'] : '',

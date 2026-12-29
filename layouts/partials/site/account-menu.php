@@ -40,7 +40,7 @@ $item_classes = class_names(
   popover
 >
   <?php foreach (ACCOUNT_PAGES as $path => $page): ?>
-    <a class="<?= e($item_classes); ?>" href="<?= e(url($path)); ?>" role="menuitem" tabindex="-1">
+    <a class="<?= e($item_classes); ?>" href="<?= e(preview_account_url(url($path))); ?>" role="menuitem" tabindex="-1">
       <?php component('icon', ['name' => $page['icon']]); ?>
       <?= e($page['label']); ?>
     </a>

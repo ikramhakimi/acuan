@@ -209,7 +209,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-009 · Preview switcher, and the account states
 
-- Status: In Review
+- Status: Completed
 - Priority: High
 - Size: L
 - Assignee: Developer
@@ -230,7 +230,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - One setting removes the button and the previews from every page
   - It works with a keyboard, covers no control, and nothing overflows at 1440px and 390px
 - Relevant files: The spec, with the full list, is in `docs/management/NEXT-TASK.md`. States in `docs/design/PREVIEW-STATES.md`
-- Verification: Checked on 30 December 2026: all 11 account states on every account page as a guest, no cookie, 97 links without overflow or a covered control at 1440px and 390px, Live unchanged after every preview, no form sent in a preview, message in the drawer and the dialog, keyboard, unknown state, and the setting off. Review passed, in `docs/reviews/CODE-REVIEW.md`. A real screen reader was not used. Waits for the owner to judge the UI
+- Verification: Checked on 30 December 2026: all 11 account states on every account page as a guest, no cookie, 97 links without overflow or a covered control at 1440px and 390px, Live unchanged after every preview, no form sent in a preview, message in the drawer and the dialog, keyboard, unknown state, and the setting off. Review passed, in `docs/reviews/CODE-REVIEW.md`. A real screen reader was not used. The owner accepted the UI, with smaller text
 
 ### TASK-073 · Preview states of the shop, cart and checkout
 

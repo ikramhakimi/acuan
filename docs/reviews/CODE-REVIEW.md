@@ -16,7 +16,7 @@ The flows were tested with `curl` on the local site, with the uncommitted work o
 
 Reviewed: `.agents/runs/TASK-009/attempt-1/task.diff`, by the `code-reviewer` agent. Codex built it.
 
-- Minor, open: Download My Data in Care Plan Ready leaves out the prescription. `pages/site/account-profile.php`, the `download` part.
+- Minor, fixed: Download My Data in Care Plan Ready leaves out the prescription. `pages/site/account-profile.php`, the `download` part.
 - Minor, open: without JavaScript, a form in a preview is sent and changes the live session. The spec asks for the block in the script.
 
 ## TASK-014 · 30 December 2026 · Passed after one correction

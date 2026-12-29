@@ -20,6 +20,7 @@ import { init_sliders } from "../components/slider/slider.js";
 import { init_tabs } from "../components/tabs/tabs.js";
 import { init_tooltips } from "../components/tooltip/tooltip.js";
 import { init_sidebar_finders } from "../layouts/partials/sidebar.js";
+import { init_preview_switcher } from "../layouts/partials/site/preview-switcher.js";
 import { init_assessments } from "../pages/site/partials/assessment.js";
 import { init_cart } from "../pages/site/partials/cart.js";
 import { init_flow_diagrams } from "../pages/site/partials/flow-diagram.js";
@@ -32,6 +33,7 @@ import { init_testimonials } from "../pages/site/partials/testimonials.js";
 
 // Order matters: forms before buttons, so an invalid form does not start loading, and menus before dialogs.
 init_alerts();
+init_preview_switcher();
 init_forms();
 init_buttons();
 init_menus();

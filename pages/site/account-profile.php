@@ -89,7 +89,7 @@ if (isset($_GET['download'])) {
     'product' => $item['product']['name'],
     'issued'  => $item['issued'],
     'until'   => $item['until'],
-  ], account_prescriptions());
+  ], account_prescriptions(preview_state() !== 'live'));
   $answers = array_column(account_sample()['assessments'] ?? [], 'answers', 'number');
   if (isset($_SESSION['assessment'])) {
     $answers[$_SESSION['assessment']['number'] ?? 'latest'] = $_SESSION['assessment']['answers'];
@@ -104,6 +104,12 @@ if (isset($_GET['download'])) {
     'assessments'   => array_map('answer_items', $answers),
   ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
   exit;
+}
+
+if (preview_state() === 'errors') {
+  $posted = 'details';
+  $values = array_fill_keys(array_keys($sections[$posted]), '') + $values;
+  $errors = array_map(fn (array $field): string => $field['error'], $sections[$posted]);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -263,7 +269,7 @@ $render_section('password', 'Password', 'Choose one you don’t use anywhere els
     'content'       => '<div class="flex flex-wrap gap-related">'
       . component_html('button', [
         'label'      => 'Download My Data',
-        'href'       => url('account/profile') . '?download=1',
+        'href'       => preview_account_url(url('account/profile') . '?download=1'),
         'variant'    => 'secondary',
         'attributes' => ['download' => 'rr-hairclinic-my-data.json'],
       ])

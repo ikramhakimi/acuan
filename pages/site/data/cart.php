@@ -3,6 +3,7 @@
 // Shopping cart, kept in the session as product ID => quantity. Prices and stock always come from the catalogue.
 // Starting a session sends a cookie, so call cart_start() before any output.
 require_once __DIR__ . '/data.php';
+require_once __DIR__ . '/preview.php';
 
 // The cart, the account and the last order stay for 30 days.
 const SESSION_DAYS = 30;
@@ -13,6 +14,19 @@ const RX_ALTERNATIVES = ['RR-004', 'RR-001', 'RR-002'];
 /** Opens the session. Without $create it does so only for people who have a cart, so others get no cookie. */
 function cart_start(bool $create = false): void
 {
+  // Both the page and its layout call here. Keep the same sample, even after a page consumes a notice.
+  static $preview_started = false;
+  if ($preview_started) {
+    return;
+  }
+
+  $state = preview_state();
+  if ($state !== 'live') {
+    $_SESSION        = preview_session($state, preview_group()['states'][$state]);
+    $preview_started = true;
+    return;
+  }
+
   $name = 'site_cart';
 
   if (session_status() === PHP_SESSION_ACTIVE || (!$create && !isset($_COOKIE[$name]))) {

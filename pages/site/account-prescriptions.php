@@ -43,7 +43,9 @@ $render_prescription = function (array $item) use ($doctors, $review): void {
         <?php component('button', [
           'label'      => 'Renew Prescription',
           // A new assessment would replace one that is with the doctor or waits for a reply.
-          'href'       => url(in_array($review, ['pending', 'question'], true) ? 'account/assessments' : 'assessment-quiz'),
+          'href'       => in_array($review, ['pending', 'question'], true)
+            ? preview_account_url(url('account/assessments'))
+            : url('assessment-quiz'),
           'variant'    => 'secondary',
           'attributes' => ['aria-label' => 'Renew Prescription ' . $item['number']],
         ]); ?>
@@ -72,7 +74,9 @@ foreach ($prescriptions as $item) {
     component_html('status', $status)
   );
 }
-if (account_prescriptions() === []) {
+// In Live a client can see demo cards above this link. A preview shows only the client's own prescriptions.
+$has_prescriptions = preview_state() === 'live' ? account_prescriptions() !== [] : $prescriptions !== [];
+if (!$has_prescriptions) {
   page_section_card('prescriptions-empty', 'No Prescriptions Yet', 'Only a doctor can add one, after an assessment.', function () use ($review): void {
     if ($review === 'none') {
       account_empty('Answer 10 short questions and a doctor will review them for free.', [
@@ -84,7 +88,7 @@ if (account_prescriptions() === []) {
     }
     account_empty('If our doctor prescribes something for you, it shows here.', [
       'label' => 'See Assessment',
-      'href'  => url('account/assessments'),
+      'href'  => preview_account_url(url('account/assessments')),
     ]);
   });
 }

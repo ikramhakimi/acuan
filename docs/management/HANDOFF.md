@@ -6,7 +6,7 @@
   demo records to every client, at the owner's request. Keep them.
 - **Open points of TASK-001 and 005, for the owner:** a log in from the assessment without any answers still sends an empty assessment, and
   the last step of the assessment accepts any text as a phone number. See `docs/reviews/CODE-REVIEW.md`.
-- **TASK-009, preview states:** built, In Review and not committed. TASK-015 waits for it. The plan for all pages is in
+- **TASK-009, preview states:** completed. A task that adds a state to a page also adds it to `pages/site/data/preview-states.php`. The plan for all pages is in
   [PREVIEW-STATES](../design/PREVIEW-STATES.md). TASK-073 and TASK-074 follow it.
 - **Doctor has a question:** `question` is an outcome and a value of `assessment_status()` in `pages/site/data/account.php`. Replies are in
   `$_SESSION['assessment_replies']`, by assessment number. An own assessment gets a question after "Major illness or surgery".

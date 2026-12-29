@@ -30,7 +30,7 @@ $render_assessment = function (array $item) use ($ordered_ids): void {
     <div class="py-row-y-md">
       <?php component('button', [
         'label'      => $label,
-        'href'       => assessment_url($item['number']),
+        'href'       => preview_account_url(assessment_url($item['number'])),
         'variant'    => $item['outcome'] === 'question' ? 'primary' : 'secondary',
         'attributes' => ['aria-label' => $label . ': ' . $item['number']],
       ]); ?>
