@@ -2,11 +2,11 @@
 
 Copy of the last run of `php .agents/skills/flow-pm/progress.php`. When they differ, the script is right.
 
-Updated: 30 December 2026. **Client side: 48 of 108 points, 44%.**
+Updated: 30 December 2026. **Client side: 52 of 108 points, 48%.**
 
 | Milestone | Points done | Progress |
 | --- | --- | --- |
-| M1. Account pages | 15 of 25 | 60% |
+| M1. Account pages | 19 of 25 | 76% |
 | M2. Demo controls | 0 of 4 | 0% |
 | M3. Fix what gets in the way of a demo | 0 of 5 | 0% |
 | M4. Rx product, not counting the finished modal | 1 of 18 | 6% |
@@ -20,6 +20,7 @@ Updated: 30 December 2026. **Client side: 48 of 108 points, 44%.**
 
 Newest first: date, task, result, and where the proof is.
 
+- 30 December 2026: TASK-013, assessment result page, completed. Built by Claude. The owner accepted the UI. The prescription product is in the list of products, at the owner's request. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-008, product state helper, completed on the first attempt. Built by Codex with effort high. Proof in TASKS and `docs/reviews/`.
 - 29 December 2026: TASK-025 completed. Log Out already removed prescription products since TASK-071. Proof in TASKS.
 - 29 December 2026: at the owner's request in chat, without a task: equal set cards on the product and cart pages, the product questions in the information cards, a new prescription modal, and new borders and close buttons on overlays. Commit fcd1cb8.

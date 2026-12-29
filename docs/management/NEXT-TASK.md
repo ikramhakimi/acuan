@@ -1,90 +1,88 @@
 # Next task
 
-- Task: TASK-008
-- Title: Product state helper
-- Prepared: 29 December 2026, at commit fcd1cb8
+- Task: TASK-013
+- Title: Assessment result page
+- Prepared: 30 December 2026, at commit 769bd8f
+
+Built by Claude (claude-opus-5-6, effort high), not by the runner. The code reviewer is an agent that did not write it.
 
 ## Goal
 
-One function says where each ordered product is, from Order placed to the follow-up, and what the client can do next. The demo
-controls (TASK-009) and the follow-up states on the page (TASK-031) will use it. The pages look the same after this task.
+A client opens one assessment and reads what the doctor decided, and what to do next: follow the care plan, take the doctor's
+advice, or start again after the assessment was closed.
 
 ## Current behavior
 
-- `account_products()` in `pages/site/data/account.php:153` lists each product once, from its latest order. Its `state` is only
-  `ordered`, `shipped` or `delivered`.
-- The labels are written twice: `pages/site/account.php:72` and `$order_states` in `pages/site/account-orders.php`.
-- An order has no delivery date as a time. The sample has only text, such as "Delivered 6 December", in `account-sample.php`.
-- Nothing stores the result of a follow-up.
+- `/account/assessments` (`pages/site/account-assessments.php`) lists each assessment as a card, with the note, the products and the
+  answers. There is no page for one assessment.
+- An assessment is only `none`, `pending` or `reviewed`: `assessment_status()` in `pages/site/data/account.php:323`. A reviewed one is
+  always a care plan.
+- Every client sees two demo assessments, A-1042 and A-0871. Both are care plans with a prescription.
+- The overview and the empty cart say "picked products" for every reviewed assessment.
 
 ## Required change
 
-1. Add `product_state(array $order, string $product_id, ?int $now = null): array` in the new file. `$now` defaults to `time()`, so
-   each date can be checked. It returns `key`, `label`, `variant` (of the `status` component), `text` and `action`.
-2. Use these states. The labels come from the States table in `flows/client-journey.md`:
+1. New page `/account/assessments/{number}`, in the account page shell with the account menu. "Back to Assessments" leads to the list.
+2. An assessment has an outcome, with the words of the States table in `flows/assessment.md`:
 
-   | key | When | label | action |
+   | Outcome | Status label | Content, in this order | Next step |
    | --- | --- | --- | --- |
-   | `ordered` | Order state `ordered` | Order placed | `none` |
-   | `shipped` | Order state `shipped` | On its way | `none` |
-   | `upcoming` | Delivered, and the contact day is later than today | Follow-up soon | `none` |
-   | `due` | Delivered, and the contact day is today or has passed | Follow-up today | `check_in` |
-   | `retry` | Outcome `retry` | Waiting for your reply | `check_in` |
-   | `doctor` | Outcome `doctor` | With your doctor | `none` |
-   | `done` | Outcome `done` | Follow-up done | `refill`, or `check_in` for a prescription product |
-   | `closed` | Outcome `closed` | Follow-up closed | `check_in` |
-   | `stopped` | Outcome `stopped` | Stopped | `whatsapp` |
-   | `renew` | Outcome `renew` | Renew your prescription | `renew` |
+   | None yet | With our doctor | When they will hear from us, then the answers | Wait. No button |
+   | `plan` | Reviewed | Doctor's message, products with the prescription product last, then the answers | Add to Cart on each product |
+   | `advice` | Doctor's advice | Doctor's message, how to reach the clinic, then the answers | Message Us on WhatsApp, and Visit the Clinic to `/contact` |
+   | `closed` | Closed | Why it closed and that they can start again, then the answers | Start Again, to the assessment |
 
-3. `action` is a key, not a link, because the check-in and renewal pages do not exist yet.
-4. `text` is one sentence for the client. It gives the next step, or says when they will hear from the clinic. `upcoming` names the
-   contact date. Never show an attempt count, an internal note or the words "No Reply".
-5. The contact day is 23 days after delivery, as a constant. An order may set its own `follow_up_days`. Compare calendar days in the
-   clinic's time zone, with `clinic_date()`.
-6. Read outcomes from `$_SESSION['follow_ups'][order number][product ID]`, as `['outcome' => 'done', 'due_at' => null]`. With a
-   `due_at` time and the outcome `later` (Not Yet), that day replaces the contact day. Ignore an unknown outcome, and any outcome of
-   an order that is not delivered. This task only reads them. TASK-009 writes them.
-7. Add `delivered_at` as a time to the delivered sample orders. Give the order of 25 days ago `follow_up_days` of 26, so its contact
-   day is the "Dr Rujhan checks in" date already on the overview, 3 days from today.
-8. Add the result to each item of `account_products()` as `follow_up`. Keep the existing keys and values.
-9. Take the Order placed and On its way labels and variants on the overview and the orders page from the same place. The orders page
-   keeps Delivered for a whole order.
-10. `log_out()` also removes `$_SESSION['follow_ups']`.
+3. A care plan shows only the parts it has. The prescription product is in the list of products, at the owner's request on
+   30 December 2026: Add to Cart while the prescription is active, the dosage, and a link to the prescription.
+   The doctor's message is only in the first card. A product they already ordered says so, as today.
+4. Closed says that the doctor had a question and we did not hear back in 14 days. Never "No Reply", and never a reproach.
+5. While a sent assessment is with the doctor, Start Again leads to that one, because a new one would replace it.
+6. The list keeps its cards and the empty message below. Each card gets one button, See Result, or See Assessment while it is with the
+   doctor. It replaces See Prescription there, because the result page has it.
+7. Two more demo assessments, older than the present ones, so every client can open each outcome: one `advice` and one `closed`. The
+   doctor's messages are sample text in plain words, without a diagnosis.
+8. An assessment sent in this session has the outcome in `$_SESSION['assessment']['outcome']`. When it is missing or unknown, it is
+   `plan`, as today. TASK-009 will set it.
+9. Only a `plan` picks products. For `advice` and `closed`, the overview and the empty cart do not say that products were picked.
+10. An unknown number gives the 404 page. A guest goes to log in.
 
 ## Allowed files
 
-- `pages/site/data/product-state.php` new, the states and the function
-- `pages/site/data/account.php` load it, `account_products()` and `log_out()`
-- `pages/site/data/account-sample.php` delivery times
-- `pages/site/account.php` labels only
-- `pages/site/account-orders.php` labels only
+- `pages/site/account-assessment.php` new, the result page
+- `pages/site/account-assessments.php` the button on each card
+- `pages/site/partials/account-page.php` parts that both pages use
+- `pages/site/data/account.php` the list of assessments, one by its number, and the outcome
+- `pages/site/data/account-sample.php` outcomes and the two demo assessments
+- `pages/site/account.php` the text of the assessment card
+- `pages/site/partials/cart-empty.php` the text after a review without products
+- `src/routes.php` one route
 
 ## Do not change
 
-- What the pages show: text, order, cards, demo records and the empty messages below them
-- The refill panel, `account_events()`, the cart and the prescription rules
-- Components, tokens, routes, CSS and JS
+- The questions, the 60-second review, sending answers, and the prescription rules
+- The look and order of the present cards on the list, and the demo cards on the other pages
+- Components, tokens, CSS files and JS
+- Doctor has a question (TASK-014), booking a consultation (TASK-015) and the decision rule (TASK-021)
 
 ## Acceptance criteria
 
-1. Each of the ten states can be returned, with the label and action of the table.
-2. 22 days after delivery is Follow-up soon, 23 days is Follow-up today, and 40 days without an outcome is still Follow-up today.
-   The day changes at midnight in Malaysia, not in UTC.
-3. An everyday product with outcome `done` gives `refill`. A prescription product gives `check_in`.
-4. Outcome `later` with a date in 10 days gives Follow-up soon with that date. On that day it gives Follow-up today.
-5. An unknown outcome, or an outcome on an order on its way, changes nothing and gives no PHP notice.
-6. For the demo records, Finas Blue and Styling Powder are On its way. Volumizing Shampoo and Root Activator are Follow-up soon, with
-   the same date as "Dr Rujhan checks in".
-7. After Log Out, no outcome is left in the session.
-8. The overview and orders pages show the same as before, for the sample client and for a new client, at 1440px and 390px.
+1. From the list, a client opens each of the four demo assessments and returns with Back to Assessments.
+2. A care plan shows the doctor, the date, the message and only the parts it has. See Prescription opens that prescription, and Add to
+   Cart puts the product in the cart.
+3. Doctor's advice offers WhatsApp and the clinic visit, and no product.
+4. Closed offers Start Again, which opens the assessment. While one is with the doctor, it opens that one instead.
+5. An assessment sent now shows With our doctor, and after 60 seconds the care plan, on the same address.
+6. With the outcome set to `advice` or `closed` in the session, the overview and the empty cart do not mention picked products.
+7. An unknown number gives a 404, a guest goes to log in, and one client cannot open an assessment that another client sent.
+8. Every client still sees the demo cards on the list, with the empty message below when they have none of their own.
+9. Each state is clear without color, the page works with a keyboard, and nothing overflows at 1440px and 390px.
 
 ## Checks
 
-- Codex: `/Applications/MAMP/bin/php/php7.4.33/bin/php -l` on each changed file, and a short script with `php -r` or in the system's
-  temporary folder that covers criteria 1 to 5. Leave no test file in the project.
-- Master: criteria 1 to 7 again with a separate script, and the text and screenshots of both pages before and after for criterion 8.
+- Claude: PHP 7.4 and 8.3 `-l` on each changed file, criteria 1 to 8 on the local site, screenshots of each state at 1440px and 390px.
 - Code reviewer: the diff against this spec.
+- Owner: the look of each state, from links in the chat. No agent judges it.
 
 ## Questions
 
-None.
+None. The page uses only classes that are already in the compiled CSS, or a build is asked for.

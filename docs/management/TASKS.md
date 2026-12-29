@@ -98,20 +98,25 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-013 · Assessment result page
 
-- Status: Backlog
+- Status: Completed
 - Priority: High
 - Size: L
-- Assignee: Developer
+- Assignee: Claude
 - Model: claude-opus-5-6
 - Effort: high
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-013, guna effort high"
 - Depends on: None
 - Description: Assessment result: care plan with the doctor's message, Doctor's advice, and Closed with a restart button
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
-- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - Each demo assessment opens on its own page: two care plans, one doctor's advice and one closed
+  - A care plan leads to the prescription or the cart, advice to WhatsApp or the clinic, and closed to a new assessment
+  - An assessment sent now goes from With our doctor to the care plan on the same address
+  - Without a care plan, no page says that products were picked
+  - An unknown number gives a 404, and no client can open what another client sent
+  - The list keeps its demo cards, with the empty message below
+  - States are clear without color, and nothing overflows at 1440px and 390px
+- Relevant files: new `pages/site/account-assessment.php`. The full list is in `docs/management/NEXT-TASK.md`
+- Verification: Checked on 30 December 2026: all four outcomes, a sent assessment before and after 60 seconds, 404, guest, another client, Add to Cart, no packs left, the texts of the overview and the cart, no overflow at 1440px and 390px. The owner accepted the UI. Review in `docs/reviews/CODE-REVIEW.md`. A real screen reader was not used
 
 ### TASK-014 · Doctor has a question
 

@@ -10,6 +10,20 @@ Criteria: each one, met or not, with evidence
 Not checked:
 ```
 
+## TASK-013, attempt 2 · 30 December 2026 · Passed
+
+Reviewed: `.agents/runs/TASK-013/attempt-2/task.diff`, after the prescription product moved into the list of products.
+
+- No findings. The master ran the checks that reading cannot prove.
+- Note: a few new lines are longer than 120 characters.
+
+## TASK-013, attempt 1 · 30 December 2026 · Changes required, then fixed
+
+Reviewed: `.agents/runs/TASK-013/attempt-1/task.diff`. The master checked the fixes on the local site.
+
+- Major, fixed: the prescription came before the products, against the spec.
+- Minor, fixed: an expired prescription looked current, WhatsApp was not named on screen, and a sample note did not match the answers.
+
 ## TASK-008, attempt 1 · 30 December 2026 · Passed
 
 Reviewed: `.agents/runs/TASK-008/attempt-1/task.diff`
