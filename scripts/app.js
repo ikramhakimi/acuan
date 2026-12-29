@@ -26,6 +26,7 @@ import { init_flow_diagrams } from "../pages/site/partials/flow-diagram.js";
 import { init_marquees } from "../pages/site/partials/marquee.js";
 import { init_products } from "../pages/site/partials/product.js";
 import { init_product_quizzes } from "../pages/site/partials/product-quiz.js";
+import { init_project_finders } from "../pages/site/partials/project-finder.js";
 import { init_rx_dialog } from "../pages/site/partials/rx-dialog.js";
 import { init_testimonials } from "../pages/site/partials/testimonials.js";
 
@@ -59,4 +60,5 @@ init_product_quizzes();
 init_assessments();
 init_cart();
 init_products();
+init_project_finders();
 init_rx_dialog();

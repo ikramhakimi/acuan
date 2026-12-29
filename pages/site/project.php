@@ -95,16 +95,27 @@ foreach ($detail_lists as $title => $items) {
   }
 }
 
+// Each accordion item is a tile, and stays open when another one opens. Put it in a wrapper with -mx-container and
+// -mb-container: that leaves 8px around the tiles, like the tiles of page_section_card().
+$tile_accordion = [
+  'multiple' => true,
+  'variant'  => 'bordered',
+  'class'    => 'grid gap-tight divide-y-0! rounded-none! border-0! bg-transparent! [&>.accordion-item]:rounded-container [&>.accordion-item]:bg-muted [&_.accordion-panel]:text-sm [&_code]:bg-surface',
+];
+
 $milestone_items = [];
 foreach ($milestones as $milestone) {
   $is_current = $milestone['number'] === $current_number;
   ob_start();
   ?>
   <p class="max-w-reading"><span class="font-medium text-strong">Finished when:</span> <?= flow_inline_html($milestone['done_when']); ?>.</p>
-  <ul class="project-tasks mt-item divide-y divide-border border-t border-border" role="list">
+  <ul class="project-tasks mt-item" role="list">
     <?php foreach ($milestone['tasks'] as $item): ?>
       <?php [$label, $variant] = $status_texts[$item['status']] ?? [$item['status'], 'neutral']; ?>
-      <li class="grid gap-related py-row-y-md sm:grid-cols-4 sm:gap-item">
+      <li
+        class="project-task grid gap-related border-t border-border py-row-y-md sm:grid-cols-4 sm:gap-item js-project-task"
+        data-part="<?= e($milestone['number'] . '. ' . $milestone['title']); ?>"
+      >
         <div class="grid content-start gap-tight sm:col-span-3">
           <p class="font-medium text-strong"><?= e($item['title']); ?></p>
           <p class="max-w-reading"><?= flow_inline_html($item['description']); ?></p>
@@ -220,20 +231,36 @@ if ($has_task) {
       </div>
     <?php endif; ?>
     <?php if ($details !== []): ?>
-      <?php // Each item is a tile. The negative margins leave 8px around them, like the tiles of page_section_card(). ?>
       <div class="project-details -mx-container -mb-container">
-        <?php component('accordion', [
-          'id'      => 'project-details',
-          'items'   => $details,
-          'variant' => 'bordered',
-          'class'   => 'grid gap-tight divide-y-0! rounded-none! border-0! bg-transparent! [&>.accordion-item]:rounded-container [&>.accordion-item]:bg-muted [&_code]:bg-surface',
-        ]); ?>
+        <?php component('accordion', ['id' => 'project-details', 'items' => $details] + $tile_accordion); ?>
       </div>
     <?php endif; ?>
   </div>
   <?php
   $next_html = ob_get_clean();
 }
+
+// The roadmap, with a finder for its tasks. See project-finder.js.
+ob_start();
+?>
+<div class="project-roadmap grid gap-item js-project-roadmap">
+  <div class="grid gap-related noscript:hidden">
+    <?php component('input-group', [
+      'id'         => 'project-finder',
+      'label'      => 'Find a task',
+      'type'       => 'search',
+      'start'      => [['icon' => 'search']],
+      'class'      => 'project-finder js-project-finder',
+      'attributes' => ['placeholder' => 'Title, ID or status', 'autocomplete' => 'off'],
+    ]); ?>
+    <p class="project-finder-status text-sm empty:sr-only js-project-status" role="status"></p>
+  </div>
+  <div class="project-milestones -mx-container -mb-container">
+    <?php component('accordion', ['id' => 'project-milestones', 'items' => $milestone_items] + $tile_accordion); ?>
+  </div>
+</div>
+<?php
+$roadmap_html = ob_get_clean();
 
 $question_items = array_merge($questions, array_values(array_map(
   fn (array $item): string => 'Clinic: ' . $item['description'] . '.',
@@ -249,7 +276,7 @@ $cards = [
   'roadmap'   => [
     'title'       => 'Roadmap',
     'description' => count($milestones) . ' parts, in this order. Open one to see its tasks.',
-    'content'     => component_html('accordion', ['id' => 'project-milestones', 'items' => $milestone_items]),
+    'content'     => $roadmap_html,
   ],
   'questions' => [
     'title'       => 'Questions That Can Wait',
