@@ -34,7 +34,7 @@ $main_spacing    = $has_band ? 'pb-page-y' : 'py-page-y';
   <main class="site-main w-full flex-1 <?= e($main_spacing); ?> outline-hidden" id="main" tabindex="-1">
     <?= $content; ?>
   </main>
-  <?php if (in_array($page_current, ['product', 'treatment', 'treatments', 'doctors', 'contact'], true)): ?>
+  <?php if (in_array($page_current, ['product', 'treatment', 'treatments', 'doctors', 'contact', 'policy'], true)): ?>
     <?php include __DIR__ . '/partials/site/footer.php'; ?>
   <?php endif; ?>
   <?php if ($preview_group !== []): ?>

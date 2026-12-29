@@ -1,7 +1,7 @@
 <?php
 /**
- * Footer of the public site: clinic details and links. The details come from data/clinic.php.
- * Links to "#" are placeholders until those pages exist.
+ * Footer of the public site: clinic details and links. The details come from data/clinic.php, and the policies from
+ * data/policies.php.
  * Products come from the shop catalogue. Prescription products show an Rx label.
  */
 require_once APP_ROOT . '/pages/site/data/data.php';
@@ -30,8 +30,7 @@ $footer_links = [
   'Clinic'     => [
     ['label' => 'Free assessment', 'href' => url('assessment-quiz')],
     ['label' => 'Our doctors', 'href' => url('doctors')],
-    ['label' => 'Results and case studies', 'href' => '#'],
-    ['label' => 'Book a consultation', 'href' => '#'],
+    ['label' => 'Book a consultation', 'href' => url('contact?topic=appointment')],
     ['label' => 'Contact us', 'href' => url('contact')],
   ],
 ];
@@ -39,12 +38,10 @@ $footer_links = [
 // The link groups in each column.
 $footer_columns = [['Products', 'Treatments'], ['Clinic']];
 
-$policy_links = [
-  ['label' => 'Privacy policy', 'href' => '#'],
-  ['label' => 'Shipping policy', 'href' => '#'],
-  ['label' => 'Cancellation and refund', 'href' => '#'],
-  ['label' => 'Terms and conditions', 'href' => '#'],
-];
+$policy_links = [];
+foreach (require APP_ROOT . '/pages/site/data/policies.php' as $policy_slug => $policy) {
+  $policy_links[] = ['label' => $policy['label'], 'href' => url('policies/' . $policy_slug)];
+}
 
 $clinic        = require APP_ROOT . '/pages/site/data/clinic.php';
 $opening_hours = $clinic['hours'];
