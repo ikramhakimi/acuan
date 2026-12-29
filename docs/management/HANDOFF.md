@@ -1,6 +1,7 @@
 # Handoff
 
-30 December 2026, branch `sites-RRClinic`. TASK-014 is committed, and `NEXT-TASK.md` holds the spec of TASK-009.
+30 December 2026, branch `sites-RRClinic`. TASK-009 is pushed. `NEXT-TASK.md` holds the spec of TASK-073, which waits for the owner's
+approval.
 
 - **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 016, 071 and 072. The account pages show
   demo records to every client, at the owner's request. Keep them.

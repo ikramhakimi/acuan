@@ -234,7 +234,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-073 · Preview states of the shop, cart and checkout
 
-- Status: Backlog
+- Status: Ready
 - Priority: High
 - Size: M
 - Assignee: Developer
@@ -244,11 +244,17 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Depends on: TASK-009
 - Description: States for the shop, product, cart, checkout, payment and confirmation pages, such as an empty cart, a sold out product and a form with errors
 - Acceptance criteria:
-  - Every state in the TASK-073 table of the plan opens in two clicks, without filling a cart first
-  - The cart drawer and the number on the cart button agree with the state
-  - After any preview, the live cart is the same as before
-  - The switcher stays clear of the bars at the bottom of the product and cart pages
-- Relevant files: `docs/design/PREVIEW-STATES.md`. The planner adds the code files before Ready
+  - On `/product`, two clicks open each of In Stock, Sold Out and Needs a Prescription, on the product in the plan. They show Add to Cart, the sold out message, and See If I'm Eligible.
+  - From `/cart` with an empty live cart, two clicks open each of the 13 states of the list, on the page in the plan, with status 200 and no redirect.
+  - Each state shows what the plan describes: the undo row, doctor's picks, error bar, every field error, payment method, and the right button on the confirmation page (Create Account or See Your Orders).
+  - The number on the cart button, the drawer where the page has one, the cart page and the order summary agree in each state.
+  - In a preview, the links between cart, checkout and payment open the state in the table of part 3 of the spec. See Your Orders from Order Placed, Logged In shows the same order number, products and total.
+  - After any preview, the live cart, account, checkout details and orders are the same as before. A preview sends no cookie and no form.
+  - A state on the wrong page, such as `/checkout/complete?state=cart-empty`, and an unknown state behave as Live.
+  - Sold Out changes no other request: RR-001 has 40 in stock again in Live and in every other state.
+  - At 1440px and 390px the switcher covers no control of the bar at the bottom of the product and cart pages, and the list of 14 can be scrolled and used with the keyboard.
+  - No PHP warning on 7.4 and 8.x, and no JavaScript error, in any state.
+- Relevant files: `pages/site/data/preview-states.php`, `pages/site/data/preview.php`, `pages/site/data/data.php`, `pages/site/cart.php`, `pages/site/checkout.php`, `pages/site/checkout-payment.php`, `pages/site/partials/cart-page.php`, `pages/site/partials/cart-contents.php`, `pages/site/partials/order-steps.php`, `pages/site/partials/sidebar-order.php`, `layouts/partials/site/navbar.php`
 - Verification: Not started
 
 ### TASK-074 · Preview states of the assessment, log in and other pages

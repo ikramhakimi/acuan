@@ -1,145 +1,123 @@
 # Next task
 
-- Task: TASK-009
-- Title: Preview switcher, and the account states
-- Prepared: 30 December 2026, checked again at commit f43b9e2
+- Task: TASK-073
+- Title: Preview states of the shop, cart and checkout
+- Prepared: 30 December 2026, at commit 440f637
 
 ## Goal
 
-A reviewer opens any state of the account pages from a Preview button at the bottom of the page, or from a link, without logging in,
-waiting 60 seconds or using a dashboard. The other client pages get the same button with a few general states.
+A reviewer opens any state of the product, cart, checkout, payment and confirmation pages from the Preview button, without filling a cart,
+sending a form or paying.
 
 ## Current behavior
 
-- Every page reads its state from `$_SESSION`, after `cart_start()` in `pages/site/data/cart.php`. `layouts/site.php` calls it too.
-- `account_or_login()` in `pages/site/partials/account-page.php` sends a guest to `/login`.
-- `demo_records()` in `pages/site/data/account.php` returns `account-sample.php` for every client. So no client can see an empty account.
-- `account_sample()` returns those records only for the client with the ID `SAMPLE_EMAIL`. The empty messages show for the others.
-- An assessment sent in this session is `pending` for 60 seconds. After that `$_SESSION['assessment']['outcome']` decides, or `plan`.
-  In `account_assessments()` its prescription is always empty, and its review date is the date it was sent.
-- `pages/site/account.php` always prints What's Next, Your Products, "month N of your treatment" and the doctor's note.
-- The errors and the saved message of `/account/profile` show only after a form is sent.
+- TASK-009 built the switcher. `preview_states()` in `pages/site/data/preview-states.php` lists the states of a page, and
+  `preview_session()` returns the sample session of a state. `cart_start()` in `pages/site/data/cart.php` uses it and opens no session.
+- `/shop`, `/product` and `/cart` have only the general states: Live, Guest, Logged In, Items in Cart.
+- The checkout pages are in `$excluded` in `preview_states()`, because they redirect: `/checkout` to `/cart` without products,
+  `/checkout/payment` to `/checkout` without `$_SESSION['checkout']`, `/checkout/complete` to `/shop` without `$_SESSION['order']`.
+- In a preview no form is sent, so the buttons Continue to Payment and Confirm Payment cannot open the next page.
+- Every product has 20 or more in stock, so the sold out product page never shows.
+- `/checkout` shows errors only after a POST. A cart error shows in `.js-cart-error`, filled by `pages/site/partials/cart.js`.
+- `preview_url()` changes only the state, or the assessment number. Links to the cart and checkout drop the state.
 
 ## Required change
 
-The look, texts and list of states are in `docs/design/PREVIEW-STATES.md`. Build only its TASK-009 part.
+The states are in the TASK-073 part of `docs/design/PREVIEW-STATES.md`. Use its keys, names and descriptions as written. The look of the
+switcher stays as it is.
 
-### 1. Choosing a state
+### 1. Product page
 
-- `?state=<key>` on a GET request opens a preview. Any other request, an unknown key and `live` are Live.
-- In a preview, `cart_start()` puts the sample of the state in `$_SESSION` and does **not** call `session_start()`. A later call in the
-  same request must not start it either. So nothing can be saved, no cookie is sent, and a guest can open account pages.
-- One constant turns it all off: no button on any page, and `?state=` is ignored.
-- A preview has `noindex`.
+- `/product` gets In Stock, Sold Out and Needs a Prescription after its general states. The title of the list is "Product".
+- Choosing one opens the product in the table: `preview_url()` sets `id`. The other states keep the product that is open.
+- All three are a guest with an empty cart.
+- Sold Out sets the stock of its product to 0 for this request only. Put it in the sample session as `preview_stock` (ID => stock), and let
+  `shop_products()` apply it **after** its static cache. Do not store the changed list in the cache.
 
-### 2. States of the account
+### 2. Cart, checkout, payment and confirmation
 
-One group for all account pages, including the profile. Records use the shape of `account-sample.php`, with dates counted from today.
+- `/cart`, `/checkout`, `/checkout/payment` and `/checkout/complete` share one list, "Cart and checkout": Live and the 13 states in the plan.
+  It replaces the general states of the cart. Remove the three checkout pages from `$excluded`.
+- Each state belongs to one page. Choosing it opens that page. Live opens the current page without a state, and its normal redirect stays.
+- `preview_state()` accepts a state only on its own page. On another page of the list it is Live.
+- Samples:
+  - Guest states with products hold RR-001 and RR-002, one of each, unless the plan says otherwise.
+  - Logged in states with products use the client of `using` (Amir Rahman), with RR-001 and RR-006, one of each. His prescription covers
+    RR-006.
+  - `cart-picks` is the session of `plan`, with an empty cart.
+  - `cart-removed` holds RR-001, and `cart_removed` is RR-002 with quantity 1.
+  - `checkout-guest` has empty fields. `checkout-account` has the client's details filled in by the existing code.
+  - The payment states have contact and delivery details of Danial Lee, fake, that pass the rules in `data/checkout.php`.
+  - `complete-guest` has an order with the fields that `place_order()` writes, for the products of `checkout-guest`.
+  - `complete-account` uses the session of `ordered`, and its order is the same order, so See Your Orders shows the same number, products
+    and total. After an order the cart is empty.
+- `cart-error`: `pages/site/cart.php` shows the red bar `.js-cart-error` as it looks after a failed change, with "Only 40 left. Choose a lower
+  quantity." Take the number from the catalogue. The cart holds RR-001.
+- `checkout-errors`: a few lines in `checkout.php`, as `account-profile.php:109` does. Every field is empty and shows its error from
+  `data/checkout.php`. No payment method is chosen, and it shows "Choose how to pay."
 
-| Key | Client and assessment | Orders, supply and prescription |
+### 3. Links
+
+Add `preview_order_url(string $path): string` to `preview.php`, for `cart` and `checkout`. In Live, or without a match, it returns
+`url($path)`. Otherwise:
+
+| Link to | From | Opens |
 | --- | --- | --- |
-| `new` | Not the sample client. No assessment, birthday or address | None |
-| `pending` | Not the sample client. Assessment sent now | None |
-| `question` | Not the sample client. The doctor has a question, A-1126 | None |
-| `plan` | Not the sample client. Reviewed as a care plan, A-1042 | No orders. RX-2318 is active |
-| `advice` | Not the sample client. Doctor's advice, A-0714 | None |
-| `closed` | Not the sample client. Closed 14 days or more after it was sent, A-0562 | None |
-| `ordered` | Sample client. A-1042 | One order, `ordered`, no tracking. RX-2318 is active |
-| `shipped` | Sample client. A-1042 | One order, `shipped`, with tracking. RX-2318 is active |
-| `using` | Sample client. A-1042 | One order, `delivered`, more than 10 days left. RX-2318 is active |
-| `refill` | Sample client. A-1042 | One order, `delivered`, 7 days left. RX-2318 is active |
-| `expired` | Sample client. A-1042 | One older order, `delivered`. RX-2318 has expired |
+| `cart` | `cart` (Items in Cart), `checkout-guest`, `checkout-errors`, `payment-atome`, `payment-card` | `cart-products` |
+| `cart` | `checkout-account` | `cart-rx` |
+| `checkout` | `cart` (Items in Cart), `cart-products`, `cart-removed`, `cart-error`, `payment-atome`, `payment-card` | `checkout-guest` |
+| `checkout` | `cart-rx` | `checkout-account` |
 
-- `question` comes from TASK-014. Its reply form is a form like any other: it does not send in a preview.
-- "Not the sample client" is a second fake person. The pages show their empty messages because of it.
-- `pending` also uses a number of a demo assessment, A-1042, so Live opens from every result page.
-- On the profile, the list also has `saved` (Personal Details saved) and `errors` (Personal Details with every field wrong). They use the
-  client of `using`, and are not in the list on other pages.
-
-### 3. Changes in the pages, needed by these states
-
-- `demo_records()` returns the records of the state in a preview. In Live it returns the same as today.
-- An assessment in the session may bring its own prescription number and review date. Without them, it works as today.
-- Overview: What's Next and Your Products are left out when they have nothing to show. Without a month, the text under the name is
-  "Your orders, assessments and prescriptions in one place." Without a note, the doctor is left out of the side panel, and an empty side
-  panel is left out.
-- Profile: `errors` shows the messages that the real form shows for empty fields.
-
-### 4. Links
-
-- In a preview, links to `/account` and the pages under it keep the state: the page menu, the avatar menu, and links inside the pages.
-  From `saved` and `errors` they go to `using`. All other links go to Live.
-- On the page of one assessment, each state links to its own assessment, and `new` is not in the list. `assessment_url()` in
-  `pages/site/data/account.php` makes these addresses.
-- On other pages a state links to the same address, and keeps other fields of the query, such as `id` of a product.
-
-### 5. General states
-
-Pages with the `site` layout and no group of their own get Live, Guest, Logged In and Items in Cart (two products that can be bought).
-
-No button on `/project`, `/flows`, `/flows/{slug}` and `/home-2`. Also none yet on `/checkout`, `/checkout/payment`, `/checkout/complete` and
-`/assessment-quiz-complete`: without a cart, an order or an assessment these redirect. TASK-073 and TASK-074 add them.
-
-### 6. The button
-
-- Use the `popover` component, `side` top and `align` center, with classes set where it is used. The states are links in a list. The current
-  one has `aria-current="page"` and the `circle-check` icon, so it is clear without color. Long lists scroll inside the panel.
-- It is fixed at the bottom center, below dialogs and drawers. It sits above `.product-bar` when that shows, and above `.cart-bar`
-  below `lg`. The end of the page can scroll clear of it.
-
-### 7. Forms in a preview
-
-- A form with `method="post"` does not send. Its values go back to the sample, no button stays in the loading state, and the message
-  "Preview only. Choose Live to use this page." shows and is announced. In an open dialog or drawer, it shows inside it.
-- `cart.js`, `form.js` and `button.js` also listen for `submit` on `document`, so stop the event before it reaches them.
+- Use it for the links to the cart and checkout in the cart page, drawer, cart button, order steps, order summary and payment page.
+  Never use it for the `action` of a form.
+- `preview_account_url()`: `cart-picks` opens `plan`, `cart-rx` and `checkout-account` open `using`, `complete-account` opens `ordered`.
+  Other new states become `guest`, as `keep_drawer_state()` in the script needs a value.
 
 ## Allowed files
 
-- `pages/site/data/preview.php` new, the functions and the constant
-- `pages/site/data/preview-states.php` new, the groups, states and samples
-- `layouts/partials/site/preview-switcher.php` new, the button and the list
-- `layouts/partials/site/preview-switcher.js` new, stops forms in a preview
-- `scripts/app.js` the two lines that load it
-- `layouts/site.php` shows the button, and `noindex`
-- `layouts/partials/site/account-menu.php` links that keep the state
-- `pages/site/data/cart.php` `cart_start()`
-- `pages/site/data/account.php` `demo_records()` and `account_assessments()`
-- `pages/site/partials/account-page.php` links that keep the state
-- `pages/site/account.php` parts without records, and links
-- `pages/site/account-orders.php` links, if any
-- `pages/site/account-assessments.php` links
-- `pages/site/account-assessment.php` links
-- `pages/site/account-prescriptions.php` links
-- `pages/site/account-profile.php` the `errors` state
+- `pages/site/data/preview-states.php` states and samples
+- `pages/site/data/preview.php` state per page, addresses and links
+- `pages/site/data/data.php` stock of a preview in `shop_products()`
+- `pages/site/cart.php` the error bar in a preview
+- `pages/site/checkout.php` the errors in a preview
+- `pages/site/checkout-payment.php` links to the checkout
+- `pages/site/partials/cart-page.php` links to the checkout
+- `pages/site/partials/cart-contents.php` link to the checkout in the drawer
+- `pages/site/partials/order-steps.php` links to the cart and checkout
+- `pages/site/partials/sidebar-order.php` link Edit cart
+- `layouts/partials/site/navbar.php` link of the cart button
 
 ## Do not change
 
-- Live, for a guest and for a client: the demo cards, the 60 seconds, the cart, log in and Log Out
-- `account-sample.php`, and the wording and look of the present cards
-- Components, tokens, CSS files and the build in `public/build/`
-- Not in this task: states of the shop, cart, checkout, assessment and log in (TASK-073 and TASK-074), follow-up states (TASK-031), and
-  playing the doctor
+- Live: same pages, redirects, forms, messages, cookies and session. Without `?state=`, every link has the address it has now.
+- The states and links of the account pages, and the general states of the other pages.
+- `PREVIEW_ENABLED = false` hides the switcher and turns off every state, including the new ones.
+- What the shop and product pages show to a client with a prescription. TASK-023 and TASK-024 change that and add their own state.
+- `/assessment-quiz-complete` stays in `$excluded`. TASK-074 adds it.
+- `components/`, `src/`, `styles/`, `scripts/`, the catalogue in `clinic-products.php`, and the look of the switcher.
 
 ## Acceptance criteria
 
-1. As a guest, each state of part 2 opens in two clicks from an account preview, and also from its link. The page matches its row.
-2. `new` shows the empty message on orders, assessments and prescriptions, with no demo cards. In Live the demo cards are still there.
-3. Moving through the page menu and the avatar menu keeps the state. From `plan`, every account page shows the same client.
-4. With two products in the live cart, a logged in client and a sent assessment, open every state and then Live. All three are unchanged.
-   Opening a preview without a session sends no cookie.
-5. In a preview, Add to Cart, Save Details and Log Out send nothing and show the message. The same buttons work in Live.
-6. `/account/profile` shows `saved` and `errors` with the texts of the real form.
-7. An unknown state shows Live. On `/product?id=RR-001`, choosing a state keeps the product.
-8. Pages in part 5 have the four general states, and the pages it leaves out have no button.
-9. With the constant off, no page has the button and `?state=new` shows Live.
-10. The button and list work with Tab, Enter and Escape, and focus is visible. The button covers no control at the end of a page, on the
-    product bar or on the cart bar. Nothing overflows at 1440px and 390px.
+1. On `/product`, two clicks open each of In Stock, Sold Out and Needs a Prescription, on the product in the plan. They show Add to Cart, the
+   sold out message, and See If I'm Eligible.
+2. From `/cart` with an empty live cart, two clicks open each of the 13 states of the list, on the page in the plan, with status 200 and no
+   redirect.
+3. Each state shows what the plan describes: the undo row, doctor's picks, error bar, every field error, payment method, and the right button
+   on the confirmation page (Create Account or See Your Orders).
+4. The number on the cart button, the drawer where the page has one, the cart page and the order summary agree in each state.
+5. In a preview, the links between cart, checkout and payment open the state in the table of part 3. See Your Orders from
+   Order Placed, Logged In shows the same order number, products and total.
+6. After any preview, the live cart, account, checkout details and orders are the same as before. A preview sends no cookie and no form.
+7. A state on the wrong page, such as `/checkout/complete?state=cart-empty`, and an unknown state behave as Live.
+8. Sold Out changes no other request: RR-001 has 40 in stock again in Live and in every other state.
+9. At 1440px and 390px the switcher covers no control of the bar at the bottom of the product and cart pages, and the list of 14 can be
+   scrolled and used with the keyboard.
+10. No PHP warning on 7.4 and 8.x, and no JavaScript error, in any state.
 
 ## Checks
 
-- Developer: `php -l` on each changed PHP file. The code must run on PHP 7.4 and 8.x.
-- Master: criteria 1 to 10 on the local site, and screenshots of each state at 1440px and 390px, for faults only. The new classes and
-  script need `npm run dev`, which the owner keeps running.
+- Developer: `php -l` on each changed PHP file. The code must run on PHP 7.4 and 8.x. No build.
+- Master: criteria 1 to 10 on the local site, and screenshots of each state at 1440px and 390px, for faults only.
 - Code reviewer: the diff against this spec.
 - Owner: the look, from links in the chat. No agent judges it.
 

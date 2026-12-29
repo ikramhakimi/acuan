@@ -73,14 +73,34 @@ On the page of one assessment, New Client is left out, and each state opens the 
 
 ### TASK-073: shop, cart and checkout
 
-| Page | States besides Live |
-| --- | --- |
-| `/shop` | Guest, Prescription Active |
-| `/product` | In Stock, Sold Out, Needs a Prescription, Prescription Active. These open a product that fits |
-| `/cart` | Empty, Empty with Doctor's Picks, With Products, With a Prescription Product, Product Removed (undo), With an Error |
-| `/checkout` | Guest, Logged In, With Errors |
-| `/checkout/payment` | Atome, Card or Online Banking |
-| `/checkout/complete` | Guest, Logged In |
+**Shop**: `/shop` keeps its general states.
+
+**Product**: `/product`: the general states, and three that open a product that fits.
+
+| Key | Name | Description | Product |
+| --- | --- | --- | --- |
+| `in-stock` | In Stock | Ready to buy | RR-001 |
+| `sold-out` | Sold Out | None left | RR-001 |
+| `rx` | Needs a Prescription | A doctor must review first | RR-006 |
+
+**Cart and checkout**: one list on all four pages, because no form is sent in a preview, so a reviewer could not reach payment or the
+confirmation from the checkout. Each state opens its own page.
+
+| Key | Name | Description | Page |
+| --- | --- | --- | --- |
+| `cart-empty` | Empty Cart | A guest without an assessment | `/cart` |
+| `cart-picks` | Empty Cart, Doctor's Picks | Care plan ready, nothing added yet | `/cart` |
+| `cart-products` | Cart with Products | Two products, as a guest | `/cart` |
+| `cart-rx` | Cart with a Prescription | A prescription product, one pack at most | `/cart` |
+| `cart-removed` | Product Removed | With the option to undo | `/cart` |
+| `cart-error` | Cart with an Error | More than we have in stock | `/cart` |
+| `checkout-guest` | Checkout, Guest | Empty form | `/checkout` |
+| `checkout-account` | Checkout, Logged In | Details filled in | `/checkout` |
+| `checkout-errors` | Checkout with Errors | Every field is wrong | `/checkout` |
+| `payment-atome` | Pay with Atome | Payment schedule | `/checkout/payment` |
+| `payment-card` | Pay by Card or Bank | Full amount today | `/checkout/payment` |
+| `complete-guest` | Order Placed, Guest | Can create an account | `/checkout/complete` |
+| `complete-account` | Order Placed, Logged In | Can open their orders | `/checkout/complete` |
 
 ### TASK-074: assessment, log in and the other pages
 
@@ -96,7 +116,8 @@ On the page of one assessment, New Client is left out, and each state opens the 
 
 ### Later tasks
 
-A task that adds a state to a page also adds it to `preview-states.php`: TASK-015 for the consultation, TASK-021 and TASK-022 for the doctor's
+A task that adds a state to a page also adds it to `preview-states.php`: TASK-023 and TASK-024 for the shop and product with an active
+prescription, which look the same as without one until then, TASK-015 for the consultation, TASK-021 and TASK-022 for the doctor's
 decision, and TASK-031 to TASK-035 for follow-ups, check-in and renewal.
 
 ## Left out
