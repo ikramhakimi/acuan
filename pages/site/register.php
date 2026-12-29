@@ -1,6 +1,7 @@
 <?php
 /**
  * Register. Mockup: any email and password work, the password is ignored and no email is sent. See data/account.php.
+ * Google and Apple sign up a sample person, who already has a name and phone number.
  * ?from=checkout goes back to checkout. ?from=assessment also sends the answers saved in the browser.
  */
 require_once __DIR__ . '/data/account.php';
@@ -12,39 +13,66 @@ $page_current = 'register';
 
 $from   = is_string($_GET['from'] ?? null) ? $_GET['from'] : '';
 $query  = $from === '' ? '' : '?from=' . rawurlencode($from);
-$email  = '';
+$values = [];
 $errors = [];
 $next   = ['checkout' => 'checkout', 'assessment' => 'assessment-quiz-complete'][$from] ?? 'account';
 
+// The same fields as the checkout, so the saved values fill it in.
+$checkout        = require __DIR__ . '/data/checkout.php';
+$register_fields = [
+  'name'  => $checkout['delivery']['name'],
+  'phone' => $checkout['contact']['phone'],
+  'email' => $checkout['contact']['email'],
+];
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   require_same_origin();
-  $fields   = posted_fields();
-  $provider = in_array($fields['provider'] ?? '', ['google', 'apple'], true);
-  $email    = $provider ? SAMPLE_EMAIL : ($fields['email'] ?? '');
+  $values   = posted_fields();
+  $provider = in_array($values['provider'] ?? '', ['google', 'apple'], true);
 
-  if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-    $errors['email'] = 'Enter an email address, such as name@example.com.';
-  } else {
-    log_in($email);
+  foreach ($provider ? [] : $register_fields as $name => $field) {
+    $value    = $values[$name] ?? '';
+    $is_valid = $value !== ''
+      && (($field['type'] ?? '') !== 'email' || filter_var($value, FILTER_VALIDATE_EMAIL) !== false)
+      && (!isset($field['pattern']) || preg_match('/^' . $field['pattern'] . '$/D', $value) === 1);
 
-    // The Google and Apple buttons are a separate form, so they carry no answers.
-    if ($from === 'assessment' && !$provider) {
-      save_assessment($fields['answers'] ?? '');
+    if (!$is_valid) {
+      $errors[$name] = $field['error'];
+    }
+  }
+
+  if ($errors === []) {
+    cart_start(true);
+
+    if ($provider) {
+      save_account(SAMPLE_NAME, SAMPLE_EMAIL);
+    } else {
+      save_account($values['name'], $values['email'], $values['phone']);
+    }
+
+    if ($from === 'assessment') {
+      save_assessment($values['answers'] ?? '');
     }
     redirect_to($next);
   }
 }
 
 ob_start();
-component('input', [
-  'label'      => 'Email',
-  'name'       => 'email',
-  'type'       => 'email',
-  'value'      => $email,
-  'error'      => $errors['email'] ?? '',
-  'required'   => true,
-  'attributes' => ['autocomplete' => 'email', 'data-error' => 'Enter an email address, such as name@example.com.'],
-]);
+foreach ($register_fields as $name => $field) {
+  component('input', [
+    'label'      => $field['label'],
+    'name'       => $name,
+    'type'       => $field['type'] ?? 'text',
+    'value'      => $values[$name] ?? '',
+    'error'      => $errors[$name] ?? '',
+    'required'   => true,
+    'attributes' => [
+      'autocomplete' => $field['autocomplete'],
+      'pattern'      => $field['pattern'] ?? '',
+      'data-error'   => $field['error'],
+    ],
+  ]);
+}
 component('input-password', [
   'name'         => 'password',
   'autocomplete' => 'new-password',
@@ -52,9 +80,6 @@ component('input-password', [
   'required'     => true,
   'attributes'   => ['minlength' => '8', 'data-error' => 'Enter a password with at least 8 characters.'],
 ]);
-if ($from === 'assessment') {
-  echo '<input class="js-assessment-answers" type="hidden" name="answers" value="">';
-}
 
 $auth = [
   'action'       => url('register') . $query,
@@ -62,6 +87,7 @@ $auth = [
   'intro'        => 'Get started with your RR HairClinic account.',
   'errors'       => $errors,
   'fields'       => ob_get_clean(),
+  'hidden'       => $from === 'assessment' ? '<input class="js-assessment-answers" type="hidden" name="answers" value="">' : '',
   'note'         => '<p class="auth-consent text-center text-sm text-pretty">'
     . 'By creating an account, you agree to our Privacy Policy.</p>',
   'submit'       => 'Create Account',
