@@ -26,6 +26,11 @@ $facts   = [
   ['label' => 'Confirmation sent to', 'value' => $details['email']],
 ];
 
+// An order of a guest moves to the account they create. See save_account().
+$account_button = site_account() === null
+  ? ['label' => 'Create Account', 'href' => url('register')]
+  : ['label' => 'See Your Orders', 'href' => url('account/orders')];
+
 $order_step = 'complete';
 ob_start();
 include __DIR__ . '/partials/order-steps.php';
@@ -41,7 +46,8 @@ component('card', [
 ]);
 ?>
 <div class="order-next flex flex-wrap gap-related">
-  <?php component('button', ['label' => 'Continue Shopping', 'href' => url('shop')]); ?>
+  <?php component('button', $account_button); ?>
+  <?php component('button', ['label' => 'Continue Shopping', 'variant' => 'secondary', 'href' => url('shop')]); ?>
   <?php if (assessment_status() === 'none'): ?>
     <?php component('button', [
       'label'   => 'Start Free Assessment',
