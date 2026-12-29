@@ -1,10 +1,11 @@
 <?php
 /**
  * Component: auth
- * Purpose:   Shared screen of /login and /register: a product panel beside Google, Apple and the email form.
+ * Purpose:   Shared screen of /login, /register and /forgot-password: a product panel beside the ways to log in.
  * Structure: Section > panel (from lg), then heading, provider buttons, separator, form and the link to the other page.
  * Data:      $auth: action, title, intro, errors, fields (HTML), hidden (HTML, sent by the provider buttons and the email
  *            form), submit, note (HTML), switch_text, switch_label, switch_href.
+ *            body (HTML) replaces the provider buttons and the email form. Then only title, intro and switch_* are needed.
  */
 $providers = ['google' => 'Continue with Google', 'apple' => 'Continue with Apple'];
 ?>
@@ -19,28 +20,32 @@ $providers = ['google' => 'Continue with Google', 'apple' => 'Continue with Appl
   <div class="auth-main mx-auto grid w-full max-w-sm content-center gap-group lg:py-section">
     <div class="auth-header grid gap-related text-center">
       <h1 class="text-3xl font-display font-semibold text-strong" id="auth-title"><?= e($auth['title']); ?></h1>
-      <p class="text-base text-pretty"><?= e($auth['intro']); ?></p>
+      <p class="text-base text-pretty wrap-anywhere"><?= e($auth['intro']); ?></p>
     </div>
-    <form class="auth-providers grid gap-related" method="post" action="<?= e($auth['action']); ?>">
-      <?= $auth['hidden']; ?>
-      <?php foreach ($providers as $provider => $label): ?>
-        <?php component('button', [
-          'label'      => $label,
-          'type'       => 'submit',
-          'variant'    => 'secondary',
-          'size'       => 'lg',
-          'class'      => 'w-full',
-          'attributes' => ['name' => 'provider', 'value' => $provider],
-        ]); ?>
-      <?php endforeach; ?>
-    </form>
-    <?php component('separator', ['label' => 'or continue with email']); ?>
-    <?php component('form', [
-      'action'  => $auth['action'],
-      'content' => '<div class="auth-fields grid gap-item">' . $auth['fields'] . '</div>' . $auth['hidden'] . $auth['note'],
-      'errors'  => $auth['errors'],
-      'actions' => [['label' => $auth['submit'], 'type' => 'submit', 'size' => 'lg', 'class' => 'w-full']],
-    ]); ?>
+    <?php if (isset($auth['body'])): ?>
+      <?= $auth['body']; ?>
+    <?php else: ?>
+      <form class="auth-providers grid gap-related" method="post" action="<?= e($auth['action']); ?>">
+        <?= $auth['hidden']; ?>
+        <?php foreach ($providers as $provider => $label): ?>
+          <?php component('button', [
+            'label'      => $label,
+            'type'       => 'submit',
+            'variant'    => 'secondary',
+            'size'       => 'lg',
+            'class'      => 'w-full',
+            'attributes' => ['name' => 'provider', 'value' => $provider],
+          ]); ?>
+        <?php endforeach; ?>
+      </form>
+      <?php component('separator', ['label' => 'or continue with email']); ?>
+      <?php component('form', [
+        'action'  => $auth['action'],
+        'content' => '<div class="auth-fields grid gap-item">' . $auth['fields'] . '</div>' . $auth['hidden'] . $auth['note'],
+        'errors'  => $auth['errors'],
+        'actions' => [['label' => $auth['submit'], 'type' => 'submit', 'size' => 'lg', 'class' => 'w-full']],
+      ]); ?>
+    <?php endif; ?>
     <p class="auth-switch text-center text-pretty">
       <?= e($auth['switch_text']); ?>
       <?php component('link', ['label' => $auth['switch_label'], 'href' => $auth['switch_href'], 'class' => 'font-medium text-strong']); ?>

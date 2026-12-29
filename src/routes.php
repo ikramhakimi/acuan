@@ -22,6 +22,7 @@ return [
   '/checkout/complete'        => ['page' => 'site/checkout-complete', 'layout' => 'site'],
   '/login'                    => ['page' => 'site/login', 'layout' => 'site'],
   '/register'                 => ['page' => 'site/register', 'layout' => 'site'],
+  '/forgot-password'          => ['page' => 'site/forgot-password', 'layout' => 'site'],
   '/account'                  => ['page' => 'site/account', 'layout' => 'site'],
   '/account/orders'           => ['page' => 'site/account-orders', 'layout' => 'site'],
   '/account/assessments'      => ['page' => 'site/account-assessments', 'layout' => 'site'],

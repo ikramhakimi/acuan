@@ -49,6 +49,11 @@ component('input-password', [
   'required'   => true,
   'attributes' => ['data-error' => 'Enter your password.'],
 ]);
+component('link', [
+  'label' => 'Forgot password?',
+  'href'  => url('forgot-password') . $query,
+  'class' => 'justify-self-end',
+]);
 
 $auth = [
   'action'       => url('login') . $query,
