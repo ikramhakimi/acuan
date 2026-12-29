@@ -5,7 +5,7 @@ function preview_states(string $page): array
 {
   $excluded = [
     'site/project', 'site/flows', 'site/flow', 'site/home-2', 'site/logout',
-    'site/checkout', 'site/checkout-payment', 'site/checkout-complete', 'site/assessment-quiz-complete',
+    'site/assessment-quiz-complete',
   ];
   if (in_array($page, $excluded, true)) {
     return [];
@@ -14,12 +14,48 @@ function preview_states(string $page): array
   $state  = fn (string $name, string $text, string $number = ''): array => compact('name', 'text', 'number');
   $states = ['live' => $state('Live', 'What is saved in this session')];
 
+  if (in_array($page, ['site/cart', 'site/checkout', 'site/checkout-payment', 'site/checkout-complete'], true)) {
+    $order = fn (string $path, string $name, string $text, string $account = 'guest'): array =>
+      compact('path', 'name', 'text', 'account');
+    $states += [
+      'cart-empty'       => $order('cart', 'Empty Cart', 'A guest without an assessment'),
+      'cart-picks'       => $order('cart', "Empty Cart, Doctor's Picks", 'Care plan ready, nothing added yet', 'plan'),
+      'cart-products'    => $order('cart', 'Cart with Products', 'Two products, as a guest'),
+      'cart-rx'          => $order(
+        'cart', 'Cart with a Prescription', 'A prescription product, one pack at most', 'using'
+      ),
+      'cart-removed'     => $order('cart', 'Product Removed', 'With the option to undo'),
+      'cart-error'       => $order('cart', 'Cart with an Error', 'More than we have in stock'),
+      'checkout-guest'   => $order('checkout', 'Checkout, Guest', 'Empty form'),
+      'checkout-account' => $order('checkout', 'Checkout, Logged In', 'Details filled in', 'using'),
+      'checkout-errors'  => $order('checkout', 'Checkout with Errors', 'Every field is wrong'),
+      'payment-atome'    => $order('checkout/payment', 'Pay with Atome', 'Payment schedule'),
+      'payment-card'     => $order('checkout/payment', 'Pay by Card or Bank', 'Full amount today'),
+      'complete-guest'   => $order('checkout/complete', 'Order Placed, Guest', 'Can create an account'),
+      'complete-account' => $order('checkout/complete', 'Order Placed, Logged In', 'Can open their orders', 'ordered'),
+    ];
+
+    return ['title' => 'Cart and checkout', 'result' => false, 'states' => $states];
+  }
+
   if (strpos($page, 'site/account') !== 0) {
     $states += [
       'guest'     => $state('Guest', 'Logged out, with an empty cart'),
       'logged-in' => $state('Logged In', 'A client with an account'),
       'cart'      => $state('Items in Cart', 'Two products ready to buy'),
     ];
+
+    if ($page === 'site/product') {
+      $product = fn (string $id, string $name, string $text): array =>
+        compact('id', 'name', 'text') + ['account' => 'guest'];
+      $states += [
+        'in-stock' => $product('RR-001', 'In Stock', 'Ready to buy'),
+        'sold-out' => $product('RR-001', 'Sold Out', 'None left'),
+        'rx'       => $product('RR-006', 'Needs a Prescription', 'A doctor must review first'),
+      ];
+
+      return ['title' => 'Product', 'result' => false, 'states' => $states];
+    }
 
     return ['title' => 'General', 'result' => false, 'states' => $states];
   }
@@ -54,6 +90,10 @@ function preview_states(string $page): array
 /** A request-local session. Only the chosen assessment and order are visible, even on pages showing demo records. */
 function preview_session(string $key, array $state): array
 {
+  if (isset($state['path'])) {
+    return preview_order_session($key, $state['account']);
+  }
+
   $records = [
     'profile'       => [],
     'month'         => null,
@@ -65,10 +105,14 @@ function preview_session(string $key, array $state): array
     'assessments'   => [],
   ];
 
-  if ($key === 'guest' || $key === 'cart') {
-    $cart = $key === 'cart' ? ['RR-001' => 1, 'RR-002' => 1] : [];
+  if ($key === 'guest' || $key === 'cart' || isset($state['id'])) {
+    $cart    = $key === 'cart' ? ['RR-001' => 1, 'RR-002' => 1] : [];
+    $session = ['cart' => $cart, 'preview_records' => $records];
+    if ($key === 'sold-out') {
+      $session['preview_stock'] = [$state['id'] => 0];
+    }
 
-    return ['cart' => $cart, 'preview_records' => $records];
+    return $session;
   }
 
   $sample      = require __DIR__ . '/account-sample.php';
@@ -134,6 +178,89 @@ function preview_session(string $key, array $state): array
   }
 
   return ['account' => $account, 'assessment' => $assessment, 'preview_records' => $records];
+}
+
+/** Use the same client and records as the account links, without opening or changing a live cart. */
+function preview_order_session(string $key, string $account): array
+{
+  if ($account !== 'guest') {
+    $session         = preview_session($account, preview_states('site/account')['states'][$account]);
+    $session['cart'] = [];
+
+    if ($account === 'using') {
+      $session['cart'] = ['RR-001' => 1, 'RR-006' => 1];
+    } elseif ($account === 'ordered') {
+      $order = $session['preview_records']['orders'][0];
+      $order['details'] += [
+        'name'    => $session['account']['name'],
+        'email'   => $session['account']['email'],
+        'phone'   => $session['account']['phone'],
+        'payment' => 'atome',
+      ];
+      $session['order'] = preview_confirmation_order($order, $session['account']['id']);
+    }
+
+    return $session;
+  }
+
+  $session = preview_session($key === 'cart-empty' ? 'guest' : 'cart', []);
+  if ($key === 'cart-removed' || $key === 'cart-error') {
+    $session['cart'] = ['RR-001' => 1];
+    if ($key === 'cart-removed') {
+      $session['cart_removed'] = ['id' => 'RR-002', 'quantity' => 1];
+    }
+  }
+
+  if (!in_array($key, ['payment-atome', 'payment-card', 'complete-guest'], true)) {
+    return $session;
+  }
+
+  $details = [
+    'email'    => 'danial.lee@example.com',
+    'phone'    => '012 000 1234',
+    'name'     => 'Danial Lee',
+    'address'  => '18, Jalan Contoh 3',
+    'postcode' => '47301',
+    'city'     => 'Petaling Jaya',
+    'state'    => 'Selangor',
+    'payment'  => $key === 'payment-card' ? 'card' : 'atome',
+  ];
+  if ($key === 'complete-guest') {
+    $now   = time();
+    $order = [
+      'number'   => 'RR-' . clinic_date('ymd', $now) . '-6142',
+      'date'     => clinic_date('j F Y', $now),
+      'state'    => 'ordered',
+      'arrival'  => 'Arrives in 1–2 working days',
+      'tracking' => '',
+      'lines'    => $session['cart'],
+      'details'  => $details,
+    ];
+    $session['order'] = preview_confirmation_order($order, '');
+    $session['cart']  = [];
+  } else {
+    $session['checkout'] = $details;
+  }
+
+  return $session;
+}
+
+/** Expand the sample quantities into the priced lines and total that place_order() stores for confirmation. */
+function preview_confirmation_order(array $order, string $account_id): array
+{
+  $products = shop_products();
+  $lines    = [];
+  foreach ($order['lines'] as $id => $quantity) {
+    $product = $products[$id];
+    $lines[] = ['product' => $product, 'quantity' => $quantity, 'amount' => $product['price'] * $quantity];
+  }
+
+  $order['at']         = time();
+  $order['lines']      = $lines;
+  $order['total']      = array_sum(array_column($lines, 'amount'));
+  $order['account_id'] = $account_id;
+
+  return $order;
 }
 
 /** The order, its care plan and prescription share a timeline. Profile notices and Logged In default to On Treatment. */

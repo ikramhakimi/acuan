@@ -234,13 +234,13 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-073 · Preview states of the shop, cart and checkout
 
-- Status: Ready
+- Status: Completed
 - Priority: High
 - Size: M
 - Assignee: Developer
 - Model: gpt-6.3-astra
 - Effort: high
-- Approved: No
+- Approved: 2026-12-30, owner: "Run TASK-073", "I approve the spec in docs/management/NEXT-TASK.md as committed in f225af2". Then "ok proceed, tambah file tu dan run Codex semula", for `pages/site/checkout-complete.php`
 - Depends on: TASK-009
 - Description: States for the shop, product, cart, checkout, payment and confirmation pages, such as an empty cart, a sold out product and a form with errors
 - Acceptance criteria:
@@ -254,8 +254,8 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - Sold Out changes no other request: RR-001 has 40 in stock again in Live and in every other state.
   - At 1440px and 390px the switcher covers no control of the bar at the bottom of the product and cart pages, and the list of 14 can be scrolled and used with the keyboard.
   - No PHP warning on 7.4 and 8.x, and no JavaScript error, in any state.
-- Relevant files: `pages/site/data/preview-states.php`, `pages/site/data/preview.php`, `pages/site/data/data.php`, `pages/site/cart.php`, `pages/site/checkout.php`, `pages/site/checkout-payment.php`, `pages/site/partials/cart-page.php`, `pages/site/partials/cart-contents.php`, `pages/site/partials/order-steps.php`, `pages/site/partials/sidebar-order.php`, `layouts/partials/site/navbar.php`
-- Verification: Not started
+- Relevant files: `pages/site/data/preview-states.php`, `pages/site/data/preview.php`, `pages/site/data/data.php`, `pages/site/cart.php`, `pages/site/checkout.php`, `pages/site/checkout-payment.php`, `pages/site/checkout-complete.php`, `pages/site/partials/cart-page.php`, `pages/site/partials/cart-contents.php`, `pages/site/partials/order-steps.php`, `pages/site/partials/sidebar-order.php`, `layouts/partials/site/navbar.php`
+- Verification: Checked on 30 December 2026, all 10 criteria met: all 16 states in two clicks at 1440px and 390px, status 200, no redirect, no cookie, no JavaScript error, 47 forms submitted in previews without a POST, live cart, checkout, order and account unchanged, links, same order number and total, stock, keyboard, and the setting off. No PHP warning on 7.4 and 8.3. An older fault was fixed by Claude on the owner's request, "ok proceed, betulkan $set_products dalam product.php": the variable was missing since commit fcd1cb8, so product pages failed on PHP 8.x. All 17 products now open on both versions. Review in `docs/reviews/CODE-REVIEW.md`. The owner accepted the UI: "UI OK, commit TASK-073". A first run stopped with no code changed, because the spec missed `checkout-complete.php`
 
 ### TASK-074 · Preview states of the assessment, log in and other pages
 

@@ -62,7 +62,7 @@ $cards = [
     'title'         => 'Delivery Details',
     'header_action' => component_html('link', [
       'label'      => 'Edit',
-      'href'       => url('checkout'),
+      'href'       => preview_order_url('checkout'),
       'class'      => 'text-base font-medium text-strong',
       'attributes' => ['aria-label' => 'Edit delivery details'],
     ]),
@@ -87,7 +87,7 @@ foreach ($cards as $card) {
 <form id="payment-form" method="post" action="<?= e(url('checkout/payment')); ?>">
   <?php component('button', [
     'label'   => 'Back to Checkout',
-    'href'    => url('checkout'),
+    'href'    => preview_order_url('checkout'),
     'variant' => 'secondary',
     'icon'    => 'arrow-left',
   ]); ?>

@@ -83,7 +83,7 @@ $cart_summary_classes = class_names(
     <?php component('button', [
       'label'         => 'Proceed to Checkout',
       'size'          => 'lg',
-      'href'          => url('checkout'),
+      'href'          => preview_order_url('checkout'),
       'icon'          => 'arrow-right',
       'icon_position' => 'end',
       'class'         => 'w-full',

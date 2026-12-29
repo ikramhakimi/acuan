@@ -14,8 +14,16 @@ function site_data(string $name): array
 /** Published products of the shop, keyed by ID: shop_products()['RR-001']. The one place that picks the catalogue. */
 function shop_products(): array
 {
-  static $products = null;
-  $products = $products ?? site_data('clinic-products');
+  static $catalogue = null;
+  $catalogue = $catalogue ?? site_data('clinic-products');
+
+  // Apply preview stock to a copy so the cached catalogue stays unchanged.
+  $products = $catalogue;
+  foreach ($_SESSION['preview_stock'] ?? [] as $id => $stock) {
+    if (isset($products[$id])) {
+      $products[$id]['stock'] = $stock;
+    }
+  }
 
   return $products;
 }

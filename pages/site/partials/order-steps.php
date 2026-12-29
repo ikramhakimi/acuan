@@ -4,8 +4,8 @@
  * Data: $order_step, the current step: cart, checkout, payment or complete. With complete, every step is done.
  */
 $order_steps = [
-  'cart'     => ['label' => 'Cart', 'href' => url('cart')],
-  'checkout' => ['label' => 'Checkout', 'href' => url('checkout')],
+  'cart'     => ['label' => 'Cart', 'href' => preview_order_url('cart')],
+  'checkout' => ['label' => 'Checkout', 'href' => preview_order_url('checkout')],
   'payment'  => ['label' => 'Payment', 'href' => url('checkout/payment')],
 ];
 

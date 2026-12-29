@@ -2,6 +2,18 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-073, attempt 1 · 30 December 2026 · Passed
+
+Reviewed: `.agents/runs/TASK-073/attempt-1/task.diff`, by the `code-reviewer` agent. The master ran the checks that reading cannot prove.
+
+- No findings in the diff.
+- Major, fixed, older than this task: `$set_products` was used in `pages/site/partials/product-information.php:55-66` and set nowhere since commit
+  fcd1cb8. On PHP 8.x every product page gave error 500. On PHP 7.4 a single product showed "In this set" in place of Ingredients. The master
+  found it and fixed it in `product.php` with the owner's approval. The reviewer did not read this fix.
+- Note: Order Placed, Logged In also offers Start Free Assessment, because the sample client has no assessment of their own. The spec allows
+  no other change in that file.
+- Note: at 390px a long email on the confirmation page breaks inside the word.
+
 ## TASK-001, 003, 004, 005 and 006 · 30 December 2026 · Passed
 
 Reviewed: commits 1ffdd38, d5d63fd, 3c71588, 40ac6a0 and f0b3953, by the master agent, in another chat than the one that built them.

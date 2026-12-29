@@ -45,11 +45,18 @@ $message = $_SESSION['cart_message'] ?? null;
 if ($message !== null) {
   unset($_SESSION['cart_message']);
 }
+
+$cart_error = preview_state() === 'cart-error'
+  ? 'Only ' . shop_products()['RR-001']['stock'] . ' left. Choose a lower quantity.'
+  : '';
 ?>
 <div class="cart">
   <p class="sr-only js-cart-status" role="status"></p>
   <?php // Sticky, so the message shows wherever the change was made. ?>
-  <p class="cart-error sticky top-0 z-sticky border-b border-danger-border bg-danger-subtle px-gutter py-row-y-md text-center text-danger js-cart-error" role="alert" hidden></p>
+  <p
+    class="cart-error sticky top-0 z-sticky border-b border-danger-border bg-danger-subtle px-gutter py-row-y-md text-center text-danger js-cart-error"
+    role="alert"<?= attributes(['hidden' => $cart_error === '']); ?>
+  ><?= e($cart_error); ?></p>
   <?php if ($message !== null): ?>
     <?php // Same background as the header band below it. ?>
     <div class="cart-message bg-background pt-group">

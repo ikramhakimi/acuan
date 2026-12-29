@@ -72,6 +72,7 @@ Add `preview_order_url(string $path): string` to `preview.php`, for `cart` and `
   Never use it for the `action` of a form.
 - `preview_account_url()`: `cart-picks` opens `plan`, `cart-rx` and `checkout-account` open `using`, `complete-account` opens `ordered`.
   Other new states become `guest`, as `keep_drawer_state()` in the script needs a value.
+- See Your Orders in `checkout-complete.php` uses `preview_account_url(url('account/orders'))`. Nothing else changes in that file.
 
 ## Allowed files
 
@@ -81,6 +82,7 @@ Add `preview_order_url(string $path): string` to `preview.php`, for `cart` and `
 - `pages/site/cart.php` the error bar in a preview
 - `pages/site/checkout.php` the errors in a preview
 - `pages/site/checkout-payment.php` links to the checkout
+- `pages/site/checkout-complete.php` link See Your Orders only
 - `pages/site/partials/cart-page.php` links to the checkout
 - `pages/site/partials/cart-contents.php` link to the checkout in the drawer
 - `pages/site/partials/order-steps.php` links to the cart and checkout

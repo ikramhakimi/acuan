@@ -2,12 +2,12 @@
 
 Copy of the last run of `php .agents/skills/flow-pm/progress.php`. When they differ, the script is right.
 
-Updated: 30 December 2026. **Client side: 63 of 112 points, 56%.**
+Updated: 30 December 2026. **Client side: 65 of 112 points, 58%.**
 
 | Milestone | Points done | Progress |
 | --- | --- | --- |
 | M1. Account pages | 21 of 25 | 84% |
-| M2. Demo controls | 4 of 8 | 50% |
+| M2. Demo controls | 6 of 8 | 75% |
 | M3. Fix what gets in the way of a demo | 5 of 5 | 100% |
 | M4. Rx product, not counting the finished modal | 1 of 18 | 6% |
 | M5. After delivery | 0 of 14 | 0% |
@@ -20,6 +20,7 @@ Updated: 30 December 2026. **Client side: 63 of 112 points, 56%.**
 
 Newest first: date, task, result, and where the proof is.
 
+- 30 December 2026: TASK-073, preview states of the shop, cart and checkout, completed. Built by Codex with effort high, after the spec got one missing file. The code review passed. Claude fixed an older fault that broke the product pages on PHP 8.x. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-009, preview switcher and the account states, completed on the first attempt. Built by Codex with effort high. Claude made the text smaller and fixed three small points after the review. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-001, 003, 004, 005 and 006 completed, so M3 is done. They were built and merged earlier from other chats. The review passed with two minor findings open, and the owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-014, Doctor has a question, completed. Built by Claude. The code review passed after one correction, and the owner accepted the UI. Proof in TASKS and `docs/reviews/`.

@@ -131,7 +131,7 @@ if ($cart_lines !== []) {
   // Small screens have the button in the bar at the bottom.
   $order_action = [
     'label'         => 'Proceed to Checkout',
-    'href'          => url('checkout'),
+    'href'          => preview_order_url('checkout'),
     'icon'          => 'arrow-right',
     'icon_position' => 'end',
     'class'         => 'max-lg:hidden',
@@ -208,7 +208,13 @@ ob_start();
       Total
       <span class="text-lg font-semibold text-strong tabular-nums"><?= e(site_price(array_sum(array_column($cart_lines, 'amount')))); ?></span>
     </p>
-    <?php component('button', ['label' => 'Checkout', 'href' => url('checkout'), 'size' => 'lg', 'icon' => 'arrow-right', 'icon_position' => 'end']); ?>
+    <?php component('button', [
+      'label'         => 'Checkout',
+      'href'          => preview_order_url('checkout'),
+      'size'          => 'lg',
+      'icon'          => 'arrow-right',
+      'icon_position' => 'end',
+    ]); ?>
   </div>
 <?php endif; ?>
 <?php

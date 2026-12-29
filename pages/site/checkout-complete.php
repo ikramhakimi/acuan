@@ -29,7 +29,7 @@ $facts   = [
 // An order of a guest moves to the account they create. See save_account().
 $account_button = site_account() === null
   ? ['label' => 'Create Account', 'href' => url('register')]
-  : ['label' => 'See Your Orders', 'href' => url('account/orders')];
+  : ['label' => 'See Your Orders', 'href' => preview_account_url(url('account/orders'))];
 
 $order_step = 'complete';
 ob_start();

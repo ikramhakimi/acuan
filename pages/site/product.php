@@ -31,6 +31,12 @@ $can_buy      = can_add_to_cart($product);
 $is_accessory = ($details['format'] ?? '') === 'Accessory';
 $pills        = array_filter([$details['format'] ?? '', $product['size'] ?? '']);
 
+// The products in a set, in its own order. Empty for a single product.
+$set_products = array_values(array_filter(array_map(
+  fn (string $id): array => $products[$id] ?? [],
+  $product['items'] ?? []
+)));
+
 $whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question about ' . $product['name'] . '.');
 
 $breadcrumb = [

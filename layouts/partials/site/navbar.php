@@ -33,7 +33,7 @@ ob_start();
     'label'      => cart_label($cart_count),
     'variant'    => 'ghost',
     'size'       => 'compact',
-    'href'       => url('cart'),
+    'href'       => preview_order_url('cart'),
     'icon'       => 'shopping-bag',
     'icon_only'  => true,
     'class'      => 'js-dialog-open js-cart-open',

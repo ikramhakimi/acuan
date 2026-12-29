@@ -30,6 +30,12 @@ $pay_options  = [
 $values       = ($_SESSION['checkout'] ?? []) + (site_account() ?? []) + ['payment' => 'atome'];
 $errors       = [];
 
+if (preview_state() === 'checkout-errors') {
+  $values            = [];
+  $errors            = array_map(fn (array $field): string => $field['error'], $all_fields);
+  $errors['payment'] = 'Choose how to pay.';
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   require_same_origin();
   $values = posted_fields();
