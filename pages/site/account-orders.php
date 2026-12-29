@@ -11,12 +11,6 @@ $page_title    = 'Your Orders | RR HairClinic';
 $page_current  = 'account';
 $page_has_band = true;
 
-$order_states = [
-  'ordered'   => ['label' => 'Order placed', 'variant' => 'info'],
-  'shipped'   => ['label' => 'On its way', 'variant' => 'info'],
-  'delivered' => ['label' => 'Delivered', 'variant' => 'success'],
-];
-
 $render_order = function (array $order): void {
   $facts = array_values(array_filter([
     ['label' => 'Delivery', 'value' => $order['arrival']],
@@ -59,7 +53,7 @@ foreach (account_orders(true) as $order) {
     $order['date'] . ', ' . order_count_label($order),
     fn () => $render_order($order),
     '',
-    component_html('status', $order_states[$order['state']])
+    component_html('status', ORDER_STATUSES[$order['state']])
   );
 }
 if (account_orders() === []) {

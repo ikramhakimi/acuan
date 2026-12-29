@@ -2,14 +2,14 @@
 
 Copy of the last run of `php .agents/skills/flow-pm/progress.php`. When they differ, the script is right.
 
-Updated: 29 December 2026. **Client side: 45 of 108 points, 42%.**
+Updated: 30 December 2026. **Client side: 48 of 108 points, 44%.**
 
 | Milestone | Points done | Progress |
 | --- | --- | --- |
-| M1. Account pages | 13 of 25 | 52% |
+| M1. Account pages | 15 of 25 | 60% |
 | M2. Demo controls | 0 of 4 | 0% |
 | M3. Fix what gets in the way of a demo | 0 of 5 | 0% |
-| M4. Rx product, not counting the finished modal | 0 of 18 | 0% |
+| M4. Rx product, not counting the finished modal | 1 of 18 | 6% |
 | M5. After delivery | 0 of 14 | 0% |
 | M6. Supporting pages | 0 of 4 | 0% |
 | M7. Final check | 0 of 4 | 0% |
@@ -20,6 +20,9 @@ Updated: 29 December 2026. **Client side: 45 of 108 points, 42%.**
 
 Newest first: date, task, result, and where the proof is.
 
+- 30 December 2026: TASK-008, product state helper, completed on the first attempt. Built by Codex with effort high. Proof in TASKS and `docs/reviews/`.
+- 29 December 2026: TASK-025 completed. Log Out already removed prescription products since TASK-071. Proof in TASKS.
+- 29 December 2026: at the owner's request in chat, without a task: equal set cards on the product and cart pages, the product questions in the information cards, a new prescription modal, and new borders and close buttons on overlays. Commit fcd1cb8.
 - 29 December 2026: TASK-007, 011, 012, 016, 071 and 072 completed. The owner accepted the UI, and the code review passed after two corrections. Proof in TASKS and `docs/reviews/`.
 - 29 December 2026: Claude built the orders, assessments, prescriptions and profile pages and the account menu. TASK-007, 012, 016, 071 and 072 are In Review with TASK-011, and wait for the owner. Proof in TASKS.
 - 29 December 2026: tasks got new sizes, a model and an effort, at the owner's request. The total went from 97 to 105 points, so 33% became 30%. No work was lost. TASK-071 and 072 then added 3 points. TASK-007 now comes before TASK-012, and TASK-036 before TASK-031.

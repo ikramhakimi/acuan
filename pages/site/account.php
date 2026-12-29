@@ -70,8 +70,8 @@ $render_products = function () use ($items): void {
       }
 
       $status = $is_coming ? component_html('status', [
-        'label'   => $item['state'] === 'shipped' ? 'On its way' : 'Order placed',
-        'variant' => 'info',
+        'label'   => $item['follow_up']['label'],
+        'variant' => $item['follow_up']['variant'],
       ]) : '';
       account_product_row($item['product'], ($item['product']['size'] ?? '') ?: 'Set', $status, $supply);
       ?>

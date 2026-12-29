@@ -3,6 +3,7 @@
 // Mockup of the account, the assessment and orders. Everything lives in the visitor's own session: there is no database,
 // no payment, no email, and any email and password log in. Passwords are never read or kept.
 require_once __DIR__ . '/cart.php';
+require_once __DIR__ . '/product-state.php';
 
 // How long the pretend doctor takes, so both states can be shown in a demo.
 const REVIEW_SECONDS = 60;
@@ -93,6 +94,7 @@ function log_out(): void
     $_SESSION['assessment'],
     $_SESSION['order'],
     $_SESSION['orders'],
+    $_SESSION['follow_ups'],
     $_SESSION['checkout'],
     $_SESSION['cart_removed'],
     $_SESSION['profile_saved']
@@ -147,7 +149,7 @@ function order_count_label(array $order): string
 }
 
 /**
- * Every product the person ordered, once each: [product, state of its latest order, days_left, days_total].
+ * Every product the person ordered, once each: [product, state of its latest order, days_left, days_total, follow_up].
  * $with_demo adds the sample orders for every client.
  */
 function account_products(bool $with_demo = false): array
@@ -164,6 +166,7 @@ function account_products(bool $with_demo = false): array
         'state'      => $order['state'],
         'days_left'  => $days[0],
         'days_total' => $days[1],
+        'follow_up'  => product_state($order, $id),
       ];
     }
   }

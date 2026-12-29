@@ -77,20 +77,24 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-008 · Product state helper
 
-- Status: Backlog
+- Status: Completed
 - Priority: High
 - Size: M
 - Assignee: Developer
 - Model: gpt-6.3-astra
 - Effort: high
-- Approved: No
+- Approved: 2026-12-29, owner: "approve TASK-008, guna effort high"
 - Depends on: TASK-007
 - Description: One place that works out the state of each product a client ordered, from the States table of the journey
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
-- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - Each of the ten product states can be returned, with its label and next action
+  - Follow-up soon becomes Follow-up today 23 days after delivery, by the date in Malaysia
+  - A finished follow-up offers a refill for an everyday product, and a check-in for a prescription product
+  - A later contact date is followed, and an unknown outcome changes nothing
+  - The demo products get the right state, and Log Out removes every outcome
+  - The overview and orders pages show the same as before
+- Relevant files: new `pages/site/data/product-state.php`, `pages/site/data/account.php`, `pages/site/data/account-sample.php`, `pages/site/account.php`, `pages/site/account-orders.php`
+- Verification: Checked on 30 December 2026 with a separate script: all ten states, day 22, 23 and 40, midnight in Malaysia, a later date, unknown outcomes and Log Out. The HTML of the four account pages is identical before and after, for the sample client and a new client. Review in `docs/reviews/CODE-REVIEW.md`, logs in `.agents/runs/TASK-008/`
 
 ### TASK-013 · Assessment result page
 
@@ -446,7 +450,7 @@ all three.
 
 ### TASK-025 · Remove Rx products on log out
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Developer
@@ -456,10 +460,10 @@ all three.
 - Depends on: TASK-021, TASK-022, TASK-023
 - Description: Remove Rx products from the cart on Log Out
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: after the doctor recommends an Rx product, the client can buy it from the account.
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - Log Out takes prescription products out of the cart, and leaves everyday products in it
+  - After Log Out, a prescription product sent by hand is refused
+- Relevant files: `log_out()` in `pages/site/data/account.php`
+- Verification: Checked on 29 December 2026: with RR-006 and RR-001 in the cart, Log Out left only RR-001, and RR-006 sent by hand after it was refused. Built with TASK-071, before the tasks it depended on, and reviewed there. Review in `docs/reviews/CODE-REVIEW.md`
 
 ### TASK-026 · Ask for a log in at Rx checkout
 

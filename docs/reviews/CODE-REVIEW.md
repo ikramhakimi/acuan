@@ -10,6 +10,12 @@ Criteria: each one, met or not, with evidence
 Not checked:
 ```
 
+## TASK-008, attempt 1 · 30 December 2026 · Passed
+
+Reviewed: `.agents/runs/TASK-008/attempt-1/task.diff`
+
+- No findings. All eight criteria met. The master ran the checks that reading cannot prove.
+
 ## TASK-007, 011, 012, 016, 071 and 072 · 29 December 2026 · Passed after two corrections
 
 Reviewed: `.agents/runs/account-review/attempt-1/task.diff`, by the `code-reviewer` agent. The page `/project` was included.
