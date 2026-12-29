@@ -1,161 +1,148 @@
 # Next task
 
-- Task: TASK-014
-- Title: Doctor has a question
-- Prepared: 30 December 2026, at commit 6e91806
-
-The task names a Claude model, so Claude builds it in the chat, not the runner. The code reviewer is an agent that did not write it.
+- Task: TASK-009
+- Title: Preview switcher, and the account states
+- Prepared: 30 December 2026, checked again at commit f43b9e2
 
 ## Goal
 
-When the doctor asks something about an assessment, the client reads the question, replies, can add a photo, and then sees that the
-assessment is back with the doctor.
+A reviewer opens any state of the account pages from a Preview button at the bottom of the page, or from a link, without logging in,
+waiting 60 seconds or using a dashboard. The other client pages get the same button with a few general states.
 
 ## Current behavior
 
-- An assessment has no outcome yet, or `plan`, `advice` or `closed`: `SAMPLE_NOTES` in `pages/site/data/account.php:12` and
-  `ASSESSMENT_STATUSES` in `pages/site/partials/account-page.php:21`. There is no question and no reply.
-- `assessment_status()` (`pages/site/data/account.php:330`) is `none`, `pending` for 60 seconds, then `reviewed`. It covers only the
-  assessment sent in this session. The overview and the empty cart use it, so they never show a demo assessment.
-- Closed says that our doctor had a question and we did not hear back within 14 days (`account_assessment_message()`,
-  `pages/site/partials/account-page.php:118`). No page tells the client about those 14 days before that.
-- While a sent assessment is with the doctor, Start Again and Renew Prescription lead to it. Since TASK-003 (d5d63fd, merged after this
-  spec was written), `can_start_assessment()` also refuses new answers then, and `/assessment-quiz` asks before a reviewed one is replaced.
-- No page takes a file. The `input` component supports one. On MAMP a file can be 32 MB, but a whole form only 8 MB.
+- Every page reads its state from `$_SESSION`, after `cart_start()` in `pages/site/data/cart.php`. `layouts/site.php` calls it too.
+- `account_or_login()` in `pages/site/partials/account-page.php` sends a guest to `/login`.
+- `demo_records()` in `pages/site/data/account.php` returns `account-sample.php` for every client. So no client can see an empty account.
+- `account_sample()` returns those records only for the client with the ID `SAMPLE_EMAIL`. The empty messages show for the others.
+- An assessment sent in this session is `pending` for 60 seconds. After that `$_SESSION['assessment']['outcome']` decides, or `plan`.
+  In `account_assessments()` its prescription is always empty, and its review date is the date it was sent.
+- `pages/site/account.php` always prints What's Next, Your Products, "month N of your treatment" and the doctor's note.
+- The errors and the saved message of `/account/profile` show only after a form is sent.
 
 ## Required change
 
-Flow: Waiting for a reply in `flows/assessment.md`, and the state "Doctor has a question" in `flows/client-journey.md`.
+The look, texts and list of states are in `docs/design/PREVIEW-STATES.md`. Build only its TASK-009 part.
 
-### 1. The states
+### 1. Choosing a state
 
-| State | Status label | Result page title | Next step |
-| --- | --- | --- | --- |
-| `question`, not answered | Doctor has a question, `info` | Your Doctor Has a Question | Reply |
-| Answered | With our doctor, as today | With Our Doctor | Wait. Says when they will hear from us |
+- `?state=<key>` on a GET request opens a preview. Any other request, an unknown key and `live` are Live.
+- In a preview, `cart_start()` puts the sample of the state in `$_SESSION` and does **not** call `session_start()`. A later call in the
+  same request must not start it either. So nothing can be saved, no cookie is sent, and a guest can open account pages.
+- One constant turns it all off: no button on any page, and `?state=` is ignored.
+- A preview has `noindex`.
 
-- `question` becomes an outcome beside `plan`, `advice` and `closed`, and a value of `assessment_status()`.
-- A reply is kept in the session under the assessment number: the text, the time, and whether there was a photo. It belongs to the
-  demo assessment or the client's own one. Log Out removes it.
+### 2. States of the account
 
-### 2. Result page, `/account/assessments/{number}`
+One group for all account pages, including the profile. Records use the shape of `account-sample.php`, with dates counted from today.
 
-Not answered, in this order:
+| Key | Client and assessment | Orders, supply and prescription |
+| --- | --- | --- |
+| `new` | Not the sample client. No assessment, birthday or address | None |
+| `pending` | Not the sample client. Assessment sent now | None |
+| `question` | Not the sample client. The doctor has a question, A-1126 | None |
+| `plan` | Not the sample client. Reviewed as a care plan, A-1042 | No orders. RX-2318 is active |
+| `advice` | Not the sample client. Doctor's advice, A-0714 | None |
+| `closed` | Not the sample client. Closed 14 days or more after it was sent, A-0562 | None |
+| `ordered` | Sample client. A-1042 | One order, `ordered`, no tracking. RX-2318 is active |
+| `shipped` | Sample client. A-1042 | One order, `shipped`, with tracking. RX-2318 is active |
+| `using` | Sample client. A-1042 | One order, `delivered`, more than 10 days left. RX-2318 is active |
+| `refill` | Sample client. A-1042 | One order, `delivered`, 7 days left. RX-2318 is active |
+| `expired` | Sample client. A-1042 | One older order, `delivered`. RX-2318 has expired |
 
-1. **From Your Doctor**: the doctor, "Asked" with the date, and the question. Below it: "Please reply by {asked + 14 days}. If we don’t
-   hear from you by then, we close this assessment. You can start again any time. It’s free."
-2. **Your Reply**: a required text field "Your reply", an optional file field "Photo (optional)" with the hint "JPG or PNG, up to 5 MB.",
-   and the button Send Reply.
-3. **What You Told Us**: the answers, as today.
+- `question` comes from TASK-014. Its reply form is a form like any other: it does not send in a preview.
+- "Not the sample client" is a second fake person. The pages show their empty messages because of it.
+- `pending` also uses a number of a demo assessment, A-1042, so Live opens from every result page.
+- On the profile, the list also has `saved` (Personal Details saved) and `errors` (Personal Details with every field wrong). They use the
+  client of `using`, and are not in the list on other pages.
 
-Answered:
+### 3. Changes in the pages, needed by these states
 
-1. **What Happens Now**: "Our doctor has your reply. You will hear from us within 24 hours. There is nothing you need to do now." It
-   says "our doctor", because another doctor can take over the case. Right after sending, a success alert says "Your reply is sent."
-2. **Your Messages**: the question, then the reply with its date, and "Photo added" when there was one.
-3. **What You Told Us**.
+- `demo_records()` returns the records of the state in a preview. In Live it returns the same as today.
+- An assessment in the session may bring its own prescription number and review date. Without them, it works as today.
+- Overview: What's Next and Your Products are left out when they have nothing to show. Without a month, the text under the name is
+  "Your orders, assessments and prescriptions in one place." Without a note, the doctor is left out of the side panel, and an empty side
+  panel is left out.
+- Profile: `errors` shows the messages that the real form shows for empty fields.
 
-There is one question per round, so the reply box is gone after sending, and a second post changes nothing. Your Messages stays on the
-page after the care plan arrives, above the answers.
+### 4. Links
 
-### 3. Errors
+- In a preview, links to `/account` and the pages under it keep the state: the page menu, the avatar menu, and links inside the pages.
+  From `saved` and `errors` they go to `using`. All other links go to Live.
+- On the page of one assessment, each state links to its own assessment, and `new` is not in the list. `assessment_url()` in
+  `pages/site/data/account.php` makes these addresses.
+- On other pages a state links to the same address, and keeps other fields of the query, such as `id` of a product.
 
-Use the error summary and field errors of the `form` component. The server checks everything again.
+### 5. General states
 
-| Case | Message |
-| --- | --- |
-| No reply, or only spaces, also with a photo | Write a reply to the doctor’s question. |
-| Over 1,000 characters | Keep your reply under 1,000 characters. |
-| Not a JPG or PNG, judged by the content and not the name | Choose a JPG or PNG photo. |
-| Over 5 MB | Choose a photo smaller than 5 MB. |
-| The upload broke off | The photo didn’t upload. Choose it again. |
-| The form is over the server's 8 MB, so PHP receives no fields | The photo was too large, so nothing was sent. Choose one under 5 MB and write your reply again. |
+Pages with the `site` layout and no group of their own get Live, Guest, Logged In and Items in Cart (two products that can be bought).
 
-- The typed reply stays after an error, except in the last case, where the server never gets it.
-- The photo is not stored. The page checks the temporary file, never moves it, and keeps only that there was one. PHP deletes the file
-  when the request ends. The file name is not kept either.
+No button on `/project`, `/flows`, `/flows/{slug}` and `/home-2`. Also none yet on `/checkout`, `/checkout/payment`, `/checkout/complete` and
+`/assessment-quiz-complete`: without a cart, an order or an assessment these redirect. TASK-073 and TASK-074 add them.
 
-### 4. List, overview and empty cart
+### 6. The button
 
-- **List**: the card shows the status, the question, the reply date and the answers. Its button is Reply to Doctor, as a primary button.
-  After the reply it is the With our doctor card, with the text of the answered state and See Assessment.
-- **Overview**: a card "Your Doctor Has a Question" comes first, before What's Next, with the assessment number, the reply date and Reply
-  to Doctor. It shows the first open question: the client's own, or else the demo one, because the account pages show demo records to
-  every client. It goes away after the reply. For the client's own question, it replaces the Your Assessment card.
-- **Empty cart**: "Our doctor has a question about your assessment. Reply so they can finish the review.", with Reply to Doctor, then
-  Browse Products. Only for the client's own assessment, because the cart shows no demo records.
+- Use the `popover` component, `side` top and `align` center, with classes set where it is used. The states are links in a list. The current
+  one has `aria-current="page"` and the `circle-check` icon, so it is clear without color. Long lists scroll inside the panel.
+- It is fixed at the bottom center, below dialogs and drawers. It sits above `.product-bar` when that shows, and above `.cart-bar`
+  below `lg`. The end of the page can scroll clear of it.
 
-### 5. How to open the state
+### 7. Forms in a preview
 
-- **Demo record** A-1126, for every client, first of the demo cards: sent 2 days ago, asked yesterday by Dr Rujhan, so the reply date is
-  13 days from today. The answers are from a man with a dry scalp who tried shampoo and finasteride. Sample question: "You told us your
-  scalp feels dry or tight. Did this start after you changed a product, and where do you feel it most? If you can, add a photo of that
-  area in daylight." After a reply it stays with the doctor until Log Out, which opens the question again.
-- **Own assessment**, so the overview and the cart can be seen without demo controls: a sample rule. With the health answer "Major illness
-  or surgery in the past 6 months", the doctor asks a question after 60 seconds, instead of giving a care plan. Sample question: "You
-  told us about a recent illness or surgery. What was it, when did it happen, and which medicines do you take now?" After the reply it is
-  With our doctor for 60 seconds, then the care plan. All other answers work as today.
-- An outcome set in `$_SESSION['assessment']['outcome']` comes before this rule. TASK-009 will set it. `question` counts only until there
-  is a reply. After that it is `plan`.
-
-### 6. A new assessment while a question is open
-
-A client has one assessment at a time, and replying is quicker than 10 questions. So nothing is replaced while the doctor waits:
-
-- `/assessment-quiz` opens the page of the open question, wherever the client clicked Start Free Assessment.
-- Start Again on a closed assessment says See Current Assessment and opens it, and Renew Prescription leads to the list, both as they do
-  today while it is with the doctor.
-- Only the client's own question counts. The demo one never stops anyone from starting an assessment.
-- After the reply, the rules of today for an assessment that is with the doctor apply again.
+- A form with `method="post"` does not send. Its values go back to the sample, no button stays in the loading state, and the message
+  "Preview only. Choose Live to use this page." shows and is announced. In an open dialog or drawer, it shows inside it.
+- `cart.js`, `form.js` and `button.js` also listen for `submit` on `document`, so stop the event before it reaches them.
 
 ## Allowed files
 
-- `pages/site/account-assessment.php` the question, the reply form with its checks, and the answered state
-- `pages/site/account-assessments.php` the button of a card with a question
-- `pages/site/partials/account-page.php` the status, the message, and parts that several pages use
-- `pages/site/data/account.php` the state, the reply, the sample rule, and removal on Log Out
-- `pages/site/data/account-sample.php` the demo record
-- `pages/site/account.php` the question card
-- `pages/site/partials/cart-empty.php` the empty cart with an open question
-- `pages/site/account-prescriptions.php` where Renew Prescription leads
-- `pages/site/assessment-quiz.php` opens the question instead of a new assessment
+- `pages/site/data/preview.php` new, the functions and the constant
+- `pages/site/data/preview-states.php` new, the groups, states and samples
+- `layouts/partials/site/preview-switcher.php` new, the button and the list
+- `layouts/partials/site/preview-switcher.js` new, stops forms in a preview
+- `scripts/app.js` the two lines that load it
+- `layouts/site.php` shows the button, and `noindex`
+- `layouts/partials/site/account-menu.php` links that keep the state
+- `pages/site/data/cart.php` `cart_start()`
+- `pages/site/data/account.php` `demo_records()` and `account_assessments()`
+- `pages/site/partials/account-page.php` links that keep the state
+- `pages/site/account.php` parts without records, and links
+- `pages/site/account-orders.php` links, if any
+- `pages/site/account-assessments.php` links
+- `pages/site/account-assessment.php` links
+- `pages/site/account-prescriptions.php` links
+- `pages/site/account-profile.php` the `errors` state
 
 ## Do not change
 
-- The four demo assessments, their order and their look, and the demo records on the other pages
-- The 10 questions, the 60 seconds, and the result for every client without the health answer above
-- The wording of the closed state
-- Components, tokens, CSS files and JS. The page uses only classes that are already in the compiled CSS, or a build is asked for
-- Not in this task: closing after 14 days by itself, the day 3 reminder, messages by WhatsApp or email, a second question in a later round,
-  the doctor's side, demo controls (TASK-009), and replies in Download My Data
+- Live, for a guest and for a client: the demo cards, the 60 seconds, the cart, log in and Log Out
+- `account-sample.php`, and the wording and look of the present cards
+- Components, tokens, CSS files and the build in `public/build/`
+- Not in this task: states of the shop, cart, checkout, assessment and log in (TASK-073 and TASK-074), follow-up states (TASK-031), and
+  playing the doctor
 
 ## Acceptance criteria
 
-1. Every client sees A-1126 first of the demo cards, with Doctor has a question. The four older cards are unchanged.
-2. Its page shows the doctor, the question, the date it was asked and the reply date, which is 14 days later. The words agree with the
-   closed assessment A-0562.
-3. A reply without a photo, and one with a JPG or PNG, ends on the same address: With our doctor, "within 24 hours", and the question with
-   the reply. Reloading does not send it again.
-4. After the reply there is no reply box, a second post changes nothing, and the list and overview no longer ask for a reply.
-5. Each case in the errors table shows its message, linked to its field, and keeps the typed reply where the table says so. Nothing is sent.
-6. After a reply with a photo, no file from it is left on the server, and the session holds no picture and no file name.
-7. An own assessment with "Major illness or surgery" shows the question after 60 seconds on the list, the overview, the empty cart and its
-   page. After the reply it is with the doctor, and 60 seconds later there is a care plan. Without that answer it goes to the care plan as
-   today.
-8. With an own question open, Start Free Assessment and Start Again open the question, and Renew Prescription leads to the list. With
-   only the demo question open, a new assessment starts as usual.
-9. Text in a reply such as `<b>` shows as typed. Log Out removes the replies. A guest goes to log in, and a post from another site is refused.
-10. Each state is clear without color, the form works with a keyboard and has labels, hints and errors that a screen reader can link, and
-    nothing overflows at 1440px and 390px.
+1. As a guest, each state of part 2 opens in two clicks from an account preview, and also from its link. The page matches its row.
+2. `new` shows the empty message on orders, assessments and prescriptions, with no demo cards. In Live the demo cards are still there.
+3. Moving through the page menu and the avatar menu keeps the state. From `plan`, every account page shows the same client.
+4. With two products in the live cart, a logged in client and a sent assessment, open every state and then Live. All three are unchanged.
+   Opening a preview without a session sends no cookie.
+5. In a preview, Add to Cart, Save Details and Log Out send nothing and show the message. The same buttons work in Live.
+6. `/account/profile` shows `saved` and `errors` with the texts of the real form.
+7. An unknown state shows Live. On `/product?id=RR-001`, choosing a state keeps the product.
+8. Pages in part 5 have the four general states, and the pages it leaves out have no button.
+9. With the constant off, no page has the button and `?state=new` shows Live.
+10. The button and list work with Tab, Enter and Escape, and focus is visible. The button covers no control at the end of a page, on the
+    product bar or on the cart bar. Nothing overflows at 1440px and 390px.
 
 ## Checks
 
-- Claude: PHP 7.4 and 8.3 `-l` on each changed file, criteria 1 to 9 on the local site, and screenshots of each state at 1440px and
-  390px, for faults only.
+- Developer: `php -l` on each changed PHP file. The code must run on PHP 7.4 and 8.x.
+- Master: criteria 1 to 10 on the local site, and screenshots of each state at 1440px and 390px, for faults only. The new classes and
+  script need `npm run dev`, which the owner keeps running.
 - Code reviewer: the diff against this spec.
-- Owner: the look of each state, from links in the chat. No agent judges it.
+- Owner: the look, from links in the chat. No agent judges it.
 
 ## Questions
 
-None. The owner approves these choices with the spec: the sample rule in part 5, `/assessment-quiz` opening the question in part 6, a photo
-limit of 5 MB with JPG and PNG only, and a reply that always needs text.
+None.

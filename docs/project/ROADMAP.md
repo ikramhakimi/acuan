@@ -5,7 +5,7 @@ Order of the milestones, for a mockup: what people see comes first. The tasks an
 | Order | Milestone | Done when | Why here |
 | --- | --- | --- | --- |
 | 1 | M1. Account pages | Each state shows one clear next step, or says when the client will hear from the clinic | The biggest gap in a demo. Uses sample orders first |
-| 2 | M2. Demo controls | Every state from M1 opens in two clicks, without the dashboard | Shows each state without waiting. The states of M5 are added there |
+| 2 | M2. Demo controls | Every client page can preview its states in two clicks, without the dashboard | Shows each state without waiting. The states of M5 are added there |
 | 3 | M3. Fix what gets in the way of a demo | All ways to log in or sign up end on the assessment sent page, with the answers saved | A visitor who clicks Google should not be sent back to the questions |
 | 4 | M4. Rx product (M4a to M4d) | After the doctor recommends an Rx product, the client can buy it from the account | Needs the assessment result in the account |
 | 5 | M5. After delivery | A client can go from delivery to a second order, for an everyday and an Rx product, and the demo controls open each new state | Needs orders, cards and the Rx rule |
@@ -21,7 +21,7 @@ recommendations, not test results: the owner may choose another for any task.
 | Milestone | Points | Main model | Effort |
 | --- | --- | --- | --- |
 | M1. Account pages | 25 | claude-opus-5-6 | high |
-| M2. Demo controls | 4 | gpt-6.3-astra | high |
+| M2. Demo controls | 8 | gpt-6.3-astra | high |
 | M3. Fix what gets in the way of a demo | 5 | gpt-6.2-sol | medium |
 | M4. Rx product | 18 | gpt-6.3-astra | high for rules, medium for the rest |
 | M5. After delivery | 14 | claude-opus-5-6 for pages, gpt-6.3-astra for logic | high |

@@ -207,21 +207,67 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ## M2. Demo controls
 
-### TASK-009 · Demo controls on the account
+### TASK-009 · Preview switcher, and the account states
 
-- Status: Backlog
+- Status: Assigned
 - Priority: High
 - Size: L
 - Assignee: Developer
 - Model: gpt-6.3-astra
 - Effort: high
-- Approved: No
-- Depends on: TASK-008, TASK-013, TASK-014
-- Description: Demo controls on the account, to play the doctor and the clinic team and open any state from M1. They replace waiting 60 seconds, and stand in for the dashboard
+- Approved: 2026-12-30, owner: "ok proceed", then "commit dan run TASK-009"
+- Depends on: TASK-008, TASK-013
+- Description: A Preview button at the bottom of every client page opens a list of states. The account pages get 11 client states, from New Client to Prescription Expired. They replace waiting 60 seconds, and stand in for the dashboard
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: every state from M1 can be opened in two clicks, without the dashboard.
-- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+  - A guest opens each account state in two clicks, or from its link
+  - New Client shows the empty pages without demo cards. Live still shows the demo cards
+  - The page menu and the avatar menu keep the state
+  - After any preview, Live has the same cart, account and assessment, and a preview sends no cookie
+  - Forms send nothing in a preview, and the page says why. They work in Live
+  - The profile also shows its saved message and its errors
+  - An unknown state shows Live, and a product page keeps its product
+  - Other client pages have Guest, Logged In and Items in Cart, except the pages the spec leaves out
+  - One setting removes the button and the previews from every page
+  - It works with a keyboard, covers no control, and nothing overflows at 1440px and 390px
+- Relevant files: The spec, with the full list, is in `docs/management/NEXT-TASK.md`. States in `docs/design/PREVIEW-STATES.md`
+- Verification: Not started
+
+### TASK-073 · Preview states of the shop, cart and checkout
+
+- Status: Backlog
+- Priority: High
+- Size: M
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: high
+- Approved: No
+- Depends on: TASK-009
+- Description: States for the shop, product, cart, checkout, payment and confirmation pages, such as an empty cart, a sold out product and a form with errors
+- Acceptance criteria:
+  - Every state in the TASK-073 table of the plan opens in two clicks, without filling a cart first
+  - The cart drawer and the number on the cart button agree with the state
+  - After any preview, the live cart is the same as before
+  - The switcher stays clear of the bars at the bottom of the product and cart pages
+- Relevant files: `docs/design/PREVIEW-STATES.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-074 · Preview states of the assessment, log in and other pages
+
+- Status: Backlog
+- Priority: High
+- Size: M
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: high
+- Approved: No
+- Depends on: TASK-009
+- Description: States for the assessment, log in, register, forgot password and contact pages, and guest, logged in and items in cart for the rest
+- Acceptance criteria:
+  - Every state in the TASK-074 table of the plan opens in two clicks
+  - Previewing a question does not change the answers saved in the browser
+  - Error states show the same messages as the real form
+  - Every client page has the switcher with at least two states
+- Relevant files: `docs/design/PREVIEW-STATES.md`. The planner adds the code files before Ready
 - Verification: Not started
 
 ## M3. Fix what gets in the way of a demo

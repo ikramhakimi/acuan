@@ -1,0 +1,107 @@
+# Preview states
+
+Plan for TASK-009, TASK-073 and TASK-074. Prepared on 30 December 2026, at commit 6e91806, from the owner's request: every page
+can preview its states, with a switcher like the one on `http://localhost/wireland/account/`.
+
+This is the plan, not an approved spec. The spec of each task goes in `docs/management/NEXT-TASK.md` when it is
+that task's turn.
+
+## What the reviewer sees
+
+- A dark pill at the bottom center of the page: a green dot, "Preview:", the name of the state, and a chevron.
+- It opens a dark panel above it. The heading is "Prototype · " and the name of the group, such as "Prototype · Client journey". Below it
+  is a list of states, each with a name and one line of text. The current one has a check icon.
+- A state is a link, `?state=<key>`, so it can be sent to the clinic. Two clicks open any state of the page.
+- **Live** is first and the default. It is the page as it works today, with what is saved in this session.
+- An unknown state shows Live.
+
+## Rules
+
+1. **A preview never changes the session.** Choosing Live brings back the same cart, account and assessment as before.
+2. **Forms do not send in a preview.** The pill says "Preview only. Choose Live to use this page." Otherwise a button would change the live
+   cart behind the preview. Links, accordions, the cart drawer and other controls still work.
+3. **States that come after a form is sent**, such as errors and "saved", are states of their own in the list.
+4. **The client journey follows the reviewer.** The account menu and the links between account pages keep the state. Other links go to Live.
+5. **A preview shows only its own records.** In Live, every client still sees the demo records, as the owner asked. In New client those
+   cards are left out, or the empty page could not be seen.
+6. **A guest can open every preview**, including the account pages. Nobody needs to log in to review.
+7. Previews are for the mockup. They have `noindex`, and one setting removes the switcher from every page before launch.
+
+## How it works
+
+| Part | File | What it does |
+| --- | --- | --- |
+| List of states | `pages/site/data/preview-states.php`, new | Group => pages, heading, and states: name, text, and the sample session of that state |
+| Functions | `pages/site/data/preview.php`, new | Finds the group of the page and the chosen state, and adds the state to a link |
+| Session | `pages/site/data/cart.php`, `cart_start()` | On a GET with a valid state, `$_SESSION` becomes the sample and the real session is not opened, so nothing can be saved |
+| Records | `pages/site/data/account.php`, `demo_records()` | In a preview, returns the records of the state in place of `account-sample.php` |
+| Switcher | `layouts/partials/site/preview-switcher.php`, new | The `popover` component, opening upwards, with dark classes set where it is used |
+| Script | `layouts/partials/site/preview-switcher.js`, new, and its lines in `scripts/app.js` | Stops POST forms in a preview and shows the message |
+
+Every page already reads its state through `cart_start()` and `$_SESSION`, so most pages need no change. No core component, shared token or
+new package is needed. Everything stays on the project branch.
+
+The pill must not cover the fixed bars: `product-bar` on the product page, and `cart-bar` on the cart below `lg`. It sits above them there.
+
+## States
+
+### TASK-009: the switcher, and the account
+
+**Client journey**: `/account`, `/account/orders`, `/account/assessments`, `/account/assessments/{number}`, `/account/prescriptions`
+
+| Key | Name | Text |
+| --- | --- | --- |
+| `live` | Live | What is saved in this session |
+| `new` | New Client | No assessment or orders yet |
+| `pending` | With Our Doctor | Assessment sent, no answer yet |
+| `question` | Doctor Has a Question | Waiting for the client's reply |
+| `plan` | Care Plan Ready | Products and a prescription, nothing ordered |
+| `advice` | Doctor's Advice | No products, a clinic visit instead |
+| `closed` | Assessment Closed | No reply within 14 days |
+| `ordered` | Order Placed | Paid, not shipped yet |
+| `shipped` | On Its Way | Shipped, with tracking |
+| `using` | On Treatment | Delivered, enough left |
+| `refill` | Refill Due | 7 days left |
+| `expired` | Prescription Expired | A new review is needed to order |
+
+On the page of one assessment, New Client is left out, and each state opens the assessment that belongs to it.
+
+**Profile**: `/account/profile`: the same states, so the account menu can keep them, and also Saved and With Errors.
+
+**Other pages with the `site` layout**, until they get their own group: Live, Guest, Logged In, Items in Cart. The checkout pages and
+`/assessment-quiz-complete` wait for TASK-073 and TASK-074, because they redirect without an order or an assessment.
+
+### TASK-073: shop, cart and checkout
+
+| Page | States besides Live |
+| --- | --- |
+| `/shop` | Guest, Prescription Active |
+| `/product` | In Stock, Sold Out, Needs a Prescription, Prescription Active. These open a product that fits |
+| `/cart` | Empty, Empty with Doctor's Picks, With Products, With a Prescription Product, Product Removed (undo), With an Error |
+| `/checkout` | Guest, Logged In, With Errors |
+| `/checkout/payment` | Atome, Card or Online Banking |
+| `/checkout/complete` | Guest, Logged In |
+
+### TASK-074: assessment, log in and the other pages
+
+| Page | States besides Live |
+| --- | --- |
+| `/assessment-quiz` | First Question, Halfway, Last Question. The answers saved in the browser stay as they are |
+| `/assessment-quiz-register` | Guest, Logged In |
+| `/assessment-quiz-complete` | Sent |
+| `/login`, `/register` | Empty, With Errors |
+| `/forgot-password` | Form, With Errors, Email Sent |
+| `/contact` | Form, Doctor Chosen, With Errors, Message Sent |
+| `/`, `/treatments`, `/treatments/{slug}`, `/doctors`, 404 | Guest, Logged In, Items in Cart |
+
+### Later tasks
+
+A task that adds a state to a page also adds it to `preview-states.php`: TASK-015 for the consultation, TASK-021 and TASK-022 for the doctor's
+decision, and TASK-031 to TASK-035 for follow-ups, check-in and renewal.
+
+## Left out
+
+- `/project` and `/flows`: tools for the owner, with no client states.
+- `/home-2` and `/hero-{number}`: design explorations. `/docs` and `/dashboard`: pages of the design system.
+- `/logout`: it has no page of its own.
+- Playing the doctor or the clinic team. TASK-009 used to include it. Choosing a state replaces it.

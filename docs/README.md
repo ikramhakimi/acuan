@@ -31,7 +31,7 @@ To see the next task, what waits for you and the roadmap, open `/project` on the
 | Need | File |
 | --- | --- |
 | What the project is, and what it must do | [PROJECT](project/PROJECT.md), [REQUIREMENTS](project/REQUIREMENTS.md), [ROADMAP](project/ROADMAP.md) |
-| Look, tokens, flows and pages | [DESIGN-DIRECTION](design/DESIGN-DIRECTION.md), [DESIGN-SYSTEM](design/DESIGN-SYSTEM.md), [USER-FLOWS](design/USER-FLOWS.md), [PAGE-SPECS](design/PAGE-SPECS.md) |
+| Look, tokens, flows and pages | [DESIGN-DIRECTION](design/DESIGN-DIRECTION.md), [DESIGN-SYSTEM](design/DESIGN-SYSTEM.md), [USER-FLOWS](design/USER-FLOWS.md), [PAGE-SPECS](design/PAGE-SPECS.md), [PREVIEW-STATES](design/PREVIEW-STATES.md) |
 | Code | [ARCHITECTURE](development/ARCHITECTURE.md), [CONVENTIONS](development/CONVENTIONS.md) |
 | Work | [TASKS](management/TASKS.md), [NEXT-TASK](management/NEXT-TASK.md), [PROGRESS](management/PROGRESS.md), [DECISIONS](management/DECISIONS.md), [HANDOFF](management/HANDOFF.md) |
 | Reviews | [CODE-REVIEW](reviews/CODE-REVIEW.md) |
