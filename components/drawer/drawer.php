@@ -128,11 +128,11 @@ $drawer_attributes = [
     <?php if ($props['close_button']): ?>
       <?php component('button', [
         'label'     => 'Close',
-        'variant'   => 'ghost',
+        'variant'   => 'secondary',
         'size'      => 'sm',
         'icon'      => 'x',
         'icon_only' => true,
-        'class'     => '-mt-tight -mr-tight js-dialog-close',
+        'class'     => '-mt-0.5 js-dialog-close',
       ]); ?>
     <?php endif; ?>
   </div>
