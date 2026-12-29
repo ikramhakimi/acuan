@@ -4,7 +4,7 @@
    The docs pages read values and same-line comments from this file. A comment on its own line starts a group:
    the text before the first colon or full stop is the group title on /docs/overview. */
 @theme {
-  --font-sans: "Google Sans Flex", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Menlo", ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-mono--font-feature-settings: "calt" 0; /* No ligatures, so => stays as typed. */
   --font-mask: "Password Mask", var(--font-sans); /* Hidden passwords show as asterisks. */
@@ -178,6 +178,9 @@
   --z-index-toast: 50;
   --z-index-tooltip: 60;
 
-  /* Display type: large headings on public pages. Cal Sans has one weight, so pair it with font-normal. */
-  --font-display: "Cal Sans", var(--font-sans);
+  /* Display type: large headings on public pages. Same family as font-sans. */
+  --font-display: var(--font-sans);
+
+  /* Product photos: the backdrop that all of them share. A surface in this color hides the edges of a photo. */
+  --color-photo: #e4e4e6;
 }

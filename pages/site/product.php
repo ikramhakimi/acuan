@@ -1,10 +1,13 @@
 <?php
 /**
  * Product page: /product?id=RR-001. The buy column stays in view beside the gallery and the information cards.
- * Order: gallery, buy column, information cards, reviews, routine, questions, related.
+ * Order: gallery, buy column, information cards with the questions, reviews, set, related.
  * Sample reviews, doctor's note and product facts: confirm or replace them with the clinic before launch.
  */
-require_once __DIR__ . '/data/data.php';
+require_once __DIR__ . '/data/sets.php';
+
+// The set section shows what is in the cart.
+cart_start();
 
 $products   = shop_products();
 $product_id = is_string($_GET['id'] ?? null) ? $_GET['id'] : '';
@@ -51,29 +54,13 @@ $photos = $details['photos'] ?? array_values(array_filter([
 ]));
 $photos = array_map(fn (array $photo): array => ['src' => asset($photo['src'])] + $photo, $photos);
 
-// The smallest set in stock with this product in it.
-$sets = array_filter(
-  $products,
-  fn (array $item): bool => $item['type'] === 'set' && can_add_to_cart($item) && in_array($product_id, $item['items'], true)
-);
-usort($sets, fn (array $a, array $b): int => count($a['items']) <=> count($b['items']));
-$set = $sets[0] ?? null;
-
-// The products of a set, or the first routine with this product in it. Drafts are left out.
-$find_products = fn (array $ids): array => array_values(array_filter(array_map(fn (string $id): array => $products[$id] ?? [], $ids)));
-$set_products  = $find_products($product['items'] ?? []);
-$routines      = array_filter($shop['routines'], fn (array $ids): bool => in_array($product_id, $ids, true));
-$routine       = $set_products !== [] ? $set_products : $find_products(reset($routines) ?: []);
+// Complete the Set. Stays in the page when it is empty, because cart.js updates it when the cart changes.
+$product_set = set_steps_html($product_id);
 
 // Products in stock of the same category first, then others.
 $related = array_filter($products, fn (array $item): bool => $item['id'] !== $product_id && $item['stock'] > 0);
 $same    = array_filter($related, fn (array $item): bool => $item['category'] === $product['category']);
 $related = array_slice($same + $related, 0, 8);
-
-$faqs = array_map(
-  fn (array $faq): array => ['title' => $faq['question'], 'content' => '<p class="max-w-reading text-pretty">' . e($faq['answer']) . '</p>', 'open' => true],
-  array_merge($details['faqs'] ?? [], $shop['faqs'])
-);
 
 // White icon in a circle with a soft ring, for the benefits and who the product is for. Add the colors, and a top margin that
 // centers it on the first line of text.
@@ -133,33 +120,9 @@ $render_card = function (array $product): string {
     <?php include __DIR__ . '/partials/product-reviews.php'; ?>
   <?php endif; ?>
 
-  <?php if ($routine !== []): ?>
-    <?php include __DIR__ . '/partials/product-routine.php'; ?>
-  <?php endif; ?>
-
-  <section class="product-faq mx-auto grid w-full max-w-page gap-group px-gutter lg:grid-cols-12 lg:gap-section" aria-labelledby="product-faq-title">
-    <div class="grid content-start gap-inset lg:col-span-4">
-      <h2 class="text-3xl font-display font-normal text-pretty text-strong lg:text-4xl" id="product-faq-title">Questions about this product</h2>
-      <p>
-        Still not sure?
-        <?php component('link', [
-          'label'      => 'Message us on WhatsApp',
-          'href'       => $whatsapp_href,
-          'class'      => 'font-medium text-strong',
-          'attributes' => ['target' => '_blank', 'rel' => 'noopener', 'aria-label' => 'Message us on WhatsApp (opens in a new tab)'],
-        ]); ?>
-      </p>
-    </div>
-    <div class="min-w-0 lg:col-span-8">
-      <?php component('accordion', [
-        'id'       => 'product-faq',
-        'items'    => $faqs,
-        'multiple' => true,
-        'variant'  => 'bordered',
-        'class'    => $accordion_classes,
-      ]); ?>
-    </div>
-  </section>
+  <div class="product-set js-product-set" data-product="<?= e($product_id); ?>"<?= $product_set === '' ? ' hidden' : ''; ?>>
+    <?= $product_set; ?>
+  </div>
 
   <div class="product-related mx-auto w-full max-w-page px-gutter">
     <?php component('carousel', ['title' => 'You may also like', 'items' => array_map($render_card, array_values($related))]); ?>
@@ -169,12 +132,12 @@ $render_card = function (array $product): string {
 <?php if ($can_buy): ?>
   <?php // Its button sends the form in the buy column, so both use the same quantity. ?>
   <div
-    class="product-bar fixed inset-x-0 bottom-0 z-sticky translate-y-full border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] transition-transform duration-slow ease-move data-visible:translate-y-0 motion-reduce:transition-none js-product-bar"
+    class="product-bar fixed inset-x-0 bottom-0 z-sticky translate-y-full px-gutter pt-inset pb-[calc(var(--spacing-gutter)+env(safe-area-inset-bottom))] pointer-events-none transition-transform duration-slow ease-move data-visible:translate-y-0 motion-reduce:transition-none js-product-bar"
     role="region"
     aria-label="Buy <?= e($product['name']); ?>"
     inert
   >
-    <div class="mx-auto flex w-full max-w-page items-center justify-between gap-item px-gutter py-row-y-md">
+    <div class="product-bar-card pointer-events-auto mx-auto flex w-full max-w-content items-center justify-between gap-item rounded-container bg-surface/70 px-container-lg py-row-y-lg shadow-modal ring-1 ring-inverse/10 backdrop-blur-xl backdrop-saturate-150">
       <div class="grid min-w-0">
         <p class="truncate font-medium text-strong"><?= e($product['name']); ?></p>
         <p class="text-sm tabular-nums"><?= e(site_price($product['price'])); ?></p>

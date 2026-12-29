@@ -12,7 +12,7 @@ $rating_counts = array_count_values(array_column($reviews, 'rating'));
   aria-labelledby="reviews-title"
 >
   <div class="product-reviews-summary grid grid-cols-1 content-start gap-group lg:col-span-4">
-    <h2 class="text-3xl font-display font-normal text-strong lg:text-4xl" id="reviews-title">Customer reviews</h2>
+    <h2 class="text-3xl font-display font-semibold text-strong lg:text-4xl" id="reviews-title">Customer reviews</h2>
     <div class="flex items-center gap-item">
       <p class="text-6xl font-semibold tracking-tight text-strong tabular-nums">
         <?= e(number_format($rating, 1)); ?><span class="sr-only"> out of 5</span>
@@ -56,7 +56,7 @@ $rating_counts = array_count_values(array_column($reviews, 'rating'));
           </div>
           <time class="text-sm" datetime="<?= e($review['date']); ?>"><?= e(date('j M Y', strtotime($review['date']))); ?></time>
         </div>
-        <p class="text-lg text-pretty text-strong"><?= e($review['text']); ?></p>
+        <p class="text-base text-pretty text-strong"><?= e($review['text']); ?></p>
         <div class="mt-auto flex items-center gap-inset">
           <?php component('avatar', ['name' => $review['name'], 'src' => asset($review['photo']), 'decorative' => true]); ?>
           <span class="font-medium text-strong"><?= e($review['name']); ?></span>

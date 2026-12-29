@@ -86,13 +86,13 @@ $header_actions = ob_get_clean();
     $is_scene      = $group['is_scene'] ?? false;
     $group_classes = class_names(
       'shop-group scroll-mt-section',
-      $is_scene ? 'bg-background py-page-y md:mx-inset md:rounded-scene [&_.text-muted]:text-body' : ''
+      $is_scene ? 'bg-background py-page-y md:mx-inset md:rounded-container-lg [&_.text-muted]:text-body' : ''
     );
     ?>
     <section class="<?= e($group_classes); ?>" id="<?= e($group['id']); ?>" aria-labelledby="<?= e($group['id']); ?>-title">
       <div class="mx-auto grid w-full max-w-page gap-group px-gutter">
         <div class="shop-group-heading grid gap-tight">
-          <h2 class="text-3xl font-display font-normal text-strong" id="<?= e($group['id']); ?>-title"><?= e($group['title']); ?></h2>
+          <h2 class="text-3xl font-display font-semibold text-strong" id="<?= e($group['id']); ?>-title"><?= e($group['title']); ?></h2>
           <p class="text-pretty"><?= e($group['text']); ?></p>
         </div>
         <ul class="shop-group-list grid grid-cols-2 gap-x-inset gap-y-group lg:grid-cols-4" role="list">

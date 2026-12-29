@@ -47,7 +47,7 @@ $body = preg_replace('/\A# .+\n/', '', $markdown);
   </nav>
   <header class="flow-header flex flex-wrap items-end justify-between gap-item">
     <div class="grid justify-items-start gap-item">
-      <h1 class="text-4xl font-display font-normal text-balance text-strong sm:text-5xl"><?= e($flow['title']); ?></h1>
+      <h1 class="text-4xl font-display font-semibold text-balance text-strong sm:text-5xl"><?= e($flow['title']); ?></h1>
       <?php component('status', ['label' => $flow['status'], 'variant' => flow_status_variant($flow['status'])]); ?>
     </div>
     <?php component('button', [

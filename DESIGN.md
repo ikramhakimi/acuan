@@ -29,7 +29,6 @@ Borrow the principle named here, not the brand, the artwork or the copy.
 
 | Reference | Borrow | Leave |
 | --- | --- | --- |
-| [Hims](https://www.hims.com/) | Each section is one large rounded panel with its own color. The photo fills the panel, and translucent product cards sit on it. Buttons and labels take the panel's color. | The same section layout repeated five times. |
 | [Numan](https://www.numan.com/) | One hue across the page: tinted background, dark ink section, saturated button. A product render much larger than its text. | The all-capitals headline. |
 | [Noah](https://www.ofnoah.sg/), [Zoey](https://www.ofzoey.sg/) | A soft glow behind the main object. Small cards that overlap it. Light and dark sections in turn. A score as the hero image. | Tiny, faint labels. |
 | [Stripe](https://stripe.com/en-my) | One vivid color moment on a quiet page. Working interface pieces shown on a gradient. Two-tone headlines. | The hairline grid and outlined tiles. |
@@ -83,10 +82,10 @@ Shadows are wide, soft and tinted (`shadow-lifted`). Never use a small, dark, gr
 ### 5. Use strong contrast in scale
 
 - One headline per screen is clearly the largest thing. Keep it to about eight words.
-- Make supporting text much smaller than the headline, not slightly smaller. Body text stays at 16px to 18px
-  (`text-lg` or `text-xl`).
+- Make supporting text much smaller than the headline, not slightly smaller. Body text stays at 14px
+  (`text-base`).
 - Mix one large tile with small ones. A row of equal cards is the last choice, not the first.
-- Large panels have large corners, and the small parts inside them have smaller corners.
+- Keep corners small: 12px on section panels, 8px on cards and pictures. Parts inside a card are never rounder than it.
 
 ### 6. Move once, with a reason
 
@@ -143,11 +142,11 @@ Check each one against "Before showing a design", then show me the screenshots.
 | Need | Use |
 | --- | --- |
 | Scene colors | `bg-mist` with `text-strong`, `text-body` and `text-primary`. `bg-ink` with `text-on-ink`, `text-on-ink-body` and `text-ink-accent`. |
-| Corners | `rounded-scene` (40px) for section panels, `rounded-tile` (24px) for cards and pictures. |
+| Corners | `rounded-container-lg` (12px) for section panels, `rounded-container` (8px) for cards and pictures. Do not use `rounded-tile` or `rounded-scene`. |
 | Display title | `text-6xl sm:text-7xl`, for one headline per page. `text-8xl` from `lg` when it is a few words. |
 | Overlapping card | `shadow-lifted`, with no border. |
 | Card without an outline | `card` with `tone` set to `plain` or `scene`. |
-| Body text | `text-lg` (16px) or `text-xl` (18px). |
+| Body text | `text-base` (14px). |
 | A component that must match its scene | Override its type, padding, radius or color where it is used. |
 | A value that no token has | A public page token in `styles/tokens.css` on the project branch. |
 

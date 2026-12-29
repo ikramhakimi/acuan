@@ -129,17 +129,17 @@ ob_start();
   <section class="contact-main mx-auto grid w-full max-w-page items-start gap-section px-gutter lg:grid-cols-2" aria-labelledby="contact-title">
     <div class="grid gap-section">
       <div class="grid gap-item">
-        <h1 class="text-5xl font-display font-normal text-balance text-strong sm:text-7xl" id="contact-title">Talk to the Clinic</h1>
-        <p class="max-w-medium text-xl text-pretty">Ask about your hair, a treatment or an order. A real person answers.</p>
+        <h1 class="text-5xl font-display font-semibold text-balance text-strong sm:text-7xl" id="contact-title">Talk to the Clinic</h1>
+        <p class="max-w-medium text-base text-pretty">Ask about your hair, a treatment or an order. A real person answers.</p>
       </div>
       <ul class="contact-channels grid gap-related" role="list">
         <?php foreach ($channels as $channel): ?>
           <li>
             <a
-              class="group/channel flex items-center gap-item rounded-tile py-row-y-md outline-ring focus-visible:outline-2"
+              class="group/channel flex items-center gap-item rounded-container py-row-y-md outline-ring focus-visible:outline-2"
               href="<?= e($channel['href']); ?>"
             >
-              <span class="grid size-14 shrink-0 place-items-center rounded-container-lg bg-mist text-primary">
+              <span class="grid size-14 shrink-0 place-items-center rounded-container bg-mist text-primary">
                 <?php component('icon', ['name' => $channel['icon']]); ?>
               </span>
               <span class="grid min-w-0">
@@ -152,21 +152,21 @@ ob_start();
       </ul>
     </div>
 
-    <div class="contact-card scroll-mt-section rounded-scene bg-mist p-container-xl lg:p-gutter-lg" id="message-form">
+    <div class="contact-card scroll-mt-section rounded-container-lg bg-mist p-container-xl lg:p-gutter-lg" id="message-form">
       <?php if ($sent !== null): ?>
         <div class="grid justify-items-start gap-group" role="status">
-          <span class="grid size-14 place-items-center rounded-container-lg bg-surface text-success">
+          <span class="grid size-14 place-items-center rounded-container bg-surface text-success">
             <?php component('icon', ['name' => 'circle-check']); ?>
           </span>
           <div class="grid gap-related">
-            <h2 class="text-3xl font-display font-normal text-balance text-strong">Message Sent, <?= e($sent['name']); ?></h2>
-            <p class="text-lg text-pretty">We will reply to <?= e($sent['email']); ?> within one working day.</p>
+            <h2 class="text-3xl font-display font-semibold text-balance text-strong">Message Sent, <?= e($sent['name']); ?></h2>
+            <p class="text-base text-pretty">We will reply to <?= e($sent['email']); ?> within one working day.</p>
           </div>
           <?php component('button', ['label' => 'Send Another Message', 'variant' => 'secondary', 'href' => url('contact')]); ?>
         </div>
       <?php else: ?>
         <div class="grid gap-group">
-          <h2 class="text-3xl font-display font-normal text-strong">Send a Message</h2>
+          <h2 class="text-3xl font-display font-semibold text-strong">Send a Message</h2>
           <?php component('form', [
             'action'  => url('contact') . '#message-form',
             'content' => $form_content,
@@ -180,20 +180,20 @@ ob_start();
 
   <section class="contact-visit mx-auto grid w-full max-w-wide gap-group px-inset" aria-labelledby="visit-title">
     <div class="mx-auto grid w-full max-w-page gap-related px-inset">
-      <h2 class="text-3xl font-display font-normal text-strong lg:text-5xl" id="visit-title">Visit us in Cyberjaya</h2>
-      <p class="text-lg text-pretty"><?= e(implode(' ', $clinic['address'])); ?></p>
+      <h2 class="text-3xl font-display font-semibold text-strong lg:text-5xl" id="visit-title">Visit us in Cyberjaya</h2>
+      <p class="text-base text-pretty"><?= e(implode(' ', $clinic['address'])); ?></p>
     </div>
 
     <?php // The hours card overlaps the map from lg, and sits under it on small screens. ?>
     <div class="contact-location relative grid gap-inset">
       <iframe
-        class="h-96 w-full rounded-scene bg-muted lg:h-144"
+        class="h-96 w-full rounded-container-lg bg-muted lg:h-144"
         src="https://maps.google.com/maps?q=<?= e($map_query); ?>&amp;z=15&amp;output=embed"
         title="Map showing <?= e($clinic['name']); ?>"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
       ></iframe>
-      <div class="contact-hours grid gap-group rounded-tile bg-ink p-container-xl text-on-ink [--color-ring:var(--text-color-on-ink)] lg:absolute lg:inset-y-group lg:right-group lg:w-96 lg:content-between lg:shadow-lifted">
+      <div class="contact-hours grid gap-group rounded-container bg-ink p-container-xl text-on-ink [--color-ring:var(--text-color-on-ink)] lg:absolute lg:inset-y-group lg:right-group lg:w-96 lg:content-between lg:shadow-lifted">
         <div class="grid gap-related">
           <p class="flex items-center gap-related text-on-ink-body">
             <span class="<?= e(class_names('size-3 rounded-full', $open ? 'bg-green-400' : 'bg-amber-400')); ?>" aria-hidden="true"></span>

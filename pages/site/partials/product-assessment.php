@@ -13,10 +13,10 @@ $assessment_facts = [
   <div class="mx-auto grid w-full max-w-page items-end gap-section px-gutter lg:grid-cols-2">
     <div class="grid justify-items-start gap-group">
       <div class="grid gap-item">
-        <h2 class="max-w-narrow text-3xl font-display font-normal text-balance lg:text-4xl" id="product-assessment-title">
+        <h2 class="max-w-narrow text-3xl font-display font-semibold text-balance lg:text-4xl" id="product-assessment-title">
           Not sure what your hair or scalp needs?
         </h2>
-        <p class="max-w-narrow text-lg text-pretty">
+        <p class="max-w-narrow text-base text-pretty">
           Tell us what you have noticed. A doctor looks at your answers and tells you what makes sense, even if that is nothing.
         </p>
       </div>

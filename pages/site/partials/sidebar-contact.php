@@ -37,7 +37,7 @@ $contact_link    = ['target' => '_blank', 'rel' => 'noopener'];
     <?php endforeach; ?>
   </div>
   <div>
-    <h2 class="text-2xl font-display font-normal text-balance text-strong">
+    <h2 class="text-2xl font-display font-semibold text-balance text-strong">
       <?= $contact_is_live ? 'In the Clinic Today' : 'Leave Us a Message'; ?>
     </h2>
     <p><?= e($contact_is_live ? $contact_names : 'We reply when the clinic opens.'); ?></p>

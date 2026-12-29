@@ -1,11 +1,8 @@
 <?php
 /**
- * A set to swap to, with its products and which of them are in the cart. In the drawer and on the cart page.
- * Data: $suggest_offer (from cart_set_offer()). Prints nothing when it is null. Optional $suggest_in_section: true when
- *       the page prints the title above it. The products are then side by side, and the button is beside the note.
+ * A set to swap to, with its products and which of them are in the cart. In the drawer. The cart page has set-steps.php.
+ * Data: $suggest_offer (from cart_set_offer()). Prints nothing when it is null.
  */
-$suggest_in_section = $suggest_in_section ?? false;
-
 if ($suggest_offer !== null) {
   $suggest_set    = $suggest_offer['set'];
   $suggest_extra  = $suggest_offer['extra'];
@@ -79,9 +76,9 @@ if ($suggest_offer !== null) {
     <input type="hidden" name="id" value="<?= e($suggest_set['id']); ?>">
     <?php // The title is one size smaller than the drawer title above it. ?>
     <?php component('frame', [
-      'title'         => $suggest_in_section ? '' : $suggest_offer['title'],
+      'title'         => $suggest_offer['title'],
       'heading_level' => 3,
-      'header_action' => !$suggest_in_section && $suggest_offer['saving'] > 0
+      'header_action' => $suggest_offer['saving'] > 0
         ? component_html('badge', ['label' => 'Save ' . site_price($suggest_offer['saving']), 'variant' => 'success'])
         : '',
       'panels'        => [['content' => $suggest_panel]],
@@ -91,13 +88,11 @@ if ($suggest_offer !== null) {
           'label'      => 'Swap to Set',
           'type'       => 'submit',
           'variant'    => 'secondary',
-          'class'      => $suggest_in_section ? 'max-sm:w-full' : 'w-full',
+          'class'      => 'w-full',
           'attributes' => ['id' => 'cart-swap-' . $suggest_set['id'], 'aria-describedby' => 'cart-set-note'],
         ],
       ],
-      'class'         => $suggest_in_section
-        ? 'max-sm:[&_.frame-actions]:w-full sm:[&_.cart-set-items]:grid-cols-3'
-        : '[&_.frame-title]:text-base [&_.frame-actions]:w-full',
+      'class'         => '[&_.frame-title]:text-base [&_.frame-actions]:w-full',
     ]); ?>
   </form>
 <?php endif; ?>

@@ -281,7 +281,7 @@ ob_start();
     <section class="treatment-results mx-auto grid w-full max-w-page grid-cols-1 gap-section px-gutter py-section" aria-labelledby="results-title">
       <div class="grid gap-item sm:justify-items-center sm:text-center">
         <p class="text-xs text-muted uppercase">Results</p>
-        <h2 class="text-3xl font-display font-normal text-balance text-strong lg:text-5xl" id="results-title">Twelve months, side by side</h2>
+        <h2 class="text-3xl font-display font-semibold text-balance text-strong lg:text-5xl" id="results-title">Twelve months, side by side</h2>
         <p class="text-pretty">Drag to compare. Results vary from person to person.</p>
       </div>
       <ul class="<?= count($results) > 1 ? 'grid gap-inset lg:grid-cols-2' : 'mx-auto w-full max-w-reading'; ?>" role="list">
@@ -300,7 +300,7 @@ ob_start();
 
   <section class="treatment-related mx-auto grid w-full max-w-page gap-section px-gutter" aria-labelledby="related-title">
     <div class="grid gap-item">
-      <h2 class="text-3xl font-display font-normal text-balance text-strong lg:text-5xl" id="related-title">Other treatments</h2>
+      <h2 class="text-3xl font-display font-semibold text-balance text-strong lg:text-5xl" id="related-title">Other treatments</h2>
       <p class="max-w-reading text-pretty">Each treatment works differently. Explore other options that may suit your hair concern.</p>
     </div>
     <ul class="grid gap-x-inset gap-y-group sm:grid-cols-3" role="list">
@@ -309,7 +309,7 @@ ob_start();
           <?php component('image', ['src' => asset($all_details[$item['id']]['photo']['src']), 'ratio' => 'square']); ?>
           <div>
             <p class="mb-1 text-xs text-muted"><?= e($item['type']); ?></p>
-            <h3 class="font-bold text-lg text-pretty text-strong">
+            <h3 class="font-semibold text-lg text-pretty text-strong">
               <?php component('link', [
                 'label'   => $item['name'],
                 'href'    => url('treatments/' . $item['slug']),

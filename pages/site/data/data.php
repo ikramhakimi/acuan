@@ -27,7 +27,7 @@ function can_add_to_cart(array $product): bool
 }
 
 // Class for a card on the order pages: its title has the size and font of the Order Summary title beside it.
-const ORDER_CARD_TITLE = '[&_.card-title]:text-2xl [&_.card-title]:font-display [&_.card-title]:font-normal';
+const ORDER_CARD_TITLE = '[&_.card-title]:text-2xl [&_.card-title]:font-display';
 
 /** What one of a product costs less than its regular price, or 0. */
 function product_saving(array $product): float
@@ -79,6 +79,7 @@ function rx_attributes(array $product, bool $has_link = true): array
 
   return [
     'data-rx-name'  => $product['name'],
+    'data-rx-title' => 'Is ' . product_base_name($product) . ' right for you?',
     'data-rx-price' => site_price($product['price']),
     'data-rx-photo' => asset(product_photo($product['id'])),
     'data-rx-href'  => $has_link ? product_url($product['id']) : '',

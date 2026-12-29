@@ -93,7 +93,7 @@ $render_tile = function (array $treatment, array $details) use ($price_text): vo
   <li class="treatment-card relative grid min-w-0 content-start gap-item rounded-container bg-muted p-inset">
     <?php component('image', ['src' => asset($details['photo']['src']), 'ratio' => 'photo']); ?>
     <div class="grid gap-tight px-related pb-related">
-      <h3 class="text-lg font-bold text-pretty text-strong">
+      <h3 class="text-lg font-semibold text-pretty text-strong">
         <?php component('link', [
           'label'   => $treatment['name'],
           'href'    => url('treatments/' . $treatment['slug']),

@@ -76,7 +76,7 @@ function flow_html(string $markdown, string $flow): string
     if ($text === []) {
       $text[] = $lines[$index++];
     }
-    $html .= '<p class="max-w-reading text-lg text-pretty">' . flow_inline_html(implode(' ', $text)) . '</p>';
+    $html .= '<p class="max-w-reading text-base text-pretty">' . flow_inline_html(implode(' ', $text)) . '</p>';
   }
 
   return $html;
@@ -127,7 +127,7 @@ function flow_heading_html(int $level, string $text): string
   $content = flow_inline_html($text);
 
   if ($level <= 2) {
-    return '<h2 class="mt-group scroll-mt-group text-3xl font-display font-normal text-strong" id="' . $id . '">' . $content . '</h2>';
+    return '<h2 class="mt-group scroll-mt-group text-3xl font-display font-semibold text-strong" id="' . $id . '">' . $content . '</h2>';
   }
 
   return '<h3 class="mt-related scroll-mt-group text-2xl font-semibold text-strong" id="' . $id . '">' . $content . '</h3>';
@@ -158,7 +158,7 @@ function flow_list_html(array $items, bool $is_ordered, string $flow): string
     $html   .= '<li class="pl-1 text-pretty">' . $task . flow_inline_html($text) . $nested . '</li>';
   }
 
-  $classes = 'grid max-w-reading grid-cols-1 list-outside gap-related pl-indent-list text-lg marker:text-muted ';
+  $classes = 'grid max-w-reading grid-cols-1 list-outside gap-related pl-indent-list text-base marker:text-muted ';
 
   return $is_ordered
     ? '<ol class="' . $classes . 'list-decimal">' . $html . '</ol>'

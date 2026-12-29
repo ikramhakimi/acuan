@@ -61,7 +61,7 @@ $privacy_note = 'Your answers stay private, are seen only by our clinical team a
 ?>
 <section class="assessment-register mx-auto grid w-full max-w-sm gap-group" aria-labelledby="assessment-register-title">
   <div class="assessment-register-header grid gap-related text-center">
-    <h1 class="text-3xl font-display font-normal text-pretty text-strong" id="assessment-register-title">
+    <h1 class="text-3xl font-display font-semibold text-pretty text-strong" id="assessment-register-title">
       Send Your Answers to Our Doctor
     </h1>
     <p class="text-pretty"><?= e($intro); ?></p>

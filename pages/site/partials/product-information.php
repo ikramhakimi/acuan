@@ -1,7 +1,7 @@
 <?php
 /**
  * Information cards below the gallery: doctor's note, one card with who the product is for and the assessment
- * (help for accessories), and two cards with an accordion.
+ * (help for accessories), and three cards with an accordion: about, before you buy and questions.
  * Parts without content are left out.
  * Data: $product, $details, $shop, $set_products (records in a set, empty for a single product), $is_accessory,
  *       $can_buy, $whatsapp_href, $mark_classes and $accordion_classes.
@@ -76,6 +76,22 @@ $facts = array_values(array_filter([
   ['label' => 'Shipped from', 'value' => $shop['ships_from']],
 ], fn (array $fact): bool => $fact['value'] !== ''));
 
+// Only the first question starts open.
+$questions = array_merge($details['faqs'] ?? [], $shop['faqs']);
+$faqs      = array_map(fn (array $faq, int $index): array => [
+  'title'   => $faq['question'],
+  'content' => '<p class="text-pretty">' . e($faq['answer']) . '</p>',
+  'open'    => $index === 0,
+], $questions, array_keys($questions));
+
+$faq_link = component_html('link', [
+  'label'      => 'Message us on WhatsApp',
+  'href'       => $whatsapp_href,
+  'class'      => 'font-medium text-strong',
+  'attributes' => ['target' => '_blank', 'rel' => 'noopener', 'aria-label' => 'Message us on WhatsApp (opens in a new tab)'],
+]);
+
+// `intro` is raw HTML below the title of the card. Items start open unless they set `open`.
 $accordion_cards = [
   'about'  => [
     'title' => 'About This Product',
@@ -105,6 +121,11 @@ $accordion_cards = [
       ['title' => 'Product information', 'content' => component_html('data-list', ['items' => $facts, 'divided' => true, 'columns' => 'split'])],
       ['title' => 'Delivery and returns', 'content' => $html_list($shop['returns'])],
     ],
+  ],
+  'faq'    => [
+    'title' => 'Questions About This Product',
+    'intro' => 'Still not sure? ' . $faq_link,
+    'items' => $faqs,
   ],
 ];
 ?>
@@ -168,12 +189,15 @@ $accordion_cards = [
   <?php foreach ($accordion_cards as $key => $accordion_card): ?>
     <?php $accordion_items = array_values(array_filter($accordion_card['items'], fn (array $item): bool => $item['content'] !== '')); ?>
     <?php ob_start(); ?>
+    <?php if (isset($accordion_card['intro'])): ?>
+      <p class="product-sections-intro -mt-container mb-container"><?= $accordion_card['intro']; ?></p>
+    <?php endif; ?>
     <?php // One accordion per section, so each is its own tile. The negative margins leave 8px around them. ?>
     <div class="product-sections -mx-container -mb-container grid gap-related">
       <?php foreach ($accordion_items as $index => $item): ?>
         <?php component('accordion', [
           'id'    => 'product-' . $key . '-' . ($index + 1),
-          'items' => [['open' => true] + $item],
+          'items' => [$item + ['open' => true]],
           'class' => class_names(
             'rounded-container bg-muted [&_.accordion-panel]:px-container [&_.accordion-panel]:leading-6',
             '[&_.accordion-trigger]:px-container',

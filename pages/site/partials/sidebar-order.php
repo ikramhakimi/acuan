@@ -19,7 +19,7 @@ $order_trust   = array_filter(
 );
 ?>
 <div class="flex items-baseline justify-between gap-item">
-  <h2 class="text-2xl font-display font-normal text-strong">Order Summary</h2>
+  <h2 class="text-2xl font-display font-semibold text-strong">Order Summary</h2>
   <?php if ($order_edit ?? false): ?>
     <?php component('link', ['label' => 'Edit cart', 'href' => url('cart'), 'class' => 'font-medium text-strong']); ?>
   <?php endif; ?>

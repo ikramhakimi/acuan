@@ -3,7 +3,8 @@
 // Required hooks: .js-cart-form on each form that posts to the cart, .js-cart-contents, .js-cart-status and
 // .js-cart-error once per page, and .js-cart-open (link to the cart) with .js-cart-count beside it in .js-cart-button.
 // Optional: .js-cart-quantity on a form that is sent when its quantity changes, and .js-cart-form-error inside a form,
-// to show its error there instead of in the cart.
+// to show its error there instead of in the cart. .js-product-set with data-product, on the product page, holds the
+// Complete the Set section, which changes with the cart.
 import { set_button_loading } from "../../../components/button/button.js";
 import { refresh_assessment_links } from "./assessment.js";
 import { close_rx_dialog, refresh_rx_others } from "./rx-dialog.js";
@@ -13,11 +14,15 @@ const OFFLINE = "Could not update your cart. Check your connection and try again
 let last_request = 0;
 
 async function send(form) {
+  const fields = new FormData(form);
+  const product_set = document.querySelector(".js-product-set");
+  if (product_set) fields.set("product", product_set.dataset.product);
+
   // Not form.action: these forms have a field with that name, which takes its place.
   const response = await fetch(form.getAttribute("action"), {
     method: "POST",
     headers: { Accept: "application/json" },
-    body: new FormData(form),
+    body: fields,
   });
 
   return response.json();
@@ -48,6 +53,14 @@ function show_contents(html) {
   if (!had_focus) return;
   const target = (focused_id && document.getElementById(focused_id)) || contents.querySelector("a, button");
   (target ?? contents.closest("dialog, main"))?.focus();
+}
+
+function show_product_set(html) {
+  const product_set = document.querySelector(".js-product-set");
+  if (!product_set || typeof html !== "string") return;
+
+  product_set.innerHTML = html;
+  product_set.hidden = html === "";
 }
 
 function show_error(form, message) {
@@ -82,6 +95,7 @@ async function handle_submit(event) {
 
     show_count(result);
     show_contents(result.html);
+    show_product_set(result.set_html);
     refresh_rx_others(result.rx_alternatives);
     show_error(form, result.ok ? "" : result.message);
 

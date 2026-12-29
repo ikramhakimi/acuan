@@ -149,16 +149,40 @@ function cart_set_offer(): ?array
   return $offers[0] ?? null;
 }
 
-/** Puts a set in the cart in place of one of each of its products. Any extra quantity of a product stays. */
+/**
+ * IDs in the cart that a set takes the place of, one of each: smaller sets with only its products, then its products
+ * that no such set covers.
+ */
+function cart_replaced(array $set): array
+{
+  $products = shop_products();
+  $in_cart  = array_column(array_column(cart_lines(), 'product'), 'id');
+  $items    = $set['items'] ?? [];
+  $replaced = [];
+  $covered  = [];
+
+  foreach ($in_cart as $id) {
+    $inside = $products[$id]['items'] ?? [];
+
+    if ($id !== $set['id'] && $inside !== [] && array_diff($inside, $items) === [] && array_intersect($inside, $covered) === []) {
+      $replaced[] = $id;
+      $covered    = array_merge($covered, $inside);
+    }
+  }
+
+  return array_merge($replaced, array_values(array_diff(array_intersect($items, $in_cart), $covered)));
+}
+
+/** Puts a set in the cart in place of one of each thing that cart_replaced() finds. Any extra quantity stays. */
 function cart_swap(array $set): array
 {
   $quantities = array_column(array_map(
     fn (array $line): array => ['id' => $line['product']['id'], 'quantity' => $line['quantity']],
     cart_lines()
   ), 'quantity', 'id');
-  $owned      = array_intersect($set['items'] ?? [], array_keys($quantities));
+  $replaced   = cart_replaced($set);
 
-  if ($owned === []) {
+  if ($replaced === []) {
     return ['ok' => false, 'message' => 'Your cart has no products from this set. Add the set from its page instead.'];
   }
 
@@ -167,7 +191,7 @@ function cart_swap(array $set): array
     return $result;
   }
 
-  foreach ($owned as $id) {
+  foreach ($replaced as $id) {
     $_SESSION['cart'][$id] = $quantities[$id] - 1;
     if ($_SESSION['cart'][$id] < 1) {
       unset($_SESSION['cart'][$id]);

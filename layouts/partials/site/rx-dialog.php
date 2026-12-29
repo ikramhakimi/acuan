@@ -1,29 +1,31 @@
 <?php
 /**
- * Dialog of the prescription products: why a doctor comes first, the steps, and products that need no prescription.
+ * Dialog of the prescription products: the product, the steps, what people get, why a doctor comes first, and products
+ * that need no prescription. From md, the product fills the left side. On small screens it is a row on top.
  * One dialog for every Rx product on the page. rx-dialog.js opens it and fills in the product that was clicked.
  * The flow is in flows/rx-product.md. The clinic must approve the reasons and the 24-hour reply before launch.
  */
-$rx_reasons = [
-  [
-    'title' => 'The cause matters',
-    'text'  => 'Hair loss has many causes, and this medicine only helps with some of them.',
-  ],
-  [
-    'title' => 'Your safety',
-    'text'  => 'It can cause side effects, and is not safe with some health conditions, other medicines or pregnancy.',
-  ],
-  [
-    'title' => 'The rules',
-    'text'  => 'In Malaysia, prescription medicine can only be supplied after a doctor has assessed you.',
-  ],
+$rx_steps = [
+  ['title' => 'You answer', 'text' => '10 short questions, then create a free account.'],
+  ['title' => 'A doctor reviews', 'text' => 'You hear back within 24 hours.'],
+  ['title' => 'You get a plan', 'text' => 'With the products that suit you best.'],
 ];
 
-$rx_steps = [
-  ['title' => 'Answer 10 short questions', 'text' => 'About your hair, scalp and health.'],
-  ['title' => 'Create a free account', 'text' => 'So our doctor can send you an answer.'],
-  ['title' => 'Hear from a doctor within 24 hours', 'text' => 'If it suits you, they will recommend it and help you get started.'],
+$rx_gains = [
+  'The best products for your hair and scalp, even if it is not this one',
+  'A check against your health and other medicines',
+  'A free answer, with no need to buy',
 ];
+
+$rx_reasons = [
+  'Hair loss has many causes, and this medicine only helps with some of them.',
+  'It can cause side effects, and is not safe with some health conditions, other medicines or pregnancy.',
+  'In Malaysia, prescription medicine can only be supplied after a doctor has assessed you.',
+];
+
+$rx_reasons_html = '<ul class="grid list-square gap-related pl-indent-list marker:text-muted">'
+  . implode('', array_map(fn (string $reason): string => '<li>' . e($reason) . '</li>', $rx_reasons))
+  . '</ul>';
 
 // All are in the page. The ones the cart already covers are hidden, here and by rx-dialog.js after a change.
 $rx_others = array_filter(array_map(fn (string $id): array => shop_products()[$id] ?? [], RX_ALTERNATIVES));
@@ -32,49 +34,64 @@ $rx_open   = rx_alternatives();
 ob_start();
 ?>
 <div class="rx-dialog-body grid gap-group">
-  <div class="rx-product flex items-center gap-item rounded-container bg-muted p-inset">
-    <div class="w-20 shrink-0">
-      <img class="js-rx-photo aspect-square w-full rounded-container object-cover" alt="" width="80" height="80">
+  <?php // From md it is placed against the dialog itself, in the space that the dialog's left padding keeps free. ?>
+  <div class="rx-product flex items-center gap-item overflow-hidden rounded-container bg-photo p-inset overlay-border md:absolute md:inset-y-related md:left-related md:w-80 md:flex-col md:items-stretch md:gap-0 md:p-0">
+    <div class="w-20 shrink-0 md:flex md:min-h-0 md:w-full md:flex-1 md:items-center">
+      <img class="js-rx-photo aspect-square w-full object-cover" alt="" width="320" height="320">
     </div>
-    <div class="grid min-w-0 flex-1 gap-tight">
-      <p class="text-lg font-semibold text-strong js-rx-name"></p>
-      <p class="tabular-nums js-rx-price"></p>
+    <div class="flex min-w-0 flex-1 items-center justify-between gap-item md:flex-none md:items-end md:p-container-lg">
+      <div class="grid min-w-0 gap-tight">
+        <p class="text-lg font-semibold text-strong js-rx-name"></p>
+        <p class="text-strong tabular-nums js-rx-price"></p>
+      </div>
+      <?php include APP_ROOT . '/pages/site/partials/prescription-label.php'; ?>
     </div>
-    <?php include APP_ROOT . '/pages/site/partials/prescription-label.php'; ?>
   </div>
-  <section class="rx-reasons grid gap-inset" aria-labelledby="rx-reasons-title">
-    <h3 class="text-lg font-semibold text-strong" id="rx-reasons-title">Why we ask for this</h3>
-    <ul class="grid gap-item sm:grid-cols-3" role="list">
-      <?php foreach ($rx_reasons as $rx_reason): ?>
-        <li class="grid content-start gap-tight">
-          <h4 class="font-semibold text-strong"><?= e($rx_reason['title']); ?></h4>
-          <p class="text-pretty"><?= e($rx_reason['text']); ?></p>
-        </li>
-      <?php endforeach; ?>
-    </ul>
-  </section>
-  <section class="rx-steps grid gap-inset rounded-container bg-mist p-container-lg" aria-labelledby="rx-steps-title">
-    <h3 class="text-lg font-semibold text-strong" id="rx-steps-title">How it works</h3>
-    <ol class="grid gap-inset" role="list">
+
+  <section class="rx-steps" aria-labelledby="rx-steps-title">
+    <h3 class="sr-only" id="rx-steps-title">How it works</h3>
+    <ol class="grid gap-item sm:grid-cols-3" role="list">
       <?php foreach ($rx_steps as $index => $rx_step): ?>
-        <li class="flex gap-inset">
-          <span class="w-4 shrink-0 font-semibold text-primary tabular-nums" aria-hidden="true"><?= $index + 1; ?></span>
-          <div class="grid min-w-0">
+        <li class="flex gap-inset sm:grid sm:content-start">
+          <span
+            class="flex size-control-sm shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold text-strong tabular-nums"
+            aria-hidden="true"
+          ><?= $index + 1; ?></span>
+          <div class="grid min-w-0 content-start gap-tight">
             <h4 class="font-semibold text-strong"><?= e($rx_step['title']); ?></h4>
-            <p class="text-pretty"><?= e($rx_step['text']); ?></p>
+            <p class="text-sm text-pretty"><?= e($rx_step['text']); ?></p>
           </div>
         </li>
       <?php endforeach; ?>
     </ol>
   </section>
+
+  <section class="rx-gains grid gap-inset rounded-container bg-muted p-container" aria-labelledby="rx-gains-title">
+    <h3 class="font-semibold text-strong" id="rx-gains-title">What you get from the doctor</h3>
+    <ul class="grid gap-related" role="list">
+      <?php foreach ($rx_gains as $rx_gain): ?>
+        <li class="flex gap-related text-pretty">
+          <?php component('icon', ['name' => 'check', 'size' => 'sm', 'class' => 'mt-0.5 text-success']); ?>
+          <?= e($rx_gain); ?>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  </section>
+
+  <?php component('accordion', [
+    'id'    => 'rx-reasons',
+    'items' => [['title' => 'Why do I need a doctor first?', 'content' => $rx_reasons_html]],
+    'class' => 'rounded-container bg-muted [&_.accordion-panel]:px-container [&_.accordion-trigger]:px-container',
+  ]); ?>
+
   <section
     class="rx-others grid gap-inset js-rx-others"
     aria-labelledby="rx-others-title"
     <?= attributes(['hidden' => $rx_open === []]); ?>
   >
     <div class="grid gap-tight">
-      <h3 class="text-lg font-semibold text-strong" id="rx-others-title">Want something you can use today?</h3>
-      <p class="text-pretty">Everyday care for your scalp and fuller-looking hair. No prescription needed.</p>
+      <h3 class="font-semibold text-strong" id="rx-others-title">Want something you can use today?</h3>
+      <p class="text-sm text-pretty">Everyday care for your scalp and fuller-looking hair. No prescription needed.</p>
     </div>
     <ul class="grid gap-item" role="list">
       <?php foreach ($rx_others as $rx_other): ?>
@@ -117,15 +134,16 @@ ob_start();
 // The trigger stays hidden: rx-dialog.js clicks it, so dialog.js does the opening.
 component('dialog', [
   'id'                => 'rx-dialog',
-  'title'             => 'A doctor needs to recommend this first',
-  'description'       => 'The assessment is free, and you do not have to buy anything.',
-  'size'              => 'lg',
+  'title'             => 'Is this product right for you?',
+  'description'       => 'It needs a prescription, so a doctor checks first.',
+  'size'              => 'xl',
   'close_on_backdrop' => true,
+  'class'             => 'md:min-h-140 md:pl-82',
   'trigger'           => ['label' => 'About prescription products', 'attributes' => ['hidden' => true]],
   'content'           => ob_get_clean(),
   'actions'           => [
     [
-      'label' => 'Start Free Assessment',
+      'label' => "See If I'm Eligible",
       'href'  => url('assessment-quiz'),
       'size'  => 'lg',
       'class' => 'grow js-assessment-start',

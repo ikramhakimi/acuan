@@ -4,7 +4,7 @@
 $consultation_changes = ['hairline' => 'Hairline', 'crown' => 'Crown', 'overall' => 'All Over', 'patches' => 'Patches'];
 ?>
 <div class="grid gap-item">
-  <h2 class="text-2xl font-display font-normal text-balance text-strong">Get a Free Consultation</h2>
+  <h2 class="text-2xl font-display font-semibold text-balance text-strong">Get a Free Consultation</h2>
   <p class="text-pretty">Start with one question. Where have you noticed hair loss?</p>
 </div>
 <ul class="grid grid-cols-2 gap-related" role="list">

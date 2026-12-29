@@ -4,15 +4,16 @@
  * Every form here includes cart-view.php, so the answer is this file and not the contents of the drawer.
  */
 require_once __DIR__ . '/page-shell.php';
+require_once __DIR__ . '/../data/sets.php';
 
 $cart_view        = 'page';
 $cart_lines       = cart_lines();
 $cart_count       = cart_count();
 $cart_empty_level = 2;
-$suggest_offer    = cart_set_offer();
+$cart_set         = set_steps_html();
 $cart_shop        = require __DIR__ . '/../data/shop.php';
 
-// One section below the cart: the set, or single products when there is no set to offer.
+// One section below the cart: the sets, or single products when there is no set to offer.
 $cart_suggestions = cart_suggestions($cart_lines);
 
 ob_start();
@@ -143,24 +144,15 @@ if ($cart_lines !== []) {
 
 ob_start();
 ?>
-<?php if ($suggest_offer !== null): ?>
-  <?php $suggest_in_section = true; ?>
-  <section class="cart-set-section mx-auto grid w-full max-w-page gap-group px-gutter" aria-labelledby="cart-set-title">
-    <div class="flex flex-wrap items-center justify-between gap-x-item gap-y-related">
-      <h2 class="text-3xl font-display font-normal text-strong" id="cart-set-title"><?= e($suggest_offer['title']); ?></h2>
-      <?php if ($suggest_offer['saving'] > 0): ?>
-        <?php component('badge', ['label' => 'Save ' . site_price($suggest_offer['saving']), 'variant' => 'success']); ?>
-      <?php endif; ?>
-    </div>
-    <div class="[&_.cart-suggestions]:mt-0"><?php include __DIR__ . '/cart-set-offer.php'; ?></div>
-  </section>
+<?php if ($cart_set !== ''): ?>
+  <?= $cart_set; ?>
 <?php elseif ($cart_suggestions['items'] !== []): ?>
   <?php
   // One product fills the row, so a short list does not leave a gap.
   $suggest_columns = [1 => '', 2 => 'lg:grid-cols-2', 3 => 'lg:grid-cols-3'][count($cart_suggestions['items'])];
   ?>
   <section class="cart-more mx-auto grid w-full max-w-page gap-group px-gutter" aria-labelledby="cart-more-title">
-    <h2 class="text-3xl font-display font-normal text-strong" id="cart-more-title"><?= e($cart_suggestions['title']); ?></h2>
+    <h2 class="text-3xl font-display font-semibold text-strong" id="cart-more-title"><?= e($cart_suggestions['title']); ?></h2>
     <ul class="<?= e(class_names('cart-more-list grid grid-cols-1 gap-inset', $suggest_columns)); ?>" role="list">
       <?php foreach ($cart_suggestions['items'] as $item): ?>
         <li class="cart-more-item flex items-center gap-item rounded-container border border-border bg-surface p-inset">

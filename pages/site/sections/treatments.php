@@ -25,7 +25,7 @@ $action_classes = class_names(
     <div class="home-treatments-heading grid gap-item sm:justify-items-center sm:text-center">
       <p class="text-xs text-muted uppercase">Treatments</p>
       <h2
-        class="max-w-reading text-3xl font-display font-normal text-balance text-strong lg:text-5xl"
+        class="max-w-reading text-3xl font-display font-semibold text-balance text-strong lg:text-5xl"
         id="home-treatments-title"
       >
         Treatments your doctor may suggest after your assessment
@@ -51,7 +51,7 @@ $action_classes = class_names(
           </div>
           <div class="treatment-card-content">
             <p class="mb-1 text-xs text-muted"><?= e($treatment['type']); ?></p>
-            <h3 class="text-lg font-bold text-pretty text-strong">
+            <h3 class="text-lg font-semibold text-pretty text-strong">
               <?php component('link', ['label' => $treatment['name'], 'href' => url('treatments/' . $treatment['slug']), 'variant' => 'standalone']); ?>
             </h3>
             <p class="text-pretty"><?= e($treatment['summary']); ?></p>

@@ -58,9 +58,9 @@ $name_link = component_html('link', [
   <div class="grid">
     <p class="product-card-label text-xs text-muted mb-1"><?= e($product_label); ?></p>
     <?php if ($product_level === 4): ?>
-      <h4 class="product-card-name text-lg font-bold text-strong"><?= $name_link; ?></h4>
+      <h4 class="product-card-name text-lg font-semibold text-strong"><?= $name_link; ?></h4>
     <?php else: ?>
-      <h3 class="product-card-name text-lg font-bold text-strong"><?= $name_link; ?></h3>
+      <h3 class="product-card-name text-lg font-semibold text-strong"><?= $name_link; ?></h3>
     <?php endif; ?>
     <p class="product-card-price flex flex-wrap items-baseline gap-related">
       <?= e(site_price($product['price'])); ?>

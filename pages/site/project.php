@@ -138,7 +138,7 @@ ob_start();
 <div class="project-progress grid gap-item self-end">
   <p class="flex items-baseline gap-related">
     <span class="text-5xl font-display text-strong tabular-nums"><?= $percent; ?>%</span>
-    <span class="text-lg">of the client site is done</span>
+    <span class="text-base">of the client site is done</span>
   </p>
   <div class="h-2 overflow-hidden rounded-full bg-border" aria-hidden="true">
     <div class="h-full rounded-full bg-primary" style="width: <?= $percent; ?>%"></div>
@@ -155,7 +155,7 @@ $header_media = ob_get_clean();
 ob_start();
 ?>
 <section class="project-waiting grid gap-item" aria-labelledby="project-waiting-title">
-  <h2 class="text-2xl font-display font-normal text-strong" id="project-waiting-title">Waiting for You</h2>
+  <h2 class="text-2xl font-display font-semibold text-strong" id="project-waiting-title">Waiting for You</h2>
   <?php if ($waiting === []): ?>
     <p>Nothing. Claude can continue.</p>
   <?php else: ?>

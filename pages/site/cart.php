@@ -4,8 +4,9 @@
  * without JavaScript the browser comes back to this page, which shows the same contents.
  * Fields: action (add, update, remove, swap or reorder), id (the order number for reorder) and quantity. view is 'page' for
  * the forms of this page, so cart.js gets the contents of the page back in place of those of the drawer.
+ * product is the ID of the product page a form is on, so cart.js also gets its Complete the Set section.
  */
-require_once __DIR__ . '/data/account.php';
+require_once __DIR__ . '/data/sets.php';
 require_once __DIR__ . '/partials/page-shell.php';
 
 $page_title    = 'Your Cart | RR HairClinic';
@@ -30,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       'label'           => cart_label(cart_count()),
       'html'            => $html,
       'rx_alternatives' => rx_alternatives(),
+      'set_html'        => ($fields['product'] ?? '') === '' ? null : set_steps_html($fields['product']),
     ]);
     exit;
   }

@@ -34,7 +34,7 @@ $assurances = [
         ]); ?>
       </div>
     </div>
-    <h1 class="product-name text-4xl font-display font-normal text-pretty text-strong lg:text-5xl"><?= e($product['name']); ?></h1>
+    <h1 class="product-name text-4xl font-display font-semibold text-pretty text-strong lg:text-5xl"><?= e($product['name']); ?></h1>
     <?php if ($review_count > 0): ?>
       <a
         class="hidden! product-rating flex w-fit items-center gap-related rounded-item underline-offset-4 outline-ring hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:py-related"
@@ -125,9 +125,9 @@ $assurances = [
     </form>
   <?php elseif ($product['prescription']): ?>
     <div class="product-prescription grid gap-item"<?= attributes(rx_attributes($product, false)); ?>>
-      <p>This product needs a prescription. Answer 10 short questions, and a doctor will tell you if it suits you.</p>
+      <p>This product needs a prescription. Answer 10 short questions for free, and a doctor will tell you if it suits you.</p>
       <?php component('button', [
-        'label'      => 'Start Free Assessment',
+        'label'      => "See If I'm Eligible",
         'href'       => url('assessment-quiz'),
         'size'       => 'lg',
         'class'      => 'w-full js-assessment-start js-rx-open',

@@ -15,7 +15,7 @@ Rx products are the records with `'prescription' => true` in `pages/site/data/cl
 ## Entry points
 
 - The photo, name or Start Assessment button of an Rx card, in the shop and in "You may also like".
-- Start Free Assessment on an Rx product page. The page itself opens as normal, because a dialog must not open by itself.
+- See If I'm Eligible on an Rx product page. The page itself opens as normal, because a dialog must not open by itself.
 
 A click with Ctrl, Cmd or the middle button still opens the product page in a new tab. Without JavaScript, the photo and
 name open the product page, and the buttons open the assessment.
@@ -44,7 +44,7 @@ The modal lets the client start or continue the assessment, read the product det
 ```mermaid
 flowchart TD
   modal[Why a doctor comes first] -->|View Full Details| details[Product page]
-  details -->|Start Free Assessment| return_modal[Why a doctor comes first]
+  details -->|See If I'm Eligible| return_modal[Why a doctor comes first]
   modal -->|Start or continue| quiz[10 questions]
   modal -->|Add without Rx| cart[Cart drawer]
   modal -->|Close| back[Same place on the page]
@@ -85,23 +85,25 @@ flowchart TD
 
 ## The modal
 
-One `dialog` component, size `lg`, shared by every Rx product on the page. The order below is also the reading order.
+One `dialog` component, size `xl`, shared by every Rx product on the page. From 768px the product fills the left side. On
+small screens it is a row above the steps.
 
 | Part | Content |
 | --- | --- |
-| Product | Small photo, name, price and the Rx label |
-| Title | A doctor needs to recommend this first |
-| Lead | The assessment is free, and you do not have to buy anything. |
-| Why | Three short reasons, see below |
-| Steps | 1. Answer 10 short questions. 2. Create a free account, so the doctor can reply. 3. Hear from a doctor within 24 hours. |
-| Main action | Start Free Assessment. It says Continue Assessment when there are saved answers |
-| Second action | View Full Details, which opens the product page with side effects and safety information |
+| Title | Is Finox Pro right for you? With the name of the product, without its pack size |
+| Lead | It needs a prescription, so a doctor checks first. |
+| Product | Photo, name, price and the Rx label |
+| Steps | 1. You answer 10 short questions, then create a free account. 2. A doctor reviews, within 24 hours. 3. You get a plan, with the products that suit you best. |
+| What you get | The best products for your hair and scalp, even if it is not this one. A check against your health and other medicines. A free answer, with no need to buy. |
+| Why | "Why do I need a doctor first?" Closed at first. Three short reasons, see below |
 | Without Rx | "Want something you can use today?" Up to 3 products with price and Add |
+| Main action | See If I'm Eligible. It says Continue Assessment when there are saved answers |
+| Second action | View Full Details, which opens the product page with side effects and safety information. Not on the product page itself |
 
 The main action stays in view while the content scrolls. The products without Rx come last and use secondary buttons, so
 they are an alternative and do not compete with the assessment.
 
-### Why we ask for this
+### Why a doctor comes first
 
 | Reason | Copy |
 | --- | --- |

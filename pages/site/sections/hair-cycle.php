@@ -64,7 +64,7 @@ $hair_cycle_items = array_map(function (array $result) use ($hair_cycle_photos, 
     <div class="home-hair-cycle-heading grid gap-item sm:justify-items-center sm:text-center">
       <p class="text-xs text-muted uppercase">How Hair Grows</p>
       <h2
-        class="max-w-reading text-3xl font-display font-normal text-balance text-strong lg:text-5xl"
+        class="max-w-reading text-3xl font-display font-semibold text-balance text-strong lg:text-5xl"
         id="home-hair-cycle-title"
       >
         In cycles. That’s why it takes months.
