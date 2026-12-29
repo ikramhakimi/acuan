@@ -16,6 +16,7 @@ return [
   '/product'                      => ['page' => 'site/product', 'layout' => 'site'],
   '/treatments'                   => ['page' => 'site/treatments', 'layout' => 'site'],
   '/treatments/{slug}'            => ['page' => 'site/treatment', 'layout' => 'site'],
+  '/policies/{slug}'              => ['page' => 'site/policy', 'layout' => 'site'],
   '/cart'                         => ['page' => 'site/cart', 'layout' => 'site'],
   '/checkout'                     => ['page' => 'site/checkout', 'layout' => 'site'],
   '/checkout/payment'             => ['page' => 'site/checkout-payment', 'layout' => 'site'],
