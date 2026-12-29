@@ -3,7 +3,7 @@ $tokens = [
   'border'         => ['bg-border', 'Cards and other containers.'],
   'field'          => ['bg-field', 'Inputs, selects, textareas, checkboxes and radios. Darker than border, lighter than control. Below 3:1 contrast.'],
   'control'        => ['bg-control', 'Switches. Darker than field, so they are easier to find. Below 3:1 contrast.'],
-  'border-overlay' => ['bg-border-overlay', 'Secondary buttons and the edge of a picture. Translucent, so it takes its shade from what is behind it.'],
+  'border-overlay' => ['bg-border-overlay', 'Secondary buttons, overlays such as dialogs and menus, and the edge of a picture. Translucent, so it takes its shade from what is behind it.'],
   'ring'           => ['bg-ring', 'Keyboard focus outline. Indigo, the accent, so it stands out from zinc.'],
   'ring-soft'      => ['bg-ring-soft', 'Focus outline of fields, checkboxes, radios and switches. Always together with a primary border, because it is too light alone.'],
 ];
@@ -28,6 +28,7 @@ $backdrops = ['bg-surface', 'bg-muted', 'bg-selected', 'bg-warning-border', 'bg-
   <p class="docs-section-description mt-tight text-body">
     A gray border looks dirty on a color. Secondary buttons use border-border-overlay with bg-clip-padding and
     shadow-raised instead. Both are translucent, so they darken whatever is behind them.
+    Dialogs, drawers, popovers and menus use the same border and clipping, because they also sit on top of other content.
   </p>
   <div class="docs-sample mt-item grid grid-cols-2 overflow-hidden rounded-container border border-border sm:grid-cols-3">
     <?php foreach ($backdrops as $backdrop_class): ?>

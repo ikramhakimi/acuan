@@ -30,7 +30,8 @@ $sizes = [
 $popover_classes = class_names(
   'popover fixed inset-auto max-h-[calc(100dvh-1rem)] max-w-[calc(100vw-1rem)] gap-item overflow-y-auto',
   variant($sizes, $props['size']),
-  'rounded-container border border-border bg-surface p-container text-left text-base text-body shadow-popover open:grid',
+  'rounded-container border border-border-overlay bg-surface bg-clip-padding p-container text-left text-base text-body',
+  'shadow-popover open:grid',
   'font-normal wrap-anywhere whitespace-normal outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2',
   'opacity-0 open:opacity-100 starting:open:opacity-0',
   'transition-[opacity,overlay,display] transition-discrete duration-normal ease-exit open:ease-enter',

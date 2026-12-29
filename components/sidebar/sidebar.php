@@ -77,9 +77,10 @@ $surface_variants = [
   'inset'    => $is_right ? 'border-l bg-muted lg:border-l-0' : 'border-r bg-muted lg:border-r-0',
 ];
 
+// Below lg it covers the page, so its border is translucent like that of a drawer.
 // Out of view, the surface keeps its width, so its content does not wrap while the panel closes.
 $surface_classes = class_names(
-  'sidebar-surface flex min-w-0 flex-1 flex-col border-border',
+  'sidebar-surface flex min-w-0 flex-1 flex-col border-border-overlay bg-clip-padding lg:border-border',
   variant($surface_variants, $props['variant']),
   $is_icon ? '' : 'lg:w-64 lg:flex-none'
 );

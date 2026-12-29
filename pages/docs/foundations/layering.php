@@ -166,7 +166,7 @@ $surface_rules = [
   </p>
   <ol class="docs-layers isolate mt-item pt-3">
     <?php foreach ($layers as $name => [$layer_class, $usage]): ?>
-      <li class="relative -mt-3 max-w-md rounded-container border border-border bg-surface p-container shadow-popover <?= e($layer_class); ?>">
+      <li class="relative -mt-3 max-w-md rounded-container border border-border-overlay bg-surface bg-clip-padding p-container shadow-popover <?= e($layer_class); ?>">
         <p class="font-mono text-sm font-medium text-strong">
           z-<?= e($name); ?> <span class="font-normal text-body"><?= e($layer_values[$name] ?? ''); ?></span>
         </p>

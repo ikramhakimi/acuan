@@ -14,7 +14,8 @@ $props = array_merge([
 
 $menu_classes = class_names(
   'menu fixed inset-auto max-h-[calc(100dvh-1rem)] min-w-48 max-w-[calc(100vw-1rem)] gap-tight overflow-y-auto',
-  'rounded-container border border-border bg-surface p-popover text-base text-strong shadow-popover open:grid',
+  'rounded-container border border-border-overlay bg-surface bg-clip-padding p-popover text-base text-strong',
+  'shadow-popover open:grid',
   'opacity-0 open:opacity-100 starting:open:opacity-0',
   'transition-[opacity,overlay,display] transition-discrete duration-normal ease-exit open:ease-enter',
   'motion-reduce:transition-none js-menu'
