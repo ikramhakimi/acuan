@@ -47,13 +47,13 @@ $next_steps = [
   aria-labelledby="assessment-complete-title"
 >
   <div class="grid gap-item">
-    <h1 class="text-4xl font-semibold tracking-tight text-pretty text-strong" id="assessment-complete-title">
-      Your answers are with our doctor
+    <h1 class="text-4xl font-display font-normal text-pretty text-strong" id="assessment-complete-title">
+      Your Answers Are with Our Doctor
     </h1>
     <p class="text-lg text-pretty">Thank you. You will hear from us within 24 hours.</p>
   </div>
   <div class="grid gap-group rounded-tile bg-mist p-container-xl">
-    <h2 class="text-lg font-semibold text-strong">What happens next</h2>
+    <h2 class="text-lg font-semibold text-strong">What Happens Next</h2>
     <ol class="grid gap-item" role="list">
       <?php foreach ($next_steps as $index => $step): ?>
         <li class="flex gap-item">

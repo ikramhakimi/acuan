@@ -4,14 +4,17 @@
  * Mockup: no payment is taken and no card details are asked for. Confirming places the order in the session.
  */
 require_once __DIR__ . '/data/account.php';
+require_once __DIR__ . '/partials/page-shell.php';
 cart_start();
 
-$head_noindex = true;
-$page_title   = 'Payment | RR HairClinic';
-$page_current = 'checkout';
+$head_noindex  = true;
+$page_title    = 'Payment | RR HairClinic';
+$page_current  = 'checkout';
+$page_has_band = true;
 
-$details = $_SESSION['checkout'] ?? null;
-$total   = array_sum(array_column(cart_lines(), 'amount'));
+$details     = $_SESSION['checkout'] ?? null;
+$order_lines = cart_lines();
+$total       = array_sum(array_column($order_lines, 'amount'));
 
 if ($details === null || $total <= 0) {
   redirect_to('checkout');
@@ -36,35 +39,83 @@ for ($index = 0; $index < $count; $index++) {
     'value' => site_price($index === 0 ? $total - $part * ($count - 1) : $part),
   ];
 }
+
+$order_step = 'payment';
+ob_start();
+include __DIR__ . '/partials/order-steps.php';
+$header_steps = ob_get_clean();
+
+$atome_logo = '';
+if ($is_atome) {
+  ob_start();
+  include __DIR__ . '/partials/atome-logo.php';
+  $atome_logo = ob_get_clean();
+}
+
+$cards = [
+  [
+    'title'         => $is_atome ? 'Payment Schedule' : 'Amount to Pay',
+    'header_action' => $atome_logo,
+    'content'       => component_html('data-list', ['items' => $payments, 'columns' => 'split', 'divided' => true]),
+  ],
+  [
+    'title'         => 'Delivery Details',
+    'header_action' => component_html('link', [
+      'label'      => 'Edit',
+      'href'       => url('checkout'),
+      'class'      => 'text-base font-medium text-strong',
+      'attributes' => ['aria-label' => 'Edit delivery details'],
+    ]),
+    'content'       => component_html('data-list', [
+      'items'   => [
+        ['label' => 'Name', 'value' => $details['name']],
+        ['label' => 'Address', 'value' => order_address($details)],
+        ['label' => 'Phone number', 'value' => $details['phone']],
+        ['label' => 'Email', 'value' => $details['email']],
+      ],
+      'columns' => 'split',
+      'divided' => true,
+    ]),
+  ],
+];
+
+ob_start();
+foreach ($cards as $card) {
+  component('card', $card + ['heading_level' => 2, 'padding' => 'lg', 'class' => ORDER_CARD_TITLE]);
+}
 ?>
-<section class="payment mx-auto grid w-full max-w-medium gap-group px-gutter" aria-labelledby="payment-title">
-  <div class="grid gap-item">
-    <?php if ($is_atome): ?>
-      <div class="[&_svg]:h-6"><?php include __DIR__ . '/partials/atome-logo.php'; ?></div>
-    <?php endif; ?>
-    <h1 class="text-4xl font-semibold tracking-tight text-pretty text-strong" id="payment-title">
-      <?= $is_atome ? 'Split your payment with Atome' : 'Pay by card or online banking'; ?>
-    </h1>
-    <p class="text-lg text-pretty">
-      <?= $is_atome ? 'Pay the first part today and the rest later.' : 'Check the amount, then confirm to place your order.'; ?>
-    </p>
-  </div>
-  <dl class="payment-schedule grid gap-item rounded-tile bg-mist p-container-xl">
-    <?php foreach ($payments as $payment): ?>
-      <div class="flex items-baseline justify-between gap-item">
-        <dt><?= e($payment['label']); ?></dt>
-        <dd class="text-lg font-semibold text-strong tabular-nums"><?= e($payment['value']); ?></dd>
-      </div>
-    <?php endforeach; ?>
-    <?php if ($is_atome): ?>
-      <div class="flex items-baseline justify-between gap-item font-medium text-strong">
-        <dt>Total</dt>
-        <dd class="tabular-nums"><?= e(site_price($total)); ?></dd>
-      </div>
-    <?php endif; ?>
-  </dl>
-  <form class="payment-form grid gap-related" method="post" action="<?= e(url('checkout/payment')); ?>">
-    <?php component('button', ['label' => 'Confirm Payment', 'type' => 'submit', 'size' => 'lg', 'class' => 'w-full']); ?>
-    <?php component('button', ['label' => 'Back to Checkout', 'variant' => 'ghost', 'size' => 'lg', 'href' => url('checkout'), 'class' => 'w-full']); ?>
-  </form>
-</section>
+<form id="payment-form" method="post" action="<?= e(url('checkout/payment')); ?>">
+  <?php component('button', [
+    'label'   => 'Back to Checkout',
+    'href'    => url('checkout'),
+    'variant' => 'secondary',
+    'icon'    => 'arrow-left',
+  ]); ?>
+</form>
+<?php
+$content = ob_get_clean();
+
+// The button is in the side panel, outside the form, so it names the form it sends.
+$order_edit         = true;
+$order_installments = false;
+$order_action       = [
+  'label'      => 'Confirm Payment',
+  'type'       => 'submit',
+  'attributes' => ['form' => 'payment-form'],
+];
+
+ob_start();
+include __DIR__ . '/partials/sidebar-order.php';
+$side_content = ob_get_clean();
+
+page_shell([
+  'header'  => [
+    'title'   => $is_atome ? 'Split Your Payment with Atome' : 'Pay by Card or Online Banking',
+    'text'    => $is_atome
+      ? 'Pay the first part today and the rest later.'
+      : 'Check the amount, then confirm to place your order.',
+    'actions' => $header_steps,
+  ],
+  'side'    => ['label' => 'Order Summary', 'content' => $side_content, 'is_last' => true],
+  'content' => $content,
+]);

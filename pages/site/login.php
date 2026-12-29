@@ -56,7 +56,7 @@ if ($from === 'assessment') {
 
 $auth = [
   'action'       => url('login') . $query,
-  'title'        => 'Welcome back',
+  'title'        => 'Welcome Back',
   'intro'        => 'Log in to your RR HairClinic account.',
   'errors'       => $errors,
   'fields'       => ob_get_clean(),

@@ -30,7 +30,7 @@ $answer_classes = class_names(
 );
 ?>
 <div class="assessment mx-auto w-full max-w-medium">
-  <h1 class="sr-only">Hair assessment</h1>
+  <h1 class="sr-only">Hair Assessment</h1>
   <form
     class="assessment-form grid gap-section js-assessment"
     method="post"

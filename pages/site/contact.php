@@ -60,17 +60,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $sent = isset($_GET['sent']) ? ($_SESSION['contact'] ?? null) : null;
 
-// Open now, from the clinic's own time. Public holidays are not taken into account.
+// Open now, from the clinic's own time.
 $now   = new DateTime('now', new DateTimeZone($clinic['timezone']));
 $today = (int) $now->format('N');
-$time  = $now->format('H:i');
-$open  = false;
-
-foreach ($clinic['hours'] as $row) {
-  if (in_array($today, $row['days'], true) && $row['open'] !== '') {
-    $open = $time >= $row['open'] && $time < $row['close'];
-  }
-}
+$open  = clinic_is_open($clinic, $now);
 
 $whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question.');
 $map_query     = rawurlencode($clinic['name'] . ', ' . implode(' ', $clinic['address']));
@@ -136,7 +129,7 @@ ob_start();
   <section class="contact-main mx-auto grid w-full max-w-page items-start gap-section px-gutter lg:grid-cols-2" aria-labelledby="contact-title">
     <div class="grid gap-section">
       <div class="grid gap-item">
-        <h1 class="text-5xl font-semibold tracking-tight text-balance text-strong sm:text-7xl" id="contact-title">Talk to the clinic</h1>
+        <h1 class="text-5xl font-display font-normal text-balance text-strong sm:text-7xl" id="contact-title">Talk to the Clinic</h1>
         <p class="max-w-medium text-xl text-pretty">Ask about your hair, a treatment or an order. A real person answers.</p>
       </div>
       <ul class="contact-channels grid gap-related" role="list">
@@ -166,14 +159,14 @@ ob_start();
             <?php component('icon', ['name' => 'circle-check']); ?>
           </span>
           <div class="grid gap-related">
-            <h2 class="text-3xl font-semibold tracking-tight text-balance text-strong">Message sent, <?= e($sent['name']); ?></h2>
+            <h2 class="text-3xl font-display font-normal text-balance text-strong">Message Sent, <?= e($sent['name']); ?></h2>
             <p class="text-lg text-pretty">We will reply to <?= e($sent['email']); ?> within one working day.</p>
           </div>
           <?php component('button', ['label' => 'Send Another Message', 'variant' => 'secondary', 'href' => url('contact')]); ?>
         </div>
       <?php else: ?>
         <div class="grid gap-group">
-          <h2 class="text-3xl font-semibold tracking-tight text-strong">Send a message</h2>
+          <h2 class="text-3xl font-display font-normal text-strong">Send a Message</h2>
           <?php component('form', [
             'action'  => url('contact') . '#message-form',
             'content' => $form_content,
@@ -187,7 +180,7 @@ ob_start();
 
   <section class="contact-visit mx-auto grid w-full max-w-wide gap-group px-inset" aria-labelledby="visit-title">
     <div class="mx-auto grid w-full max-w-page gap-related px-inset">
-      <h2 class="text-3xl font-semibold tracking-tight text-strong lg:text-5xl" id="visit-title">Visit us in Cyberjaya</h2>
+      <h2 class="text-3xl font-display font-normal text-strong lg:text-5xl" id="visit-title">Visit us in Cyberjaya</h2>
       <p class="text-lg text-pretty"><?= e(implode(' ', $clinic['address'])); ?></p>
     </div>
 

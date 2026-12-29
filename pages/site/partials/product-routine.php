@@ -14,7 +14,7 @@ $saving     = $offer === null ? 0 : $offer_cost - $offer['price'];
   <div class="mx-auto grid w-full max-w-page gap-section px-gutter">
     <div class="grid gap-item sm:justify-items-center sm:text-center">
       <p class="text-xs text-muted uppercase"><?= $is_set ? 'In this set' : 'Works well with'; ?></p>
-      <h2 class="max-w-reading text-3xl font-semibold tracking-tight text-balance text-strong lg:text-4xl" id="product-routine-title">
+      <h2 class="max-w-reading text-3xl font-display font-normal text-balance text-strong lg:text-4xl" id="product-routine-title">
         <?= $is_set ? 'How the set fits together' : 'Complete your routine'; ?>
       </h2>
     </div>

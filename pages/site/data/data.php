@@ -26,6 +26,15 @@ function can_add_to_cart(array $product): bool
   return $product['stock'] > 0 && !$product['prescription'];
 }
 
+// Class for a card on the order pages: its title has the size and font of the Order Summary title beside it.
+const ORDER_CARD_TITLE = '[&_.card-title]:text-2xl [&_.card-title]:font-display [&_.card-title]:font-normal';
+
+/** What one of a product costs less than its regular price, or 0. */
+function product_saving(array $product): float
+{
+  return max(0, ($product['regular_price'] ?? 0) - $product['price']);
+}
+
 /** Formats an amount in RM: 68 => "RM 68.00". */
 function site_price(float $amount): string
 {
@@ -82,4 +91,19 @@ function product_photo(string $id): string
   $path = shop_products()[$id]['photo'] ?? '';
 
   return $path !== '' ? $path : 'images/products/pr-013.jpg';
+}
+
+// Whether the clinic is open at this moment, in the clinic's own time. Public holidays are not taken into account.
+function clinic_is_open(array $clinic, DateTime $now): bool
+{
+  $today = (int) $now->format('N');
+  $time  = $now->format('H:i');
+
+  foreach ($clinic['hours'] as $row) {
+    if (in_array($today, $row['days'], true) && $row['open'] !== '') {
+      return $time >= $row['open'] && $time < $row['close'];
+    }
+  }
+
+  return false;
 }

@@ -4,10 +4,12 @@
  * Sample products and prices: confirm them with the clinic before launch.
  */
 require_once __DIR__ . '/data/data.php';
+require_once __DIR__ . '/partials/page-shell.php';
 
 $page_title       = 'Shop | RR HairClinic';
 $page_description = 'Hair care and scalp care, on their own or as a set.';
 $page_current     = 'shop';
+$page_has_band    = true;
 
 $products    = shop_products();
 $in_category = fn (string $category): array => array_filter(
@@ -45,43 +47,52 @@ $shop_groups = [
 
 // A category without products does not show.
 $shop_groups = array_filter($shop_groups, fn (array $group): bool => $group['products'] !== []);
+
+ob_start();
+?>
+<nav class="shop-categories" aria-label="Product categories">
+  <ul class="flex flex-wrap gap-related" role="list">
+    <?php foreach ($shop_groups as $group): ?>
+      <li>
+        <?php component('button', [
+          'label'   => ucwords($group['title']),
+          'variant' => 'secondary',
+          'shape'   => 'pill',
+          'href'    => '#' . $group['id'],
+        ]); ?>
+      </li>
+    <?php endforeach; ?>
+  </ul>
+</nav>
+<?php
+$header_actions = ob_get_clean();
 ?>
 <div class="shop grid grid-cols-1 gap-page-y">
-  <header class="shop-header mx-auto grid w-full max-w-page gap-group px-gutter">
-    <div class="grid gap-item">
-      <h1 class="max-w-reading text-4xl font-semibold tracking-tight text-balance text-strong sm:text-5xl">
-        Everyday care for your hair and scalp
-      </h1>
-      <p class="max-w-reading text-lg text-pretty">Choose a single product, or save with a set.</p>
-    </div>
-    <nav class="shop-categories" aria-label="Product categories">
-      <ul class="flex flex-wrap gap-related" role="list">
-        <?php foreach ($shop_groups as $group): ?>
-          <li>
-            <?php component('button', [
-              'label'   => ucwords($group['title']),
-              'variant' => 'secondary',
-              'shape'   => 'pill',
-              'href'    => '#' . $group['id'],
-            ]); ?>
-          </li>
-        <?php endforeach; ?>
-      </ul>
-    </nav>
-  </header>
+  <?php page_shell_header([
+    'eyebrow' => 'Shop',
+    'title'   => 'Everyday Care for Your Hair and Scalp',
+    'text'    => 'Choose a single product, or save with a set.',
+    'actions' => $header_actions,
+    'media'   => component_html('image', [
+      'src'        => asset('images/products/pr-022.jpg'),
+      'alt'        => 'White pump bottle, dropper bottle and nozzle bottle in a row',
+      'ratio'      => 'square',
+      'attributes' => ['loading' => 'eager', 'fetchpriority' => 'high'],
+    ]),
+  ]); ?>
 
   <?php foreach ($shop_groups as $group): ?>
     <?php
     $is_scene      = $group['is_scene'] ?? false;
     $group_classes = class_names(
       'shop-group scroll-mt-section',
-      $is_scene ? 'bg-mist py-page-y md:mx-inset md:rounded-scene [&_.text-muted]:text-body' : ''
+      $is_scene ? 'bg-background py-page-y md:mx-inset md:rounded-scene [&_.text-muted]:text-body' : ''
     );
     ?>
     <section class="<?= e($group_classes); ?>" id="<?= e($group['id']); ?>" aria-labelledby="<?= e($group['id']); ?>-title">
       <div class="mx-auto grid w-full max-w-page gap-group px-gutter">
         <div class="shop-group-heading grid gap-tight">
-          <h2 class="text-3xl font-semibold tracking-tight text-strong" id="<?= e($group['id']); ?>-title"><?= e($group['title']); ?></h2>
+          <h2 class="text-3xl font-display font-normal text-strong" id="<?= e($group['id']); ?>-title"><?= e($group['title']); ?></h2>
           <p class="text-pretty"><?= e($group['text']); ?></p>
         </div>
         <ul class="shop-group-list grid grid-cols-2 gap-x-inset gap-y-group lg:grid-cols-4" role="list">

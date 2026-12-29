@@ -105,7 +105,7 @@ function cart_label(int $count): string
 
 /**
  * The set to offer in place of single products in the cart, or null. The one with the fewest products still to get wins.
- * Returns the set, its products, the IDs of those in the cart, the saving against buying each on its own,
+ * Returns a title, the set, its products, the IDs of those in the cart, the saving against buying each on its own,
  * and what a swap adds to the total (negative when the cart gets cheaper).
  */
 function cart_set_offer(): ?array
@@ -127,6 +127,7 @@ function cart_set_offer(): ?array
     }
 
     $offers[] = [
+      'title'  => count($owned) === count($items) ? 'Pay Less with the Set' : 'Complete the Set',
       'set'    => $set,
       'items'  => array_map(fn (string $id): array => $products[$id], $items),
       'owned'  => $owned,

@@ -40,7 +40,7 @@ $status_texts = [
 <div class="account mx-auto grid w-full max-w-page grid-cols-1 gap-section px-gutter">
   <header class="account-header flex flex-wrap items-end justify-between gap-item">
     <div class="grid gap-related">
-      <h1 class="text-4xl font-semibold tracking-tight text-strong">Hello, <?= e($account['name']); ?></h1>
+      <h1 class="text-4xl font-display font-normal text-strong">Hello, <?= e($account['name']); ?></h1>
       <p class="text-lg wrap-anywhere"><?= e($account['email']); ?></p>
     </div>
     <form method="post" action="<?= e(url('account')); ?>">
@@ -50,7 +50,7 @@ $status_texts = [
   <section class="account-assessment grid gap-group rounded-tile bg-mist p-container-lg lg:p-container-xl" aria-labelledby="account-assessment-title">
     <?php if ($status === 'none'): ?>
       <div class="grid gap-related">
-        <h2 class="text-2xl font-semibold text-strong" id="account-assessment-title">Your assessment</h2>
+        <h2 class="text-2xl font-display font-normal text-strong" id="account-assessment-title">Your Assessment</h2>
         <p>Answer 10 short questions and a doctor will review them for free.</p>
       </div>
       <div>
@@ -58,7 +58,7 @@ $status_texts = [
       </div>
     <?php else: ?>
       <div class="grid justify-items-start gap-related">
-        <h2 class="text-2xl font-semibold text-strong" id="account-assessment-title">Your assessment</h2>
+        <h2 class="text-2xl font-display font-normal text-strong" id="account-assessment-title">Your Assessment</h2>
         <?php component('status', ['label' => $status_texts[$status]['label'], 'variant' => $status_texts[$status]['variant']]); ?>
         <p><?= e($status_texts[$status]['text']); ?></p>
       </div>
@@ -87,7 +87,7 @@ $status_texts = [
     <?php endif; ?>
   </section>
   <section class="account-order grid gap-group" aria-labelledby="account-order-title">
-    <h2 class="text-2xl font-semibold text-strong" id="account-order-title">Your latest order</h2>
+    <h2 class="text-2xl font-display font-normal text-strong" id="account-order-title">Your Latest Order</h2>
     <?php if ($order === null): ?>
       <p>No orders yet. <?php component('link', ['label' => 'Browse products', 'href' => url('shop'), 'class' => 'font-medium text-strong']); ?></p>
     <?php else: ?>

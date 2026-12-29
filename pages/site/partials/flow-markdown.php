@@ -127,7 +127,7 @@ function flow_heading_html(int $level, string $text): string
   $content = flow_inline_html($text);
 
   if ($level <= 2) {
-    return '<h2 class="mt-group scroll-mt-group text-3xl font-semibold tracking-tight text-strong" id="' . $id . '">' . $content . '</h2>';
+    return '<h2 class="mt-group scroll-mt-group text-3xl font-display font-normal text-strong" id="' . $id . '">' . $content . '</h2>';
   }
 
   return '<h3 class="mt-related scroll-mt-group text-2xl font-semibold text-strong" id="' . $id . '">' . $content . '</h3>';

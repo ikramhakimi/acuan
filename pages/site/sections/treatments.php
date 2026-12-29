@@ -25,7 +25,7 @@ $action_classes = class_names(
     <div class="home-treatments-heading grid gap-item sm:justify-items-center sm:text-center">
       <p class="text-xs text-muted uppercase">Treatments</p>
       <h2
-        class="max-w-reading text-3xl font-semibold tracking-tight text-balance text-strong lg:text-5xl"
+        class="max-w-reading text-3xl font-display font-normal text-balance text-strong lg:text-5xl"
         id="home-treatments-title"
       >
         Treatments your doctor may suggest after your assessment
@@ -62,7 +62,7 @@ $action_classes = class_names(
 
     <div class="home-treatments-more mx-auto w-full max-w-content">
       <div class="flex items-baseline justify-between gap-item border-b border-border pb-row-y-md">
-        <h3 class="text-lg font-semibold text-strong">More treatments</h3>
+        <h3 class="text-lg font-semibold text-strong">More Treatments</h3>
         <?php component('link', ['label' => 'Browse more', 'href' => url('treatments'), 'variant' => 'standalone']); ?>
       </div>
       <ul class="grid gap-x-group sm:grid-cols-2">

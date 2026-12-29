@@ -4,7 +4,8 @@
 // Optional: .js-assessment-next on buttons, data-optional on a step, data-exclusive on a checkbox that clears the
 // others, .js-assessment-exit on links that clear the answers, and .js-assessment-complete on the page after sending,
 // which also clears them so the next assessment starts at the first question. On other pages: .js-assessment-answers on
-// a hidden field that sends the answers, and .js-assessment-start on a button that says Continue when there are any.
+// a hidden field that sends the answers, .js-assessment-start on a button that says Continue when there are any, and
+// .js-assessment-prefill with data-name and data-value on a link that ticks one answer before the visitor gets there.
 const STORAGE_KEY = "rr-assessment";
 const ADVANCE_DELAY = 180; // Long enough to see the chosen answer before the next question.
 
@@ -43,6 +44,14 @@ export function refresh_assessment_links() {
     const name = link.getAttribute("aria-label");
     if (name) link.setAttribute("aria-label", name.replace(/^Start/, "Continue"));
   });
+}
+
+// The visitor's progress and other answers stay.
+function prefill_answer(link) {
+  const { index, answers } = read_saved();
+  const { name, value } = link.dataset;
+  const values = new Set([...(answers[name] ?? []), value]);
+  save({ index, answers: { ...answers, [name]: [...values] } });
 }
 
 function get_inputs(step) {
@@ -167,6 +176,9 @@ export function init_assessments() {
   document.querySelectorAll(".js-assessment-answers").forEach((input) => {
     const { answers } = read_saved();
     if (Object.keys(answers).length > 0) input.value = JSON.stringify(answers);
+  });
+  document.querySelectorAll(".js-assessment-prefill").forEach((link) => {
+    link.addEventListener("click", () => prefill_answer(link));
   });
   refresh_assessment_links();
 }

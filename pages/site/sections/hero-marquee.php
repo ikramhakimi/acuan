@@ -22,7 +22,7 @@ $highlights = [
     'type'  => 'picture',
     'width' => 'w-80',
     'image' => 'images/marquee/fue.webp',
-    'title' => 'Sapphire FUE hair transplant',
+    'title' => 'Sapphire FUE Hair Transplant',
     'text'  => 'Moved one follicle at a time',
   ],
   [
@@ -53,7 +53,7 @@ $highlights = [
     'type'  => 'picture',
     'width' => 'w-64',
     'image' => 'images/marquee/prp.webp',
-    'title' => 'PRP hair treatment',
+    'title' => 'PRP Hair Treatment',
     'text'  => 'Uses your own platelets',
   ],
   [
@@ -80,7 +80,7 @@ $highlights = [
     'type'  => 'picture',
     'width' => 'w-80',
     'image' => 'images/marquee/routine.webp',
-    'title' => 'Everyday hair and scalp care',
+    'title' => 'Everyday Hair and Scalp Care',
     'text'  => 'Shop the routine',
     'href'  => url('shop'),
   ],

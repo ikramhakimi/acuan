@@ -18,7 +18,7 @@ $providers = ['google' => 'Continue with Google', 'apple' => 'Continue with Appl
   </div>
   <div class="auth-main mx-auto grid w-full max-w-sm content-center gap-group lg:py-section">
     <div class="auth-header grid gap-related text-center">
-      <h1 class="text-3xl font-semibold tracking-tight text-strong" id="auth-title"><?= e($auth['title']); ?></h1>
+      <h1 class="text-3xl font-display font-normal text-strong" id="auth-title"><?= e($auth['title']); ?></h1>
       <p class="text-lg text-pretty"><?= e($auth['intro']); ?></p>
     </div>
     <form class="auth-providers grid gap-related" method="post" action="<?= e($auth['action']); ?>">

@@ -2,12 +2,15 @@
 /**
  * Cart. Forms with .js-cart-form post here. cart.js asks for JSON and updates the drawer in place;
  * without JavaScript the browser comes back to this page, which shows the same contents.
- * Fields: action (add, update, remove or swap), id and quantity.
+ * Fields: action (add, update, remove or swap), id and quantity. view is 'page' for the forms of this page, so cart.js
+ * gets the contents of the page back in place of those of the drawer.
  */
 require_once __DIR__ . '/data/account.php';
+require_once __DIR__ . '/partials/page-shell.php';
 
-$page_title   = 'Your cart';
-$page_current = 'cart';
+$page_title    = 'Your Cart | RR HairClinic';
+$page_current  = 'cart';
+$page_has_band = true;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   require_same_origin();
@@ -17,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   if (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false) {
     ob_start();
-    include __DIR__ . '/partials/cart-contents.php';
+    include __DIR__ . (($fields['view'] ?? '') === 'page' ? '/partials/cart-page.php' : '/partials/cart-contents.php');
     $html = ob_get_clean();
 
     header('Content-Type: application/json; charset=utf-8');
@@ -41,15 +44,19 @@ if ($message !== null) {
   unset($_SESSION['cart_message']);
 }
 ?>
-<section class="cart mx-auto grid w-full max-w-reading gap-group px-gutter">
-  <h1 class="cart-title text-3xl font-semibold tracking-tight text-strong">Your cart</h1>
-  <?php if ($message !== null): ?>
-    <?php component('alert', ['message' => $message['message'], 'variant' => $message['ok'] ? 'success' : 'danger']); ?>
-  <?php endif; ?>
+<div class="cart">
   <p class="sr-only js-cart-status" role="status"></p>
-  <p class="cart-error text-danger js-cart-error" role="alert" hidden></p>
-  <?php // Suggestions are for the drawer only. ?>
-  <div class="js-cart-contents [&_.cart-suggestions]:hidden">
-    <?php include __DIR__ . '/partials/cart-contents.php'; ?>
+  <?php // Sticky, so the message shows wherever the change was made. ?>
+  <p class="cart-error sticky top-0 z-sticky border-b border-danger-border bg-danger-subtle px-gutter py-row-y-md text-center text-danger js-cart-error" role="alert" hidden></p>
+  <?php if ($message !== null): ?>
+    <?php // Same background as the header band below it. ?>
+    <div class="cart-message bg-background pt-group">
+      <div class="mx-auto w-full max-w-page px-gutter">
+        <?php component('alert', ['message' => $message['message'], 'variant' => $message['ok'] ? 'success' : 'danger']); ?>
+      </div>
+    </div>
+  <?php endif; ?>
+  <div class="js-cart-contents">
+    <?php include __DIR__ . '/partials/cart-page.php'; ?>
   </div>
-</section>
+</div>

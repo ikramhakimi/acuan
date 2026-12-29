@@ -4,11 +4,13 @@
  * Mockup: the details stay in the session. See data/account.php.
  */
 require_once __DIR__ . '/data/account.php';
+require_once __DIR__ . '/partials/page-shell.php';
 cart_start();
 
-$head_noindex = true;
-$page_title   = 'Checkout | RR HairClinic';
-$page_current = 'checkout';
+$head_noindex  = true;
+$page_title    = 'Checkout | RR HairClinic';
+$page_current  = 'checkout';
+$page_has_band = true;
 
 $order_lines = cart_lines();
 $order_total = array_sum(array_column($order_lines, 'amount'));
@@ -77,26 +79,24 @@ $render_field = function (string $name, array $field) use ($values, $errors): vo
   component('input', $props + ['type' => $field['type'] ?? 'text']);
 };
 
+$order_step = 'checkout';
+ob_start();
+include __DIR__ . '/partials/order-steps.php';
+$header_steps = ob_get_clean();
+
 ob_start();
 ?>
-<section class="checkout-contact grid gap-item" aria-labelledby="checkout-contact-title">
-  <div class="flex flex-wrap items-baseline justify-between gap-x-item gap-y-tight">
-    <h2 class="text-xl font-semibold text-strong" id="checkout-contact-title">Contact</h2>
-    <?php if (site_account() === null): ?>
-      <p>
-        Have an account?
-        <?php component('link', ['label' => 'Log in', 'href' => url('login?from=checkout'), 'class' => 'font-medium text-strong']); ?>
-      </p>
-    <?php endif; ?>
-  </div>
-  <div class="grid items-start gap-item sm:grid-cols-2">
-    <?php foreach ($sections['contact'] as $name => $field): ?>
-      <?php $render_field($name, $field); ?>
-    <?php endforeach; ?>
-  </div>
-</section>
-<section class="checkout-delivery grid gap-item" aria-labelledby="checkout-delivery-title">
-  <h2 class="text-xl font-semibold text-strong" id="checkout-delivery-title">Delivery</h2>
+<div class="grid items-start gap-item sm:grid-cols-2">
+  <?php foreach ($sections['contact'] as $name => $field): ?>
+    <?php $render_field($name, $field); ?>
+  <?php endforeach; ?>
+</div>
+<?php
+$contact_fields = ob_get_clean();
+
+ob_start();
+?>
+<div class="grid gap-item">
   <?php $render_field('name', $sections['delivery']['name']); ?>
   <?php $render_field('address', $sections['delivery']['address']); ?>
   <div class="grid items-start gap-item sm:grid-cols-3">
@@ -104,41 +104,67 @@ ob_start();
       <?php $render_field($name, $sections['delivery'][$name]); ?>
     <?php endforeach; ?>
   </div>
-</section>
-<section class="checkout-payment grid gap-item" aria-labelledby="checkout-payment-title">
-  <h2 class="text-xl font-semibold text-strong" id="checkout-payment-title">Payment</h2>
-  <?php component('radio', [
-    'legend'   => 'How would you like to pay?',
-    'name'     => 'payment',
-    'variant'  => 'card',
-    'options'  => $pay_options,
-    'value'    => $values['payment'] ?? '',
-    'error'    => $errors['payment'] ?? '',
-    'required' => true,
-  ]); ?>
-</section>
-<?php $form_content = ob_get_clean(); ?>
-<div class="checkout mx-auto grid w-full max-w-page gap-group px-gutter">
-  <h1 class="checkout-title text-4xl font-semibold tracking-tight text-strong">Checkout</h1>
-  <div class="grid grid-cols-1 items-start gap-section lg:grid-cols-12">
-    <div class="checkout-form min-w-0 lg:col-span-7">
-      <?php component('form', [
-        'action'  => url('checkout'),
-        'content' => $form_content,
-        'errors'  => $errors,
-        'actions' => [['label' => 'Continue to Payment', 'type' => 'submit', 'size' => 'lg', 'class' => 'w-full']],
-        'class'   => 'gap-section',
-      ]); ?>
-    </div>
-    <section
-      class="checkout-order grid min-w-0 gap-group rounded-tile bg-mist p-container-lg max-lg:order-first lg:col-span-5 lg:p-container-xl"
-      aria-labelledby="checkout-order-title"
-    >
-      <div class="flex items-baseline justify-between gap-item">
-        <h2 class="text-xl font-semibold text-strong" id="checkout-order-title">Your order</h2>
-        <?php component('link', ['label' => 'Edit cart', 'href' => url('cart'), 'class' => 'font-medium text-strong']); ?>
-      </div>
-      <?php include __DIR__ . '/partials/order-summary.php'; ?>
-    </section>
-  </div>
 </div>
+<?php
+$delivery_fields = ob_get_clean();
+
+$login_link = site_account() !== null ? '' : component_html('link', [
+  'label' => 'Log in',
+  'href'  => url('login?from=checkout'),
+  'class' => 'font-medium text-strong',
+]);
+
+$form_cards = [
+  [
+    'title'         => 'Contact',
+    'header_action' => $login_link === '' ? '' : '<p class="text-base">Have an account? ' . $login_link . '</p>',
+    'content'       => $contact_fields,
+  ],
+  ['title' => 'Delivery', 'content' => $delivery_fields],
+  [
+    'title'   => 'Payment',
+    'content' => component_html('radio', [
+      'legend'   => 'How would you like to pay?',
+      'name'     => 'payment',
+      'variant'  => 'card',
+      'options'  => $pay_options,
+      'value'    => $values['payment'] ?? '',
+      'error'    => $errors['payment'] ?? '',
+      'required' => true,
+    ]),
+  ],
+];
+
+ob_start();
+foreach ($form_cards as $card) {
+  component('card', $card + ['heading_level' => 2, 'padding' => 'lg', 'class' => ORDER_CARD_TITLE]);
+}
+$form_content = ob_get_clean();
+
+// The button is in the side panel, outside the form, so it names the form it sends.
+$order_edit   = true;
+$order_action = [
+  'label'      => 'Continue to Payment',
+  'type'       => 'submit',
+  'attributes' => ['form' => 'checkout-form'],
+];
+
+ob_start();
+include __DIR__ . '/partials/sidebar-order.php';
+$side_content = ob_get_clean();
+
+page_shell([
+  'header'  => [
+    'title'   => 'Checkout',
+    'text'    => 'Add your contact and delivery details, then choose how to pay.',
+    'actions' => $header_steps,
+  ],
+  'side'    => ['label' => 'Order Summary', 'content' => $side_content, 'is_last' => true],
+  'content' => component_html('form', [
+    'action'     => url('checkout'),
+    'content'    => $form_content,
+    'errors'     => $errors,
+    'class'      => 'gap-inset!',
+    'attributes' => ['id' => 'checkout-form'],
+  ]),
+]);

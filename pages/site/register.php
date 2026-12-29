@@ -58,7 +58,7 @@ if ($from === 'assessment') {
 
 $auth = [
   'action'       => url('register') . $query,
-  'title'        => 'Create your account',
+  'title'        => 'Create Your Account',
   'intro'        => 'Get started with your RR HairClinic account.',
   'errors'       => $errors,
   'fields'       => ob_get_clean(),

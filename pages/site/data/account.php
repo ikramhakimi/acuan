@@ -79,6 +79,56 @@ function doctor_picks(): array
   return array_values(array_intersect_key(shop_products(), array_flip($ids)));
 }
 
+/**
+ * Up to three products to suggest with the cart: [title, items]. First the rest of the first routine with a product of
+ * the cart in it, then other single products. After the review, an empty cart gets what the doctor picked.
+ * $offer is the set shown beside the suggestions, if any. Its products are left out, because the offer lists them.
+ */
+function cart_suggestions(array $lines, ?array $offer = null): array
+{
+  $products = shop_products();
+  $in_cart  = array_column(array_column($lines, 'product'), 'id');
+  $picks    = $lines === [] ? doctor_picks() : [];
+
+  if ($picks !== []) {
+    return ['title' => 'Picked for you by our doctor', 'items' => array_slice($picks, 0, 3)];
+  }
+
+  // What the person already has, counting the products inside a set.
+  $owned = array_merge($in_cart, $offer['set']['items'] ?? []);
+  foreach ($lines as $line) {
+    $owned = array_merge($owned, $line['product']['items'] ?? []);
+  }
+
+  $can_buy  = fn (array $item): bool => can_add_to_cart($item) && !in_array($item['id'], $owned, true);
+  $routines = array_filter(
+    (require __DIR__ . '/shop.php')['routines'],
+    fn (array $ids): bool => array_intersect($ids, $in_cart) !== []
+  );
+  $items    = array_filter(
+    array_map(fn (string $id): ?array => $products[$id] ?? null, reset($routines) ?: []),
+    fn (?array $item): bool => $item !== null && $can_buy($item)
+  );
+
+  if ($items !== [] || $offer !== null) {
+    return ['title' => 'You may also like', 'items' => array_slice($items, 0, 3)];
+  }
+
+  return [
+    'title' => $lines === [] ? 'Everyday hair care' : 'You may also like',
+    'items' => array_slice(array_filter(
+      $products,
+      fn (array $item): bool => $item['type'] !== 'set' && $can_buy($item)
+    ), 0, 3),
+  ];
+}
+
+/** Delivery address of an order on one line. $details are the fields of the checkout form. */
+function order_address(array $details): string
+{
+  return $details['address'] . ', ' . $details['postcode'] . ' ' . $details['city'] . ', ' . $details['state'];
+}
+
 /** Turns the cart into an order and empties the cart. $details are the fields of the checkout form. */
 function place_order(array $details): void
 {

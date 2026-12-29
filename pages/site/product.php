@@ -139,7 +139,7 @@ $render_card = function (array $product): string {
 
   <section class="product-faq mx-auto grid w-full max-w-page gap-group px-gutter lg:grid-cols-12 lg:gap-section" aria-labelledby="product-faq-title">
     <div class="grid content-start gap-inset lg:col-span-4">
-      <h2 class="text-3xl font-semibold tracking-tight text-pretty text-strong lg:text-4xl" id="product-faq-title">Questions about this product</h2>
+      <h2 class="text-3xl font-display font-normal text-pretty text-strong lg:text-4xl" id="product-faq-title">Questions about this product</h2>
       <p>
         Still not sure?
         <?php component('link', [
