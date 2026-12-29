@@ -34,9 +34,10 @@ $sizes = [
 
 $frame_classes = $props['size'] === 'full'
   ? 'm-0 h-dvh max-h-none w-full'
-  : 'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] rounded-container-lg border border-border';
+  : 'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] rounded-container-lg border border-border-overlay';
 
-$panel_classes = 'overflow-hidden bg-surface text-base text-body shadow-modal';
+// bg-clip-padding keeps the fill from under the translucent border, so the edge blends with what is behind it.
+$panel_classes = 'overflow-hidden bg-surface bg-clip-padding text-base text-body shadow-modal';
 
 $dialog_classes = class_names(
   'dialog group/dialog flex-col open:flex',
@@ -50,7 +51,7 @@ $dialog_classes = class_names(
 );
 
 $preview_classes = class_names(
-  'dialog dialog-preview flex w-full flex-col rounded-container-lg border border-border',
+  'dialog dialog-preview flex w-full flex-col rounded-container-lg border border-border-overlay',
   variant($sizes, $props['size']),
   $panel_classes,
   $props['class']

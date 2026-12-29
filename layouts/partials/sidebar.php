@@ -18,8 +18,8 @@ $sidebar_classes = class_names(
 );
 
 $nav_classes = class_names(
-  'sidebar-nav fixed inset-y-0 right-auto left-0 h-full w-72 max-w-full overflow-y-auto border-r border-border',
-  'bg-surface p-gutter text-strong shadow-modal backdrop:bg-overlay',
+  'sidebar-nav fixed inset-y-0 right-auto left-0 h-full w-72 max-w-full overflow-y-auto border-r',
+  'border-border-overlay bg-surface bg-clip-padding p-gutter text-strong shadow-modal backdrop:bg-overlay',
   'scrollbar-thin scrollbar-thumb-border',
   'lg:static lg:block lg:h-auto lg:w-auto lg:overflow-visible lg:border-r-0 lg:pt-0 lg:shadow-none',
   'js-sidebar-nav'

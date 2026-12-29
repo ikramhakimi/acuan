@@ -54,7 +54,7 @@ $tokens = [
   <p class="docs-section-description mt-tight text-body">Menus and dialogs also use surface. A shadow or an overlay lifts them off the page.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-background p-container sm:grid-cols-2">
     <div class="grid place-items-center rounded-control bg-overlay p-container">
-      <p class="rounded-container-lg bg-surface p-container shadow-modal">Dialog on overlay</p>
+      <p class="rounded-container-lg border border-border-overlay bg-surface bg-clip-padding p-container shadow-modal">Dialog on overlay</p>
     </div>
     <div class="grid place-items-center p-container">
       <p class="rounded-control bg-inverse px-row-x py-row-y-sm text-sm text-on-inverse">Tooltip on inverse</p>
