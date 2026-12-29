@@ -17,7 +17,7 @@ return [
         'title' => 'What we collect',
         'text'  => ['We only ask for what we need to care for you and send your orders.'],
         'items' => [
-          'Your name, email, phone number and delivery address.',
+          'Your name, date of birth, email, phone number and delivery address.',
           'Your assessment answers, your messages to our doctor and any photos you send.',
           'Your prescriptions, orders and appointments.',
           'The pages you visit, and what is in your cart.',
@@ -45,6 +45,7 @@ return [
         'text'  => [
           'We keep your details for as long as you have an account. When you delete it, your profile, saved answers and '
             . 'preferences are deleted too.',
+          'If you order without an account, we keep the details of that order for 7 years.',
           'Medical records we must keep by law are stored securely, and removed when that period ends.',
         ],
       ],
@@ -53,8 +54,8 @@ return [
         'text'  => ['Your details are protected under Malaysia’s Personal Data Protection Act 2010 (PDPA). You can:'],
         'items' => [
           'See and correct your details on your profile page.',
-          'Choose which messages you get.',
-          'Ask us for a copy of the details we have about you.',
+          'Choose which messages you get. Order and delivery updates are always sent.',
+          'Download a copy of your data from your profile page.',
           'Delete your account.',
         ],
       ],
@@ -103,6 +104,7 @@ return [
         'title' => 'Track your order',
         'text'  => [
           'The courier and tracking number show with your order in your account as soon as it is on its way.',
+          'If you ordered without an account, create one after checkout and your order moves to it.',
         ],
       ],
       [
@@ -211,7 +213,7 @@ return [
         'title' => 'Prescription products',
         'items' => [
           'You can buy one only after our doctor has recommended it to you.',
-          'A prescription is valid for 6 months, and you can order one pack at a time.',
+          'A prescription is valid until the date shown in your account, and you can order one pack at a time.',
           'It is for you alone. Never share it with anyone else.',
           'Tell us if your health changes, or if you start taking another medicine.',
         ],

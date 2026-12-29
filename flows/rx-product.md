@@ -129,9 +129,9 @@ Do not add a law, a poison group or a penalty to the copy until the clinic has c
   a free account to get the doctor's answer about Finox Pro, 30 Capsules."
 - Saved answers stay in the browser until they are sent, so people can stop and come back (**Exists**).
 - An account holder skips the form and only confirms (**Exists**).
-- The health question needs more answers before a doctor can decide on these medicines: heart disease, low or high blood
-  pressure, liver or kidney problems, depression or low mood, prostate problems, and other medicines or allergies. Today
-  it covers pregnancy, thyroid, illness, stress and weight loss only. New answers keep the total at 10 questions.
+- The health question asks what a doctor needs to decide on these medicines: heart disease, low or high blood pressure,
+  liver or kidney problems, depression or low mood, prostate problems, and other medicines or allergies (**Exists**). The
+  total stays at 10 questions.
 
 ## States
 
@@ -179,7 +179,7 @@ A recommendation covers the named product only. The other Rx products stay close
 | `pages/site/partials/assessment.js` | Keep the product with the saved answers |
 | `pages/site/partials/cart.js` | **Built.** Closes the modal before the cart opens |
 | `pages/site/assessment-quiz.php`, `assessment-quiz-register.php`, `assessment-quiz-complete.php`, `login.php` | Show and send the product |
-| `pages/site/data/assessment.php` | More answers in the health question |
+| `pages/site/data/assessment.php` | **Built.** More answers in the health question |
 | `pages/site/data/account.php` | The decision, and clear it on Log Out |
 | `pages/site/data/cart.php` | **Built:** which products without Rx to offer. Planned: allow only the recommended Rx product |
 | `pages/site/account.php`, `checkout.php` | Show the decision, and ask for a log in |

@@ -61,7 +61,7 @@ $fields = [
 // Confirm with the clinic before launch: the 24-hour reply, who sees the answers, no sharing, deletion and PDPA.
 $intro        = ($account === null ? 'Create a free account. ' : '') . 'A doctor will review your answers and reply within 24 hours.';
 $privacy_note = 'Your answers stay private, are seen only by our clinical team and are never shared or sold. '
-  . 'We’ll only contact you about your assessment, and you can update or delete your details at any time. '
+  . 'We’ll contact you about your assessment, orders and check-ins, and you can update or delete your details at any time. '
   . 'Protected under Malaysia’s PDPA.';
 ?>
 <section class="assessment-register mx-auto grid w-full max-w-sm gap-group" aria-labelledby="assessment-register-title">
