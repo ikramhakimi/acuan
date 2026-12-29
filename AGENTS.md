@@ -40,6 +40,19 @@ Rules come in three tiers:
     differ from `main`. Only the exceptions above are allowed.
   - `git log --oneline HEAD..main` lists `main` commits the branch does not have yet.
 
+## Strict — Agent Workflow
+
+Applies when a task from `docs/management/TASKS.md` is planned, built or reviewed. Quick start: `docs/README.md`.
+
+- `docs/` is the shared memory of all agents. Do not rely on what was said in another chat, CLI session or IDE panel.
+- Code changes for a task need the owner's approval of its spec first. One task at a time.
+- Only the master agent (Claude) edits `docs/management/` and `docs/reviews/`. Other agents report to it.
+- The Developer changes only the files its spec allows, and never commits, pushes or deploys.
+- A task is Completed only after an independent code review and a check of every acceptance criterion.
+- Only the owner judges UI and UX. Agents report what they tested and what is broken, never that a design is good or passed.
+  A task that changes UI stays In Review until the owner says it is OK.
+- A direct request from the owner in chat needs no task. Follow the rest of this file as usual.
+
 ## Strict — Delivery
 
 - Keep changes scoped and compatible. Preserve existing structure, APIs,

@@ -169,7 +169,7 @@ For Not Yet, the client picks the next contact date.
 
 | Today | Planned |
 | --- | --- |
-| `/account` shows one assessment and the latest order only | One card per product, with a tracker: Ordered, Delivery, Follow-up, Refill |
+| `/account` has no follow-up states yet | The overview shows each product with its follow-up: soon, today, waiting, done |
 | An order never moves past "placed" | The clinic team marks it shipped, then delivered |
 | The account ends at the order | Follow-up, check-in and refill keep going |
 | Everyday products can be bought without an account | Still true. A guest is followed up on WhatsApp, and needs an account to check in |
@@ -187,6 +187,6 @@ For Not Yet, the client picks the next contact date.
 ## Rules
 
 - Never show the client an internal note, an attempt count or the words "No Reply".
-- One card per product and order. An older order of the same product moves to Past orders, without actions.
+- One card per order, with every product in it, at `/account/orders`. The overview lists each product once, with its latest state.
 - Each state has one clear next step. When there is nothing to do, say when the client will hear from the clinic.
 - A client without an assessment is offered one, but can always buy everyday products without it.

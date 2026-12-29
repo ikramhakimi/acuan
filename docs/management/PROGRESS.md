@@ -1,0 +1,30 @@
+# Progress
+
+Copy of the last run of `php .agents/skills/flow-pm/progress.php`. When they differ, the script is right.
+
+Updated: 29 December 2026. **Client side: 45 of 108 points, 42%.**
+
+| Milestone | Points done | Progress |
+| --- | --- | --- |
+| M1. Account pages | 13 of 25 | 52% |
+| M2. Demo controls | 0 of 4 | 0% |
+| M3. Fix what gets in the way of a demo | 0 of 5 | 0% |
+| M4. Rx product, not counting the finished modal | 0 of 18 | 0% |
+| M5. After delivery | 0 of 14 | 0% |
+| M6. Supporting pages | 0 of 4 | 0% |
+| M7. Final check | 0 of 4 | 0% |
+| M8. Edge cases, if there is time | 0 of 2 | 0% |
+| Done before this list | 32 of 32 | 100% |
+
+## Log
+
+Newest first: date, task, result, and where the proof is.
+
+- 29 December 2026: TASK-007, 011, 012, 016, 071 and 072 completed. The owner accepted the UI, and the code review passed after two corrections. Proof in TASKS and `docs/reviews/`.
+- 29 December 2026: Claude built the orders, assessments, prescriptions and profile pages and the account menu. TASK-007, 012, 016, 071 and 072 are In Review with TASK-011, and wait for the owner. Proof in TASKS.
+- 29 December 2026: tasks got new sizes, a model and an effort, at the owner's request. The total went from 97 to 105 points, so 33% became 30%. No work was lost. TASK-071 and 072 then added 3 points. TASK-007 now comes before TASK-012, and TASK-036 before TASK-031.
+- 29 December 2026: the owner rejected the look of TASK-011. The page was rebuilt and is back In Review. The UI/UX reviewer was removed: only the owner judges UI.
+- 29 December 2026: TASK-011, account home, completed after one correction. Proof in TASKS and `docs/reviews/`.
+- 29 December 2026: tasks put in a new order for a mockup, with the account pages first. TASK-070 was split from TASK-024.
+- 29 December 2026: the page `/project` was added, at the owner's request.
+- 29 December 2026: agent workflow set up, and the task files from `flows/` moved to TASKS. No task was built.

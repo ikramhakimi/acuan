@@ -5,6 +5,7 @@ public/build/
 # Local skills and UI prototypes
 .agents/
 .claude/
+.codex/
 /prototypes/
 
 # Apple font without a redistribution license. Keep it local.

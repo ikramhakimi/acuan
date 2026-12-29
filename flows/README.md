@@ -32,14 +32,14 @@ flowchart TD
 | Flow | What it covers | Status |
 | --- | --- | --- |
 | [Client journey](client-journey.md) | The whole loop for a client: choose, order, delivery, follow-up, refill, and what the account shows | First part works, the rest planned |
-| [Client side tasks](client-journey-tasks.md) | Gaps, tasks and effort for the client side of the journey and the assessment | First part built, 6 phases left |
+| [Client side tasks](client-journey-tasks.md) | Pointer to the task list, `docs/management/TASKS.md` | Moved |
 | [Assessment](assessment.md) | From 10 questions to a doctor's decision, and how a client comes back to the doctor | Client side works, doctor side planned |
 | [Follow-ups](follow-ups.md) | Contact after delivery, check-ins, doctor reviews, refill approval and renewal | Planned |
 | [Dashboard operations](dashboard-operations.md) | How products, orders, follow-ups and assessments hand work to each other | Planned |
 | [Cart drawer](cart-drawer.md) | Empty cart, shop, adding and changing products, assessment, checkout | Complete as a mockup |
-| [Cart drawer tasks](cart-drawer-tasks.md) | What the mockup includes and leaves out | Done |
+| [Cart drawer tasks](cart-drawer-tasks.md) | Pointer to the task list, `docs/management/TASKS.md` | Moved |
 | [Rx product](rx-product.md) | Prescription products: why a doctor comes first, assessment, sign up, recommendation, buying | Modal built, the rest planned |
-| [Rx product tasks](rx-product-tasks.md) | Tasks and effort for the flow above | Phase 1 of 5 done |
+| [Rx product tasks](rx-product-tasks.md) | Pointer to the task list, `docs/management/TASKS.md` | Moved |
 
 ## Where to start
 

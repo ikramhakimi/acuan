@@ -1,0 +1,1141 @@
+# Tasks
+
+The only task list of this project. `flows/*.md` describe how things work; this file says what is left to do. The task files
+that used to be in `flows/` were moved here on 29 December 2026.
+
+- Only the master agent edits this file. Statuses, approval and the steps between them are in
+  `.agents/skills/project-orchestrator/references/workflow.md`.
+- Never change or reuse an ID. Add a new task with the next free number, under the milestone it belongs to.
+- Keep each field on one line, with the names used below. The runner and the progress script read them.
+- Size: **S** is one small change (1 point), **M** touches several files or adds logic (2), **L** is new UI with several
+  states (4). Tasks without a size do not count towards progress. Pictures and copy never count.
+- Model and Effort are the recommended ones for a task that is not built yet, set on 29 December 2026. For a `gpt` model,
+  give them to the runner as `CODEX_MODEL` and `CODEX_EFFORT`. A task with a `claude` model is built or checked by Claude, not
+  by the runner, and code written by Claude is reviewed by an agent that did not write it.
+- Assignee: **Developer** builds with that model, **Claude** built it in the chat, **Master** checks on the local site, which
+  Codex cannot open, and **Owner** decides.
+- This is a mockup: pages and states a visitor can see come before edge cases. The owner agreed this order on 29 December 2026.
+- A Backlog task has draft criteria. The planner makes them specific and testable before the task is Ready.
+
+Progress: `php .agents/skills/flow-pm/progress.php`
+
+## M1. Account pages
+
+### TASK-011 · Account home with product cards
+
+- Status: Completed
+- Priority: High
+- Size: L
+- Assignee: Developer
+- Model: claude-opus-5-6
+- Effort: high
+- Approved: 2026-12-29, owner: "approve TASK-011, guna effort high"
+- Depends on: None
+- Description: Account overview at `/account`: what happens next, products with days left, and a side panel with the refill and the doctor
+- Acceptance criteria:
+  - The sample person sees four products in different states, with the next dates
+  - Order Refill puts the product in the cart
+  - Every other client sees the same demo records, with their own orders first. Until they order, an empty message with a button to the shop shows below the demo
+  - The assessment shows correctly in its three states
+  - States are clear without color and with a screen reader, and nothing overflows at 1440px and 390px
+- Relevant files: `pages/site/account.php`, `pages/site/data/account.php` and new `pages/site/data/account-orders.php`
+- Verification: Checked on 29 December 2026: refill, own orders before the demo, empty message, three assessment states, names in the accessibility tree, no overflow at 1440px and 390px. A real screen reader was not used. The owner accepted the UI. Review in `docs/reviews/CODE-REVIEW.md`
+
+### TASK-007 · Order list with statuses
+
+- Status: Completed
+- Priority: High
+- Size: M
+- Assignee: Claude
+- Model: gpt-6.3-astra
+- Effort: medium
+- Approved: 2026-12-29, owner: "OK proceed"
+- Depends on: TASK-011
+- Description: Orders from the checkout join the sample orders on the account, each Placed, Shipped or Delivered, with dates. Today a new order replaces the last one
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Checked on 29 December 2026: new orders join the list, newest first, and a guest order goes only to the first client who logs in. Demo controls in TASK-009 move an order on. The owner accepted the UI. Review in `docs/reviews/CODE-REVIEW.md`
+
+### TASK-012 · Order history and details
+
+- Status: Completed
+- Priority: High
+- Size: M
+- Assignee: Claude
+- Model: claude-opus-5-6
+- Effort: medium
+- Approved: 2026-12-29, owner: "OK proceed"
+- Depends on: TASK-011, TASK-007
+- Description: Orders at `/account/orders`: one card per order with all its products, quantities, delivery, tracking, address and total, and Buy Again
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Checked on 29 December 2026: orders with 1 to 3 products, Buy Again, demo orders with the empty message below. Known limit: when Buy Again skips a product, only screen readers are told. The owner accepted the UI. Review in `docs/reviews/CODE-REVIEW.md`
+
+### TASK-008 · Product state helper
+
+- Status: Backlog
+- Priority: High
+- Size: M
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: high
+- Approved: No
+- Depends on: TASK-007
+- Description: One place that works out the state of each product a client ordered, from the States table of the journey
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-013 · Assessment result page
+
+- Status: Backlog
+- Priority: High
+- Size: L
+- Assignee: Developer
+- Model: claude-opus-5-6
+- Effort: high
+- Approved: No
+- Depends on: None
+- Description: Assessment result: care plan with the doctor's message, Doctor's advice, and Closed with a restart button
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-014 · Doctor has a question
+
+- Status: Backlog
+- Priority: High
+- Size: M
+- Assignee: Developer
+- Model: claude-opus-5-6
+- Effort: medium
+- Approved: No
+- Depends on: None
+- Description: Doctor has a question: the question, a reply box and an optional photo
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-015 · Consultation booking
+
+- Status: Backlog
+- Priority: High
+- Size: L
+- Assignee: Developer
+- Model: claude-opus-5-6
+- Effort: high
+- Approved: No
+- Depends on: None
+- Description: Consultation: pick a time, then booked, done, or missed and book again
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-016 · Profile page
+
+- Status: Completed
+- Priority: High
+- Size: M
+- Assignee: Claude
+- Model: gpt-6.3-astra
+- Effort: medium
+- Approved: 2026-12-29, owner: "OK proceed"
+- Depends on: None
+- Description: Profile at `/account/profile`: name, email, phone, date of birth, address, notifications, password, download data and delete account. Checkout fills in the saved address
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Checked on 29 December 2026: saving each form, errors, download, delete, and a saved address reaches the checkout and an unfinished one. The owner accepted the UI. Review in `docs/reviews/CODE-REVIEW.md`
+
+### TASK-071 · Prescriptions page
+
+- Status: Completed
+- Priority: High
+- Size: M
+- Assignee: Claude
+- Approved: 2026-12-29, owner: "OK proceed"
+- Depends on: None
+- Description: Prescriptions at `/account/prescriptions`. An active one goes in the cart, one pack at a time. An expired one leads to a new assessment. Assessments at `/account/assessments` list the doctor's note and the answers
+- Acceptance criteria:
+  - An active prescription product can be ordered, and the packs left go down
+  - A prescription product without an active prescription is refused by the cart
+  - Log Out takes prescription products out of the cart
+- Relevant files: `pages/site/account-prescriptions.php`, `pages/site/account-assessments.php`, `pages/site/data/account.php`, `pages/site/data/cart.php`
+- Verification: Checked on 29 December 2026: packs left go 2, 1, 0 and then the cart refuses. Log Out and another log in remove prescription products from the cart. The prescriptions are samples: the decision rule is TASK-021. The owner accepted the UI. Review in `docs/reviews/CODE-REVIEW.md`
+
+### TASK-072 · Avatar and account menu
+
+- Status: Completed
+- Priority: High
+- Size: S
+- Assignee: Claude
+- Approved: 2026-12-29, owner: "OK proceed"
+- Depends on: None
+- Description: Avatar of 40px with initials in the navbar, with a menu: Overview, Orders, Assessments, Prescriptions, Profile, Log Out
+- Acceptance criteria:
+  - The menu works with a mouse and a keyboard, and guests still see Login
+- Relevant files: `layouts/partials/site/navbar.php`, `layouts/partials/site/account-menu.php`, `pages/site/logout.php`
+- Verification: Checked on 29 December 2026: arrow keys, Enter, Escape, Log Out, and 320px to 1440px. The owner accepted the UI. Review in `docs/reviews/CODE-REVIEW.md`
+
+## M2. Demo controls
+
+### TASK-009 · Demo controls on the account
+
+- Status: Backlog
+- Priority: High
+- Size: L
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: high
+- Approved: No
+- Depends on: TASK-008, TASK-013, TASK-014
+- Description: Demo controls on the account, to play the doctor and the clinic team and open any state from M1. They replace waiting 60 seconds, and stand in for the dashboard
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: every state from M1 can be opened in two clicks, without the dashboard.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## M3. Fix what gets in the way of a demo
+
+### TASK-001 · Keep assessment answers when logging in with Google or Apple
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: medium
+- Approved: No
+- Depends on: None
+- Description: With `?from=assessment`, the Google and Apple buttons on `/login` and `/register` lose the answers, and the client lands back on the questions. The log in itself stays a mockup: a sample person, no connection to Google or Apple
+- Acceptance criteria:
+  - Google and Apple on `/login` and `/register`, with `from=assessment`, end on the assessment sent page, and `/account` shows the assessment
+  - The email form on both pages still does the same
+  - Without `from=assessment` there is no answers field, and the redirects stay the same
+  - The answers that were posted are the ones saved
+- Relevant files: `pages/site/login.php`, `pages/site/register.php`, `pages/site/partials/auth.php`
+- Verification: Bug reproduced on 29 December 2026. Not built
+
+### TASK-003 · Ask before a second assessment
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: medium
+- Approved: No
+- Depends on: None
+- Description: Ask before a second assessment. Today it replaces the first one without a word, even when it is reviewed
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
+- Relevant files: `flows/assessment.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-004 · Link to the account after sending and ordering
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: low
+- Approved: No
+- Depends on: None
+- Description: Link to the account from the assessment sent page and the order confirmation. A guest gets Create Account
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
+- Relevant files: `flows/assessment.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-005 · Ask for name and phone on register
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: medium
+- Approved: No
+- Depends on: None
+- Description: Ask for a name and phone number on `/register`. Today the name is guessed from the email, and the clinic has no number to message
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
+- Relevant files: `flows/assessment.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-006 · Forgot password page
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: medium
+- Approved: No
+- Depends on: None
+- Description: Forgot password page, with its "check your email" state
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
+- Relevant files: `flows/assessment.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## M4a. Rx: product in the assessment
+
+TASK-017, TASK-018 and TASK-019 follow the same data. Plan and build them in one spec, under TASK-017, and check the criteria of
+all three.
+
+### TASK-017 · Keep the product with the answers
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: medium
+- Approved: No
+- Depends on: None
+- Description: Pass the product to the assessment and keep it with the saved answers
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-018 · Show the product in the assessment
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: medium
+- Approved: No
+- Depends on: None
+- Description: Show the product during the questions and on the account step
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-019 · Send the product with every sign up path
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: medium
+- Approved: No
+- Depends on: None
+- Description: Send it with sign up, Google, log in and confirm
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-020 · Add the missing health answers
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: low
+- Approved: No
+- Depends on: None
+- Description: Add the missing health answers: heart, blood pressure, liver, kidney, mood, prostate, medicines and allergies
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## M4b. Rx: doctor's decision
+
+### TASK-021 · Sample decision rule
+
+- Status: Backlog
+- Priority: Medium
+- Size: M
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: high
+- Approved: No
+- Depends on: TASK-017, TASK-018, TASK-019, TASK-020, TASK-013
+- Description: Sample rule for recommended, another product and needs a talk
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: each state in the flow can be reached by answering the questions.
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-022 · Show the decision in the account
+
+- Status: Backlog
+- Priority: Medium
+- Size: M
+- Assignee: Developer
+- Model: claude-opus-5-6
+- Effort: medium
+- Approved: No
+- Depends on: TASK-017, TASK-018, TASK-019, TASK-020, TASK-013
+- Description: Show the decision in the account, with the next step
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: each state in the flow can be reached by answering the questions.
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-023 · Show the decision in the shop
+
+- Status: Backlog
+- Priority: Medium
+- Size: M
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: medium
+- Approved: No
+- Depends on: TASK-017, TASK-018, TASK-019, TASK-020, TASK-013
+- Description: Show the state on cards, on the product page and in the modal
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: each state in the flow can be reached by answering the questions.
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## M4c. Rx: buying
+
+### TASK-024 · Allow the recommended Rx product in the cart
+
+- Status: Backlog
+- Priority: Medium
+- Size: M
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: high
+- Approved: No
+- Depends on: TASK-021, TASK-022, TASK-023
+- Description: Allow the recommended Rx product in the cart, one pack at a time
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: after the doctor recommends an Rx product, the client can buy it from the account.
+  - A form sent by hand for an Rx product that the doctor did not recommend is refused
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-025 · Remove Rx products on log out
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: medium
+- Approved: No
+- Depends on: TASK-021, TASK-022, TASK-023
+- Description: Remove Rx products from the cart on Log Out
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: after the doctor recommends an Rx product, the client can buy it from the account.
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-026 · Ask for a log in at Rx checkout
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: medium
+- Approved: No
+- Depends on: TASK-021, TASK-022, TASK-023
+- Description: Ask for a log in at checkout when the cart has an Rx product
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: after the doctor recommends an Rx product, the client can buy it from the account.
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## M4d. Rx: check
+
+### TASK-027 · Walk through the Rx flow
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Master
+- Model: claude-opus-5-6
+- Effort: medium
+- Approved: No
+- Depends on: TASK-024, TASK-025, TASK-026
+- Description: Walk through each path in the flow, from click to order
+- Acceptance criteria:
+  - The description is true on the local site
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-028 · Modal keyboard and screen reader check
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Master
+- Model: claude-opus-5-6
+- Effort: medium
+- Approved: No
+- Depends on: TASK-024, TASK-025, TASK-026
+- Description: Keyboard, focus, Escape and screen reader names in the modal
+- Acceptance criteria:
+  - The description is true on the local site
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-029 · Rx screenshots
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Master
+- Model: claude-opus-5-6
+- Effort: low
+- Approved: No
+- Depends on: TASK-024, TASK-025, TASK-026
+- Description: Screenshots at 1440px and 390px. Needs a CSS and JS build from you if a new class or script is used
+- Acceptance criteria:
+  - The description is true on the local site
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-030 · Update the Rx documents
+
+- Status: Backlog
+- Priority: Medium
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: low
+- Approved: No
+- Depends on: TASK-024, TASK-025, TASK-026
+- Description: Update `rx-product.md`, `cart-drawer.md` and the table in `README.md`
+- Acceptance criteria:
+  - The description is true on the local site
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## M5. After delivery
+
+### TASK-036 · Reopen the assessment as a new round
+
+- Status: Backlog
+- Priority: Medium
+- Size: M
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: medium
+- Approved: No
+- Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016
+- Description: Concern and renewal reopen the one assessment as a new round
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
+- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-031 · Follow-up states on the product card
+
+- Status: Backlog
+- Priority: Medium
+- Size: M
+- Assignee: Developer
+- Model: claude-opus-5-6
+- Effort: high
+- Approved: No
+- Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016
+- Description: Follow-up states on the product card: soon, today, waiting for your reply, with your doctor, done, closed, stopped
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
+  - The demo controls from TASK-009 open each of these states
+- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-032 · Check-in page
+
+- Status: Backlog
+- Priority: Medium
+- Size: L
+- Assignee: Developer
+- Model: claude-opus-5-6
+- Effort: high
+- Approved: No
+- Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-036
+- Description: Check-in at `/account/checkin`: Progress and Concern, at least 2 photos, and the result for each answer
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
+- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-033 · Renewal page
+
+- Status: Backlog
+- Priority: Medium
+- Size: M
+- Assignee: Developer
+- Model: claude-opus-5-6
+- Effort: medium
+- Approved: No
+- Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-036
+- Description: Renewal at `/account/renewal`, asking only the health questions after a recent check-in
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
+- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-034 · Next supply choices
+
+- Status: Backlog
+- Priority: Medium
+- Size: M
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: medium
+- Approved: No
+- Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016
+- Description: Next supply: Order Refill, Not Yet with a date, or Stopping
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
+- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-035 · Rx refill approval
+
+- Status: Backlog
+- Priority: Medium
+- Size: M
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: high
+- Approved: No
+- Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-024, TASK-025, TASK-026
+- Description: Rx refill: the account, cart and checkout all check the same approval. Needs phase 4 of the Rx tasks
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
+- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## M6. Supporting pages
+
+### TASK-037 · Footer link to book a consultation
+
+- Status: Backlog
+- Priority: Low
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: low
+- Approved: No
+- Depends on: None
+- Description: Point Book a consultation in the footer to the contact form with its topic chosen. Today it goes nowhere
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: no link on the client side goes to `#`.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-038 · Results and case studies link
+
+- Status: Backlog
+- Priority: Low
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: low
+- Approved: No
+- Depends on: None
+- Description: Give Results and case studies in the footer a page, or remove it. Today it goes nowhere
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: no link on the client side goes to `#`.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-039 · Privacy, shipping, refund and terms pages
+
+- Status: Backlog
+- Priority: Low
+- Size: M
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: medium
+- Approved: No
+- Depends on: None
+- Description: Privacy, shipping, refund and terms pages from one template, linked in the footer and on `/register`
+- Acceptance criteria:
+  - The description is true on the local site
+  - Part of the milestone check: no link on the client side goes to `#`.
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## M7. Final check
+
+### TASK-040 · Walk through both flows
+
+- Status: Backlog
+- Priority: Low
+- Size: M
+- Assignee: Master
+- Model: claude-opus-5-6
+- Effort: high
+- Approved: No
+- Depends on: TASK-001, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039
+- Description: Click through every state and every arrow of both flows, with and without an account
+- Acceptance criteria:
+  - The description is true on the local site
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-041 · Screenshots, keyboard and focus
+
+- Status: Backlog
+- Priority: Low
+- Size: S
+- Assignee: Master
+- Model: claude-opus-5-6
+- Effort: medium
+- Approved: No
+- Depends on: TASK-001, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039
+- Description: Screenshots at 1440px and 390px, keyboard and focus
+- Acceptance criteria:
+  - The description is true on the local site
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-042 · Update the flow documents
+
+- Status: Backlog
+- Priority: Low
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: low
+- Approved: No
+- Depends on: TASK-001, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039
+- Description: Update the two flows, `follow-ups.md`, `FLOW_LINKS` in `pages/site/data/flows.php` and the README table
+- Acceptance criteria:
+  - The description is true on the local site
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## M8. Edge cases, if there is time
+
+### TASK-002 · Refuse an empty assessment
+
+- Status: Backlog
+- Priority: Low
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.2-sol
+- Effort: medium
+- Approved: No
+- Depends on: None
+- Description: Refuse an assessment without answers. Today `/assessment-quiz-register` can be opened directly and sent empty
+- Acceptance criteria:
+  - The description is true on the local site
+- Relevant files: `flows/assessment.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-010 · Restore records at log in
+
+- Status: Backlog
+- Priority: Low
+- Size: S
+- Assignee: Developer
+- Model: gpt-6.3-astra
+- Effort: medium
+- Approved: No
+- Depends on: TASK-007
+- Description: Bring a client's records back when they log in again. Today Log Out deletes the assessment and orders
+- Acceptance criteria:
+  - The description is true on the local site
+- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-070 · Refuse other Rx products on the server
+
+- Status: Backlog
+- Priority: Low
+- Size: -
+- Assignee: Master
+- Model: -
+- Effort: -
+- Approved: No
+- Depends on: TASK-024
+- Description: Refuse an Rx product that the doctor did not recommend, also when a form is sent by hand. Built as part of TASK-024, so it has no points of its own. Close it when that criterion is met
+- Acceptance criteria:
+  - The description is true on the local site
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## Clinic decisions before launch
+
+### TASK-043 · Confirm the legal status of each medicine
+
+- Status: Backlog
+- Priority: Low
+- Size: -
+- Assignee: Owner
+- Approved: No
+- Depends on: None
+- Description: Pharmacist confirms the legal status of each medicine, and whether it may be sold and shown online
+- Acceptance criteria:
+  - The owner records the answer in DECISIONS.md
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-044 · Approve Rx copy, health answers and rules
+
+- Status: Backlog
+- Priority: Low
+- Size: -
+- Assignee: Owner
+- Approved: No
+- Depends on: None
+- Description: Doctor approves the modal copy, the health answers and the real decision rules
+- Acceptance criteria:
+  - The owner records the answer in DECISIONS.md
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+### TASK-045 · Decide returns, discounts and approval length
+
+- Status: Backlog
+- Priority: Low
+- Size: -
+- Assignee: Owner
+- Approved: No
+- Depends on: None
+- Description: Clinic decides on returns, discounts, how long a recommendation lasts and how many packs it covers
+- Acceptance criteria:
+  - The owner records the answer in DECISIONS.md
+- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
+- Verification: Not started
+
+## Done before this list: site
+
+### TASK-046 · Shop and product pages
+
+- Status: Completed
+- Priority: -
+- Size: L
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Shop and product pages
+- Relevant files: `flows/client-journey.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-047 · Treatment, doctor and contact pages
+
+- Status: Completed
+- Priority: -
+- Size: M
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Treatment, doctor and contact pages that lead to the assessment
+- Relevant files: `flows/client-journey.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-048 · Assessment questions
+
+- Status: Completed
+- Priority: -
+- Size: L
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Assessment with 10 questions, saved in the browser
+- Relevant files: `flows/client-journey.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-049 · Account step of the assessment
+
+- Status: Completed
+- Priority: -
+- Size: M
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Account step of the assessment: sign up, or confirm when logged in
+- Relevant files: `flows/client-journey.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-050 · Assessment sent page
+
+- Status: Completed
+- Priority: -
+- Size: S
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Assessment sent page
+- Relevant files: `flows/client-journey.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-051 · Cart drawer and cart page
+
+- Status: Completed
+- Priority: -
+- Size: L
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Cart drawer and cart page
+- Relevant files: `flows/client-journey.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-052 · Checkout, payment and confirmation
+
+- Status: Completed
+- Priority: -
+- Size: L
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Checkout, payment and confirmation
+- Relevant files: `flows/client-journey.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-053 · Log in, register and log out
+
+- Status: Completed
+- Priority: -
+- Size: M
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Log in, register and log out
+- Relevant files: `flows/client-journey.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-054 · Account page
+
+- Status: Completed
+- Priority: -
+- Size: M
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Account with the assessment, the doctor's picks and the latest order
+- Relevant files: `flows/client-journey.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+## Done before this list: Rx modal
+
+### TASK-055 · Rx modal
+
+- Status: Completed
+- Priority: -
+- Size: M
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Modal with the product, reasons, steps and actions, in `rx-dialog.php`
+- Relevant files: `flows/rx-product.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-056 · Open the modal from cards and product page
+
+- Status: Completed
+- Priority: -
+- Size: M
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Open it from the card photo, name and button, and from the product page. Keep new-tab clicks and no-JavaScript links
+- Relevant files: `flows/rx-product.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-057 · Products without Rx in the modal
+
+- Status: Completed
+- Priority: -
+- Size: S
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Up to 3 products without Rx, leaving out sold out products and those in the cart
+- Relevant files: `flows/rx-product.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-058 · Close the modal before the cart opens
+
+- Status: Completed
+- Priority: -
+- Size: S
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Close the modal before the cart drawer opens
+- Relevant files: `flows/rx-product.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-059 · Continue Assessment in the modal
+
+- Status: Completed
+- Priority: -
+- Size: S
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Continue Assessment when there are saved answers
+- Relevant files: `flows/rx-product.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+## Done before this list: cart drawer
+
+### TASK-060 · Empty cart
+
+- Status: Completed
+- Priority: -
+- Size: -
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Empty cart leads to the assessment, the shop and products to add
+- Relevant files: `flows/cart-drawer.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-061 · Shop page and links
+
+- Status: Completed
+- Priority: -
+- Size: -
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Shop page, with links in the navbar and mobile menu
+- Relevant files: `flows/cart-drawer.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-062 · Product photos
+
+- Status: Completed
+- Priority: -
+- Size: -
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: The right photo for each product
+- Relevant files: `flows/cart-drawer.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-063 · Free delivery above the total
+
+- Status: Completed
+- Priority: -
+- Size: -
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Free delivery above the total
+- Relevant files: `flows/cart-drawer.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-064 · Undo after Remove
+
+- Status: Completed
+- Priority: -
+- Size: -
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Undo after Remove
+- Relevant files: `flows/cart-drawer.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-065 · Continue Assessment in the cart
+
+- Status: Completed
+- Priority: -
+- Size: -
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Continue Assessment when there are saved answers
+- Relevant files: `flows/cart-drawer.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-066 · Cart kept for 30 days
+
+- Status: Completed
+- Priority: -
+- Size: -
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Cart kept for 30 days
+- Relevant files: `flows/cart-drawer.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-067 · Checkout and confirmation
+
+- Status: Completed
+- Priority: -
+- Size: -
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Checkout, Atome or card, and order confirmation
+- Relevant files: `flows/cart-drawer.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-068 · Accounts
+
+- Status: Completed
+- Priority: -
+- Size: -
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Sign up, log in, account and log out
+- Relevant files: `flows/cart-drawer.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
+
+### TASK-069 · Answers and picks in the cart and account
+
+- Status: Completed
+- Priority: -
+- Size: -
+- Assignee: -
+- Approved: Before this list
+- Depends on: None
+- Description: Assessment answers in the account, and doctor's picks in the empty cart
+- Relevant files: `flows/cart-drawer.md`
+- Verification: Ticked in the old task file. Not checked again during the move on 29 December 2026
