@@ -22,11 +22,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     save_account($fields['name'], $fields['email'], $fields['phone'] ?? '');
   }
 
+  // A form sent twice only shows this page again. Answers that would replace a review are asked about first.
+  if (assessment_status() === 'reviewed' && !can_start_assessment()) {
+    redirect_to('assessment-quiz');
+  }
+
   save_assessment($fields['answers'] ?? '');
   redirect_to('assessment-quiz-complete');
 }
 
-if (assessment_status() === 'none') {
+// Only for answers that are with the doctor. /login and /register also come here when the answers were not saved.
+if (assessment_status() !== 'pending') {
   redirect_to('assessment-quiz');
 }
 

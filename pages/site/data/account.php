@@ -300,9 +300,24 @@ function clean_answers(array $answers): array
   return $clean;
 }
 
-/** Keeps the answers of a form post. The field holds JSON, written by assessment.js. */
+/**
+ * Whether the client may answer the questions now. A new assessment replaces the last one, so not while a doctor is reading
+ * it, and after a review only once they choose Start New Assessment. That choice ends when the new one is saved.
+ */
+function can_start_assessment(): bool
+{
+  return assessment_status() === 'none'
+    || assessment_outcome() === 'closed'
+    || (assessment_status() === 'reviewed' && !empty($_SESSION['assessment']['restart']));
+}
+
+/** Keeps the answers of a form post, unless they would replace an assessment. The field holds JSON, written by assessment.js. */
 function save_assessment(string $json): void
 {
+  if (!can_start_assessment()) {
+    return;
+  }
+
   $answers = json_decode($json, true);
 
   $_SESSION['assessment'] = [

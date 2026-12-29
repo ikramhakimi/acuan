@@ -7,6 +7,11 @@
 require_once __DIR__ . '/data/account.php';
 cart_start();
 
+// Asks first when the answers would replace an assessment. See assessment-quiz.php.
+if (!can_start_assessment()) {
+  redirect_to('assessment-quiz');
+}
+
 $page_title       = 'Create Your Account | RR HairClinic';
 $page_description = 'Create a free account to send your hair assessment to our doctor.';
 $page_current     = 'assessment-quiz-register';

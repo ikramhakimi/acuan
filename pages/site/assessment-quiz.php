@@ -2,7 +2,19 @@
 /**
  * Hair assessment, one question per screen. A single answer moves on by itself; several answers use Continue.
  * Behaviour is in partials/assessment.js. Without JavaScript every question shows at once, with one button at the end.
+ * A client who already sent one sees that first, because new answers replace it. See can_start_assessment().
  */
+require_once __DIR__ . '/data/account.php';
+cart_start();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  require_same_origin();
+  if (assessment_status() === 'reviewed') {
+    $_SESSION['assessment']['restart'] = true;
+  }
+  redirect_to('assessment-quiz');
+}
+
 $page_title       = 'Hair Assessment | RR HairClinic';
 $page_description = 'Answer 10 questions about your hair and scalp to understand your options.';
 $page_current     = 'assessment-quiz';
@@ -16,6 +28,65 @@ $assessment_header = [
   'percent'   => 0,
   'help_href' => $assessment['help_href'],
 ];
+
+if (!can_start_assessment()) {
+  $sent       = $_SESSION['assessment'];
+  $is_pending = assessment_status() === 'pending';
+
+  $repeat_title      = $is_pending ? 'Your Answers Are with Our Doctor' : 'Start a New Assessment?';
+  $head_noindex      = true;
+  $page_title        = $repeat_title . ' | RR HairClinic';
+  $assessment_header = [
+    'status'  => $is_pending ? 'Answers sent' : 'Before you start',
+    'percent' => $is_pending ? 100 : 0,
+  ] + $assessment_header;
+  ?>
+  <section class="assessment-repeat mx-auto grid w-full max-w-sm gap-group" aria-labelledby="assessment-repeat-title">
+    <div class="assessment-repeat-header grid gap-related text-center">
+      <h1 class="text-3xl font-display font-semibold text-pretty text-strong" id="assessment-repeat-title">
+        <?= e($repeat_title); ?>
+      </h1>
+      <?php if ($is_pending): ?>
+        <p class="text-pretty">You will hear from us within 24 hours. You can send new answers after our doctor replies.</p>
+      <?php else: ?>
+        <p class="text-pretty">
+          Our doctor reviewed the assessment you sent on <?= e(clinic_date('j F Y', $sent['sent_at'])); ?>. When you send new
+          answers, they replace it, together with what our doctor said.
+        </p>
+      <?php endif; ?>
+    </div>
+    <div class="assessment-repeat-actions grid gap-related">
+      <?php component('button', [
+        'label' => 'See Your Assessment',
+        'href'  => url('account/assessments/' . strtolower($sent['number'] ?? 'latest')),
+        'size'  => 'lg',
+        'class' => 'w-full',
+      ]); ?>
+      <?php if ($is_pending): ?>
+        <?php component('button', [
+          'label'      => 'Ask on WhatsApp',
+          'variant'    => 'secondary',
+          'size'       => 'lg',
+          'href'       => $assessment['help_href'],
+          'class'      => 'w-full',
+          'attributes' => ['target' => '_blank', 'rel' => 'noopener', 'aria-label' => 'Ask on WhatsApp (opens in a new tab)'],
+        ]); ?>
+      <?php else: ?>
+        <form method="post" action="<?= e(url('assessment-quiz')); ?>">
+          <?php component('button', [
+            'label'   => 'Start New Assessment',
+            'type'    => 'submit',
+            'variant' => 'secondary',
+            'size'    => 'lg',
+            'class'   => 'w-full',
+          ]); ?>
+        </form>
+      <?php endif; ?>
+    </div>
+  </section>
+  <?php
+  return;
+}
 
 $step_classes = class_names(
   'assessment-step group/step min-w-0 [@media(scripting:enabled)]:not-data-active:hidden',
