@@ -17,6 +17,14 @@ const ACCOUNT_PAGES = [
   'account/profile'       => ['label' => 'Profile', 'icon' => 'user'],
 ];
 
+// Outcome of an assessment => its status. '' is one that the doctor has not answered yet.
+const ASSESSMENT_STATUSES = [
+  ''       => ['label' => 'With our doctor', 'variant' => 'warning'],
+  'plan'   => ['label' => 'Reviewed', 'variant' => 'success'],
+  'advice' => ['label' => 'Doctor’s advice', 'variant' => 'info'],
+  'closed' => ['label' => 'Closed', 'variant' => 'neutral'],
+];
+
 const ACCOUNT_TILE = 'account-tile rounded-container bg-muted px-container py-row-y-xs';
 const ACCOUNT_ROWS = 'divide-y divide-dashed divide-border';
 
@@ -88,6 +96,113 @@ function account_product_row(array $product, string $text, string $end = '', str
       <?= $below; ?>
     </div>
   </li>
+  <?php
+}
+
+/** One tile with text. */
+function account_text(string $text): void
+{
+  ?>
+  <div class="<?= e(ACCOUNT_TILE); ?>">
+    <p class="max-w-reading py-row-y-md text-pretty"><?= e($text); ?></p>
+  </div>
+  <?php
+}
+
+function assessment_url(array $assessment): string
+{
+  return url('account/assessments/' . strtolower($assessment['number']));
+}
+
+/** What came out of an assessment: the doctor's message, or why there is none. */
+function account_assessment_message(array $assessment): void
+{
+  if ($assessment['outcome'] === '') {
+    account_text('You will hear from us within 24 hours. There is nothing you need to do now.');
+    return;
+  }
+
+  if ($assessment['outcome'] === 'closed') {
+    account_text('Our doctor had a question for you, and we didn’t hear back within 14 days, so we closed this assessment on '
+      . $assessment['reviewed'] . '. You can start again any time. It’s free.');
+    return;
+  }
+
+  $doctors = require __DIR__ . '/../data/doctors.php';
+  account_doctor_note($doctors[$assessment['doctor']], 'Reviewed ' . $assessment['reviewed'], $assessment['note']);
+}
+
+/**
+ * Products of a care plan. $ordered_ids are the ones the client already has. $prescription is a record of
+ * account_prescriptions(), or null. Its product comes last. While the prescription is active, it shows the dosage and can
+ * be ordered again.
+ */
+function account_assessment_picks(array $picks, array $ordered_ids, ?array $prescription = null): void
+{
+  $cart_button = function (array $product): string {
+    ob_start();
+    account_cart_form(['action' => 'add', 'id' => $product['id']], [
+      'label'      => 'Add to Cart',
+      'variant'    => 'secondary',
+      'attributes' => ['aria-label' => 'Add to Cart: ' . $product['name']],
+    ]);
+
+    return ob_get_clean();
+  };
+  ?>
+  <ul class="<?= e(ACCOUNT_TILE . ' ' . ACCOUNT_ROWS); ?>" role="list" aria-label="Doctor’s picks">
+    <?php foreach ($picks as $pick): ?>
+      <?php account_product_row(
+        $pick,
+        $pick['size'] . ', ' . site_price($pick['price']),
+        in_array($pick['id'], $ordered_ids, true) ? '<p>Already ordered</p>' : $cart_button($pick)
+      ); ?>
+    <?php endforeach; ?>
+    <?php if ($prescription !== null): ?>
+      <?php
+      $product = $prescription['product'];
+      $note    = '<span class="font-medium text-strong">Dosage:</span> ' . e($prescription['directions']);
+      $end     = $cart_button($product);
+
+      if (!$prescription['is_active']) {
+        $note = e($prescription['is_valid'] ? 'No packs left to order.' : 'Expired on ' . $prescription['until'] . '.');
+        $end  = '';
+      }
+
+      $link = component_html('link', [
+        'label'      => 'See prescription',
+        'href'       => url('account/prescriptions') . '#' . strtolower($prescription['number']),
+        'attributes' => ['aria-label' => 'See prescription ' . $prescription['number']],
+      ]);
+      account_product_row(
+        $product,
+        $product['size'] . ', ' . site_price($product['price']) . ', prescription',
+        $end,
+        '<p>' . $note . ' ' . $link . '</p>'
+      );
+      ?>
+    <?php endif; ?>
+  </ul>
+  <?php
+}
+
+/** The answers of an assessment, closed until the client opens them. */
+function account_assessment_answers(array $assessment): void
+{
+  ?>
+  <div class="<?= e(ACCOUNT_TILE); ?>">
+    <?php component('accordion', [
+      'id'    => 'answers-' . strtolower($assessment['number']),
+      'items' => [[
+        'title'   => 'Your answers',
+        'content' => component_html('data-list', [
+          'items'   => answer_items($assessment['answers']),
+          'columns' => 'split',
+          'divided' => true,
+        ]),
+      ]],
+    ]); ?>
+  </div>
   <?php
 }
 

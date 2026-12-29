@@ -7,6 +7,7 @@
 //
 // orders:        newest first. lines are product ID => quantity. Prices come from the catalogue.
 // supply:        product ID => [days left, days in one pack], for products in use.
+// assessments:   outcome is a key of SAMPLE_NOTES in account.php. picks are product IDs. reviewed is the closing date of a closed one.
 // prescriptions: valid for 6 months. refills is how many packs are left before any order made in this session.
 $clinic  = require __DIR__ . '/clinic.php';
 $today   = new DateTimeImmutable('today', new DateTimeZone($clinic['timezone']));
@@ -117,6 +118,8 @@ return [
   'assessments'   => [
     [
       'number'       => 'A-1042',
+      'outcome'      => 'plan',
+      'picks'        => ['RR-001', 'RR-002'],
       'sent'         => $date('-83 days'),
       'doctor'       => 'rujhan',
       'reviewed'     => $date('-82 days'),
@@ -138,6 +141,8 @@ return [
     ],
     [
       'number'       => 'A-0871',
+      'outcome'      => 'plan',
+      'picks'        => [],
       'sent'         => $date('-301 days'),
       'doctor'       => 'safwan',
       'reviewed'     => $date('-300 days'),
@@ -154,6 +159,50 @@ return [
         'tried'    => ['shampoo'],
         'health'   => ['none'],
         'goal'     => ['slow'],
+      ],
+    ],
+    [
+      'number'       => 'A-0714',
+      'outcome'      => 'advice',
+      'picks'        => [],
+      'sent'         => $date('-421 days'),
+      'doctor'       => 'safwan',
+      'reviewed'     => $date('-420 days'),
+      'note'         => 'You told us about round patches and an itchy, sensitive scalp. I can’t judge that from a form. Please come in so we '
+        . 'can look closely, and wait with new hair products until then.',
+      'prescription' => '',
+      'answers'      => [
+        'sex'      => ['male'],
+        'age'      => ['25-34'],
+        'changes'  => ['patches'],
+        'duration' => ['under-6m'],
+        'progress' => ['fast'],
+        'family'   => ['none'],
+        'scalp'    => ['itchy', 'sensitive'],
+        'tried'    => ['none'],
+        'health'   => ['stress'],
+        'goal'     => ['explore'],
+      ],
+    ],
+    [
+      'number'       => 'A-0562',
+      'outcome'      => 'closed',
+      'picks'        => [],
+      'sent'         => $date('-540 days'),
+      'doctor'       => 'rujhan',
+      'reviewed'     => $date('-525 days'),
+      'note'         => '',
+      'prescription' => '',
+      'answers'      => [
+        'sex'      => ['male'],
+        'age'      => ['25-34'],
+        'changes'  => ['shedding'],
+        'duration' => ['under-6m'],
+        'progress' => ['unsure'],
+        'scalp'    => ['oily'],
+        'tried'    => ['none'],
+        'health'   => ['none'],
+        'goal'     => ['explore'],
       ],
     ],
   ],

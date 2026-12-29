@@ -8,6 +8,13 @@ require_once __DIR__ . '/product-state.php';
 // How long the pretend doctor takes, so both states can be shown in a demo.
 const REVIEW_SECONDS = 60;
 
+// What the pretend doctor writes for each outcome of an assessment. A closed one has no message.
+const SAMPLE_NOTES = [
+  'plan'   => 'I read your answers. These products suit what you told me. Use them every day, and message us if anything feels wrong.',
+  'advice' => 'Thank you for your answers. I’d like to see your scalp in person before you start any treatment.',
+  'closed' => '',
+];
+
 // The person who logs in with Google or Apple. Everything they have is in account-sample.php.
 const SAMPLE_NAME  = 'Amir Rahman';
 const SAMPLE_EMAIL = 'amir.rahman@example.com';
@@ -329,10 +336,53 @@ function assessment_status(): string
   return time() - $_SESSION['assessment']['sent_at'] < REVIEW_SECONDS ? 'pending' : 'reviewed';
 }
 
+/** What the doctor decided about the assessment sent in this session: a key of SAMPLE_NOTES, or '' before the review is done. */
+function assessment_outcome(): string
+{
+  if (assessment_status() !== 'reviewed') {
+    return '';
+  }
+
+  $outcome = $_SESSION['assessment']['outcome'] ?? '';
+
+  return is_string($outcome) && isset(SAMPLE_NOTES[$outcome]) ? $outcome : 'plan';
+}
+
+/**
+ * Assessments of the person, newest first, then the demo ones that every client sees:
+ * [number, outcome, sent, doctor, reviewed, note, prescription, answers, picks]. picks are products.
+ */
+function account_assessments(): array
+{
+  $products    = shop_products();
+  $assessments = array_map(fn (array $item): array => [
+    'picks' => array_values(array_intersect_key($products, array_flip($item['picks']))),
+  ] + $item, demo_records()['assessments']);
+
+  // The review of the one sent in this session is pretend: see REVIEW_SECONDS.
+  if (assessment_status() !== 'none') {
+    $sent    = $_SESSION['assessment'];
+    $outcome = assessment_outcome();
+    array_unshift($assessments, [
+      'number'       => $sent['number'] ?? 'Latest',
+      'outcome'      => $outcome,
+      'sent'         => clinic_date('j F Y', $sent['sent_at']),
+      'doctor'       => 'rujhan',
+      'reviewed'     => clinic_date('j F Y', $sent['sent_at']),
+      'note'         => SAMPLE_NOTES[$outcome] ?? '',
+      'prescription' => '',
+      'answers'      => $sent['answers'],
+      'picks'        => doctor_picks(),
+    ]);
+  }
+
+  return $assessments;
+}
+
 /** Products the doctor picked, once the review is done. Sample rule: scalp concerns get no styling powder. */
 function doctor_picks(): array
 {
-  if (assessment_status() !== 'reviewed') {
+  if (assessment_outcome() !== 'plan') {
     return [];
   }
 

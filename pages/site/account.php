@@ -15,6 +15,7 @@ $records       = demo_records();
 $items         = account_products(true);
 $events        = account_events(true);
 $review        = assessment_status();
+$outcome       = assessment_outcome();
 $shop          = require __DIR__ . '/data/shop.php';
 $doctor        = (require __DIR__ . '/data/doctors.php')['rujhan'];
 $whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question about my order.');
@@ -30,6 +31,8 @@ $review_texts = [
   'none'     => ['text' => 'Answer 10 short questions and a doctor will review them for free.', 'label' => 'Start Free Assessment'],
   'pending'  => ['text' => 'Our doctor is reading your answers. You will hear from us within 24 hours.', 'label' => 'See Assessment'],
   'reviewed' => ['text' => 'Our doctor reviewed your answers and picked products for you.', 'label' => 'See Assessment'],
+  'advice'   => ['text' => 'Our doctor read your answers and has some advice for you.', 'label' => 'See Assessment'],
+  'closed'   => ['text' => 'We closed your assessment. You can start again any time.', 'label' => 'See Assessment'],
 ];
 
 $render_events = function () use ($events): void {
@@ -99,12 +102,13 @@ if (account_orders() === []) {
 
 // The sample client already has a reviewed assessment on its own page.
 if (account_sample() === null || $review !== 'none') {
-  page_section_card('assessment', 'Your Assessment', $review_texts[$review]['text'], function () use ($review, $review_texts): void {
+  $review_text = $review_texts[$outcome] ?? $review_texts[$review];
+  page_section_card('assessment', 'Your Assessment', $review_text['text'], function () use ($review, $review_text): void {
     ?>
     <div class="<?= e(ACCOUNT_TILE); ?>">
       <div class="py-row-y-md">
         <?php component('button', [
-          'label'   => $review_texts[$review]['label'],
+          'label'   => $review_text['label'],
           'href'    => url($review === 'none' ? 'assessment-quiz' : 'account/assessments'),
           'variant' => 'secondary',
           'class'   => $review === 'none' ? 'js-assessment-start' : '',
