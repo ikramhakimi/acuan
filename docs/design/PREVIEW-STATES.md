@@ -102,17 +102,37 @@ confirmation from the checkout. Each state opens its own page.
 | `complete-guest` | Order Placed, Guest | Can create an account | `/checkout/complete` |
 | `complete-account` | Order Placed, Logged In | Can open their orders | `/checkout/complete` |
 
-### TASK-074: assessment, log in and the other pages
+### TASK-074: assessment, log in and contact
 
-| Page | States besides Live |
-| --- | --- |
-| `/assessment-quiz` | First Question, Halfway, Last Question. The answers saved in the browser stay as they are |
-| `/assessment-quiz-register` | Guest, Logged In |
-| `/assessment-quiz-complete` | Sent |
-| `/login`, `/register` | Empty, With Errors |
-| `/forgot-password` | Form, With Errors, Email Sent |
-| `/contact` | Form, Doctor Chosen, With Errors, Message Sent |
-| `/`, `/treatments`, `/treatments/{slug}`, `/doctors`, 404 | Guest, Logged In, Items in Cart |
+**Assessment**: one list on the three pages, for the same reason as the checkout.
+
+| Key | Name | Description | Page |
+| --- | --- | --- | --- |
+| `quiz-first` | First Question | Nothing answered yet | `/assessment-quiz` |
+| `quiz-half` | Halfway | Question 6 of 10 | `/assessment-quiz` |
+| `quiz-last` | Last Question | Question 10 of 10 | `/assessment-quiz` |
+| `quiz-sent` | Already Sent | Answers are with our doctor | `/assessment-quiz` |
+| `quiz-reviewed` | Already Reviewed | Asks before starting again | `/assessment-quiz` |
+| `send-guest` | Send Answers, Guest | Creates an account first | `/assessment-quiz-register` |
+| `send-account` | Send Answers, Logged In | Only confirms | `/assessment-quiz-register` |
+| `sent` | Assessment Sent | What happens next | `/assessment-quiz-complete` |
+
+The answers saved in the browser stay as they are in every preview.
+
+**Other forms**: each page has its own states. `/contact` also keeps the general ones, and its empty form is Guest.
+
+| Page | Key | Name | Description |
+| --- | --- | --- | --- |
+| `/login`, `/register` | `form-empty` | Empty Form | Nothing filled in |
+| `/login`, `/register` | `form-errors` | With Errors | Every field is wrong |
+| `/forgot-password` | `form-empty` | Empty Form | Nothing filled in |
+| `/forgot-password` | `form-errors` | With Errors | The email is wrong |
+| `/forgot-password` | `email-sent` | Email Sent | Check your email |
+| `/contact` | `contact-doctor` | Doctor Chosen | From Ask Dr on the doctors page |
+| `/contact` | `contact-errors` | With Errors | Every required field is wrong |
+| `/contact` | `contact-sent` | Message Sent | Confirmation in place of the form |
+
+The home, treatment, doctor and 404 pages got Guest, Logged In and Items in Cart in TASK-009.
 
 ### Later tasks
 

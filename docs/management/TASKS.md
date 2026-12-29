@@ -266,14 +266,21 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Model: gpt-6.3-astra
 - Effort: high
 - Approved: No
-- Depends on: TASK-009
-- Description: States for the assessment, log in, register, forgot password and contact pages, and guest, logged in and items in cart for the rest
+- Depends on: TASK-009, TASK-073
+- Description: States for the assessment, log in, register, forgot password and contact pages. The home, treatment, doctor and 404 pages got theirs in TASK-009
 - Acceptance criteria:
-  - Every state in the TASK-074 table of the plan opens in two clicks
-  - Previewing a question does not change the answers saved in the browser
-  - Error states show the same messages as the real form
-  - Every client page has the switcher with at least two states
-- Relevant files: `docs/design/PREVIEW-STATES.md`. The planner adds the code files before Ready
+  - From `/assessment-quiz`, two clicks open each of the 8 states of the list, on the page in the plan, with status 200 and no redirect.
+  - First Question, Halfway and Last Question show steps 1, 6 and 10 of 10, with the earlier questions answered when going Back.
+  - With real answers saved at question 4, open all 8 states, answer a question, use Exit, and return to Live. The quiz is still at question 4 with the same answers. The value in `localStorage` is the same throughout.
+  - In a preview the questions work by mouse and keyboard, the last one opens Send Answers, Guest, and Back from there opens Last Question.
+  - Two clicks open each state of `/login`, `/register`, `/forgot-password` and `/contact`. With Errors shows every field error, with the words the real form uses.
+  - Changing state or choosing Live on the contact and forgot password pages never leaves an old `sent`, `doctor` or `topic`. `from` stays.
+  - Links to the account open the state in part 1 of the spec.
+  - After any preview the live cart, account and assessment are the same as before. A preview sends no cookie and no POST.
+  - Every client page has the switcher with at least two states. The pages under "Do not change" in the spec have none.
+  - At 1440px and 390px the switcher covers no control when the page is scrolled to its end, and the list works with the keyboard.
+  - No PHP warning on 7.4 and 8.x, and no JavaScript error, in any state.
+- Relevant files: `pages/site/data/preview-states.php`, `pages/site/data/preview.php`, `layouts/assessment.php`, `layouts/partials/site/preview-switcher.js`, `pages/site/partials/assessment.js`, `pages/site/assessment-quiz.php`, `pages/site/assessment-quiz-register.php`, `pages/site/assessment-quiz-complete.php`, `pages/site/login.php`, `pages/site/register.php`, `pages/site/forgot-password.php`, `pages/site/contact.php`. Spec: `docs/management/TASK-074-SPEC.md`
 - Verification: Not started
 
 ## M3. Fix what gets in the way of a demo
