@@ -137,7 +137,10 @@ Project branches are UI mockups until the user says "make this production".
 
 - Use plain, specific language. Labels name the action or content; errors say what is wrong and how to fix it.
 - Write visible button labels in Title Case: "Save Changes", not "Save changes". Keep short words such as a, the, to, of
-  and in lowercase, unless they come first or last. Titles, links, menu items and field labels stay in sentence case.
+  and in lowercase, unless they come first or last.
+- On public pages, page headings, side panel titles and short card titles are in Title Case too: "Your Cart",
+  "Order Summary". Section titles, questions, full sentences, links, menu items and field labels stay in sentence case.
+  Docs and dashboard titles stay in sentence case.
 - The stage of the page decides whether copy may be invented. A project page is a mockup unless told otherwise.
 
   | Stage | Invented facts, prices, reviews and results | Marks and list |
