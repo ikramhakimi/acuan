@@ -4,7 +4,7 @@ $shadow_values = token_values();
 $shadows = [
   'raised'  => ['shadow-raised', 'Sticky headers and dragged items, on surface. Layer: z-sticky. Also buttons, except ghost, without a layer.'],
   'popover' => ['shadow-popover', 'Menus and date pickers, on surface. Layer: native popover, or z-dropdown.'],
-  'modal'   => ['shadow-modal', 'Dialogs and drawers, on surface over overlay. Layer: native dialog, or z-dialog.'],
+  'modal'   => ['shadow-modal', 'Dialogs and drawers, on surface over overlay. Layer: native dialog, or z-dialog. Also toasts, on inverse or a status color.'],
   'lifted'  => ['shadow-lifted', 'Public pages only: a card that overlaps an object or a panel. Without a layer.'],
 ];
 ?>

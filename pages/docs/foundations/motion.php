@@ -4,7 +4,7 @@ $ease_values     = design_tokens('ease');
 
 $durations = [
   'fast'   => ['duration-fast', 'Color changes on hover and press.'],
-  'normal' => ['duration-normal', 'Menus, tooltips and accordions.'],
+  'normal' => ['duration-normal', 'Menus, tooltips, toasts and accordions.'],
   'slow'   => ['duration-slow', 'Dialogs and drawers.'],
 ];
 
@@ -73,7 +73,7 @@ $easings = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Appear and leave</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
-    Menus fade. Dialogs fade and move 16px. Drawers slide in from their edge. All leave the way they came, and change at once with reduced motion.
+    Menus fade. Dialogs fade and move 16px. Drawers slide in from their edge. Toasts move 16px in from their edge, then fade out. The others leave the way they came, and all change at once with reduced motion.
   </p>
   <div class="docs-sample mt-item flex flex-wrap gap-item rounded-container border border-border bg-surface p-container">
     <?php component('menu', [

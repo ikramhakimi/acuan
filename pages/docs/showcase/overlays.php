@@ -8,6 +8,12 @@ $alerts = [
   ['title' => 'Payment failed', 'message' => 'Check the card details, then try again.', 'variant' => 'danger'],
 ];
 
+$toast = [
+  'message' => 'Website refresh archived',
+  'variant' => 'success',
+  'action'  => ['label' => 'Undo'],
+];
+
 $messages = [
   [
     'name'    => 'Sam Lee',
@@ -79,6 +85,12 @@ $drawer_content = component_html('data-list', [
       'id'      => 'showcase-tooltip',
       'content' => 'Opens on hover and keyboard focus.',
       'trigger' => ['label' => 'Show Tooltip'],
+    ]); ?>
+    <?php component('button', [
+      'label'      => 'Show Toast',
+      'variant'    => 'secondary',
+      'class'      => 'js-toast-open',
+      'attributes' => ['data-toast' => json_encode($toast)],
     ]); ?>
   </div>
 

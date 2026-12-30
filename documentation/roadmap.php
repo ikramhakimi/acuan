@@ -20,8 +20,8 @@ return [
     [
       'code'   => 'COMP-002',
       'title'  => 'Build the Toast component',
-      'status' => 'planned',
-      'detail' => 'Confirm actions without moving focus. Notyf is a reference only: no dependency, no ripple.',
+      'status' => 'done',
+      'detail' => 'Confirms an action without moving focus. Works over open dialogs, and shows server messages without JavaScript.',
       'work'   => [
         'Set the look, options and JS call',
         'Build info, success, warning and danger, with an icon and message',
@@ -156,7 +156,7 @@ return [
   'components' => [
     'Pagination' => ['P1', 'done', 'Navigate long tables and search results.'],
     'Combobox'   => ['P1', 'done', 'Search long option lists with keyboard support.'],
-    'Toast'      => ['P2', 'planned', 'Confirm actions without moving focus.'],
+    'Toast'      => ['P2', 'done', 'Confirm actions without moving focus.'],
     'Progress'   => ['P2', 'done', 'Shows completion for uploads and quizzes. Quiz keeps its own question bar.'],
     'Stepper'    => ['P3', 'done', 'Show the current step in a multi-step form.'],
     'Collapse'   => ['P3', 'planned', 'Show or hide one section, such as advanced options or long text.'],

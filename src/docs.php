@@ -65,6 +65,7 @@ function component_groups(): array
     ],
     'Feedback'     => [
       'alert'        => 'triangle-alert',
+      'toast'        => 'message-square-check',
       'announcement' => 'bell',
       'dialog'       => 'app-window',
       'drawer'       => 'panel-right',

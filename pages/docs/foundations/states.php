@@ -108,5 +108,6 @@ $rules = [
   <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Menu and dialog: back to the button that opened them.</li>
     <li>Alert: to return_focus if set, otherwise to the next control, otherwise to the page title.</li>
+    <li>Toast: only if focus was in it. Back to where focus was before, otherwise to the dialog or the main content.</li>
   </ul>
 </section>

@@ -179,12 +179,13 @@ $surface_rules = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Native dialog and popover</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
-    The browser puts these above every z-index, in the order they open. The dialog, menu, popover and tooltip components use them.
+    The browser puts these above every z-index, in the order they open. The dialog, menu, popover, toast and tooltip components use them.
   </p>
   <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>showModal() opens above everything and blocks the page. show() does neither, so it still needs z-dialog.</li>
     <li>A menu opened inside a dialog is not cut off by it. The first Escape closes the menu, the second the dialog.</li>
     <li>Focus returns to the button that opened each one.</li>
+    <li>A modal blocks everything outside it, even in the top layer. A toast moves into the open modal, so it still works there.</li>
   </ul>
   <div class="docs-sample mt-item rounded-container border border-border bg-surface p-container">
     <?php component('dialog', [

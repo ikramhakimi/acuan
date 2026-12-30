@@ -22,6 +22,7 @@ import { init_sidebars } from "../components/sidebar/sidebar.js";
 import { init_sliders } from "../components/slider/slider.js";
 import { init_steppers } from "../components/stepper/stepper.js";
 import { init_tabs } from "../components/tabs/tabs.js";
+import { init_toasts } from "../components/toast/toast.js";
 import { init_tooltips } from "../components/tooltip/tooltip.js";
 import { init_sidebar_finders } from "../layouts/partials/sidebar.js";
 
@@ -51,4 +52,5 @@ init_input_numbers();
 init_input_passwords();
 init_file_uploads();
 init_progress_bars();
+init_toasts();
 init_sidebar_finders();
