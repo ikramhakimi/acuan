@@ -68,7 +68,7 @@ $render_feature = function (array $treatment, array $details) use ($price_text):
       'src'     => asset($details['photo']['src']),
       'ratio'   => 'square',
       'variant' => 'flush',
-      'class'   => 'overflow-hidden rounded-control',
+      'class'   => 'overflow-hidden rounded-control overlay-border',
     ]); ?>
     <div class="grid content-center justify-items-start gap-item p-related">
       <div class="grid gap-tight">

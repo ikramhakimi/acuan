@@ -60,7 +60,7 @@ $person_list = function (array $people) use ($avatar): void {
   <ul class="grid gap-x-item rounded-container bg-muted px-container py-row-y-xs sm:grid-cols-2" role="list">
     <?php foreach ($people as $person): ?>
       <li class="flex items-center gap-inset py-row-y-md">
-        <img class="size-16 shrink-0 rounded-container object-cover" src="<?= e($avatar($person['photo'])); ?>" alt="" loading="lazy">
+        <img class="size-16 shrink-0 rounded-container object-cover overlay-border" src="<?= e($avatar($person['photo'])); ?>" alt="" loading="lazy">
         <div class="min-w-0">
           <h3 class="font-semibold text-strong"><?= e($person['name']); ?></h3>
           <p><?= e($person['role']); ?></p>
@@ -83,7 +83,7 @@ ob_start();
 <?php else: ?>
   <div class="doctors-faces grid aspect-square grid-cols-3 gap-related self-start" aria-hidden="true">
     <?php foreach ($faces as $face): ?>
-      <img class="size-full min-h-0 rounded-container object-cover" src="<?= e($face); ?>" alt="">
+      <img class="size-full min-h-0 rounded-container object-cover overlay-border" src="<?= e($face); ?>" alt="">
     <?php endforeach; ?>
   </div>
 <?php endif; ?>
@@ -145,7 +145,7 @@ page_section_card('doctors', 'Doctors', 'They plan your treatment and follow you
         <div class="flex flex-col gap-item sm:flex-row sm:items-center">
           <div class="flex min-w-0 items-center gap-item sm:flex-1">
             <?php if ($doctor['photo'] !== ''): ?>
-              <img class="size-24 shrink-0 rounded-container object-cover" src="<?= e(asset($doctor['photo'])); ?>" alt="">
+              <img class="size-24 shrink-0 rounded-container object-cover overlay-border" src="<?= e(asset($doctor['photo'])); ?>" alt="">
             <?php else: ?>
               <span class="grid size-24 shrink-0 place-items-center rounded-container bg-surface text-2xl font-semibold text-strong" aria-hidden="true"><?= e($doctor['initials']); ?></span>
             <?php endif; ?>

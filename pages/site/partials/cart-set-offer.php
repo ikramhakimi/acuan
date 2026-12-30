@@ -40,7 +40,7 @@ if ($suggest_offer !== null) {
     <ul class="cart-set-items grid gap-related" role="list">
       <?php foreach ($suggest_offer['items'] as $suggest_item): ?>
         <li class="cart-set-item flex items-center gap-inset">
-          <div class="w-12 shrink-0 rounded-container overlay-border">
+          <div class="w-12 shrink-0">
             <?php component('image', [
               'src'   => asset(product_photo($suggest_item['id'])),
               'ratio' => 'square',

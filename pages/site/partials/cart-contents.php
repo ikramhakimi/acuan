@@ -21,7 +21,7 @@ $cart_summary_classes = class_names(
     <?php foreach ($cart_lines as ['product' => $line_product, 'quantity' => $line_quantity, 'amount' => $line_amount]): ?>
       <?php $line_id = $line_product['id']; ?>
       <li class="cart-line flex gap-inset rounded-container-lg border border-border bg-mist p-inset in-[.drawer]:bg-surface">
-        <div class="cart-line-photo w-16 shrink-0 self-start rounded-container overlay-border">
+        <div class="cart-line-photo w-16 shrink-0 self-start">
           <?php component('image', ['src' => asset(product_photo($line_id)), 'ratio' => 'square']); ?>
         </div>
         <div class="cart-line-body grid min-w-0 flex-1 gap-related">

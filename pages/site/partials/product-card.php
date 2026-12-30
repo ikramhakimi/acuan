@@ -41,7 +41,7 @@ $name_link = component_html('link', [
 ]);
 ?>
 <article class="product-card group/product grid gap-inset"<?= attributes($card_rx); ?>>
-  <div class="product-card-media relative rounded-container overlay-border">
+  <div class="product-card-media relative">
     <?php // The name below links to the same page, so keyboards and screen readers skip this one. ?>
     <a<?= attributes(['class' => $opens_dialog ? 'js-rx-open' : '']); ?> href="<?= e(product_url($product['id'])); ?>" tabindex="-1" aria-hidden="true">
       <?php component('image', ['src' => asset(product_photo($product['id'])), 'ratio' => 'square']); ?>

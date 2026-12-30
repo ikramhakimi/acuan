@@ -35,7 +35,7 @@ $action_classes = class_names(
     <ul class="home-treatments-list grid gap-x-inset gap-y-group sm:grid-cols-3">
       <?php foreach ($featured_treatments as $id => $treatment): ?>
         <li class="treatment-card group/treatment grid min-w-0 content-start gap-item">
-          <div class="treatment-card-media relative rounded-container overlay-border">
+          <div class="treatment-card-media relative">
             <?php component('image', ['src' => asset($treatment_photos[$id]), 'ratio' => 'square']); ?>
             <div class="<?= e($action_classes); ?>">
               <?php component('button', [
@@ -74,7 +74,7 @@ $action_classes = class_names(
             >
               <?php if (!empty($treatment_photos[$id])): ?>
                 <img
-                  class="size-16 shrink-0 rounded-container bg-muted object-cover"
+                  class="size-16 shrink-0 rounded-container bg-muted object-cover overlay-border"
                   src="<?= e(asset($treatment_photos[$id])); ?>"
                   alt=""
                   loading="lazy"

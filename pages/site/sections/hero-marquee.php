@@ -178,7 +178,7 @@ $highlights = [
               >
             <?php elseif ($type === 'doctor'): ?>
               <div class="home-hero-highlight-doctor mb-auto flex items-center gap-inset">
-                <img class="size-16 rounded-full object-cover" src="<?= e(asset($highlight['image'])); ?>" alt="" draggable="false">
+                <img class="size-16 rounded-full object-cover overlay-border" src="<?= e(asset($highlight['image'])); ?>" alt="" draggable="false">
                 <div>
                   <p class="font-semibold text-strong"><?= e($highlight['name']); ?></p>
                   <p><?= e($highlight['role']); ?></p>
