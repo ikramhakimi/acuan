@@ -97,7 +97,7 @@
   --text-color-on-success-body: var(--color-green-100);
   --text-color-on-success-muted: var(--color-green-300);
   --text-color-success-strong: var(--color-green-950);
-  --text-color-success-muted: var(--color-green-600);
+  --text-color-success-muted: var(--color-green-700);
   --color-success-subtle: var(--color-green-50);
   --color-success-soft: var(--color-green-100);
   --color-success-border: var(--color-green-200);
@@ -106,7 +106,7 @@
   --text-color-on-warning-body: var(--color-amber-100);
   --text-color-on-warning-muted: var(--color-amber-300);
   --text-color-warning-strong: var(--color-amber-950);
-  --text-color-warning-muted: var(--color-amber-600);
+  --text-color-warning-muted: var(--color-amber-700);
   --color-warning-subtle: var(--color-amber-50);
   --color-warning-soft: var(--color-amber-100);
   --color-warning-border: var(--color-amber-200);
@@ -118,7 +118,7 @@
   --text-color-on-danger-muted: var(--color-red-100);
   --text-color-danger-strong: var(--color-red-950);
   --text-color-danger: var(--color-red-800); /* Text only. bg-danger and border-danger stay red-700. */
-  --text-color-danger-muted: var(--color-red-600);
+  --text-color-danger-muted: var(--color-red-700);
   --color-danger-subtle: var(--color-red-50);
   --color-danger-soft: var(--color-red-100);
   --color-danger-border: var(--color-red-200);

@@ -87,7 +87,6 @@ $type_sizes = [
   <p class="docs-section-description mt-tight leading-content text-body">
     The surface decides the text color, and every surface has three levels: strong, base and muted. On a color, all three use shades of that color.
     Levels are closer together on primary and danger, because lighter text would be too hard to read there.
-    Muted on success-subtle, warning-subtle and danger-subtle is below 4.5:1, so use it only for text people can skip.
   </p>
   <ul class="docs-text-colors mt-item grid gap-item sm:grid-cols-2">
     <?php foreach ($text_colors as $surface => [$surface_class, $strong_class, $base_class, $muted_class]): ?>

@@ -119,8 +119,8 @@ return [
     [
       'code'   => 'REV-002',
       'title'  => 'Audit foundations',
-      'status' => 'planned',
-      'detail' => 'Check mobile color labels and compare the font guide with the font-sans token.',
+      'status' => 'done',
+      'detail' => 'Color labels fit at 390px and the font guide matches font-sans. Muted status text now has at least 4.5:1 contrast.',
     ],
     [
       'code'   => 'REV-003',
