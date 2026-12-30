@@ -1,11 +1,12 @@
 <?php
 /**
  * Component: assessment step
- * Purpose:   One question per screen, for the assessment and the renewal. Behaviour is in assessment.js.
+ * Purpose:   One question per screen, for the assessment, the renewal and the check-in. Behaviour is in assessment.js.
  * Structure: Fieldset > title, description, error, answers, and Continue when a click on an answer does not move on.
  * Data:      assessment_step(): name, a question of data/assessment.php or data/renewal.php, and options: active, values (the
  *            answers to check), error and next_label. photo_step(): photos as name => [label, hint], and options: title,
- *            description, note, active, error and errors (by photo).
+ *            description, note, active, error and errors (by photo). A photo with required set to false may be left out.
+ *            text_step(): name, and options: title, description, label, value, max_length, active, error and next_label.
  */
 
 const ASSESSMENT_STEP = 'assessment-step group/step min-w-0 [@media(scripting:enabled)]:not-data-active:hidden js-assessment-step';
@@ -116,7 +117,7 @@ function photo_step(array $photos, array $options): void
     <?php if ($options['error'] !== ''): ?>
       <p class="assessment-error mt-related text-danger" id="photos-error"><?= e($options['error']); ?></p>
     <?php endif; ?>
-    <div class="assessment-photos mt-group grid gap-group">
+    <div class="assessment-photos mt-group grid divide-y divide-border *:py-group *:first:pt-0 *:last:pb-0">
       <?php foreach ($photos as $name => $photo): ?>
         <?php component('file-upload', [
           'label'        => $photo['label'],
@@ -130,13 +131,47 @@ function photo_step(array $photos, array $options): void
           'empty_label'  => 'No photo chosen',
           'hint'         => $photo['hint'],
           'error'        => $options['errors'][$name] ?? '',
-          'required'     => true,
+          'required'     => $photo['required'] ?? true,
         ]); ?>
       <?php endforeach; ?>
     </div>
     <p class="mt-item"><?= e($options['note']); ?></p>
     <div class="assessment-actions mt-group noscript:hidden">
       <?php component('button', ['label' => 'Continue', 'size' => 'lg', 'class' => 'w-full js-assessment-next']); ?>
+    </div>
+  </fieldset>
+  <?php
+}
+
+/** A required text. The field stops at its limit, because an error would lose the photos of an earlier step. */
+function text_step(string $name, array $options): void
+{
+  $options += ['value' => '', 'active' => false, 'error' => '', 'next_label' => 'Continue'];
+  ?>
+  <fieldset
+    class="<?= e(ASSESSMENT_STEP); ?>"
+    <?= attributes([
+      'aria-describedby' => 'assessment-' . $name . '-description',
+      'data-name'        => $name,
+      'data-active'      => $options['active'],
+    ]); ?>
+  >
+    <legend class="<?= e(ASSESSMENT_TITLE); ?>" tabindex="-1"><?= e($options['title']); ?></legend>
+    <p class="assessment-description mt-related" id="assessment-<?= e($name); ?>-description"><?= e($options['description']); ?></p>
+    <div class="mt-group">
+      <?php component('textarea', [
+        'label'      => $options['label'],
+        'name'       => $name,
+        'value'      => $options['value'],
+        'rows'       => 6,
+        'hint'       => 'Up to ' . number_format($options['max_length']) . ' characters.',
+        'error'      => $options['error'],
+        'required'   => true,
+        'attributes' => ['maxlength' => (string) $options['max_length']],
+      ]); ?>
+    </div>
+    <div class="assessment-actions mt-group noscript:hidden">
+      <?php component('button', ['label' => $options['next_label'], 'size' => 'lg', 'class' => 'w-full js-assessment-next']); ?>
     </div>
   </fieldset>
   <?php

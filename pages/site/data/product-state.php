@@ -48,6 +48,31 @@ const FOLLOW_UP_OUTCOMES = [
   ],
 ];
 
+// Once the client sent a check-in, by check_in_result(). 'done' and 'little' use the texts of FOLLOW_UP_OUTCOMES.
+const CHECK_IN_STATES = [
+  'doctor'   => [
+    'key'     => 'doctor',
+    'label'   => 'With your doctor',
+    'variant' => 'info',
+    'text'    => 'Your doctor reads your check-in today.',
+    'action'  => 'result',
+  ],
+  'refill'   => [
+    'key'     => 'doctor',
+    'label'   => 'With your doctor',
+    'variant' => 'info',
+    'text'    => 'Your refill request is with your doctor.',
+    'action'  => 'result',
+  ],
+  'answered' => [
+    'key'     => 'answered',
+    'label'   => 'Doctor’s advice',
+    'variant' => 'info',
+    'text'    => 'Your doctor answered your check-in.',
+    'action'  => 'result',
+  ],
+];
+
 // Once the client sent a renewal, it takes the place of Renew your prescription. The keys are those of renewal_of().
 const RENEWAL_STATES = [
   'pending' => [
@@ -82,6 +107,40 @@ function ended_prescription(string $product_id): ?array
   return null;
 }
 
+/**
+ * Key of an order in $_SESSION['follow_ups'] and in a check-in. The number of a demo order has the date of today in it, so it
+ * changes every day. Its last four digits never do.
+ */
+function follow_up_key(array $order): string
+{
+  return isset($order['account_id']) ? $order['number'] : substr($order['number'], -4);
+}
+
+/** The state after a check-in, or null when it follows from the outcome: no problem, or a later outcome than the check-in. */
+function check_in_state(string $order_key, string $product_id, string $outcome): ?array
+{
+  $check_in = in_array($outcome, ['doctor', 'done'], true) ? last_check_in($order_key, $product_id) : null;
+  $result   = $check_in === null ? '' : check_in_result($check_in);
+  $state    = CHECK_IN_STATES[$result] ?? null;
+
+  if ($state !== null && $result !== 'refill' && has_refill_request($order_key, $product_id)) {
+    $state['text'] .= ' Your refill request is kept.';
+  }
+
+  return $state;
+}
+
+/** Text and next step of a pack in use, while a new one is on its way. The status stays that of the new one. */
+function earlier_pack_state(array $order, string $product_id): array
+{
+  $outcome = $_SESSION['follow_ups'][follow_up_key($order)][$product_id]['outcome'] ?? '';
+  $state   = check_in_state(follow_up_key($order), $product_id, $outcome);
+
+  return $state === null
+    ? ['text' => 'Already using it? Tell us how it’s going.', 'action' => 'check_in']
+    : ['text' => $state['text'], 'action' => $state['action']];
+}
+
 /** The status and next step for one product in one order, as of the given time at the clinic. */
 function product_state(array $order, string $product_id, ?int $now = null): array
 {
@@ -95,9 +154,19 @@ function product_state(array $order, string $product_id, ?int $now = null): arra
     ];
   }
 
-  $follow_up = $_SESSION['follow_ups'][$order['number']][$product_id] ?? [];
+  $follow_up = $_SESSION['follow_ups'][follow_up_key($order)][$product_id] ?? [];
   $outcome   = $follow_up['outcome'] ?? null;
   if (is_string($outcome) && isset(FOLLOW_UP_OUTCOMES[$outcome])) {
+    $checked = check_in_state(follow_up_key($order), $product_id, $outcome);
+    if ($checked !== null) {
+      return $checked;
+    }
+
+    // A check-in without a problem does not take away the renewal that a client still needs.
+    if ($outcome === 'done' && last_check_in(follow_up_key($order), $product_id) !== null && ended_prescription($product_id) !== null) {
+      $outcome = 'renew';
+    }
+
     $result = FOLLOW_UP_OUTCOMES[$outcome];
     if ($outcome === 'done' && shop_products()[$product_id]['prescription']) {
       $result['text']   = 'Check in with your doctor before ordering a refill.';
@@ -122,8 +191,8 @@ function product_state(array $order, string $product_id, ?int $now = null): arra
       'key'     => 'upcoming',
       'label'   => 'Follow-up soon',
       'variant' => 'info',
-      'text'    => 'We’ll message you on ' . clinic_date('j F', $due_at) . ' to see how you’re getting on.',
-      'action'  => 'none',
+      'text'    => 'We’ll message you on ' . clinic_date('j F', $due_at) . ', or you can check in now.',
+      'action'  => 'check_in',
     ];
   }
 

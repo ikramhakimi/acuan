@@ -1,9 +1,9 @@
 # Handoff
 
 30 December 2026, branch `sites-RRClinic`. `rr-task-033`, with TASK-031, 033 and 036, is merged in. M4 is done, and M5, the time after delivery, has
-TASK-032, 034 and 035 left. No next task is chosen yet. `NEXT-TASK.md` still holds the spec of TASK-027, which is completed.
+TASK-034 and 035 left. No next task is chosen yet. `NEXT-TASK.md` still holds the spec of TASK-032, which is completed.
 
-- **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 033, 036, 037, 038, 039, 070, 071, 072, 073 and 074. The account pages show
+- **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032, 033, 036, 037, 038, 039, 070, 071, 072, 073 and 074. The account pages show
   demo records to every client, at the owner's request. Keep them.
 - **Open points of TASK-027, for the owner:** Start Free Assessment on an Rx product page loses the product, the decision comes after the refill panel at
   390px, and a long email breaks on the confirmation page. See `docs/reviews/CODE-REVIEW.md`.
@@ -19,17 +19,22 @@ TASK-032, 034 and 035 left. No next task is chosen yet. `NEXT-TASK.md` still hol
   tab, an open checkout goes on without the Rx product and does not say so.
 - **Open points of TASK-023, for the owner:** at 390px, Continue Assessment is wider than the photo of a card, as before the task. And the
   Free Hair Assessment card on the product page says Start Free Assessment also after an assessment was sent.
-- **Follow-ups:** each delivered product on `/account` shows its state from `product_state()`. In Live only the date moves it, because nobody plays
-  the clinic team. Check In on WhatsApp is replaced by TASK-032, and TASK-034 adds to Order Refill.
+- **Follow-ups:** each delivered product on `/account` shows its state from `product_state()`. In Live the date and
+  a check-in move it, because nobody plays the clinic team. TASK-034 adds to Order Refill.
 - **Renewal:** `/account/renewal` opens a new round of the same assessment, in `$_SESSION['rounds']` by assessment number. The rules are in
   `pages/site/data/renewal.php`. After 60 seconds it becomes a new prescription, or doctor's advice after a side effect or health condition.
-  TASK-032 can add its rounds with the reason `concern`, and must save each check-in in `$_SESSION['check_ins']`.
+- **Check-in:** `/account/checkin?product=`, with its rules in `pages/site/data/check-in.php`. `$_SESSION['check_ins']` is a list by assessment number. A problem opens
+  or joins a round with the reason `concern`. The outcome goes to `$_SESSION['follow_ups'][follow_up_key($order)][product]`: always use that helper,
+  because the number of a demo order changes every day.
+- **For TASK-035:** a refill request is `refill_requested_at` in the same record, and waits without an answer. An Rx product can still be ordered with its
+  active prescription, also after the doctor says to stop. `can_order()` should read both.
+- **For TASK-034:** an outcome other than `doctor` or `done` takes the place of the check-in on the card.
 - **A renewal and a decision about the same product:** the newest answer of the doctor counts. `newer_renewal()` in `renewal.php` closes a
   recommendation when a later renewal of that product is open or ended in advice. The shop then says In Review or Talk to Our Doctor.
 - **File upload:** use the `file-upload` component for photos and documents. The reply to the doctor still uses `input` with type file.
-- **Not tested for the renewal:** Safari, Firefox and a screen reader.
-- **Consultation:** every client in Live gets the sample offer in `account-sample.php`. A change is approved after 60 seconds. A missed one shows
-  only in the preview. TASK-032 (check-in) should create the offer later.
+- **Not tested for the renewal and the check-in:** Safari, Firefox and a screen reader.
+- **Consultation:** a check-in creates the offer: see `check_in_offer()`. The one in `account-sample.php` is for previews. A change is approved after 60 seconds. A missed one shows
+  only in the preview.
 - **Doctor has a question:** `question` is an outcome and a value of `assessment_status()` in `pages/site/data/account.php`. Replies are in
   `$_SESSION['assessment_replies']`, by assessment number. An own assessment gets a question after "Major illness or surgery".
   After the reply it gets advice when it is about an Rx product, or else a care plan.

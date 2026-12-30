@@ -10,7 +10,8 @@
 // assessments:   outcome is a key of SAMPLE_NOTES in account.php. picks are product IDs. reviewed is the closing date of a closed one.
 //                question, asked and reply_by are only for one that waits for a reply. reply_by is 14 days after asked.
 // prescriptions: valid for 6 months. refills is how many packs are left before any order made in this session.
-// consultation:  one free consultation that the doctor offers after a check-in. place, at, result and change are for a booking.
+// consultation:  a sample for the previews, and the result text of a real one. In Live a check-in creates the offer: see check-in.php.
+//                place, at, result and change are for a booking.
 //                result is '', 'done' or 'missed'. See consultation.php.
 $clinic  = require __DIR__ . '/clinic.php';
 $today   = new DateTimeImmutable('today', new DateTimeZone($clinic['timezone']));

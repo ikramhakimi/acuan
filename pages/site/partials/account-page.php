@@ -113,6 +113,11 @@ function account_text(string $text): void
 /** What came out of an assessment: the doctor's message or question, or why there is none. */
 function account_assessment_message(array $assessment): void
 {
+  if ($assessment['outcome'] === '' && ($assessment['round']['reason'] ?? '') === 'concern') {
+    account_text('Your doctor reads it today, and we’ll message you when there is an answer. There is nothing you need to do now.');
+    return;
+  }
+
   if ($assessment['outcome'] === '') {
     $start = $assessment['reply'] === null ? '' : 'Our doctor has your reply. ';
     account_text($start . 'You will hear from us within 24 hours. There is nothing you need to do now.');
@@ -271,14 +276,24 @@ function account_assessment_picks(array $assessment, array $ordered_ids, ?array 
 function account_assessment_answers(array $assessment): void
 {
   $round = $assessment['round'] ?? null;
+  account_answers(
+    strtolower($assessment['number']),
+    $round === null ? answer_items($assessment['answers']) : round_items($round),
+    $assessment['answers_title'] ?? 'Your answers'
+  );
+}
+
+/** Questions and answers in one tile, closed until the client opens them. $id is unique on the page. */
+function account_answers(string $id, array $items, string $title = 'Your answers'): void
+{
   ?>
   <div class="<?= e(ACCOUNT_TILE); ?>">
     <?php component('accordion', [
-      'id'    => 'answers-' . strtolower($assessment['number']),
+      'id'    => 'answers-' . $id,
       'items' => [[
-        'title'   => 'Your answers',
+        'title'   => $title,
         'content' => component_html('data-list', [
-          'items'   => $round === null ? answer_items($assessment['answers']) : round_items($round),
+          'items'   => $items,
           'columns' => 'split',
           'divided' => true,
         ]),
@@ -331,7 +346,7 @@ function account_doctor_note(array $doctor, string $line, string $note): void
       <div class="min-w-0">
         <h3 class="font-semibold text-strong"><?= e($doctor['name']); ?></h3>
         <p><?= e($line); ?></p>
-        <p class="mt-related max-w-reading text-pretty text-strong"><?= e($note); ?></p>
+        <p class="mt-related max-w-reading whitespace-pre-line text-pretty text-strong"><?= e($note); ?></p>
       </div>
     </div>
   </div>

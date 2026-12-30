@@ -1,8 +1,9 @@
 <?php
 
-// Mockup of a free consultation that a doctor offers after an assessment and a check-in. Loaded by account.php.
-// The offer is a demo record in account-sample.php. The booking is in $_SESSION['consultation']: number of the offer, place,
-// at, result, and change, which is null or the change that waits for the clinic team: place, at, sent_at.
+// Mockup of a free consultation that a doctor offers after an assessment and a check-in. Loaded by account.php. The
+// offer comes from the doctor's answer to a check-in: see check_in_offer(). A preview can bring its own. The booking is
+// in $_SESSION['consultation']: number of the offer, place, at, result, and change, which is null or the change that
+// waits for the clinic team: place, at, sent_at.
 
 const CONSULTATION_MINUTES = 30;
 
@@ -56,12 +57,12 @@ function consultation_label(array $booking): string
 }
 
 /**
- * The offer with its booking, or null without an offer. See account-sample.php. Nobody plays the clinic team, so a change is
+ * The offer with its booking, or null without an offer. Nobody plays the clinic team, so a change is
  * approved after REVIEW_SECONDS, but only when that is before the current booking starts.
  */
 function consultation(): ?array
 {
-  $offer = site_account() === null ? null : demo_records()['consultation'] ?? null;
+  $offer = site_account() === null ? null : $_SESSION['preview_records']['consultation'] ?? check_in_offer();
   if ($offer === null) {
     return null;
   }

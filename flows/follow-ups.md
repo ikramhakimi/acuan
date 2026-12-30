@@ -170,8 +170,8 @@ flowchart TD
 | Stopped | Completed, last 14 days | Stopped |
 | Needs Renewal | Completed, last 14 days | Renew your prescription |
 
-The client side of these states is a mockup on `/account`, in `pages/site/data/product-state.php`. Until its page exists, a check-in opens
-WhatsApp. A renewal starts on the prescriptions page and opens `/account/renewal`. The queue is still planned.
+The client side of these states is a mockup on `/account`, in `pages/site/data/product-state.php`. A check-in opens
+`/account/checkin`, and every one can be read again on `/account/assessments`. A renewal starts on the prescriptions page and opens `/account/renewal`. The queue is still planned.
 
 ## Files
 
@@ -180,7 +180,7 @@ WhatsApp. A renewal starts on the prescriptions page and opens `/account/renewal
 | `pages/site/data/account.php` | Holds the order that a follow-up starts from | **Exists**. Has no delivery date |
 | `pages/site/data/follow-ups.php` | Records, rules and sample clients | Planned |
 | `pages/dashboard/follow-ups.php` | The queue and the form that records an outcome | Planned |
-| `pages/site/account-checkin.php` | Progress and Concern check-ins | Planned |
+| `pages/site/account-checkin.php` | Progress and Concern check-ins | Mockup. The rules are in `pages/site/data/check-in.php` |
 | `pages/site/account-renewal.php` | Renewal check-in | Mockup. The rules are in `pages/site/data/renewal.php` |
 
 ## Rules

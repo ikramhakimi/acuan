@@ -30,6 +30,7 @@ return [
   '/account/assessments/{number}' => ['page' => 'site/account-assessment', 'layout' => 'site'],
   '/account/prescriptions'        => ['page' => 'site/account-prescriptions', 'layout' => 'site'],
   '/account/renewal'              => ['page' => 'site/account-renewal', 'layout' => 'assessment'],
+  '/account/checkin'              => ['page' => 'site/account-checkin', 'layout' => 'assessment'],
   '/account/consultation'         => ['page' => 'site/account-consultation', 'layout' => 'site'],
   '/account/profile'              => ['page' => 'site/account-profile', 'layout' => 'site'],
   '/logout'                       => ['page' => 'site/logout', 'layout' => 'site'],

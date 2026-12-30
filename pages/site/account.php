@@ -31,11 +31,14 @@ $whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question about my
 // The product to refill: the one with the fewest days left, when that is 10 or less and no new pack is on its way.
 // Not one the client stopped, or has a problem with that the doctor is reviewing.
 $due_items = array_filter($items, fn (array $item): bool => $item['state'] === 'delivered'
-  && !in_array($item['follow_up']['key'], ['doctor', 'stopped'], true)
+  && !in_array($item['follow_up']['key'], ['doctor', 'answered', 'stopped'], true)
   && ($item['days_left'] ?? 99) <= 10
   && can_order($item['product']));
 usort($due_items, fn (array $a, array $b): int => $a['days_left'] <=> $b['days_left']);
 $due_item = $due_items[0] ?? null;
+
+// The general note says to keep going, which must not stand beside a doctor's answer that says to stop.
+$has_check_in = array_filter($items, fn (array $item): bool => $item['follow_up']['action'] === 'result') !== [];
 
 $review_texts = [
   'none'     => ['text' => 'Answer 10 short questions and a doctor will review them for free.', 'label' => 'Start Free Assessment'],
@@ -61,7 +64,7 @@ $render_events = function () use ($events): void {
   <?php
 };
 
-// The sentence and the next step of a follow-up. Check-ins go to WhatsApp until there is a check-in page.
+// The sentence and the next step of a follow-up. Next to any other step, a client can still report a problem.
 $render_follow_up = function (array $item) use ($shop): void {
   $name       = $item['product']['name'];
   $text       = $item['follow_up']['text'];
@@ -69,7 +72,8 @@ $render_follow_up = function (array $item) use ($shop): void {
   $can_refill = $action === 'refill' && can_order($item['product']);
   $ended      = in_array($action, ['renew', 'advice'], true) ? ended_prescription($item['product']['id']) : null;
   $links      = [
-    'check_in' => ['Check In on WhatsApp', whatsapp_url($shop['whatsapp'], 'Hi, I’d like to check in about ' . $name . '.')],
+    'check_in' => ['Check In', check_in_url($item['product']['id'], 'choose')],
+    'result'   => ['See Check-in', check_in_url($item['product']['id'])],
     'whatsapp' => ['Message Us', whatsapp_url($shop['whatsapp'], 'Hi, I’d like to start ' . $name . ' again.')],
     'renew'    => ['Renew Prescription', $ended === null ? url('account/prescriptions') : renewal_url($ended['number'])],
     'advice'   => [
@@ -94,7 +98,7 @@ $render_follow_up = function (array $item) use ($shop): void {
       <?php
       [$label, $href] = $links[$action];
       $attributes     = ['aria-label' => $label . ': ' . $name];
-      if (in_array($action, ['check_in', 'whatsapp'], true)) {
+      if ($action === 'whatsapp') {
         $attributes = [
           'target'     => '_blank',
           'rel'        => 'noopener',
@@ -103,6 +107,13 @@ $render_follow_up = function (array $item) use ($shop): void {
       }
       component('button', ['label' => $label, 'href' => $href, 'variant' => 'secondary', 'attributes' => $attributes]);
       ?>
+    <?php endif; ?>
+    <?php if ($action !== 'check_in'): ?>
+      <?php component('link', [
+        'label'      => 'Report a Problem',
+        'href'       => check_in_url($item['product']['id'], 'concern'),
+        'attributes' => ['aria-label' => 'Report a Problem: ' . $name],
+      ]); ?>
     <?php endif; ?>
   </div>
   <?php
@@ -124,7 +135,7 @@ $render_products = function () use ($items, $render_follow_up): void {
         </div>
         <?php
       }
-      if ($item['state'] === 'delivered') {
+      if ($item['delivered']) {
         $render_follow_up($item);
       }
       $below = ob_get_clean();
@@ -315,7 +326,9 @@ ob_start();
         <p>Your doctor</p>
       </div>
     </div>
-    <p class="rounded-container rounded-tl-none bg-surface px-container py-row-y-md text-pretty text-strong"><?= e($records['note']); ?></p>
+    <?php if (!$has_check_in): ?>
+      <p class="rounded-container rounded-tl-none bg-surface px-container py-row-y-md text-pretty text-strong"><?= e($records['note']); ?></p>
+    <?php endif; ?>
     <?php component('button', [
       'label'      => 'Message Us',
       'href'       => $whatsapp_href,

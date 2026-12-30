@@ -2,6 +2,18 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-032, check-in page · 30 December 2026 · Passed after one correction
+
+Reviewed: the changed files, by the `code-reviewer` agent, twice. Claude built it.
+
+- Major, fixed: a check-in and its refill request left the card after midnight, because the number of a demo order changes with the date.
+  `follow_up_key()` in `pages/site/data/product-state.php`.
+- Major, fixed: Pick a Time in a preview opened Live. Two states were added to the Consultation group.
+- Minor, all fixed: Pick a Time was missing after a second problem, a Problem form over 8 MB opened at the wrong step, a finished consultation was still
+  offered, and three points of formatting.
+- Open for TASK-035: Finas Blue can still be ordered with its active prescription after the doctor says to stop.
+- Note: a page load stopped for 30 seconds in some test runs. 36 later loads were normal. The cause is not known.
+
 ## Merge of `rr-task-033` into `sites-RRClinic` · 30 December 2026 · Checked by the master
 
 The Rx decision and the renewal were built on separate branches. A read of the merged code found two faults that neither branch had alone. Both are fixed

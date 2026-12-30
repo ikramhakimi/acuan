@@ -9,7 +9,7 @@
 // .js-assessment-product holds the server's data-id and .js-assessment-product-name on both assessment pages.
 // On the account step it replaces .js-assessment-intro when there is a product.
 // A form with data-send is posted from its last step, and its answers are never kept in the browser. data-start is the step to
-// open first after an error. Such a form can have a step with file-upload components.
+// open first after an error. Such a form can have a step with file-upload components, or with a required textarea.
 // In a preview, data-preview-quiz supplies the question, earlier answers and next URL. Progress stays on the page.
 const STORAGE_KEY = "rr-assessment";
 const ADVANCE_DELAY = 180; // Long enough to see the chosen answer before the next question.
@@ -96,7 +96,12 @@ function get_values(step) {
 
 function can_leave(step) {
   const photos = get_inputs(step).filter((input) => input.type === "file");
-  if (photos.length > 0) return photos.every((input) => input.files.length > 0 && !("busy" in input.dataset));
+  if (photos.length > 0) {
+    return photos.every((input) => (!input.required || input.files.length > 0) && !("busy" in input.dataset));
+  }
+
+  const text = step.querySelector("textarea");
+  if (text) return text.value.trim() !== "";
 
   return "optional" in step.dataset || get_values(step).length > 0;
 }
@@ -184,6 +189,11 @@ function init_assessment(form, preview, saved) {
     clear_photo_error(event.target);
     refresh_buttons(event.target.closest(".js-assessment-step"));
     save_answers();
+  });
+
+  // A text field only sends change when the visitor leaves it.
+  form.addEventListener("input", (event) => {
+    if (event.target.matches("textarea")) refresh_buttons(event.target.closest(".js-assessment-step"));
   });
 
   // Arrow keys also click radio buttons, but only to look through the answers.

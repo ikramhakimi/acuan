@@ -2,9 +2,10 @@
 
 // Mockup of coming back to the doctor. A new round belongs to an earlier assessment, so nothing the client sent before is lost.
 // Loaded by account.php. Rounds are in $_SESSION['rounds'], by assessment number, oldest first:
-//   reason ('renewal'), sent_at, answers, photos (how many), check_in_at (when it reuses a check-in, or null),
+//   reason ('renewal' or 'concern'), sent_at, answers, photos (how many), check_in_at (when it reuses a check-in, or null),
 //   prescription (the one it renews), product, doctor, directions, and new_number (the prescription after an approval).
-// $_SESSION['check_ins'] holds the last check-in of an assessment: sent_at. Only a preview has one until there is a check-in page.
+//   concerns are the check-ins about a problem that opened or joined it, and joined_at is when the last one joined.
+// A round for a concern has no answers, prescription or new_number of its own. An assessment never has two open rounds.
 // The questions, the messages and the decision are samples: a doctor must confirm them before launch.
 
 // A renewed prescription: packs that can be ordered, and how long it is valid.
@@ -117,12 +118,22 @@ function renewal_answers(array $post, array $questions): array
   return $answers;
 }
 
-/** The last check-in of an assessment when it is recent enough to use again, or null. */
-function recent_check_in(string $assessment): ?array
+/**
+ * The last check-in about a product when a renewal can use its answers again, or null. A problem that the client sent after it asks
+ * for all the questions again.
+ */
+function recent_check_in(string $assessment, string $product_id): ?array
 {
-  $check_in = $_SESSION['check_ins'][$assessment] ?? null;
+  $check_ins = array_filter(
+    $_SESSION['check_ins'][$assessment] ?? [],
+    fn (array $item): bool => $item['product'] === $product_id
+  );
+  $check_in  = end($check_ins);
+  if ($check_in === false || $check_in['type'] !== 'progress') {
+    return null;
+  }
 
-  return $check_in !== null && time() - $check_in['sent_at'] < CHECK_IN_DAYS * 86400 ? $check_in : null;
+  return time() - $check_in['sent_at'] < CHECK_IN_DAYS * 86400 ? $check_in : null;
 }
 
 /** The latest round of an assessment, or null when the client never came back to it. */
@@ -135,12 +146,16 @@ function current_round(string $assessment): ?array
 
 /**
  * What the pretend doctor decides: '' during the review, 'plan' (renewed) or 'advice'. Sample rule: any side effect or health
- * condition needs a talk first.
+ * condition needs a talk first, and so does a concern. A concern that joins starts the review again.
  */
 function round_outcome(array $round): string
 {
-  if (time() - $round['sent_at'] < REVIEW_SECONDS) {
+  if (time() - ($round['joined_at'] ?? $round['sent_at']) < REVIEW_SECONDS) {
     return '';
+  }
+
+  if (!empty($round['concerns'])) {
+    return 'advice';
   }
 
   $concerns = array_merge($round['answers']['side_effects'] ?? [], $round['answers']['health'] ?? []);
@@ -165,18 +180,57 @@ function all_rounds(): array
 /** The renewal that is with the doctor now, or null. There is one at a time. */
 function open_renewal(): ?array
 {
-  $open = array_filter(all_rounds(), fn (array $round): bool => round_outcome($round) === '');
+  $open = array_filter(
+    all_rounds(),
+    fn (array $round): bool => $round['reason'] === 'renewal' && round_outcome($round) === ''
+  );
 
   return reset($open) ?: null;
 }
 
-/** Sends a renewal: a new round of the assessment that the prescription came from. */
+/** The round about a concern that is with the doctor now, or null. A renewal of the same assessment waits for it. */
+function open_concern(string $assessment): ?array
+{
+  $round = current_round($assessment);
+
+  return $round !== null && $round['reason'] === 'concern' && round_outcome($round) === '' ? $round : null;
+}
+
+/** Sends a check-in about a problem to the doctor. It joins the open round of the assessment, or opens one. */
+function add_concern(array $assessment, array $check_in): void
+{
+  $number = $assessment['number'];
+  $round  = current_round($number);
+
+  if ($round !== null && round_outcome($round) === '') {
+    $last = array_key_last($_SESSION['rounds'][$number]);
+    $_SESSION['rounds'][$number][$last]['concerns'][] = $check_in;
+    $_SESSION['rounds'][$number][$last]['joined_at']  = $check_in['sent_at'];
+    return;
+  }
+
+  $_SESSION['rounds'][$number][] = [
+    'reason'       => 'concern',
+    'sent_at'      => $check_in['sent_at'],
+    'answers'      => [],
+    'photos'       => 0,
+    'check_in_at'  => null,
+    'prescription' => '',
+    'product'      => $check_in['product'],
+    'doctor'       => $assessment['doctor'],
+    'directions'   => '',
+    'new_number'   => '',
+    'concerns'     => [$check_in],
+  ];
+}
+
+/** Sends a renewal: a new round of the assessment that the prescription came from. It takes over the answers of a check-in. */
 function start_renewal(array $prescription, array $answers, int $photos, ?array $check_in): void
 {
   $_SESSION['rounds'][$prescription['assessment']][] = [
     'reason'       => 'renewal',
     'sent_at'      => time(),
-    'answers'      => $answers,
+    'answers'      => $answers + ($check_in['answers'] ?? []),
     'photos'       => $photos,
     'check_in_at'  => $check_in['sent_at'] ?? null,
     'prescription' => $prescription['number'],
@@ -234,7 +288,8 @@ function newer_renewal(string $product_id): string
   $since  = $_SESSION['assessment']['sent_at'] ?? PHP_INT_MAX;
 
   foreach (all_rounds() as $round) {
-    if ($round['product'] === $product_id && $round['sent_at'] >= max($since, $latest['sent_at'] ?? 0)) {
+    $is_match = $round['reason'] === 'renewal' && $round['product'] === $product_id;
+    if ($is_match && $round['sent_at'] >= max($since, $latest['sent_at'] ?? 0)) {
       $latest = $round;
     }
   }
@@ -250,24 +305,31 @@ function renewal_url(string $prescription): string
   );
 }
 
-/** An assessment with its latest round in front. 'earlier' keeps the assessment as it was, and 'round' is null without one. */
-function with_round(array $assessment): array
+/** What the pretend doctor wrote about a round. Each concern in it gets its own message. */
+function round_note(array $round): string
 {
-  $round = current_round($assessment['number']);
-  if ($round === null) {
-    return $assessment + ['round' => null, 'earlier' => null];
+  $outcome = round_outcome($round);
+  if ($outcome === '') {
+    return '';
   }
 
+  $notes = $round['reason'] === 'renewal' ? [RENEWAL_NOTES[$outcome]] : [];
+
+  return implode("\n\n", array_unique(array_merge($notes, array_map('check_in_note', $round['concerns'] ?? []))));
+}
+
+/** An assessment as one of its rounds shows it. */
+function round_view(array $assessment, array $round): array
+{
   $outcome = round_outcome($round);
 
   return [
     'round'        => $round,
-    'earlier'      => $assessment,
     'outcome'      => $outcome,
     'sent'         => clinic_date('j F Y', $round['sent_at']),
-    'reviewed'     => clinic_date('j F Y', $round['sent_at']),
+    'reviewed'     => clinic_date('j F Y', $round['joined_at'] ?? $round['sent_at']),
     'doctor'       => $round['doctor'],
-    'note'         => RENEWAL_NOTES[$outcome] ?? '',
+    'note'         => round_note($round),
     'prescription' => $outcome === 'plan' ? $round['new_number'] : '',
     'picks'        => $outcome === 'plan' ? $assessment['picks'] : [],
     'question'     => '',
@@ -275,19 +337,50 @@ function with_round(array $assessment): array
   ] + $assessment;
 }
 
+/**
+ * An assessment with its latest round in front. 'earlier' lists the rounds before it, newest first, and then the assessment as it
+ * was. Without a round, 'round' is null and 'earlier' is empty.
+ */
+function with_round(array $assessment): array
+{
+  $first  = $assessment + ['round' => null];
+  $views  = array_map(
+    fn (array $round): array => round_view($assessment, $round),
+    $_SESSION['rounds'][$assessment['number']] ?? []
+  );
+  $latest = array_pop($views);
+
+  return $latest === null
+    ? $first + ['earlier' => []]
+    : $latest + ['earlier' => array_merge(array_reverse($views), [$first])];
+}
+
 /** Answers of a round as question and answer, in the shape of answer_items(). */
 function round_items(array $round): array
 {
   $items = [];
-  if ($round['check_in_at'] !== null) {
-    $items[] = ['label' => 'Photos and progress', 'value' => 'From your check-in on ' . clinic_date('j F Y', $round['check_in_at'])];
-  } else {
-    $items[] = ['label' => 'Photos', 'value' => $round['photos'] . ' photos'];
+  if ($round['reason'] === 'renewal') {
+    $items[] = $round['check_in_at'] !== null
+      ? ['label' => 'Photos', 'value' => 'From your check-in on ' . clinic_date('j F Y', $round['check_in_at'])]
+      : ['label' => 'Photos', 'value' => $round['photos'] . ' photos'];
   }
 
-  foreach (renewal_questions() as $name => $question) {
-    if (isset($round['answers'][$name])) {
-      $labels  = array_map(fn (string $value): string => $question['options'][$value], $round['answers'][$name]);
+  $items = array_merge($items, question_items(renewal_questions(), $round['answers']));
+
+  foreach ($round['concerns'] ?? [] as $concern) {
+    $product = shop_products()[$concern['product']];
+    $items   = array_merge($items, [['label' => 'Problem with', 'value' => $product['name']]], check_in_items($concern));
+  }
+
+  return $items;
+}
+
+function question_items(array $questions, array $answers): array
+{
+  $items = [];
+  foreach ($questions as $name => $question) {
+    if (isset($answers[$name])) {
+      $labels  = array_map(fn (string $value): string => $question['options'][$value], $answers[$name]);
       $items[] = ['label' => $question['title'], 'value' => implode(', ', $labels)];
     }
   }

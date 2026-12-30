@@ -220,10 +220,36 @@ Right after Rx Recommended in **Client journey**, **Shop** and **Product**, wher
 | `renew-errors` | With Errors | A wrong photo and a missing answer |
 | `renew-sent` | Renewal Sent | With our doctor |
 
+### TASK-032: check-in
+
+**Client journey** and **Profile**, after Follow-up Closed and Treatment Stopped. **Check-in**, on `/account/checkin`, has them too.
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `checkin-doctor` | Check-in with Doctor | A side effect, refill request kept |
+| `checkin-answer` | Doctor Answered | Stop for now, free consultation offered |
+| `checkin-stopped` | Doctor Answered, No Offer | The client stopped using it |
+| `checkin-refill` | Refill Requested | No problems, waiting for approval |
+| `checkin-done` | Check-in Done | Shampoo, going well |
+| `checkin-little` | Little Progress | Shampoo, free assessment offered |
+| `checkin-concern-sent` | Problem Sent | A new round, with our doctor |
+| `checkin-concern-answer` | Problem Answered | Shown on the assessment too |
+
+**Consultation** has `checkin-answer` and `checkin-concern-answer`. Only `/account/checkin` has these:
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `new` | Nothing to Check In | No delivered products yet |
+| `checkin-choose` | Choose a Check-in | Progress or a problem |
+| `checkin-progress` | Progress, Photos | Step 1 of 6 |
+| `checkin-last` | Progress, Last Step | Step 6 of 6 |
+| `checkin-concern` | Problem, First Step | Step 1 of 4 |
+| `checkin-concern-last` | Problem, Last Step | Step 4 of 4 |
+| `checkin-errors` | With Errors | A wrong photo and a missing answer |
+
 ### Later tasks
 
-A task that adds a state to a page also adds it to `preview-states.php`: TASK-032, TASK-034 and TASK-035 for the check-in, next supply
-and refill.
+A task that adds a state to a page also adds it to `preview-states.php`: TASK-034 and TASK-035 for the next supply and refill.
 
 ## Left out
 

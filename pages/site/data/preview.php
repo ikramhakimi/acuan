@@ -47,6 +47,8 @@ function preview_url(string $key): string
     unset($query['change']);
   } elseif ($path === '/account/renewal') {
     unset($query['prescription']);
+  } elseif ($path === '/account/checkin') {
+    unset($query['product'], $query['type']);
   }
 
   $href = url($path);

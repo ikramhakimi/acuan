@@ -2,7 +2,7 @@
 
 Copy of the last run of `php .agents/skills/flow-pm/progress.php`. When they differ, the script is right.
 
-Updated: 30 December 2026. **Client side: 98 of 110 points, 89%.**
+Updated: 30 December 2026. **Client side: 102 of 110 points, 93%.**
 
 | Milestone | Points done | Progress |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Updated: 30 December 2026. **Client side: 98 of 110 points, 89%.**
 | M2. Demo controls | 8 of 8 | 100% |
 | M3. Fix what gets in the way of a demo | 5 of 5 | 100% |
 | M4. Rx product, not counting the finished modal | 18 of 18 | 100% |
-| M5. After delivery | 6 of 14 | 43% |
+| M5. After delivery | 10 of 14 | 71% |
 | M6. Supporting pages | 4 of 4 | 100% |
 | M7. Final check | 0 of 2 | 0% |
 | M8. Edge cases, if there is time | 0 of 2 | 0% |
@@ -20,6 +20,7 @@ Updated: 30 December 2026. **Client side: 98 of 110 points, 89%.**
 
 Newest first: date, task, result, and where the proof is.
 
+- 30 December 2026: TASK-032, the check-in page, completed. Built by Claude, with the section Your Check-ins added at the owner's request. The code review passed after one correction, and the owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: the final check made smaller, with the owner's OK, because earlier tasks already check the same things. TASK-041, screenshots, keyboard and focus, removed: each UI task has these in its own criteria. TASK-040 is now a short walk of at most five main flows. The total went from 112 to 110 points, so 82% became 84%. No work was finished by this.
 - 30 December 2026: TASK-027, the walk through the Rx flow, completed. All 42 paths pass, without a code change. Three minor points for the owner. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-028, the keyboard and screen reader names of the Rx modal, completed without a fault. TASK-030, the Rx documents, completed. TASK-029, the Rx screenshots, completed, and the owner accepted them, so M4 is done. All by Claude, without a code change. Proof in TASKS.

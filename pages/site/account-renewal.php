@@ -23,8 +23,10 @@ $renewable    = array_values(array_filter(
   fn (array $item): bool => $item['can_renew'] && ($wanted === '' || strtolower($item['number']) === $wanted)
 ));
 $prescription = $open_renewal === null ? $renewable[0] ?? null : null;
+$concern      = $prescription === null ? null : open_concern($prescription['assessment']);
+$prescription = $concern === null ? $prescription : null;
 
-$check_in   = $prescription === null ? null : recent_check_in($prescription['assessment']);
+$check_in   = $prescription === null ? null : recent_check_in($prescription['assessment'], $prescription['product']['id']);
 $questions  = renewal_questions($check_in !== null);
 $has_photos = $check_in === null;
 
@@ -40,7 +42,7 @@ if ($preview_key === 'renew-errors') {
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
   // An old or repeated form only shows where the renewal is now.
   if ($prescription === null) {
-    redirect_to($open_renewal === null ? 'account/prescriptions' : 'account/renewal');
+    redirect_to($open_renewal === null && $concern === null ? 'account/prescriptions' : 'account/renewal');
   }
 
   if ($_POST === [] && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
@@ -105,9 +107,19 @@ if ($prescription === null) {
     ? 'You will hear from us within 24 hours. There is nothing you need to do now.'
     : 'You can renew a prescription when it has expired, or has no packs left.';
 
+  $empty_label = $is_open ? 'See Renewal' : 'Back to Prescriptions';
+  $empty_href  = $is_open ? preview_account_url(assessment_url($open_renewal['assessment'])) : $exit_href;
+
+  if ($concern !== null) {
+    $empty_title = 'Your Doctor Is Looking at a Problem First';
+    $empty_text  = 'You can renew your prescription after they answer your check-in.';
+    $empty_label = 'See Check-in';
+    $empty_href  = check_in_url($concern['product']);
+  }
+
   $page_title        = $empty_title . ' | RR HairClinic';
   $assessment_header = [
-    'status'  => $is_open ? 'Renewal sent' : 'Nothing to renew',
+    'status'  => $is_open ? 'Renewal sent' : ($concern === null ? 'Nothing to renew' : 'Not yet'),
     'percent' => $is_open ? 100 : 0,
   ] + $assessment_header;
   ?>
@@ -117,8 +129,8 @@ if ($prescription === null) {
       <p class="text-pretty"><?= e($empty_text); ?></p>
     </div>
     <?php component('button', [
-      'label' => $is_open ? 'See Renewal' : 'Back to Prescriptions',
-      'href'  => $is_open ? preview_account_url(assessment_url($open_renewal['assessment'])) : $exit_href,
+      'label' => $empty_label,
+      'href'  => $empty_href,
       'size'  => 'lg',
       'class' => 'w-full',
     ]); ?>

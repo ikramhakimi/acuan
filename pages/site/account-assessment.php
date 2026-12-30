@@ -2,7 +2,7 @@
 /**
  * One assessment: /account/assessments/a-1042. What the doctor decided, what to do next, and the answers.
  * Outcomes: none yet, a question, a care plan, advice, or closed. See account_assessments() in data/account.php.
- * After a renewal it shows that round, with the earlier message and answers below. See data/renewal.php.
+ * After a renewal or a problem it shows that round, with the earlier rounds and the first answers below. See data/renewal.php.
  * A reply to a question posts here. Mockup: the photo is checked and never stored.
  */
 require_once __DIR__ . '/partials/account-page.php';
@@ -103,6 +103,10 @@ if ($round !== null && $outcome === 'plan') {
   $titles['plan'] = 'Your Prescription Is Renewed';
 }
 
+// The free consultation, when the doctor wants to talk about a problem in this round.
+$consult_button = consultation_button($round['concerns'] ?? []);
+$sent_labels    = ['' => ', sent ', 'renewal' => ', renewal sent ', 'concern' => ', problem sent '];
+
 $has_message = in_array($outcome, ['question', 'plan', 'advice'], true);
 
 ob_start();
@@ -175,10 +179,17 @@ if ($assessment['picks'] !== [] || $assessment['rx']['product'] !== null || $pre
 }
 
 if ($outcome === 'advice') {
-  page_section_card('contact', 'Talk to Us', 'Ask a question on WhatsApp, or arrange a visit.', fn () => $render_buttons([
-    account_message_button($assessment),
-    ['label' => 'Visit the Clinic', 'href' => url('contact'), 'variant' => 'secondary'],
-  ]));
+  if ($consult_button !== null) {
+    page_section_card('contact', 'Talk to Your Doctor', 'About your free consultation.', fn () => $render_buttons([
+      $consult_button,
+      ['variant' => 'secondary'] + account_message_button($assessment),
+    ]));
+  } else {
+    page_section_card('contact', 'Talk to Us', 'Ask a question on WhatsApp, or arrange a visit.', fn () => $render_buttons([
+      account_message_button($assessment),
+      ['label' => 'Visit the Clinic', 'href' => url('contact'), 'variant' => 'secondary'],
+    ]));
+  }
 }
 
 if ($assessment['reply'] !== null) {
@@ -192,17 +203,25 @@ if ($assessment['reply'] !== null) {
 
 page_section_card('answers', 'What You Told Us', 'Sent ' . $assessment['sent'], fn () => account_assessment_answers($assessment));
 
-if ($earlier !== null) {
-  page_section_card('earlier', 'Earlier', 'Your first answers, sent ' . $earlier['sent'] . '.', function () use ($earlier): void {
-    account_assessment_message($earlier);
-    account_assessment_answers(['number' => $earlier['number'] . '-earlier'] + $earlier);
+if ($earlier !== []) {
+  $earlier_text = count($earlier) === 1
+    ? 'Your first answers, sent ' . $earlier[0]['sent'] . '.'
+    : 'What you sent before, newest first.';
+  page_section_card('earlier', 'Earlier', $earlier_text, function () use ($earlier): void {
+    foreach ($earlier as $index => $item) {
+      account_assessment_message($item);
+      account_assessment_answers([
+        'number'        => $item['number'] . '-earlier-' . $index,
+        'answers_title' => count($earlier) === 1 ? 'Your answers' : 'Your answers, sent ' . $item['sent'],
+      ] + $item);
+    }
   });
 }
 
 account_page([
   'current' => 'account/assessments',
   'title'   => $titles[$outcome],
-  'text'    => 'Hair Assessment ' . $assessment['number'] . ($round === null ? ', sent ' : ', renewal sent ') . $assessment['sent'] . '.',
+  'text'    => 'Hair Assessment ' . $assessment['number'] . $sent_labels[$round['reason'] ?? ''] . $assessment['sent'] . '.',
   'actions' => component_html('link', [
     'label'   => 'Back to Assessments',
     'href'    => preview_account_url(url('account/assessments')),

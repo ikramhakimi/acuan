@@ -6,6 +6,7 @@ require_once __DIR__ . '/cart.php';
 require_once __DIR__ . '/product-state.php';
 require_once __DIR__ . '/consultation.php';
 require_once __DIR__ . '/renewal.php';
+require_once __DIR__ . '/check-in.php';
 
 // How long the pretend doctor takes, so both states can be shown in a demo.
 const REVIEW_SECONDS = 60;
@@ -195,7 +196,8 @@ function order_count_label(array $order): string
 }
 
 /**
- * Every product the person ordered, once each: [product, state of its latest order, days_left, days_total, follow_up].
+ * Every product the person ordered, once each: [product, state of its latest order, days_left, days_total, follow_up, delivered].
+ * delivered is whether a pack ever arrived, so the client can check in about it.
  * $with_demo adds the sample orders for every client.
  */
 function account_products(bool $with_demo = false): array
@@ -213,7 +215,14 @@ function account_products(bool $with_demo = false): array
         'days_left'  => $days[0],
         'days_total' => $days[1],
         'follow_up'  => product_state($order, $id),
+        'delivered'  => $order['state'] === 'delivered',
       ];
+
+      // A new pack is on its way, but the client already uses an earlier one.
+      if (!$items[$id]['delivered'] && $order['state'] === 'delivered') {
+        $items[$id]['delivered'] = true;
+        $items[$id]['follow_up'] = earlier_pack_state($order, $id) + $items[$id]['follow_up'];
+      }
     }
   }
 
@@ -240,9 +249,19 @@ function account_events(bool $with_demo = false): array
     ];
   }
 
-  $consultation = isset($records['consultation']) ? consultation_event() : null;
+  $consultation = consultation_event();
   if ($consultation !== null) {
     $events[] = $consultation;
+  }
+
+  $check_ins = open_check_ins();
+  if ($check_ins !== []) {
+    $events[] = [
+      'at'    => $check_ins[0]['sent_at'],
+      'label' => 'Today',
+      'title' => 'Your doctor reads your check-in',
+      'text'  => 'We’ll message you when there is an answer.',
+    ];
   }
 
   $renewal = open_renewal();
@@ -758,7 +777,7 @@ function account_assessments(): array
     $in_kit    = $rx['product']['items'] ?? [];
     $recent[]  = [
       'round'        => null,
-      'earlier'      => null,
+      'earlier'      => [],
       'number'       => $number,
       'outcome'      => $outcome,
       'sent'         => clinic_date('j F Y', $sent['sent_at']),

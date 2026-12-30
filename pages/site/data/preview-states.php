@@ -136,12 +136,40 @@ function preview_states(string $page): array
     'consult-done'   => $state('Consultation Done', "With the doctor's result", 'A-1042'),
     'consult-missed' => $state('Consultation Missed', 'Can book again, still free', 'A-1042'),
   ];
+  // The results of a check-in. The page of the check-in lists them too, after its forms.
+  $check_ins = [
+    'checkin-doctor'         => $state('Check-in with Doctor', 'A side effect, refill request kept', 'A-1042'),
+    'checkin-answer'         => $state('Doctor Answered', 'Stop for now, free consultation offered', 'A-1042'),
+    'checkin-stopped'        => $state('Doctor Answered, No Offer', 'The client stopped using it', 'A-1042'),
+    'checkin-refill'         => $state('Refill Requested', 'No problems, waiting for approval', 'A-1042'),
+    'checkin-done'           => $state('Check-in Done', 'Shampoo, going well', 'A-1042'),
+    'checkin-little'         => $state('Little Progress', 'Shampoo, free assessment offered', 'A-1042'),
+    'checkin-concern-sent'   => $state('Problem Sent', 'A new round, with our doctor', 'A-1042'),
+    'checkin-concern-answer' => $state('Problem Answered', 'Shown on the assessment too', 'A-1042'),
+  ];
   if ($page === 'site/account-consultation') {
     $states += ['new' => $state('New Client', 'No consultation offered yet')] + $consultations + [
-      'consult-errors' => $state('With Errors', 'Nothing chosen') + ['account' => 'consult-offer'],
+      'checkin-answer'         => $check_ins['checkin-answer'],
+      'checkin-concern-answer' => $check_ins['checkin-concern-answer'],
+      'consult-errors'         => $state('With Errors', 'Nothing chosen') + ['account' => 'consult-offer'],
     ];
 
     return ['title' => 'Consultation', 'result' => false, 'states' => $states];
+  }
+
+  if ($page === 'site/account-checkin') {
+    $step   = fn (string $name, string $text): array => compact('name', 'text') + ['account' => 'refill'];
+    $states += [
+      'new'                  => $state('Nothing to Check In', 'No delivered products yet'),
+      'checkin-choose'       => $step('Choose a Check-in', 'Progress or a problem'),
+      'checkin-progress'     => $step('Progress, Photos', 'Step 1 of 6'),
+      'checkin-last'         => $step('Progress, Last Step', 'Step 6 of 6'),
+      'checkin-concern'      => $step('Problem, First Step', 'Step 1 of 4'),
+      'checkin-concern-last' => $step('Problem, Last Step', 'Step 4 of 4'),
+      'checkin-errors'       => $step('With Errors', 'A wrong photo and a missing answer'),
+    ] + $check_ins;
+
+    return ['title' => 'Check-in', 'result' => false, 'states' => $states];
   }
 
   if ($page === 'site/account-renewal') {
@@ -193,7 +221,7 @@ function preview_states(string $page): array
     'shipped'        => $state('On Its Way', 'Shipped, with tracking', 'A-1042'),
     'using'          => $state('On Treatment', 'Delivered, follow-up soon', 'A-1042'),
     'refill'         => $state('Refill Due', '7 days left, follow-up today', 'A-1042'),
-  ] + $follow_ups + [
+  ] + $follow_ups + $check_ins + [
     'expired'        => $state('Prescription Expired', 'A new review is needed to order', 'A-1042'),
   ] + $renewals + $consultations;
 
@@ -249,9 +277,10 @@ function preview_session(string $key, array $state): array
 
   $has_consultation = strpos($key, 'consult-') === 0;
   $has_follow_up    = strpos($key, 'follow-') === 0;
+  $has_check_in     = strpos($key, 'checkin-') === 0;
   $has_ended        = $key === 'expired' || strpos($key, 'renew-') === 0;
   $treatment_keys   = ['ordered', 'shipped', 'using', 'refill', 'expired', 'saved', 'errors', 'logged-in'];
-  if ($has_consultation || $has_follow_up || $has_ended || in_array($key, $treatment_keys, true)) {
+  if ($has_consultation || $has_follow_up || $has_check_in || $has_ended || in_array($key, $treatment_keys, true)) {
     $session = [
       'account'         => $sample['profile'] + [
         'id'            => SAMPLE_EMAIL,
@@ -265,13 +294,15 @@ function preview_session(string $key, array $state): array
       $session['profile_saved'] = 'details';
     } elseif ($has_consultation) {
       $session['preview_records']['consultation'] = preview_consultation($key, $sample['consultation']);
+    } elseif ($has_check_in) {
+      $session += preview_check_in($key, $session['preview_records']);
     } elseif ($has_follow_up || $has_ended) {
       $order    = $session['preview_records']['orders'][0];
       $outcomes = $has_ended
         ? ['RR-001' => 'closed', 'RR-006' => 'renew']
         : array_fill_keys(array_keys($order['lines']), substr($key, strlen('follow-')));
 
-      $session['follow_ups'][$order['number']] = array_map(
+      $session['follow_ups'][follow_up_key($order)] = array_map(
         fn (string $outcome): array => ['outcome' => $outcome],
         $outcomes
       );
@@ -357,7 +388,9 @@ function preview_session(string $key, array $state): array
 function preview_renewal(string $key, array $rx): array
 {
   if ($key === 'renew-check-in') {
-    return ['check_ins' => [$rx['assessment'] => ['sent_at' => time() - 5 * 86400]]];
+    $answers = ['usage' => ['directed'], 'change' => ['better'], 'shedding' => ['less'], 'side_effects' => ['none']];
+
+    return ['check_ins' => [$rx['assessment'] => [preview_check_in_record($rx['product'], '', $answers, 5 * 86400)]]];
   }
 
   if (!in_array($key, ['renew-sent', 'renew-done', 'renew-advice'], true)) {
@@ -384,6 +417,75 @@ function preview_renewal(string $key, array $rx): array
   ];
 
   return ['rounds' => [$rx['assessment'] => [$round]]];
+}
+
+/** One check-in, sent some seconds ago, in the shape of data/check-in.php. */
+function preview_check_in_record(string $product_id, string $order, array $answers, int $age, string $message = ''): array
+{
+  return [
+    'id'      => 'preview',
+    'type'    => $message === '' ? 'progress' : 'concern',
+    'order'   => $order,
+    'product' => $product_id,
+    'sent_at' => time() - $age,
+    'answers' => $answers,
+    'photos'  => 3,
+    'message' => $message,
+    'offer'   => '',
+  ];
+}
+
+/** The result of a check-in, or nothing for the states of its form. */
+function preview_check_in(string $key, array $records): array
+{
+  $good    = ['usage' => ['directed'], 'change' => ['better'], 'shedding' => ['less'], 'side_effects' => ['none']];
+  $samples = [
+    'checkin-doctor'         => ['RR-006', ['refill' => ['yes'], 'side_effects' => ['mood']] + $good],
+    'checkin-answer'         => ['RR-006', ['refill' => ['no'], 'side_effects' => ['mood']] + $good],
+    'checkin-stopped'        => ['RR-006', ['usage' => ['stopped'], 'refill' => ['no']] + $good],
+    'checkin-refill'         => ['RR-006', ['refill' => ['yes']] + $good],
+    'checkin-done'           => ['RR-001', $good],
+    'checkin-little'         => ['RR-001', ['change' => ['same']] + $good],
+    'checkin-concern-sent'   => ['RR-006', ['problem' => ['scalp'], 'started' => ['week']]],
+    'checkin-concern-answer' => ['RR-006', ['problem' => ['scalp'], 'started' => ['week']]],
+  ];
+  if (!isset($samples[$key])) {
+    return [];
+  }
+
+  [$product_id, $answers] = $samples[$key];
+
+  $order      = follow_up_key($records['orders'][0]);
+  $assessment = $records['assessments'][0];
+  $is_new     = in_array($key, ['checkin-doctor', 'checkin-concern-sent'], true);
+  $message    = strpos($key, 'checkin-concern-') === 0 ? 'My scalp has been red and itchy for three days, mostly at the crown.' : '';
+  $check_in   = preview_check_in_record($product_id, $order, $answers, $is_new ? 0 : 3600, $message);
+  $follow_up  = ['outcome' => in_array($key, ['checkin-done', 'checkin-little'], true) ? 'done' : 'doctor'];
+
+  if (in_array($key, ['checkin-answer', 'checkin-concern-answer'], true)) {
+    $check_in['offer'] = 'C-0318';
+  }
+  if (($answers['refill'] ?? []) === ['yes']) {
+    $follow_up['refill_requested_at'] = $check_in['sent_at'];
+  }
+
+  return [
+    'check_ins'  => [$assessment['number'] => [$check_in]],
+    'follow_ups' => [$order => [$product_id => $follow_up]],
+    'rounds'     => $message === '' ? [] : [$assessment['number'] => [[
+      'reason'       => 'concern',
+      'sent_at'      => $check_in['sent_at'],
+      'answers'      => [],
+      'photos'       => 0,
+      'check_in_at'  => null,
+      'prescription' => '',
+      'product'      => $product_id,
+      'doctor'       => $assessment['doctor'],
+      'directions'   => '',
+      'new_number'   => '',
+      'concerns'     => [$check_in],
+    ]]],
+  ];
 }
 
 /** The sample offer in one state. The check-in and the offer are always earlier than a consultation in the past. */
@@ -510,7 +612,7 @@ function preview_order_records(string $key, array $sample, array $plan, array $r
     'follow-stopped' => 32,
     'expired'        => 200,
   ];
-  $age       = $ages[$key] ?? 12;
+  $age       = $ages[$key] ?? (strpos($key, 'checkin-') === 0 ? 25 : 12);
   $ordered   = time() - $age * 86400;
   $delivered = $ordered + 2 * 86400;
   $expired   = $key === 'expired';

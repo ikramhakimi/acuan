@@ -63,6 +63,14 @@ $render_prescription = function (array $item) use ($doctors): void {
         <p class="min-w-0">
           <?= $is_pending ? 'You will hear from us within 24 hours.' : 'Your doctor would like to talk before you order again.'; ?>
         </p>
+      <?php elseif ($item['can_renew'] && open_concern($item['assessment']) !== null): ?>
+        <?php component('button', [
+          'label'      => 'See Check-in',
+          'href'       => check_in_url(open_concern($item['assessment'])['product']),
+          'variant'    => 'secondary',
+          'attributes' => ['aria-label' => 'See Check-in, before you renew ' . $item['number']],
+        ]); ?>
+        <p class="min-w-0">Your doctor is looking at a problem first. You can renew after they answer.</p>
       <?php elseif ($item['can_renew']): ?>
         <?php component('button', [
           'label'      => 'Renew Prescription',
