@@ -6,7 +6,7 @@
  */
 require_once __DIR__ . '/data/sets.php';
 
-// The set section shows what is in the cart.
+// The buy column and the set section show what is in the cart.
 cart_start();
 
 $products   = shop_products();
@@ -31,6 +31,7 @@ $rx_state     = $product['prescription'] ? rx_state($product) : '';
 $can_buy      = $product['prescription']
   ? $rx_state === 'recommended' && can_order($product)
   : can_add_to_cart($product);
+$cart_parts   = $can_buy ? product_cart_parts($product) : [];
 $is_accessory = ($details['format'] ?? '') === 'Accessory';
 $pills        = array_filter([$details['format'] ?? '', $product['size'] ?? '']);
 
@@ -139,27 +140,14 @@ $render_card = function (array $product): string {
 </div>
 
 <?php if ($can_buy): ?>
-  <?php // Its button sends the form in the buy column, so both use the same quantity. ?>
   <div
     class="product-bar fixed inset-x-0 bottom-0 z-sticky translate-y-full px-gutter pt-inset pb-[calc(var(--spacing-gutter)+env(safe-area-inset-bottom))] pointer-events-none transition-transform duration-slow ease-move data-visible:translate-y-0 motion-reduce:transition-none js-product-bar"
     role="region"
     aria-label="Buy <?= e($product['name']); ?>"
     inert
   >
-    <div class="product-bar-card pointer-events-auto mx-auto flex w-full max-w-content items-center justify-between gap-item rounded-container bg-surface/70 px-container-lg py-row-y-lg shadow-modal ring-1 ring-inverse/10 backdrop-blur-xl backdrop-saturate-150">
-      <div class="grid min-w-0">
-        <p class="truncate font-medium text-strong"><?= e($product['name']); ?></p>
-        <p class="text-sm tabular-nums"><?= e(site_price($product['price'])); ?></p>
-      </div>
-      <div class="flex shrink-0 items-center gap-group">
-        <p class="hidden md:block">Free delivery · 1–2 working days</p>
-        <?php component('button', [
-          'label'      => 'Add to Cart',
-          'type'       => 'submit',
-          'class'      => 'pointer-coarse:h-control-lg',
-          'attributes' => ['form' => 'product-form'],
-        ]); ?>
-      </div>
+    <div class="product-bar-card pointer-events-auto mx-auto flex w-full max-w-content items-center justify-between gap-item rounded-container bg-surface/70 px-container-lg py-row-y-lg shadow-modal ring-1 ring-inverse/10 backdrop-blur-xl backdrop-saturate-150" data-cart-part="bar">
+      <?= $cart_parts['bar']; ?>
     </div>
   </div>
 <?php endif; ?>

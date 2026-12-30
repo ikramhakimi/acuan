@@ -2,9 +2,10 @@
 /**
  * Cart. Forms with .js-cart-form post here. cart.js asks for JSON and updates the drawer in place;
  * without JavaScript the browser comes back to this page, which shows the same contents.
- * Fields: action (add, update, remove, swap or reorder), id (the order number for reorder) and quantity. view is 'page' for
- * the forms of this page, so cart.js gets the contents of the page back in place of those of the drawer.
- * product is the ID of the product page a form is on, so cart.js also gets its Complete the Set section.
+ * Fields: action (add, update, remove, swap, undo-swap or reorder), id (the order number for reorder) and quantity.
+ * view is 'page' for the forms of this page, so cart.js gets the contents of the page back in place of those of the drawer.
+ * product is the ID of the product page a form is on, so cart.js also gets its Complete the Set section
+ * and the parts of its buy column and bar.
  */
 require_once __DIR__ . '/data/sets.php';
 require_once __DIR__ . '/partials/page-shell.php';
@@ -22,7 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false) {
     ob_start();
     include __DIR__ . (($fields['view'] ?? '') === 'page' ? '/partials/cart-page.php' : '/partials/cart-contents.php');
-    $html = ob_get_clean();
+    $html    = ob_get_clean();
+    $viewing = shop_products()[$fields['product'] ?? ''] ?? null;
 
     header('Content-Type: application/json; charset=utf-8');
     http_response_code($result['ok'] ? 200 : 422);
@@ -32,6 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       'html'            => $html,
       'rx_alternatives' => rx_alternatives(),
       'set_html'        => ($fields['product'] ?? '') === '' ? null : set_steps_html($fields['product']),
+      'product_parts'   => $viewing !== null && can_order($viewing) ? product_cart_parts($viewing) : [],
     ]);
     exit;
   }

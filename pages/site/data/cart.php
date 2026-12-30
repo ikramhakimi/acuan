@@ -95,6 +95,24 @@ function cart_lines(): array
   return $lines;
 }
 
+/** How many of one product are in the cart. */
+function cart_quantity(string $id): int
+{
+  foreach (cart_lines() as $line) {
+    if ($line['product']['id'] === $id) {
+      return $line['quantity'];
+    }
+  }
+
+  return 0;
+}
+
+/** HTML of the parts of a product page that change with the cart, by name. Only for a product that people can order. */
+function product_cart_parts(array $product): array
+{
+  return include __DIR__ . '/../partials/product-cart.php';
+}
+
 /** IDs of RX_ALTERNATIVES that people can buy and the cart does not cover yet, on its own or in a set. */
 function rx_alternatives(): array
 {
@@ -200,6 +218,7 @@ function cart_swap(array $set): array
     return ['ok' => false, 'message' => 'Your cart has no products from this set. Add the set from its page instead.'];
   }
 
+  $before = $_SESSION['cart'];
   $result = cart_change('add', $set['id'], 1);
   if (!$result['ok']) {
     return $result;
@@ -212,11 +231,43 @@ function cart_swap(array $set): array
     }
   }
 
+  // The next time the cart shows, it offers to undo this.
+  $_SESSION['cart_swapped'] = [
+    'id'       => $set['id'],
+    'before'   => $before,
+    'after'    => $_SESSION['cart'],
+    'is_shown' => false,
+  ];
+
   return ['ok' => true, 'message' => 'Swapped to ' . $set['name'] . '.'];
 }
 
+/** The last swap, or null when there was none or the cart has changed since. Undo would lose that change. */
+function cart_last_swap(): ?array
+{
+  $swap = $_SESSION['cart_swapped'] ?? null;
+
+  return $swap !== null && $swap['after'] === ($_SESSION['cart'] ?? []) ? $swap : null;
+}
+
+/** Puts the cart back as it was before the last swap, with the same quantities and order. */
+function cart_undo_swap(): array
+{
+  $swap = cart_last_swap();
+  unset($_SESSION['cart_swapped']);
+
+  if ($swap === null) {
+    return ['ok' => false, 'message' => 'Your cart has changed since the swap. Remove the set and add the products again.'];
+  }
+
+  $_SESSION['cart'] = $swap['before'];
+
+  return ['ok' => true, 'message' => 'Swap undone. Your cart is as it was before.'];
+}
+
 /**
- * Adds, updates or removes a product, swaps products for a set, or adds an earlier order again (its number is the $id).
+ * Adds, updates or removes a product, swaps products for a set, undoes the last swap, or adds an earlier order again
+ * (its number is the $id).
  * Returns ['ok' => bool, 'message' => text for the person].
  */
 function cart_change(string $action, string $id, int $quantity): array
@@ -225,14 +276,12 @@ function cart_change(string $action, string $id, int $quantity): array
     return order_again($id);
   }
 
-  $product = shop_products()[$id] ?? null;
-  $current = 0;
-
-  foreach (cart_lines() as $line) {
-    if ($line['product']['id'] === $id) {
-      $current = $line['quantity'];
-    }
+  if ($action === 'undo-swap') {
+    return cart_undo_swap();
   }
+
+  $product = shop_products()[$id] ?? null;
+  $current = cart_quantity($id);
 
   if ($action === 'remove') {
     unset($_SESSION['cart'][$id]);

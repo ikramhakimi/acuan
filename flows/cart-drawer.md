@@ -48,13 +48,15 @@ flowchart TD
 
 ### Changing the cart and checking out
 
-Removing a product leaves an Undo option and takes the cart back to the check for remaining products.
+Removing a product leaves an Undo option and takes the cart back to the check for remaining products. A swap to a set also
+leaves an Undo option, which puts the earlier products back.
 
 ```mermaid
 flowchart TD
   lines[Cart lines and total] -->|Remove with Undo| has{Products in cart?}
   lines -->|Checkout| checkout[Contact, delivery, payment method]
   lines -->|Swap to Set or Add| updated[Updated cart lines and total]
+  updated -->|Undo the swap| lines
   checkout --> payment[Atome in 3 payments or pay in full]
   payment -->|Confirm Payment| done[Order confirmed]
   done -->|See Your Orders or Create Account| account[Account · Orders]
@@ -90,6 +92,7 @@ This is a clickable mockup. Everything a visitor enters stays in their own PHP s
 | Not enough stock | "Only 15 left. Choose a lower quantity." The cart does not change |
 | No connection | "Could not update your cart. Check your connection and try again." |
 | Product removed | A line with Undo, once. Focus moves to Undo |
+| Swapped to a set | "Swapped to" and the set, with Undo, once. Undo brings back the same products and quantities. It ends when the cart changes again |
 
 ## Pages
 
@@ -119,7 +122,7 @@ This is a clickable mockup. Everything a visitor enters stays in their own PHP s
 | `pages/site/partials/cart-suggestions.php`, `cart-set-offer.php` | Suggested products and the set offer in the drawer |
 | `pages/site/partials/set-steps.php`, `pages/site/data/sets.php` | Complete the Set, on `/cart` and product pages |
 | `pages/site/partials/cart.js` | Sends cart forms, updates the drawer and the count |
-| `pages/site/data/cart.php` | Cart rules: add, update, remove, swap and stock limits |
+| `pages/site/data/cart.php` | Cart rules: add, update, remove, swap, undo a swap and stock limits |
 | `pages/site/data/account.php` | Account, assessment and order mockup |
 | `pages/site/data/checkout.php` | Fields of the checkout form |
 | `pages/site/checkout.php`, `pages/site/checkout-payment.php`, `pages/site/checkout-complete.php` | Checkout pages |

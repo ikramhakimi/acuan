@@ -2,7 +2,8 @@
 /**
  * Buy column of the product page: name, rating, price, pack size, quantity, Add to Cart with short assurances, and benefits.
  * product.js shows the sticky bar while .js-product-buy is out of view, and handles Share.
- * Data: $product, $details, $reviews, $rating (average), $shop, $rx_state, $can_buy, $whatsapp_href and $mark_classes.
+ * Data: $product, $details, $reviews, $rating (average), $shop, $rx_state, $can_buy, $whatsapp_href, $mark_classes
+ *       and $cart_parts (from product_cart_parts(), when $can_buy).
  */
 $review_count  = count($reviews);
 $sizes         = product_sizes($product);
@@ -119,29 +120,10 @@ $assurances = [
       <?php if ($has_low_stock): ?>
         <?php component('status', ['label' => 'Only ' . $product['stock'] . ' left', 'variant' => 'warning']); ?>
       <?php endif; ?>
-      <div class="product-actions flex items-end gap-inset js-product-buy">
-        <?php if (!$product['prescription']): ?>
-          <?php component('input-number', [
-            'label' => 'Quantity',
-            'name'  => 'quantity',
-            'id'    => 'product-quantity',
-            'value' => '1',
-            'min'   => 1,
-            'max'   => $product['stock'],
-            // The side space of the (-) and (+) buttons matches the 7px above and below them inside the 44px box.
-            'class' => class_names(
-              'max-w-36 [&_.input-group-box]:h-control-lg',
-              'pointer-fine:[&_.input-group-start]:pl-[calc((var(--spacing-control-lg)-var(--spacing-control-sm)-2px)/2)]',
-              'pointer-fine:[&_.input-group-end]:pr-[calc((var(--spacing-control-lg)-var(--spacing-control-sm)-2px)/2)]'
-            ),
-          ]); ?>
-        <?php endif; ?>
-        <?php component('button', [
-          'label' => 'Add to Cart',
-          'type'  => 'submit',
-          'size'  => 'lg',
-          'class' => 'min-w-0 flex-1',
-        ]); ?>
+      <?php // cart.js replaces what is inside each data-cart-part when the cart changes. ?>
+      <div data-cart-part="status"<?= attributes(['hidden' => $cart_parts['status'] === '']); ?>><?= $cart_parts['status']; ?></div>
+      <div class="product-actions flex items-end gap-inset js-product-buy" data-cart-part="actions">
+        <?= $cart_parts['actions']; ?>
       </div>
       <p class="product-form-error text-sm text-danger js-cart-form-error" role="alert" hidden></p>
       <ul class="product-form-assurances flex flex-wrap gap-x-item gap-y-related text-sm font-medium text-strong">

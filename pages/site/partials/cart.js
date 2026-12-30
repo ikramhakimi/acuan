@@ -4,7 +4,8 @@
 // .js-cart-error once per page, and .js-cart-open (link to the cart) with .js-cart-count beside it in .js-cart-button.
 // Optional: .js-cart-quantity on a form that is sent when its quantity changes, and .js-cart-form-error inside a form,
 // to show its error there instead of in the cart. .js-product-set with data-product, on the product page, holds the
-// Complete the Set section, which changes with the cart.
+// Complete the Set section, which changes with the cart. There, each data-cart-part is replaced too, and
+// .js-product-cart-button is the main button of a part.
 import { set_button_loading } from "../../../components/button/button.js";
 import { refresh_assessment_links } from "./assessment.js";
 import { close_rx_dialog, refresh_rx_others } from "./rx-dialog.js";
@@ -12,6 +13,8 @@ import { close_rx_dialog, refresh_rx_others } from "./rx-dialog.js";
 const OFFLINE = "Could not update your cart. Check your connection and try again.";
 
 let last_request = 0;
+// The part of the product page that the drawer was opened from. Its button may be replaced while the drawer is open.
+let opened_from = null;
 
 async function send(form) {
   const fields = new FormData(form);
@@ -63,6 +66,28 @@ function show_product_set(html) {
   product_set.hidden = html === "";
 }
 
+function focus_product_button(part) {
+  const target = part.dataset.cartPart === "status" ? document.querySelector('[data-cart-part="actions"]') : part;
+  target.querySelector(".js-product-cart-button")?.focus({ preventScroll: true });
+}
+
+function show_product_parts(parts) {
+  document.querySelectorAll("[data-cart-part]").forEach((part) => {
+    const html = parts?.[part.dataset.cartPart];
+    if (typeof html !== "string") return;
+
+    const had_focus = part.contains(document.activeElement);
+    part.innerHTML = html;
+    part.hidden = html === "";
+    // Lets input-number.js turn off the buttons that are at a limit.
+    part.querySelector('input[type="number"]')?.dispatchEvent(new Event("input", { bubbles: true }));
+
+    if (!had_focus) return;
+    opened_from = part;
+    focus_product_button(part);
+  });
+}
+
 function show_error(form, message) {
   const own_error = form.querySelector(".js-cart-form-error");
   const error = own_error ?? document.querySelector(".js-cart-error");
@@ -96,6 +121,7 @@ async function handle_submit(event) {
     show_count(result);
     show_contents(result.html);
     show_product_set(result.set_html);
+    show_product_parts(result.product_parts);
     refresh_rx_others(result.rx_alternatives);
     show_error(form, result.ok ? "" : result.message);
 
@@ -129,6 +155,18 @@ export function init_cart() {
 
   // The link opens the drawer instead. The cart page has no drawer, so there it stays a link.
   document.addEventListener("click", (event) => {
-    if (event.target.closest?.(".js-cart-open") && document.querySelector("#cart-drawer")) event.preventDefault();
+    const opener = event.target.closest?.(".js-cart-open");
+    if (!opener || !document.querySelector("#cart-drawer")) return;
+
+    event.preventDefault();
+    opened_from = opener.closest("[data-cart-part]") ?? opened_from;
+  });
+
+  // The browser returns focus to the opener, unless a change in the cart replaced it.
+  // Then it stays on a hidden button of the drawer, or on nothing.
+  document.querySelector("#cart-drawer")?.addEventListener("close", ({ target }) => {
+    const is_lost = document.activeElement === document.body || target.contains(document.activeElement);
+    if (opened_from && is_lost) focus_product_button(opened_from);
+    opened_from = null;
   });
 }

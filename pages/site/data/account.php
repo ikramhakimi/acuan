@@ -144,6 +144,7 @@ function log_out(): void
     $_SESSION['follow_ups'],
     $_SESSION['checkout'],
     $_SESSION['cart_removed'],
+    $_SESSION['cart_swapped'],
     $_SESSION['profile_saved']
   );
 }
@@ -892,5 +893,5 @@ function place_order(array $details): void
   // The account lists every order. The confirmation page shows only the last one.
   $_SESSION['orders'] = array_merge([$_SESSION['order']], $_SESSION['orders'] ?? []);
 
-  unset($_SESSION['cart'], $_SESSION['checkout'], $_SESSION['cart_removed']);
+  unset($_SESSION['cart'], $_SESSION['checkout'], $_SESSION['cart_removed'], $_SESSION['cart_swapped']);
 }
