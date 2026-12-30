@@ -81,7 +81,13 @@ $thumb_classes = class_names(
             aria-label="<?= e('Show picture ' . ($index + 1) . ' of ' . $count . ': ' . $item['alt']); ?>"
             aria-current="<?= $index === 0 ? 'true' : 'false'; ?>"
           >
-            <?php component('image', ['src' => $item['thumb'] ?: $item['src'], 'ratio' => $props['ratio'], 'variant' => 'flush']); ?>
+            <?php // 6px corners, to fit inside the button's 2px border and 8px corners. ?>
+            <?php component('image', [
+              'src'     => $item['thumb'] ?: $item['src'],
+              'ratio'   => $props['ratio'],
+              'variant' => 'flush',
+              'class'   => 'overflow-hidden rounded-control overlay-border',
+            ]); ?>
           </button>
         </li>
       <?php endforeach; ?>
