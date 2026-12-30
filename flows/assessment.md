@@ -12,7 +12,7 @@ each one and what the client still needs to answer.
 ## Entry points
 
 - Client: Start Free Assessment, across the site, the empty cart and an Rx product. See [Rx product](rx-product.md).
-- Client, later: a Concern or Renewal check-in from the account. See [Follow-ups](follow-ups.md).
+- Client, later: a renewal from the account, at `/account/renewal`. A Concern check-in is planned. See [Follow-ups](follow-ups.md).
 - Doctor: the Assessments queue in the dashboard, at `/dashboard/assessments`. **Placeholder**
 
 ## Flow
@@ -111,7 +111,7 @@ flowchart TD
   class round,advice,checkin,reopened,next_review planned
 ```
 
-- Each round has a reason: New Client, Concern, Renewal or Returning.
+- Each round has a reason: New Client, Concern, Renewal or Returning. Only Renewal is built, as a mockup in `pages/site/data/renewal.php`.
 - Each care plan has a version. The client sees the latest one only. Doctors see all of them.
 - A check-in sent while the assessment is open joins the current round.
 - The card shows which doctor decided last time, but any doctor can claim it.

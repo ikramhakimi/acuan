@@ -2,6 +2,27 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-036 and 033, attempt 2 · 30 December 2026 · Passed
+
+Reviewed: the branch `rr-task-033` at 4e7db91, with the `file-upload` component from `main`, and the fixes at 270a651, by the `code-reviewer` agent.
+Claude built it. The master ran the checks that reading cannot prove.
+
+- Major, fixed: without JavaScript a photo row still said "No photo chosen" after a choice. The browser's own file field shows now.
+- 12 minor, fixed, and read again by the reviewer. Most are in `components/file-upload/file-upload.js`: files that came back after a reset, a drop that
+  did not say it was busy, lost focus, and a drop beside the field that opened the photo and lost the form. A post from another site to
+  `/account/renewal` now gets 403 before the log in check. `public/.htaccess` hides a PHP 8 warning for a form over 8 MB.
+- 2 minor from the second read, fixed: the state of a saved file after a reload in Firefox, and the docs of `form`. The reviewer did not read these.
+- Minor, accepted by the master: without the `DataTransfer` constructor every choice is refused. Those browsers are older than Tailwind 4 supports.
+- Minor, accepted, older than this task: the summary of a `form` keeps its count until the next send.
+- Note: `pages/site/account-assessment.php` still checks the log in before the origin, so a post from another site goes to `/login`. Nothing is saved.
+
+## TASK-036 and 033, attempt 1 · 30 December 2026 · Changes required
+
+Reviewed: the first version of the renewal, by the `code-reviewer` agent. Claude built it.
+
+- Major, fixed: a refused photo was not announced to screen readers.
+- 3 minor, fixed: unknown answers were dropped without a message, older browsers did not know an option for turned photos, and one class was not used.
+
 ## TASK-031, attempt 1 · 30 December 2026 · Passed
 
 Reviewed: the diff of commit ab4787d, by the `code-reviewer` agent. Claude built it. The master ran the checks that reading cannot prove.

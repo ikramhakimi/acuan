@@ -158,7 +158,7 @@ For Not Yet, the client picks the next contact date.
 | Follow-up done | Going Well | Thanks, and the refill action | Order Refill, or Start Check-in for Rx | Planned |
 | Follow-up closed | No reply after 3 attempts | Message us any time | Start Check-in or WhatsApp | Planned |
 | Stopped | The client chose Stopping | Message us to start again | WhatsApp | Planned |
-| Renew your prescription | Doctor chose Needs Renewal | Your prescription needs a review | Renew Prescription | Planned |
+| Renew your prescription | Doctor chose Needs Renewal | Your prescription needs a review | Renew Prescription | Mockup |
 
 ## Improvements on Wireland
 
@@ -188,7 +188,7 @@ For Not Yet, the client picks the next contact date.
 | `pages/site/account-consultation.php` | Free consultation, at `/account/consultation` | Mockup |
 | `pages/site/checkout-complete.php` | Order confirmation | Works |
 | `pages/site/account-checkin.php` | Client check-in, at `/account/checkin` | Planned |
-| `pages/site/account-renewal.php` | Prescription renewal, at `/account/renewal` | Planned |
+| `pages/site/account-renewal.php` | Prescription renewal, at `/account/renewal` | Mockup |
 
 ## Rules
 

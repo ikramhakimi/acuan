@@ -164,11 +164,33 @@ Errors, "Nothing chosen".
 | `follow-closed` | Follow-up Closed | No reply after three messages |
 | `follow-stopped` | Treatment Stopped | The client chose to stop |
 
+### TASK-036 and 033: renewal
+
+**Client journey** and **Profile**, after Prescription Expired:
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `renew-sent` | Renewal Sent | With our doctor |
+| `renew-done` | Prescription Renewed | Can order again |
+| `renew-advice` | Renewal, Doctor’s Advice | Not renewed, talk to us instead |
+
+**Renewal**: `/account/renewal` has its own steps.
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `new` | Nothing to Renew | No prescription that ended |
+| `renew-photos` | Photos | Step 1 of 6 |
+| `renew-questions` | Questions | Step 2 of 6 |
+| `renew-last` | Last Step | Step 6 of 6 |
+| `renew-check-in` | After a Check-in | Only the health question |
+| `renew-errors` | With Errors | A wrong photo and a missing answer |
+| `renew-sent` | Renewal Sent | With our doctor |
+
 ### Later tasks
 
 A task that adds a state to a page also adds it to `preview-states.php`: TASK-023 and TASK-024 for the shop and product with an active
 prescription, which look the same as without one until then, TASK-021 and TASK-022 for the doctor's
-decision, and TASK-032 to TASK-035 for follow-ups, check-in and renewal.
+decision, and TASK-032, TASK-034 and TASK-035 for the check-in, next supply and refill.
 
 ## Left out
 
