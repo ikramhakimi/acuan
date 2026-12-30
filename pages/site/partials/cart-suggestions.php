@@ -14,7 +14,7 @@ $suggest_offer = cart_set_offer();
     <ul class="cart-suggestions-list grid gap-item" role="list">
       <?php foreach ($suggest_items as $suggest_item): ?>
         <li class="cart-suggestion flex items-center gap-item">
-          <div class="w-16 shrink-0">
+          <div class="w-16 shrink-0 rounded-container overlay-border">
             <?php component('image', [
               'src'   => asset(product_photo($suggest_item['id'])),
               'ratio' => 'square',

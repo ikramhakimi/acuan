@@ -20,8 +20,8 @@ $cart_summary_classes = class_names(
   <ul class="cart-lines grid gap-related" role="list">
     <?php foreach ($cart_lines as ['product' => $line_product, 'quantity' => $line_quantity, 'amount' => $line_amount]): ?>
       <?php $line_id = $line_product['id']; ?>
-      <li class="cart-line flex gap-inset rounded-container-lg bg-mist p-inset in-[.drawer]:bg-surface">
-        <div class="cart-line-photo w-16 shrink-0">
+      <li class="cart-line flex gap-inset rounded-container-lg border border-border bg-mist p-inset in-[.drawer]:bg-surface">
+        <div class="cart-line-photo w-16 shrink-0 self-start rounded-container overlay-border">
           <?php component('image', ['src' => asset(product_photo($line_id)), 'ratio' => 'square']); ?>
         </div>
         <div class="cart-line-body grid min-w-0 flex-1 gap-related">
@@ -38,7 +38,8 @@ $cart_summary_classes = class_names(
             <form class="cart-line-quantity flex items-center gap-related js-cart-form js-cart-quantity" method="post" action="<?= e(url('cart')); ?>">
               <input type="hidden" name="action" value="update">
               <input type="hidden" name="id" value="<?= e($line_id); ?>">
-              <div class="w-32">
+              <?php // Room for two digits. The buttons are wider on touch screens, so the field is too. ?>
+              <div class="w-24 pointer-coarse:w-32">
                 <?php component('input-number', [
                   'label' => 'Quantity of ' . $line_product['name'],
                   'name'  => 'quantity',
@@ -46,7 +47,7 @@ $cart_summary_classes = class_names(
                   'value' => (string) $line_quantity,
                   'min'   => 1,
                   'max'   => cart_limit($line_product),
-                  'class' => '[&_.field-label]:sr-only',
+                  'class' => '[&_.field-label]:sr-only [&_.input-group-control]:px-0',
                 ]); ?>
               </div>
               <?php component('button', [
@@ -56,16 +57,18 @@ $cart_summary_classes = class_names(
                 'class'   => '[@media(scripting:enabled)]:hidden',
               ]); ?>
             </form>
-            <form class="cart-line-remove js-cart-form" method="post" action="<?= e(url('cart')); ?>">
+            <?php // Bottom right corner. The negative margins make up for the empty space around the icon. ?>
+            <form class="cart-line-remove -mr-1.5 -mb-1.5 ml-auto flex self-end js-cart-form" method="post" action="<?= e(url('cart')); ?>">
               <input type="hidden" name="action" value="remove">
               <input type="hidden" name="id" value="<?= e($line_id); ?>">
               <?php component('button', [
-                'label'      => 'Remove',
+                'label'      => 'Remove ' . $line_product['name'],
+                'icon'       => 'x',
+                'icon_only'  => true,
                 'type'       => 'submit',
                 'variant'    => 'ghost',
                 'size'       => 'sm',
-                'class'      => '-mr-control-x-sm',
-                'attributes' => ['id' => 'cart-remove-' . $line_id, 'aria-label' => 'Remove ' . $line_product['name']],
+                'attributes' => ['id' => 'cart-remove-' . $line_id],
               ]); ?>
             </form>
           </div>
@@ -76,7 +79,6 @@ $cart_summary_classes = class_names(
   <?php include __DIR__ . '/cart-suggestions.php'; ?>
   <?php // In the drawer the summary stays in view while the products scroll, unless the screen is too short for both. ?>
   <div class="<?= e($cart_summary_classes); ?>">
-    <p class="cart-delivery flex items-baseline justify-between gap-item">Delivery, 1–2 working days <span>Free</span></p>
     <p class="cart-total flex items-baseline justify-between gap-item text-lg font-semibold text-strong">
       Total <span class="tabular-nums"><?= e(site_price($cart_total)); ?></span>
     </p>
