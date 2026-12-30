@@ -420,10 +420,11 @@ function handle_drop(event) {
 }
 
 export function init_file_uploads() {
-  // Some browsers keep the chosen files when the page is reloaded.
+  // Some browsers keep the chosen files, or the state of buttons and hidden fields, when the page is reloaded.
   document.querySelectorAll(ROOT).forEach((root) => {
     const { files } = part(root, "input");
     if (files.length > 0) set_files(root, [...files]);
+    else render(root);
   });
 
   // Runs before other change listeners, so they can see that the input is busy.
