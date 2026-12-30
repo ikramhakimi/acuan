@@ -29,32 +29,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect_to($page_path);
   }
 
-  $reply_text = str_replace("\r\n", "\n", posted_fields()['reply'] ?? '');
-
-  if ($_POST === [] && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
-    // Over post_max_size, PHP drops every field.
-    $reply_errors['photo'] = 'The photo was too large, so nothing was sent. Choose one under 5 MB and write your reply again.';
-  } else {
-    if ($reply_text === '') {
-      $reply_errors['reply'] = 'Write a reply to the doctor’s question.';
-    } elseif (mb_strlen($reply_text) > 1000) {
-      $reply_errors['reply'] = 'Keep your reply under 1,000 characters.';
-    }
-
-    $reply_errors['photo'] = reply_photo_error($_FILES['photo'] ?? null);
-    $reply_errors          = array_filter($reply_errors);
-  }
+  [$reply_text, $reply_errors] = read_assessment_reply($assessment['number']);
 
   if ($reply_errors === []) {
-    $has_photo = ($_FILES['photo']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK;
-    save_assessment_reply($assessment['number'], $reply_text, $has_photo);
-    $_SESSION['reply_sent'] = $assessment['number'];
     redirect_to($page_path);
   }
 }
 
-$is_reply_sent = ($_SESSION['reply_sent'] ?? '') === $assessment['number'];
-unset($_SESSION['reply_sent']);
+$is_reply_sent = take_reply_sent() === $assessment['number'];
 
 $head_noindex  = true;
 $page_title    = 'Assessment ' . $assessment['number'] . ' | RR HairClinic';

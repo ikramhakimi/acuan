@@ -1,9 +1,12 @@
 <?php
 /**
- * Account overview: what happens next and every product the client uses, beside a panel with the refill and the doctor.
+ * Account overview: what happens next and every product the client uses, beside a panel with the refill, the doctor
+ * and help from the clinic.
+ * A reply to the doctor's question posts here.
  * In Live every client sees the demo records. One without orders also sees the empty message below them.
  */
 require_once __DIR__ . '/partials/account-page.php';
+require_once __DIR__ . '/partials/reply-composer.php';
 
 $account       = account_or_login();
 $head_noindex  = true;
@@ -19,6 +22,8 @@ $outcome       = assessment_outcome();
 $assessments   = account_assessments();
 $questions     = array_filter($assessments, fn (array $item): bool => $item['outcome'] === 'question');
 $question      = reset($questions) ?: null;
+$reply_text    = '';
+$reply_errors  = [];
 // Found by number, because a renewal can come before the session's own assessment. A question about it has its own card.
 $own           = array_column($assessments, null, 'number')[own_assessment_number()] ?? null;
 $rx_assessment = in_array($outcome, ['plan', 'advice'], true) && ($own['rx']['state'] ?? '') !== '' ? $own : null;
@@ -26,7 +31,24 @@ $consultation  = consultation();
 $consult_state = consultation_state($consultation);
 $shop          = require __DIR__ . '/data/shop.php';
 $doctor        = (require __DIR__ . '/data/doctors.php')['rujhan'];
-$whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question about my order.');
+$whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question about my account.');
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  require_same_origin();
+
+  // One reply per question. A second post, or one for another assessment, only shows the page again.
+  if ($question === null || ($_POST['assessment'] ?? $question['number']) !== $question['number']) {
+    redirect_to('account');
+  }
+
+  [$reply_text, $reply_errors] = read_assessment_reply($question['number']);
+
+  if ($reply_errors === []) {
+    redirect_to('account');
+  }
+}
+
+$is_reply_sent = take_reply_sent() !== '';
 
 // The product to refill: the one with the fewest days left, when that is REFILL_DAYS or less and no new pack is on its way.
 // Not one the client stopped, or has a problem with that the doctor is reviewing.
@@ -171,17 +193,19 @@ $render_rx = function () use ($rx_assessment): void {
   <?php
 };
 
-// The doctor's open question: a dark card in a lighter dark frame, so it stands out from every other card. The reply is
-// in the frame, below the card. The frame leaves 8px around the card, the same as around the tiles in the cards below.
-$render_question = function (array $question): void {
+// The doctor's open question: a dark card in a lighter dark frame, so it stands out from every other card. The frame has
+// the assessment as its title and the reply below the card. It leaves 8px around the card, the same as around the tiles
+// in the cards below.
+$render_question = function (array $question) use ($reply_text, $reply_errors): void {
   $asked_by = (require __DIR__ . '/data/doctors.php')[$question['doctor']];
   ?>
   <section
-    class="account-question scroll-mt-group rounded-container bg-zinc-800 p-related text-on-inverse [--color-ring:var(--text-color-on-inverse)]"
+    class="account-question scroll-mt-group rounded-container bg-zinc-700 p-related text-on-inverse"
     id="question"
     aria-labelledby="question-title"
   >
-    <div class="account-question-card grid gap-group rounded-container bg-inverse p-container">
+    <p class="px-container pt-related pb-inset font-semibold">Hair Assessment <?= e($question['number']); ?></p>
+    <div class="account-question-card grid gap-group rounded-container bg-inverse p-container shadow-raised">
       <div class="flex items-center gap-inset">
         <?php component('avatar', [
           'name'       => str_replace('Dr ', '', $asked_by['name']),
@@ -191,26 +215,15 @@ $render_question = function (array $question): void {
         ]); ?>
         <div class="min-w-0">
           <p class="font-semibold"><?= e($asked_by['name']); ?></p>
-          <p class="text-on-inverse-muted">Asked <?= e($question['asked']); ?>, Hair Assessment <?= e($question['number']); ?></p>
+          <p class="text-on-inverse-muted text-sm mt-0.5">Asked <?= e($question['asked']); ?></p>
         </div>
       </div>
       <div class="grid gap-related">
         <h2 class="text-on-inverse-muted" id="question-title">Your Doctor Has a Question</h2>
-        <p class="max-w-reading text-xl text-pretty"><?= e($question['question']); ?></p>
+        <p class="max-w-reading text-lg text-pretty"><?= e($question['question']); ?></p>
       </div>
     </div>
-    <div class="account-question-reply flex flex-col gap-item p-container sm:flex-row sm:items-center">
-      <?php component('button', [
-        'label'   => 'Reply to Doctor',
-        'href'    => preview_account_url(assessment_url($question['number'])),
-        'variant' => 'secondary',
-        'size'    => 'lg',
-        'class'   => 'w-full sm:w-auto',
-      ]); ?>
-      <p class="min-w-0 text-pretty text-on-inverse-muted">
-        Reply by <?= e($question['reply_by']); ?> to keep this assessment open.
-      </p>
-    </div>
+    <?php reply_composer($question, $reply_text, $reply_errors); ?>
   </section>
   <?php
 };
@@ -314,6 +327,12 @@ if ($rx_assessment === null && $review !== 'question' && (account_sample() === n
     <?php
   });
 }
+if ($is_reply_sent) {
+  component('toast', [
+    'position' => 'top-center',
+    'toasts'   => [['message' => 'Your reply is sent.', 'variant' => 'success']],
+  ]);
+}
 $content = ob_get_clean();
 
 ob_start();
@@ -356,14 +375,14 @@ ob_start();
     </p>
     <?php account_cart_form(['action' => 'add', 'id' => $due_product['id']], [
       'label'      => $due_label,
-      'variant'    => $question === null ? 'primary' : 'secondary', // The reply to the doctor comes first.
       'size'       => 'lg',
       'class'      => 'w-full',
       'attributes' => ['aria-label' => $due_label . ': ' . $due_product['name']],
     ]); ?>
   </div>
 <?php endif; ?>
-<?php if ($records['note'] !== ''): ?>
+<?php // An open question already shows the doctor, in its own card. ?>
+<?php if ($records['note'] !== '' && $question === null): ?>
   <div class="account-doctor grid gap-inset">
     <div class="flex items-center gap-inset">
       <?php component('avatar', [
@@ -377,9 +396,18 @@ ob_start();
         <p>Your doctor</p>
       </div>
     </div>
-    <?php if (!$has_check_in && $question === null): ?>
+    <?php if (!$has_check_in): ?>
       <p class="rounded-container rounded-tl-none bg-surface px-container py-row-y-md text-pretty text-strong"><?= e($records['note']); ?></p>
     <?php endif; ?>
+  </div>
+<?php endif; ?>
+<?php if ($records['note'] !== ''): ?>
+  <?php // Messages go to the clinic, not to the doctor, so this stands apart from the doctor above. ?>
+  <div class="account-help grid gap-item">
+    <div class="grid gap-tight">
+      <h2 class="font-semibold text-strong">Need Help?</h2>
+      <p class="text-pretty">Message our clinic team on WhatsApp about your orders or treatment.</p>
+    </div>
     <?php component('button', [
       'label'      => 'Message Us',
       'href'       => $whatsapp_href,
@@ -400,7 +428,7 @@ account_page([
     : 'You’re in month ' . $records['month'] . ' of your treatment.',
   // On small screens the panel comes first, but an open question goes above it.
   'side'    => $side_content === '' ? [] : [
-    'label'   => 'Refill and doctor',
+    'label'   => 'Refill and help',
     'content' => $side_content,
     'is_last' => $question !== null,
   ],

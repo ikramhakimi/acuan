@@ -541,6 +541,44 @@ function save_assessment_reply(string $number, string $text, bool $has_photo): v
   $_SESSION['assessment_replies'][$number] = ['text' => $text, 'has_photo' => $has_photo, 'at' => time()];
 }
 
+/**
+ * Checks a posted reply, and keeps it when nothing is wrong. Returns [text, errors], with errors as field => message.
+ * After a redirect, take_reply_sent() says that it was sent.
+ */
+function read_assessment_reply(string $number): array
+{
+  if ($_POST === [] && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+    // Over post_max_size, PHP drops every field.
+    return ['', ['photo' => 'The photo was too large, so nothing was sent. Choose one under 5 MB and write your reply again.']];
+  }
+
+  $text   = str_replace("\r\n", "\n", posted_fields()['reply'] ?? '');
+  $errors = ['reply' => '', 'photo' => reply_photo_error($_FILES['photo'] ?? null)];
+
+  if ($text === '') {
+    $errors['reply'] = 'Write a reply to the doctor’s question.';
+  } elseif (mb_strlen($text) > 1000) {
+    $errors['reply'] = 'Keep your reply under 1,000 characters.';
+  }
+
+  $errors = array_filter($errors);
+  if ($errors === []) {
+    save_assessment_reply($number, $text, ($_FILES['photo']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK);
+    $_SESSION['reply_sent'] = $number;
+  }
+
+  return [$text, $errors];
+}
+
+/** The number of the assessment that just got a reply, or ''. Only the first page after the reply gets it. */
+function take_reply_sent(): string
+{
+  $number = $_SESSION['reply_sent'] ?? '';
+  unset($_SESSION['reply_sent']);
+
+  return $number;
+}
+
 /** What is wrong with an optional photo, or ''. $file is an entry of $_FILES. The type comes from the content, not the name. */
 function reply_photo_error(?array $file): string
 {
