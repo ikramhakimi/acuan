@@ -20,8 +20,8 @@ recommendations, not test results: the owner may choose another for any task.
 
 | Milestone | Points | Main model | Effort |
 | --- | --- | --- | --- |
-| M1. Account pages | 25 | claude-opus-5-6 | high |
-| M2. Demo controls | 8 | gpt-6.3-astra | high |
+| M1. Account pages | 30 | claude-opus-5-6 | high |
+| M2. Demo controls | 10 | gpt-6.3-astra | high |
 | M3. Fix what gets in the way of a demo | 5 | gpt-6.2-sol | medium |
 | M4. Rx product | 18 | gpt-6.3-astra | high for rules, medium for the rest |
 | M5. After delivery | 14 | claude-opus-5-6 for pages, gpt-6.3-astra for logic | high |

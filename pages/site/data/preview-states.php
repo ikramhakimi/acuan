@@ -1,6 +1,9 @@
 <?php
 
-/** State names, descriptions and result links for the page selected by the router. */
+/**
+ * State names, descriptions and result links for the page selected by the router.
+ * A long list also has groups, title => state keys. A state without a group stays above them, such as Live.
+ */
 function preview_states(string $page): array
 {
   $excluded = [
@@ -34,7 +37,13 @@ function preview_states(string $page): array
       'complete-account' => $order('checkout/complete', 'Order Placed, Logged In', 'Can open their orders', 'ordered'),
     ];
 
-    return ['title' => 'Cart and checkout', 'result' => false, 'states' => $states];
+    $groups = [
+      'Cart'                 => ['cart-empty', 'cart-picks', 'cart-products', 'cart-rx', 'cart-removed', 'cart-error'],
+      'Checkout and Payment' => ['checkout-guest', 'checkout-account', 'checkout-errors', 'payment-atome', 'payment-card'],
+      'Order Placed'         => ['complete-guest', 'complete-account'],
+    ];
+
+    return ['title' => 'Cart and checkout', 'result' => false, 'states' => $states, 'groups' => $groups];
   }
 
   if (in_array($page, ['site/assessment-quiz', 'site/assessment-quiz-register', 'site/assessment-quiz-complete'], true)) {
@@ -122,7 +131,20 @@ function preview_states(string $page): array
         $states['rx-sold-out'] = $product('RR-012', 'Rx Sold Out', 'None left');
       }
 
-      return ['title' => $is_product ? 'Product' : 'Shop', 'result' => false, 'states' => $states];
+      $groups = $is_product ? [
+        'Visitor'           => ['guest', 'logged-in', 'cart'],
+        'Availability'      => ['in-stock', 'sold-out', 'rx', 'rx-sold-out'],
+        'Assessment and Rx' => [
+          'pending', 'question', 'rx-recommended', 'rx-ordered', 'rx-alternative', 'rx-talk', 'using',
+        ],
+      ] : [];
+
+      return [
+        'title'  => $is_product ? 'Product' : 'Shop',
+        'result' => false,
+        'states' => $states,
+        'groups' => $groups,
+      ];
     }
 
     return ['title' => 'General', 'result' => false, 'states' => $states];
@@ -169,7 +191,14 @@ function preview_states(string $page): array
       'checkin-errors'       => $step('With Errors', 'A wrong photo and a missing answer'),
     ] + $check_ins;
 
-    return ['title' => 'Check-in', 'result' => false, 'states' => $states];
+    $groups = [
+      'Form'   => [
+        'new', 'checkin-choose', 'checkin-progress', 'checkin-last', 'checkin-concern', 'checkin-concern-last', 'checkin-errors',
+      ],
+      'Result' => array_keys($check_ins),
+    ];
+
+    return ['title' => 'Check-in', 'result' => false, 'states' => $states, 'groups' => $groups];
   }
 
   if ($page === 'site/account-renewal') {
@@ -230,7 +259,24 @@ function preview_states(string $page): array
     $states['errors'] = $state('With Errors', 'Every field in Personal Details is wrong');
   }
 
-  return ['title' => $profile ? 'Profile' : 'Client journey', 'result' => $result, 'states' => $states];
+  $groups = [
+    'Assessment'           => ['new', 'pending', 'question', 'plan', 'advice', 'closed'],
+    'Rx'                   => ['rx-recommended', 'rx-ordered', 'rx-alternative', 'rx-talk'],
+    'Orders and Treatment' => array_merge(
+      ['ordered', 'shipped', 'using', 'refill', 'expired'],
+      array_keys($renewals)
+    ),
+    'Follow-up'            => array_keys($follow_ups),
+    'Check-in'             => array_keys($check_ins),
+    'Consultation'         => array_keys($consultations),
+  ];
+
+  return [
+    'title'  => $profile ? 'Profile' : 'Client journey',
+    'result' => $result,
+    'states' => $states,
+    'groups' => $groups,
+  ];
 }
 
 /** A request-local session. Only the chosen assessment and order are visible, even on pages showing demo records. */

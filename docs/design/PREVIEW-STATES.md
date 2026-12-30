@@ -11,6 +11,8 @@ that task's turn.
 - A dark pill at the bottom center of the page: a green dot, "Preview:", the name of the state, and a chevron.
 - It opens a dark panel above it. The heading is "Prototype · " and the name of the group, such as "Prototype · Client journey". Below it
   is a list of states, each with a name and one line of text. The current one has a check icon.
+- A long list is in groups that open one at a time, from `groups` in `preview-states.php`. The group of the current state starts open. A state without a
+  group stays above them, such as Live. A new state on a page with groups must be added to one.
 - A state is a link, `?state=<key>`, so it can be sent to the clinic. Two clicks open any state of the page.
 - **Live** is first and the default. It is the page as it works today, with what is saved in this session.
 - An unknown state shows Live.

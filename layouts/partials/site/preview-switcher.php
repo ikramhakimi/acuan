@@ -3,7 +3,7 @@
 $preview_key    = preview_state();
 $preview_states = $preview_group['states'];
 $preview_link   = class_names(
-  'preview-link flex items-center justify-between gap-related rounded-control px-row-x py-row-y-sm',
+  'preview-link group/state flex items-center justify-between gap-related rounded-control px-row-x py-row-y-sm',
   'hover:bg-inverse-hover aria-[current=page]:bg-inverse-hover active:bg-inverse-pressed',
   'outline-ring-soft focus-visible:outline-2 focus-visible:-outline-offset-2'
 );
@@ -26,28 +26,68 @@ $preview_panel = class_names(
   '[&_.popover-title]:px-row-x [&_.popover-title]:pt-related [&_.popover-title]:text-on-inverse'
 );
 
+// The accordion is made for a light surface. These set its colors and spacing for this dark panel.
+$preview_accordion = class_names(
+  'preview-groups mt-tight divide-inverse-hover! border-t border-inverse-hover',
+  '[&_.accordion-trigger]:rounded-control [&_.accordion-trigger]:px-row-x [&_.accordion-trigger]:text-sm',
+  '[&_.accordion-trigger]:text-on-inverse [&_.accordion-trigger]:outline-ring-soft',
+  '[&_.accordion-trigger]:-outline-offset-2 [&_.accordion-meta]:text-on-inverse-muted',
+  '[&_.accordion-panel]:pb-related [&_.accordion-panel]:text-sm [&_.accordion-panel]:leading-4',
+  '[&_.accordion-panel]:text-on-inverse'
+);
+
+// Lighter on the row in use, where the muted color would be hard to read.
+$text_classes = class_names(
+  'text-on-inverse-muted group-hover/state:text-on-inverse-body',
+  'group-aria-[current=page]/state:text-on-inverse-body'
+);
+
+$render_states = function (array $states) use ($preview_key, $preview_link, $text_classes): void {
+  ?>
+  <ul class="grid gap-tight" role="list">
+    <?php foreach ($states as $key => $state): ?>
+      <li>
+        <a
+          class="<?= e($preview_link); ?>"
+          href="<?= e(preview_url($key)); ?>"
+          <?= attributes(['aria-current' => $key === $preview_key ? 'page' : '']); ?>
+        >
+          <span class="grid min-w-0">
+            <span class="font-medium"><?= e($state['name']); ?></span>
+            <span class="<?= e($text_classes); ?>"><?= e($state['text']); ?></span>
+          </span>
+          <?php if ($key === $preview_key): ?>
+            <?php component('icon', ['name' => 'circle-check', 'class' => 'text-success-border']); ?>
+          <?php endif; ?>
+        </a>
+      </li>
+    <?php endforeach; ?>
+  </ul>
+  <?php
+};
+
+// The group of the current state starts open.
+$preview_items  = [];
+$grouped_states = [];
+foreach ($preview_group['groups'] ?? [] as $title => $keys) {
+  $states          = array_intersect_key($preview_states, array_flip($keys));
+  $grouped_states += $states;
+
+  ob_start();
+  $render_states($states);
+  $preview_items[] = [
+    'title'   => $title,
+    'meta'    => '<span class="tabular-nums">' . count($states) . '<span class="sr-only"> states</span></span>',
+    'content' => ob_get_clean(),
+    'open'    => isset($states[$preview_key]),
+  ];
+}
+
 ob_start();
-?>
-<ul class="grid gap-tight" role="list">
-  <?php foreach ($preview_states as $key => $state): ?>
-    <li>
-      <a
-        class="<?= e($preview_link); ?>"
-        href="<?= e(preview_url($key)); ?>"
-        <?= attributes(['aria-current' => $key === $preview_key ? 'page' : '']); ?>
-      >
-        <span class="grid min-w-0">
-          <span class="font-medium"><?= e($state['name']); ?></span>
-          <span class="text-on-ink-body"><?= e($state['text']); ?></span>
-        </span>
-        <?php if ($key === $preview_key): ?>
-          <?php component('icon', ['name' => 'circle-check', 'class' => 'text-success-border']); ?>
-        <?php endif; ?>
-      </a>
-    </li>
-  <?php endforeach; ?>
-</ul>
-<?php
+$render_states(array_diff_key($preview_states, $grouped_states));
+if ($preview_items !== []) {
+  component('accordion', ['id' => 'preview-groups', 'items' => $preview_items, 'class' => $preview_accordion]);
+}
 $preview_list = ob_get_clean();
 ?>
 <div class="h-[calc(4rem+env(safe-area-inset-bottom))] shrink-0" aria-hidden="true"></div>

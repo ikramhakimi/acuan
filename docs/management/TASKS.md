@@ -217,6 +217,61 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Relevant files: `layouts/partials/site/navbar.php`, `layouts/partials/site/account-menu.php`, `pages/site/logout.php`
 - Verification: Checked on 29 December 2026: arrow keys, Enter, Escape, Log Out, and 320px to 1440px. The owner accepted the UI. Review in `docs/reviews/CODE-REVIEW.md`
 
+### TASK-075 · Same thin edge on every picture
+
+- Status: In Review
+- Priority: High
+- Size: M
+- Assignee: Claude
+- Model: claude-opus-5-6
+- Effort: medium
+- Approved: 2026-12-31, owner: "ok proceed"
+- Depends on: None
+- Description: Every product, treatment and doctor photo with its own corners has the same thin edge, and the design system documents the rule
+- Acceptance criteria:
+  - Every picture of the image component has one edge, never two. A flush picture has none of its own
+  - The rule is in the docs of Image and in Foundations, Borders
+  - Nothing overflows at 1440px and 390px
+- Relevant files: `components/image/`, `components/gallery/gallery.php` and `pages/docs/foundations/borders.php` on `main`. Callers in `pages/site/`
+- Verification: Checked by script on 31 December 2026 at 1440px and 390px: account, cart, checkout, shop, product, treatments, doctors and home pages have no picture without an edge or with two, no broken picture and no overflow. Core commits are on `main`, merged. The owner accepted the UI on 31 December 2026: "yang lain OK". Code review passed on 31 December 2026 after its findings were fixed. Review in `docs/reviews/CODE-REVIEW.md`
+
+### TASK-076 · Clearer product rows with supply left
+
+- Status: In Review
+- Priority: High
+- Size: S
+- Assignee: Claude
+- Model: claude-opus-5-6
+- Effort: medium
+- Approved: 2026-12-31, owner: "ok proceed"
+- Depends on: TASK-075
+- Description: Product photos line up with the top of their text on all account pages, and the supply left shows as a labeled bar that turns to a warning at 10 days
+- Acceptance criteria:
+  - The photo is at the top of the row on overview, orders, assessments and prescriptions
+  - The bar is the `progress` component, says "7 of 30 days left", and is a warning at 10 days or less
+  - A screen reader gets the name and the amount
+- Relevant files: `pages/site/partials/account-page.php`, `pages/site/account.php`
+- Verification: Checked by script on 31 December 2026 at 1440px and 390px: 7 of 30 days is a warning, 20 of 30 is not, and the text is in `aria-valuetext`. The fill does not animate with reduced motion. A real screen reader was not used. The owner accepted the UI on 31 December 2026: "yang lain OK". Code review passed on 31 December 2026 after its findings were fixed. Review in `docs/reviews/CODE-REVIEW.md`
+
+### TASK-077 · Refill card in the side panel
+
+- Status: In Review
+- Priority: High
+- Size: M
+- Assignee: Claude
+- Model: claude-opus-5-6
+- Effort: high
+- Approved: 2026-12-31, owner: "ok proceed"
+- Depends on: TASK-076
+- Description: The side panel of the account shows the product to refill as a small card, with its photo, the supply left, the date to order by and Order Refill
+- Acceptance criteria:
+  - The large heading and large photo are gone
+  - The card shows photo, name, size, supply, the date to order by and Order Refill
+  - The date counts back 2 working days. When that is today or earlier, the card says to order today
+  - Nothing overflows at 1440px and 390px
+- Relevant files: `pages/site/account.php`
+- Verification: Checked by script on 31 December 2026 at 1440px and 390px: the card in the preview Refill Due, with order by 5 January for 7 days left. The text for 2 days or less was not seen on a page, because no preview has it. Order Refill itself was not changed or tested again. The owner then asked for a border and shadow on the card, which were added. Code review passed on 31 December 2026 after its findings were fixed. Review in `docs/reviews/CODE-REVIEW.md`
+
 ## M2. Demo controls
 
 ### TASK-009 · Preview switcher, and the account states
@@ -294,6 +349,26 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - No PHP warning on 7.4 and 8.x, and no JavaScript error, in any state.
 - Relevant files: `pages/site/data/preview-states.php`, `pages/site/data/preview.php`, `layouts/assessment.php`, `layouts/partials/site/preview-switcher.js`, `pages/site/partials/assessment.js`, `pages/site/assessment-quiz.php`, `pages/site/assessment-quiz-register.php`, `pages/site/assessment-quiz-complete.php`, `pages/site/login.php`, `pages/site/register.php`, `pages/site/forgot-password.php`, `pages/site/contact.php`. Spec: `docs/management/NEXT-TASK.md`
 - Verification: Checked on 30 December 2026, all 11 criteria met: all 21 states in two clicks at 1440px and 390px, status 200, no redirect, no cookie, no POST, no JavaScript error, no overflow or covered control at the end of the page. The value of `rr-assessment` stayed the same through every state, answers by mouse and keyboard, Exit and a prefill link. Live cart, account and assessment unchanged. The full Live assessment and the errors of the Live forms work as before. No PHP warning on 7.4.33 and 8.3.12. The setting off removes the switcher and every state. Review passed with one minor finding open, in `docs/reviews/CODE-REVIEW.md`. A real screen reader was not used. The owner accepted the UI: "UI OK, biarkan label tu, commit TASK-074"
+
+### TASK-078 · Grouped list of preview states
+
+- Status: In Review
+- Priority: High
+- Size: M
+- Assignee: Claude
+- Model: claude-opus-5-6
+- Effort: medium
+- Approved: 2026-12-31, owner: "ok proceed"
+- Depends on: TASK-009
+- Description: The long lists of preview states are in groups that open one at a time, so any state is quick to find
+- Acceptance criteria:
+  - The account shows all its states in six groups. Cart, product and check-in pages have groups too, and short lists stay as they are
+  - The group of the current state starts open, and Live stays on top
+  - The links of the states do not change
+  - It works with the keyboard, and Escape returns focus to the pill
+  - Nothing overflows at 1440px and 390px
+- Relevant files: `layouts/partials/site/preview-switcher.php`, `pages/site/data/preview-states.php`
+- Verification: Checked by script on 31 December 2026 at 1440px and 390px: all states are still listed, the right group opens, Tab, Enter and Escape work, and the account list fits a height of 900px without scrolling. The owner accepted the UI on 31 December 2026: "yang lain OK". Code review passed on 31 December 2026 without findings in the code. Review in `docs/reviews/CODE-REVIEW.md`
 
 ## M3. Fix what gets in the way of a demo
 

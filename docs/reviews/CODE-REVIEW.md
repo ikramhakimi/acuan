@@ -2,6 +2,15 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-075, 076, 077 and 078, pictures, product rows, refill card and preview groups · 31 December 2026 · Passed after fixes
+
+Reviewed: the changed files, by the `code-reviewer` agent, once. Claude built them, and checked the fixes by script. No agent reviewed the fixes.
+
+- Major, fixed: six treatment photos on the home page had no edge. `pages/site/sections/treatments.php`.
+- Major, fixed: the date to order by counted calendar days, but delivery takes working days. `order_by_date()` in `pages/site/data/account.php` now
+  counts Monday to Friday. It does not know public holidays.
+- Minor, fixed: a set without a size would give a PHP warning on the refill card, and the Borders page did not name the pictures without an edge.
+
 ## TASK-032, check-in page · 30 December 2026 · Passed after one correction
 
 Reviewed: the changed files, by the `code-reviewer` agent, twice. Claude built it.
