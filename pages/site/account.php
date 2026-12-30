@@ -37,7 +37,8 @@ $due_items = array_filter($items, fn (array $item): bool => $item['state'] === '
 usort($due_items, fn (array $a, array $b): int => $a['days_left'] <=> $b['days_left']);
 $due_item = $due_items[0] ?? null;
 
-// The general note says to keep going, which must not stand beside a doctor's answer that says to stop.
+// The general note says to keep going, which must not stand beside a doctor's answer that says to stop. It also waits
+// while the doctor has an open question, so there is one message from the doctor at a time.
 $has_check_in = array_filter($items, fn (array $item): bool => $item['follow_up']['action'] === 'result') !== [];
 
 $review_texts = [
@@ -170,6 +171,50 @@ $render_rx = function () use ($rx_assessment): void {
   <?php
 };
 
+// The doctor's open question: a dark card in a lighter dark frame, so it stands out from every other card. The reply is
+// in the frame, below the card. The frame leaves 8px around the card, the same as around the tiles in the cards below.
+$render_question = function (array $question): void {
+  $asked_by = (require __DIR__ . '/data/doctors.php')[$question['doctor']];
+  ?>
+  <section
+    class="account-question scroll-mt-group rounded-container bg-zinc-800 p-related text-on-inverse [--color-ring:var(--text-color-on-inverse)]"
+    id="question"
+    aria-labelledby="question-title"
+  >
+    <div class="account-question-card grid gap-group rounded-container bg-inverse p-container">
+      <div class="flex items-center gap-inset">
+        <?php component('avatar', [
+          'name'       => str_replace('Dr ', '', $asked_by['name']),
+          'src'        => $asked_by['photo'] === '' ? '' : asset($asked_by['photo']),
+          'size'       => 'lg',
+          'decorative' => true,
+        ]); ?>
+        <div class="min-w-0">
+          <p class="font-semibold"><?= e($asked_by['name']); ?></p>
+          <p class="text-on-inverse-muted">Asked <?= e($question['asked']); ?>, Hair Assessment <?= e($question['number']); ?></p>
+        </div>
+      </div>
+      <div class="grid gap-related">
+        <h2 class="text-on-inverse-muted" id="question-title">Your Doctor Has a Question</h2>
+        <p class="max-w-reading text-xl text-pretty"><?= e($question['question']); ?></p>
+      </div>
+    </div>
+    <div class="account-question-reply flex flex-col gap-item p-container sm:flex-row sm:items-center">
+      <?php component('button', [
+        'label'   => 'Reply to Doctor',
+        'href'    => preview_account_url(assessment_url($question['number'])),
+        'variant' => 'secondary',
+        'size'    => 'lg',
+        'class'   => 'w-full sm:w-auto',
+      ]); ?>
+      <p class="min-w-0 text-pretty text-on-inverse-muted">
+        Reply by <?= e($question['reply_by']); ?> to keep this assessment open.
+      </p>
+    </div>
+  </section>
+  <?php
+};
+
 ob_start();
 if ($rx_assessment !== null) {
   $rx_asked = product_base_name($rx_assessment['requested']);
@@ -190,23 +235,7 @@ if ($rx_assessment !== null) {
   page_section_card('assessment', $rx_title, $rx_text, $render_rx, '', component_html('status', ASSESSMENT_STATUSES[$outcome]));
 }
 if ($question !== null) {
-  page_section_card(
-    'question',
-    'Your Doctor Has a Question',
-    'Hair Assessment ' . $question['number'] . '. Please reply by ' . $question['reply_by'] . '.',
-    function () use ($question): void {
-      ?>
-      <div class="<?= e(ACCOUNT_TILE); ?>">
-        <div class="py-row-y-md">
-          <?php component('button', [
-            'label' => 'Reply to Doctor',
-            'href'  => preview_account_url(assessment_url($question['number'])),
-          ]); ?>
-        </div>
-      </div>
-      <?php
-    }
-  );
+  $render_question($question);
 }
 if ($consultation !== null) {
   $consult_doctor = (require __DIR__ . '/data/doctors.php')[$consultation['doctor']]['short_name'];
@@ -327,6 +356,7 @@ ob_start();
     </p>
     <?php account_cart_form(['action' => 'add', 'id' => $due_product['id']], [
       'label'      => $due_label,
+      'variant'    => $question === null ? 'primary' : 'secondary', // The reply to the doctor comes first.
       'size'       => 'lg',
       'class'      => 'w-full',
       'attributes' => ['aria-label' => $due_label . ': ' . $due_product['name']],
@@ -347,7 +377,7 @@ ob_start();
         <p>Your doctor</p>
       </div>
     </div>
-    <?php if (!$has_check_in): ?>
+    <?php if (!$has_check_in && $question === null): ?>
       <p class="rounded-container rounded-tl-none bg-surface px-container py-row-y-md text-pretty text-strong"><?= e($records['note']); ?></p>
     <?php endif; ?>
     <?php component('button', [
@@ -368,6 +398,11 @@ account_page([
   'text'    => $records['month'] === null
     ? 'Your orders, assessments and prescriptions in one place.'
     : 'You’re in month ' . $records['month'] . ' of your treatment.',
-  'side'    => $side_content === '' ? [] : ['label' => 'Refill and doctor', 'content' => $side_content],
+  // On small screens the panel comes first, but an open question goes above it.
+  'side'    => $side_content === '' ? [] : [
+    'label'   => 'Refill and doctor',
+    'content' => $side_content,
+    'is_last' => $question !== null,
+  ],
   'content' => $content,
 ]);
