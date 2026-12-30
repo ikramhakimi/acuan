@@ -131,6 +131,7 @@ $status_tokens = [
   '--text-color-info-strong'      => ['bg-(--text-color-info-strong)', 'Titles and important text on info-subtle.'],
   '--text-color-info-muted'       => ['bg-(--text-color-info-muted)', 'Hints and metadata on info-subtle.'],
   'info-subtle'                   => ['bg-info-subtle', 'Background behind info text.'],
+  'info-soft'                     => ['bg-info-soft', 'Fill of a small info label, such as a badge.'],
   'info-border'                   => ['bg-info-border', 'Outline around info-subtle.'],
   'success'                       => ['bg-success', 'Completed or confirmed.'],
   '--text-color-on-success'       => ['bg-(--text-color-on-success)', 'Titles and important text on a solid success fill.'],
@@ -139,6 +140,7 @@ $status_tokens = [
   '--text-color-success-strong'   => ['bg-(--text-color-success-strong)', 'Titles and important text on success-subtle.'],
   '--text-color-success-muted'    => ['bg-(--text-color-success-muted)', 'Extra details on success-subtle. Below 4.5:1, so only for text people can skip.'],
   'success-subtle'                => ['bg-success-subtle', 'Background behind success text.'],
+  'success-soft'                  => ['bg-success-soft', 'Fill of a small success label, such as a badge.'],
   'success-border'                => ['bg-success-border', 'Outline around success-subtle.'],
   'warning'                       => ['bg-warning', 'Needs attention soon.'],
   '--text-color-on-warning'       => ['bg-(--text-color-on-warning)', 'Titles and important text on a solid warning fill.'],
@@ -147,6 +149,7 @@ $status_tokens = [
   '--text-color-warning-strong'   => ['bg-(--text-color-warning-strong)', 'Titles and important text on warning-subtle.'],
   '--text-color-warning-muted'    => ['bg-(--text-color-warning-muted)', 'Extra details on warning-subtle. Below 4.5:1, so only for text people can skip.'],
   'warning-subtle'                => ['bg-warning-subtle', 'Background behind warning text.'],
+  'warning-soft'                  => ['bg-warning-soft', 'Fill of a small warning label, such as a badge.'],
   'warning-border'                => ['bg-warning-border', 'Outline around warning-subtle.'],
   'danger'                        => ['bg-danger', 'Errors and destructive actions.'],
   'danger-hover'                  => ['bg-danger-hover', 'Destructive button on hover.'],
@@ -158,6 +161,7 @@ $status_tokens = [
   '--text-color-danger'          => ['bg-(--text-color-danger)', 'Error text, and body text on danger-subtle.'],
   '--text-color-danger-muted'     => ['bg-(--text-color-danger-muted)', 'Extra details on danger-subtle. Below 4.5:1, so only for text people can skip.'],
   'danger-subtle'                 => ['bg-danger-subtle', 'Background behind danger text.'],
+  'danger-soft'                   => ['bg-danger-soft', 'Fill of a small danger label, such as a badge.'],
   'danger-border'                 => ['bg-danger-border', 'Outline around danger-subtle.'],
 ];
 ?>
@@ -180,6 +184,10 @@ $status_tokens = [
     <div class="sm:flex sm:gap-item">
       <dt class="w-28 shrink-0 font-mono text-sm font-medium text-strong">-subtle</dt>
       <dd>A light background for a status color.</dd>
+    </div>
+    <div class="sm:flex sm:gap-item">
+      <dt class="w-28 shrink-0 font-mono text-sm font-medium text-strong">-soft</dt>
+      <dd>One shade darker than subtle, so a small label without a border still shows its shape.</dd>
     </div>
     <div class="sm:flex sm:gap-item">
       <dt class="w-28 shrink-0 font-mono text-sm font-medium text-strong">-border</dt>

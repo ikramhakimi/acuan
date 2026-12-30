@@ -108,7 +108,7 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
           <?php foreach ($items as $item): ?>
             <li class="flex items-start gap-related">
               <?php component('badge', ['label' => $priority, 'variant' => $priorities[$priority]]); ?>
-              <?= e($item); ?>
+              <span class="py-0.5"><?= e($item); ?></span>
             </li>
           <?php endforeach; ?>
         <?php endforeach; ?>
@@ -139,10 +139,10 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
           <?php foreach ($visible as $task): ?>
             <?php [$label, $variant, $icon, $color] = $states[$task['status']]; ?>
             <li class="flex items-start gap-related p-container">
-              <?php component('icon', ['name' => $icon, 'class' => 'shrink-0 ' . $color]); ?>
+              <?php component('icon', ['name' => $icon, 'class' => 'mt-0.5 shrink-0 ' . $color]); ?>
               <div class="flex-1">
                 <div class="flex flex-wrap items-center justify-between gap-related">
-                  <h3 class="text-base font-medium text-strong"><?= e($task['title']); ?></h3>
+                  <h3 class="py-0.5 text-base font-medium text-strong"><?= e($task['title']); ?></h3>
                   <?php component('badge', ['label' => $label, 'variant' => $variant]); ?>
                 </div>
                 <p class="mt-tight text-body"><?= e($task['detail']); ?></p>

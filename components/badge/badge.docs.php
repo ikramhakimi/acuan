@@ -27,6 +27,7 @@ CODE,
   'anatomy'       => [
     'root'  => ['badge', 'A single <span>. The variant sets the color.'],
     'parts' => [
+      ['dot', 'Optional. A small circle in a softer shade of the text color, before the label.'],
       ['label', 'The text. Always required.'],
     ],
   ],
@@ -46,11 +47,33 @@ CODE,
         ['label' => 'Cancelled', 'variant' => 'danger'],
       ],
     ],
+    [
+      'title'       => 'Sizes',
+      'description' => 'Small is the default. Medium matches interface text, for a badge beside a title or on its own.',
+      'items'       => [
+        ['label' => 'Confirmed', 'variant' => 'success', 'size' => 'sm'],
+        ['label' => 'Confirmed', 'variant' => 'success', 'size' => 'md'],
+        ['label' => 'Confirmed', 'variant' => 'success', 'size' => 'md', 'dot' => true],
+      ],
+    ],
+    [
+      'title'       => 'With a dot',
+      'description' => 'Set dot for a status, so it stands apart from a category.',
+      'items'       => [
+        ['label' => 'Draft', 'variant' => 'neutral', 'dot' => true],
+        ['label' => 'Scheduled', 'variant' => 'info', 'dot' => true],
+        ['label' => 'Confirmed', 'variant' => 'success', 'dot' => true],
+        ['label' => 'Pending', 'variant' => 'warning', 'dot' => true],
+        ['label' => 'Cancelled', 'variant' => 'danger', 'dot' => true],
+      ],
+    ],
   ],
   'related'       => ['status', 'alert', 'card', 'button'],
   'props'         => [
     ['label', 'string', "''", 'Badge text.'],
     ['variant', 'string', "'neutral'", 'neutral, info, success, warning or danger.'],
+    ['size', 'string', "'sm'", 'sm (12px text, 24px high) or md (14px text, 26px high).'],
+    ['dot', 'bool', 'false', 'Shows a dot before the label.'],
     ['class', 'string', "''", 'Extra layout classes.'],
   ],
 ];

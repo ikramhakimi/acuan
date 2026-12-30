@@ -3,12 +3,12 @@ $radius_values = design_tokens('radius') + ['full' => 'Built into Tailwind, not 
 
 $radii = [
   'item'         => ['rounded-item', 'Small parts and items inside a control or container.'],
-  'control'      => ['rounded-control', 'Interactive controls, such as buttons and fields.'],
+  'control'      => ['rounded-control', 'Controls and labels, such as buttons, fields and badges.'],
   'container'    => ['rounded-container', 'Contained surfaces, such as cards, alerts and menus.'],
   'container-lg' => ['rounded-container-lg', 'Large surfaces, such as dialogs.'],
   'tile'         => ['rounded-tile', 'Cards and pictures on public pages.'],
   'scene'        => ['rounded-scene', 'Large section panels on public pages.'],
-  'full'         => ['rounded-full', 'Pills and circles, such as badges, pill buttons and radio buttons.'],
+  'full'         => ['rounded-full', 'Pills and circles, such as counts, pill buttons and radio buttons.'],
 ];
 ?>
 <section class="docs-section mt-section">

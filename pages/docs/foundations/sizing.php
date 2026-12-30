@@ -22,7 +22,7 @@ $paddings = [
   'row-y-md'     => ['py-row-y-md', 'Default rows. Also rows on touch screens.'],
   'row-y-lg'     => ['py-row-y-lg', 'Comfortable rows, top and bottom.'],
   'pill-x'       => ['px-pill-x', 'Pills, left and right.'],
-  'pill-y'       => ['py-pill-y', 'Pills, top and bottom. With a 1px border, the height is 20px.'],
+  'pill-y'       => ['py-pill-y', 'Pills, top and bottom.'],
 ];
 ?>
 <section class="docs-section mt-section">
