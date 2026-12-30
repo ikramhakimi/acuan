@@ -1,28 +1,28 @@
 <?php
 /** Showcase scene: a product page. Sample data only. */
 $gallery_items = [
-  ['src' => url('samples/square.svg'), 'alt' => 'Sample print of a square landscape in indigo'],
-  ['src' => url('samples/landscape-1.svg'), 'alt' => 'Sample print of hills and a pale sun'],
-  ['src' => url('samples/landscape-2.svg'), 'alt' => 'Second sample landscape print'],
-  ['src' => url('samples/portrait.svg'), 'alt' => 'Sample portrait print'],
+  ['src' => url('samples/homeware/dome-table-lamp.webp'), 'alt' => 'White table lamp with a dome shade'],
+  ['src' => url('samples/homeware/dome-table-lamp-three-quarter.webp'), 'alt' => 'The lamp from slightly above'],
+  ['src' => url('samples/homeware/dome-table-lamp-pair.webp'), 'alt' => 'The large and small lamp side by side'],
+  ['src' => url('samples/homeware/design-studio.webp'), 'alt' => 'The lamp on a worktable'],
 ];
 
 $product_details = [
   [
-    'title'   => 'Paper and ink',
-    'content' => '<p>Printed on 200 gsm matte paper with inks that keep their color for years.</p>',
+    'title'   => 'Material and light',
+    'content' => '<p>Powder-coated steel in matte white. Takes one E27 bulb, up to 40 W.</p>',
     'open'    => true,
   ],
-  ['title' => 'Delivery', 'content' => '<p>Sent flat in 2 to 4 working days. Free for orders over $80.</p>'],
+  ['title' => 'Delivery', 'content' => '<p>Arrives in 2 to 4 working days. Free for orders over $80.</p>'],
   ['title' => 'Returns', 'content' => '<p>Send it back within 30 days for a full refund.</p>'],
 ];
 
 $related_products = [
-  ['title' => 'Morning Hills', 'price' => '$42.00', 'src' => url('samples/landscape-1.svg')],
-  ['title' => 'Quiet Valley', 'price' => '$42.00', 'src' => url('samples/landscape-2.svg')],
-  ['title' => 'Tall Horizon', 'price' => '$56.00', 'src' => url('samples/portrait.svg')],
-  ['title' => 'Indigo Square', 'price' => '$48.00', 'src' => url('samples/square.svg')],
-  ['title' => 'Evening Hills', 'price' => '$42.00', 'src' => url('samples/landscape-1.svg')],
+  ['title' => 'Rounded Vase', 'price' => '$38.00', 'src' => url('samples/homeware/rounded-vase.webp')],
+  ['title' => 'Round Stool', 'price' => '$120.00', 'src' => url('samples/homeware/round-stool.webp')],
+  ['title' => 'Storage Canister', 'price' => '$32.00', 'src' => url('samples/homeware/storage-canister.webp')],
+  ['title' => 'Deep Bowl', 'price' => '$28.00', 'src' => url('samples/homeware/deep-bowl.webp')],
+  ['title' => 'Everyday Mug', 'price' => '$18.00', 'src' => url('samples/homeware/straight-sided-mug.webp')],
 ];
 
 $related_cards = [];
@@ -45,26 +45,26 @@ foreach ($related_products as $product) {
     'label' => 'Sample product breadcrumb',
     'items' => [
       ['label' => 'Shop', 'href' => '#product'],
-      ['label' => 'Prints', 'href' => '#product'],
-      ['label' => 'Indigo Landscape'],
+      ['label' => 'Lighting', 'href' => '#product'],
+      ['label' => 'Dome Table Lamp'],
     ],
   ]); ?>
   <div class="grid items-start gap-section lg:grid-cols-2">
-    <?php component('gallery', ['id' => 'showcase-gallery', 'label' => 'Pictures of Indigo Landscape', 'items' => $gallery_items]); ?>
+    <?php component('gallery', ['id' => 'showcase-gallery', 'label' => 'Pictures of Dome Table Lamp', 'items' => $gallery_items]); ?>
     <div class="grid min-w-0 gap-group">
       <div class="grid justify-items-start gap-related">
         <?php component('badge', ['label' => 'In stock', 'variant' => 'success']); ?>
-        <h3 class="text-3xl font-semibold tracking-tight text-strong">Indigo Landscape</h3>
-        <p class="text-xl font-semibold text-strong">$48.00</p>
-        <p>A calm print of hills at first light, for a wall that needs one good picture.</p>
+        <h3 class="text-3xl font-semibold tracking-tight text-strong">Dome Table Lamp</h3>
+        <p class="text-xl font-semibold text-strong">$89.00</p>
+        <p>A small lamp with a soft, wide glow, for a desk, a shelf or a bedside.</p>
       </div>
       <?php component('radio', [
         'legend'  => 'Size',
         'name'    => 'showcase_size',
         'variant' => 'card',
         'options' => [
-          'small' => ['label' => 'Small', 'description' => '30 × 30 cm'],
-          'large' => ['label' => 'Large', 'description' => '50 × 50 cm'],
+          'small' => ['label' => 'Small', 'description' => '28 cm high'],
+          'large' => ['label' => 'Large', 'description' => '42 cm high'],
         ],
         'value'   => 'small',
       ]); ?>

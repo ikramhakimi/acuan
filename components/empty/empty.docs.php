@@ -1,7 +1,7 @@
 <?php
 
 $sample_people = [
-  ['name' => 'Alex Tan', 'src' => url('samples/square.svg')],
+  ['name' => 'Alex Tan', 'src' => url('images/avatars/female-01.jpeg')],
   ['name' => 'Sam Lee'],
   ['name' => 'Kim Wong'],
 ];

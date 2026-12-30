@@ -1,9 +1,9 @@
 <?php
 
 $sample = [
-  'src'    => url('samples/video.mp4'),
-  'label'  => 'Sample video of a sun over hills',
-  'poster' => url('samples/video-poster.svg'),
+  'src'    => url('samples/homeware/lamp-push-in.mp4'),
+  'label'  => 'A table lamp turning on in a white room',
+  'poster' => url('samples/homeware/furnished-room.webp'),
 ];
 
 return [
@@ -13,9 +13,9 @@ return [
     'items' => [$sample + ['class' => 'max-w-medium']],
     'code'  => <<<'CODE'
 <?php component('video', [
-  'src'    => url('samples/video.mp4'),
-  'label'  => 'Sample video of a sun over hills',
-  'poster' => url('samples/video-poster.svg'),
+  'src'    => url('samples/homeware/lamp-push-in.mp4'),
+  'label'  => 'A table lamp turning on in a white room',
+  'poster' => url('samples/homeware/furnished-room.webp'),
   'class'  => 'max-w-medium',
 ]); ?>
 CODE,
@@ -61,7 +61,7 @@ CODE,
           'class'   => 'max-w-medium',
           'tracks'  => [
             [
-              'src'     => url('samples/video-captions.vtt'),
+              'src'     => url('samples/homeware/lamp-push-in.vtt'),
               'srclang' => 'en',
               'label'   => 'English',
               'default' => true,
@@ -71,12 +71,12 @@ CODE,
       ],
       'code'        => <<<'CODE'
 <?php component('video', [
-  'src'     => url('samples/video.mp4'),
-  'label'   => 'Sample video of a sun over hills',
-  'poster'  => url('samples/video-poster.svg'),
+  'src'     => url('samples/homeware/lamp-push-in.mp4'),
+  'label'   => 'A table lamp turning on in a white room',
+  'poster'  => url('samples/homeware/furnished-room.webp'),
   'caption' => 'Sample caption under the video.',
   'tracks'  => [
-    ['src' => url('samples/video-captions.vtt'), 'srclang' => 'en', 'label' => 'English', 'default' => true],
+    ['src' => url('samples/homeware/lamp-push-in.vtt'), 'srclang' => 'en', 'label' => 'English', 'default' => true],
   ],
 ]); ?>
 CODE,
