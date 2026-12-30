@@ -40,12 +40,12 @@ $built_in = [
   'tabular-nums'                       => ['Even digit widths', 'Times, prices and table columns.'],
   'rounded-full'                       => ['Pill or circle', 'Badges, pill buttons and radio buttons.'],
   'sm, lg, xl'                         => ['640, 1024, 1280px', 'Breakpoints. See Layout.'],
-  'leading-*'                          => ['Named ratios removed', 'leading-5 and similar still work.'],
+  'leading-*'                          => ['Named ratios removed', 'Use leading-content for content. leading-5 and similar still work.'],
 ];
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Coverage</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     This page reads styles/tokens.css and compares it with pages/docs/partials/token-metadata.php each time it loads.
   </p>
   <div class="mt-item">
@@ -77,7 +77,7 @@ $built_in = [
         <li class="docs-token grid gap-x-group gap-y-tight py-row-y-md sm:grid-cols-2" id="<?= e(ltrim($token['name'], '-')); ?>">
           <div class="min-w-0">
             <p class="docs-token-name font-mono text-sm font-medium text-strong wrap-break-word"><?= e($token['name']); ?></p>
-            <p class="docs-token-value font-mono text-sm wrap-break-word text-body">
+            <p class="docs-token-value font-mono text-sm wrap-break-word text-muted">
               <?= e($token['value']); ?>
               <?php if ($display_value !== $token['value']): ?>
                 <span class="docs-token-display text-strong"><?= e($display_value); ?></span>
@@ -101,7 +101,7 @@ $built_in = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Built into Tailwind</h2>
-  <p class="docs-section-description mt-tight text-body">Not tokens of this project, but part of its conventions.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Not tokens of this project, but part of its conventions.</p>
   <dl class="mt-related divide-y divide-border">
     <?php foreach ($built_in as $utility => [$value, $usage]): ?>
       <div class="grid gap-x-group gap-y-tight py-row-y-md sm:grid-cols-2">

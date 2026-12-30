@@ -89,7 +89,7 @@ $title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-
     <h2 class="<?= e($title_classes); ?>" id="usage">Usage</h2>
     <?php component('code-block', ['code' => $usage['code'], 'label' => 'Usage code', 'class' => 'mt-item']); ?>
     <?php if (!empty($usage['notes'])): ?>
-      <ul class="docs-usage-notes mt-item grid max-w-reading list-square gap-related pl-indent-list">
+      <ul class="docs-usage-notes mt-item grid max-w-reading list-square gap-related pl-indent-list leading-content">
         <?php foreach ($usage['notes'] as $note): ?>
           <li><?= e($note); ?></li>
         <?php endforeach; ?>
@@ -125,7 +125,7 @@ $title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-
 <?php if ($accessibility): ?>
   <section class="docs-accessibility mt-section">
     <h2 class="<?= e($title_classes); ?>" id="accessibility">Accessibility</h2>
-    <ul class="mt-item grid max-w-reading list-square gap-related pl-indent-list">
+    <ul class="mt-item grid max-w-reading list-square gap-related pl-indent-list leading-content">
       <?php foreach ($accessibility as $note): ?>
         <li><?= e($note); ?></li>
       <?php endforeach; ?>
@@ -139,7 +139,7 @@ $title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-
     <section class="docs-example mt-group">
       <h3 class="docs-example-title scroll-mt-group text-lg font-semibold text-strong" id="<?= e($example_id); ?>"><?= e($example['title']); ?></h3>
       <?php if (!empty($example['description'])): ?>
-        <p class="docs-example-description mt-tight max-w-reading text-body"><?= e($example['description']); ?></p>
+        <p class="docs-example-description mt-tight max-w-reading leading-content text-body"><?= e($example['description']); ?></p>
       <?php endif; ?>
       <?php
       $demo_id    = $example_id . '-demo';
@@ -178,7 +178,7 @@ $title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-
       class="docs-pager-link grid gap-tight rounded-container border border-border bg-surface p-container outline-ring hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 active:bg-pressed <?= $direction === 'next' ? 'sm:col-start-2 sm:text-right' : ''; ?>"
       href="<?= e(url('docs/components/' . $neighbor)); ?>"
     >
-      <span class="docs-pager-label text-sm text-body"><?= e($neighbor_labels[$direction]); ?></span>
+      <span class="docs-pager-label text-sm text-muted"><?= e($neighbor_labels[$direction]); ?></span>
       <span class="docs-pager-title font-medium text-strong"><?= e($all_docs[$neighbor]['title']); ?></span>
     </a>
   <?php endforeach; ?>

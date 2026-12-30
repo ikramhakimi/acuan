@@ -16,7 +16,7 @@ $role_classes  = $is_shadow ? 'sm:col-span-2' : 'max-sm:inline sm:col-span-2';
 <div class="docs-token-group mt-group">
   <div class="docs-token-group-header flex items-baseline justify-between gap-item">
     <h3 class="docs-token-group-title font-semibold text-strong"><?= e($group_title); ?></h3>
-    <p class="docs-token-group-count text-sm text-body"><?= $group_count; ?> <?= $group_count === 1 ? 'token' : 'tokens'; ?></p>
+    <p class="docs-token-group-count text-sm text-muted"><?= $group_count; ?> <?= $group_count === 1 ? 'token' : 'tokens'; ?></p>
   </div>
   <ul class="docs-token-group-list mt-related divide-y divide-border rounded-container border border-border bg-surface px-container">
     <?php foreach ($group_tokens as $token): ?>
@@ -32,7 +32,7 @@ $role_classes  = $is_shadow ? 'sm:col-span-2' : 'max-sm:inline sm:col-span-2';
         <?php endif; ?>
         <div class="docs-token-body min-w-0 flex-1 gap-x-item sm:grid sm:items-center <?= e($body_classes); ?>">
           <p class="<?= e(class_names('docs-token-name font-mono text-sm font-medium text-strong wrap-break-word', $name_classes)); ?>"><?= e($token['name']); ?></p>
-          <p class="<?= e(class_names('docs-token-value font-mono text-sm wrap-break-word text-body', $value_classes)); ?>"><?= e($token['value']); ?></p>
+          <p class="<?= e(class_names('docs-token-value font-mono text-sm wrap-break-word text-muted', $value_classes)); ?>"><?= e($token['value']); ?></p>
           <p class="<?= e(class_names('docs-token-role', $role_classes)); ?>"><?= e($token['role']); ?></p>
         </div>
       </li>

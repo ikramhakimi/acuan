@@ -35,7 +35,7 @@ $parts = $props['language'] === 'php' ? php_code_parts($props['code']) : [['plai
     aria-label="<?= e($props['label']); ?>"
   ><code class="js-code-block-source"><?php foreach ($parts as [$type, $text]): ?><?php if ($part_classes[$type] === ''): ?><?= e($text); ?><?php else: ?><span class="<?= e($part_classes[$type]); ?>"><?= e($text); ?></span><?php endif; ?><?php endforeach; ?></code></pre>
   <div class="code-block-actions absolute top-related right-related flex items-center gap-related">
-    <span class="code-block-status rounded-item bg-background px-tight text-sm text-body js-code-block-status" role="status"></span>
+    <span class="code-block-status rounded-item bg-background px-tight text-sm text-muted js-code-block-status" role="status"></span>
     <?php component('button', [
       'label'     => 'Copy code',
       'variant'   => 'secondary',

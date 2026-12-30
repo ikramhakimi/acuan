@@ -34,7 +34,7 @@ $panel_title_classes = 'frame-panel-title text-base font-semibold text-strong';
           <h2 class="<?= e($title_classes); ?>"><?= e($props['title']); ?></h2>
         <?php endif; ?>
         <?php if ($props['description'] !== ''): ?>
-          <p class="frame-description text-base text-body"><?= e($props['description']); ?></p>
+          <p class="frame-description text-base leading-content text-body"><?= e($props['description']); ?></p>
         <?php endif; ?>
       </div>
       <?php if ($props['header_action'] !== ''): ?>
@@ -53,7 +53,7 @@ $panel_title_classes = 'frame-panel-title text-base font-semibold text-strong';
             <h3 class="<?= e($panel_title_classes); ?>"><?= e($panel['title']); ?></h3>
           <?php endif; ?>
           <?php if ($panel['description'] !== ''): ?>
-            <p class="frame-panel-description text-base text-body"><?= e($panel['description']); ?></p>
+            <p class="frame-panel-description text-base leading-content text-body"><?= e($panel['description']); ?></p>
           <?php endif; ?>
         </div>
       <?php endif; ?>
@@ -65,7 +65,7 @@ $panel_title_classes = 'frame-panel-title text-base font-semibold text-strong';
   <?php if ($has_footer): ?>
     <div class="frame-footer flex flex-wrap items-center justify-between gap-related px-container py-row-y-sm">
       <?php if ($props['footer'] !== ''): ?>
-        <div class="frame-footer-content text-sm text-body"><?= $props['footer']; ?></div>
+        <div class="frame-footer-content text-sm text-muted"><?= $props['footer']; ?></div>
       <?php endif; ?>
       <?php if ($props['actions'] !== []): ?>
         <div class="frame-actions flex flex-wrap gap-related">

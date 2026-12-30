@@ -13,7 +13,7 @@ $props = array_merge([
   'class' => '',
 ], $props);
 
-$item_classes = 'px-row-x py-row-y-sm text-base font-medium text-strong hover:bg-hover pointer-coarse:py-row-y-md';
+$item_classes = 'px-row-x py-row-y-sm text-base text-strong hover:bg-hover pointer-coarse:py-row-y-md';
 
 $trigger_classes = class_names(
   'nav-menu-trigger flex cursor-pointer aria-expanded:bg-hover aria-expanded:[&>svg]:rotate-180 items-center gap-related rounded-item outline-ring',

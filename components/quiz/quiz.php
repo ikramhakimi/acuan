@@ -137,7 +137,7 @@ $progress_attributes = [
         <?php endfor; ?>
       </div>
     <?php endif; ?>
-    <p class="quiz-progress-text text-sm text-body js-quiz-progress-text">Question <?= $current; ?> of <?= $total; ?></p>
+    <p class="quiz-progress-text text-sm text-muted js-quiz-progress-text">Question <?= $current; ?> of <?= $total; ?></p>
   </div>
   <?php foreach ($questions as $name => $question): ?>
     <?php
@@ -191,7 +191,7 @@ $progress_attributes = [
     <fieldset class="<?= e($question_classes); ?>"<?= attributes($question_attributes); ?>>
       <legend class="<?= e($title_classes); ?>" id="<?= e($id); ?>-title"><?= e($question['title']); ?></legend>
       <?php if ($question['description'] !== ''): ?>
-        <p class="quiz-description text-base text-body" id="<?= e($id); ?>-description"><?= e($question['description']); ?></p>
+        <p class="quiz-description text-base leading-content text-body" id="<?= e($id); ?>-description"><?= e($question['description']); ?></p>
       <?php endif; ?>
       <?php if ($is_text): ?>
         <input class="<?= e($text_classes); ?>" type="text"<?= attributes($text_attributes); ?>>

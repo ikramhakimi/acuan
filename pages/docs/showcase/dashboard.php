@@ -109,7 +109,7 @@ foreach ($project_tabs as $label => $rows) {
   <div class="flex flex-wrap items-center justify-between gap-item">
     <div class="grid gap-tight">
       <h3 class="text-lg font-semibold text-strong">Good morning, Alex</h3>
-      <p>Three tasks are due today.</p>
+      <p class="text-muted">Three tasks are due today.</p>
     </div>
     <div class="flex flex-wrap items-center gap-related">
       <?php component('avatar-group', ['label' => 'Product team', 'items' => array_values($people), 'max' => 3]); ?>
@@ -128,7 +128,7 @@ foreach ($project_tabs as $label => $rows) {
   <dl class="grid grid-cols-2 gap-item xl:grid-cols-4">
     <?php foreach ($stats as $stat): ?>
       <div class="grid content-start justify-items-start gap-related rounded-container border border-border bg-surface p-container">
-        <dt><?= e($stat['label']); ?></dt>
+        <dt class="text-muted"><?= e($stat['label']); ?></dt>
         <dd class="text-3xl font-semibold text-strong"><?= e($stat['value']); ?></dd>
         <dd><?php component('badge', $stat['badge']); ?></dd>
       </div>

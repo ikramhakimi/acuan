@@ -6,7 +6,7 @@
  *            Browsers without it show the same links, unmarked.
  * Data:      The page sets $page_toc: a list of links with label, href and optional children (same shape).
  */
-$toc_link_classes = 'text-sm [&:target-current]:border-primary [&:target-current]:text-strong';
+$toc_link_classes = 'text-sm [&:target-current]:border-inverse [&:target-current]:text-strong';
 ?>
 <nav class="toc sticky top-0 hidden h-screen overflow-y-auto py-section pr-gutter text-body [scroll-target-group:auto] xl:block" aria-labelledby="toc-title">
   <p class="toc-title mb-related border-l-2 border-transparent px-row-x text-sm font-medium text-strong" id="toc-title">On this page</p>

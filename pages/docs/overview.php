@@ -16,9 +16,8 @@ $spacing_count   = array_sum(array_map('count', $spacing_groups));
 $role_count      = count($typography['roles']);
 $component_count = count($components);
 
-// First name in each font stack, without quotes.
-$sans_family = trim((string) strtok($values['--font-sans'], ','), '"');
-$mono_family = trim((string) strtok($values['--font-mono'], ','), '"');
+$sans_family = font_family_name('--font-sans');
+$mono_family = font_family_name('--font-mono');
 
 // Main colors in the strip: token name => classes. Full class names, so Tailwind can find them.
 $strip_colors = array_filter([
@@ -134,7 +133,7 @@ $example_fields = [
 
   <ul class="docs-color-strip mt-group grid grid-cols-5 overflow-hidden rounded-container border border-border sm:grid-cols-10" aria-label="Main colors">
     <?php foreach ($strip_colors as $name => $color_classes): ?>
-      <li class="flex h-16 items-end px-tight py-related text-xs sm:h-24 lg:px-related <?= e($color_classes); ?>">
+      <li class="flex h-16 items-end px-tight py-related text-sm sm:h-24 lg:px-related <?= e($color_classes); ?>">
         <span class="max-sm:sr-only"><?= e($name); ?></span>
       </li>
     <?php endforeach; ?>
@@ -173,7 +172,7 @@ $example_fields = [
       <li class="docs-text-role grid items-center gap-x-group gap-y-related py-row-y-md sm:grid-cols-3">
         <div>
           <p class="docs-text-role-name font-medium text-strong"><?= e($role); ?></p>
-          <p class="docs-text-role-spec text-sm text-body"><?= e(text_role_spec($role_class, $typography['weights'])); ?></p>
+          <p class="docs-text-role-spec text-sm text-muted"><?= e(text_role_spec($role_class, $typography['weights'])); ?></p>
         </div>
         <div class="min-w-0 sm:col-span-2">
           <span class="docs-text-role-sample <?= e($role_class); ?>">Plan your next meeting</span>
@@ -206,7 +205,7 @@ $example_fields = [
               <?php component($name, $props); ?>
             <?php endforeach; ?>
             <?php if ($previews[$name] === []): ?>
-              <p class="text-sm text-body">No example yet</p>
+              <p class="text-sm text-muted">No example yet</p>
             <?php endif; ?>
           </div>
           <figcaption class="docs-component-caption border-t border-border p-container">

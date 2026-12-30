@@ -9,13 +9,17 @@
   --font-mono--font-feature-settings: "calt" 0; /* No ligatures, so => stays as typed. */
   --font-mask: "Password Mask", var(--font-sans); /* Hidden passwords show as asterisks. */
 
-  /* Type scale. Body text is text-base (14px). Every line height is a multiple of 4px.
+  /* Type scale. Interface text is text-base (14px / 20px).
+     Text people read adds leading-content (14px / 24px). Every line height is a multiple of 4px.
+     Tailwind's own sizes are removed, so a size outside this scale makes no class.
      Named ratios such as leading-tight are removed; leading-5 (20px) and similar still work. */
+  --text-*: initial;
   --leading-*: initial;
-  --text-xs: 0.75rem; /* 12px / 16px */
+  --leading-content: 1.5rem; /* 24px */
+  --text-xs: 0.625rem; /* 10px / 16px */
   --text-xs--line-height: 1rem;
-  --text-sm: 0.8125rem; /* 13px / 20px */
-  --text-sm--line-height: 1.25rem;
+  --text-sm: 0.75rem; /* 12px / 16px */
+  --text-sm--line-height: 1rem;
   --text-base: 0.875rem; /* 14px / 20px */
   --text-base--line-height: 1.25rem;
   --text-lg: 1rem; /* 16px / 24px */
@@ -26,16 +30,10 @@
   --text-2xl--line-height: 1.75rem;
   --text-3xl: 1.5rem; /* 24px / 32px */
   --text-3xl--line-height: 2rem;
-  --text-4xl: 1.875rem; /* 30px / 36px */
+  --text-4xl: 2rem; /* 32px / 36px */
   --text-4xl--line-height: 2.25rem;
-  --text-5xl: 2.25rem; /* 36px / 40px */
-  --text-5xl--line-height: 2.5rem;
-  --text-6xl: 3rem; /* 48px / 52px */
-  --text-6xl--line-height: 3.25rem;
-  --text-7xl: 4rem; /* 64px / 68px */
-  --text-7xl--line-height: 4.25rem;
-  --text-8xl: 5rem; /* 80px / 84px */
-  --text-8xl--line-height: 5.25rem;
+  --text-5xl: 2.5rem; /* 40px / 44px */
+  --text-5xl--line-height: 2.75rem;
 
   /* Surfaces */
   --color-background: var(--color-zinc-50);
@@ -45,25 +43,28 @@
   --color-inverse-hover: var(--color-zinc-700);
   --color-inverse-pressed: var(--color-zinc-600);
   --text-color-on-inverse: var(--color-white);
+  --text-color-on-inverse-body: var(--color-zinc-300);
+  --text-color-on-inverse-muted: var(--color-zinc-400);
   --color-overlay: color-mix(in oklab, var(--color-zinc-950) 50%, transparent); /* zinc-950 at 50% */
   --color-overlay-strong: color-mix(in oklab, var(--color-zinc-950) 95%, transparent); /* zinc-950 at 95% */
 
   /* Scenes: section colors for public pages. Mixed from primary, so they follow a rebrand. */
-  --color-mist: color-mix(in oklab, var(--color-primary) 6%, var(--color-surface)); /* primary at 6% on surface */
   --color-ink: color-mix(in oklab, var(--color-primary) 14%, var(--color-inverse)); /* primary at 14% on inverse */
   --color-ink-accent: color-mix(in oklab, var(--color-primary) 45%, var(--color-white)); /* primary at 45% on white */
   --text-color-on-ink: var(--color-white);
-  --text-color-on-ink-body: color-mix(in oklab, var(--color-white) 75%, transparent); /* white at 75% */
+  --text-color-on-ink-body: var(--color-indigo-100);
+  --text-color-on-ink-muted: var(--color-indigo-300);
 
   /* Interaction: neutral fills that stay visible on both background and surface. */
   --color-hover: var(--color-zinc-200);
   --color-pressed: var(--color-zinc-300);
-  --color-selected: var(--color-indigo-100);
+  --color-selected: var(--color-zinc-100);
+  --color-checked: var(--color-indigo-50);
 
   /* Text */
   --text-color-strong: var(--color-zinc-900);
   --text-color-body: var(--color-zinc-700);
-  --text-color-muted: var(--color-zinc-500);
+  --text-color-muted: var(--color-zinc-600);
 
   /* Borders */
   --color-border: var(--color-zinc-200);
@@ -78,21 +79,43 @@
   --color-primary-hover: var(--color-indigo-700);
   --color-primary-pressed: var(--color-indigo-800);
   --text-color-on-primary: var(--color-white);
+  --text-color-on-primary-body: var(--color-indigo-50);
+  --text-color-on-primary-muted: var(--color-indigo-100);
 
   /* Status */
   --color-info: var(--color-blue-800);
+  --text-color-on-info: var(--color-white);
+  --text-color-on-info-body: var(--color-blue-100);
+  --text-color-on-info-muted: var(--color-blue-300);
+  --text-color-info-strong: var(--color-blue-950);
+  --text-color-info-muted: var(--color-blue-600);
   --color-info-subtle: var(--color-blue-50);
   --color-info-border: var(--color-blue-200);
   --color-success: var(--color-green-800);
+  --text-color-on-success: var(--color-white);
+  --text-color-on-success-body: var(--color-green-100);
+  --text-color-on-success-muted: var(--color-green-300);
+  --text-color-success-strong: var(--color-green-950);
+  --text-color-success-muted: var(--color-green-600);
   --color-success-subtle: var(--color-green-50);
   --color-success-border: var(--color-green-200);
   --color-warning: var(--color-amber-800);
+  --text-color-on-warning: var(--color-white);
+  --text-color-on-warning-body: var(--color-amber-100);
+  --text-color-on-warning-muted: var(--color-amber-300);
+  --text-color-warning-strong: var(--color-amber-950);
+  --text-color-warning-muted: var(--color-amber-600);
   --color-warning-subtle: var(--color-amber-50);
   --color-warning-border: var(--color-amber-200);
   --color-danger: var(--color-red-700);
   --color-danger-hover: var(--color-red-800);
   --color-danger-pressed: var(--color-red-900);
   --text-color-on-danger: var(--color-white);
+  --text-color-on-danger-body: var(--color-red-50);
+  --text-color-on-danger-muted: var(--color-red-100);
+  --text-color-danger-strong: var(--color-red-950);
+  --text-color-danger: var(--color-red-800); /* Text only. bg-danger and border-danger stay red-700. */
+  --text-color-danger-muted: var(--color-red-600);
   --color-danger-subtle: var(--color-red-50);
   --color-danger-border: var(--color-red-200);
 

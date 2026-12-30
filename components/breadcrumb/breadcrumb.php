@@ -15,13 +15,13 @@ $props = array_merge([
 $items      = array_values($props['items']);
 $last_index = count($items) - 1;
 ?>
-<nav class="<?= e(class_names('breadcrumb w-full min-w-0 text-sm text-body', $props['class'])); ?>" aria-label="<?= e($props['label']); ?>">
+<nav class="<?= e(class_names('breadcrumb w-full min-w-0 text-sm text-muted', $props['class'])); ?>" aria-label="<?= e($props['label']); ?>">
   <ol class="breadcrumb-list flex min-w-0 items-center gap-tight">
     <?php foreach ($items as $index => $item): ?>
       <?php $item += ['label' => '', 'href' => '']; ?>
       <?php if ($index === $last_index): ?>
         <li class="breadcrumb-item min-w-0">
-          <span class="breadcrumb-current block truncate font-medium text-strong" aria-current="page"><?= e($item['label']); ?></span>
+          <span class="breadcrumb-current block truncate text-strong" aria-current="page"><?= e($item['label']); ?></span>
         </li>
       <?php else: ?>
         <li class="breadcrumb-item flex shrink-0 items-center gap-tight">

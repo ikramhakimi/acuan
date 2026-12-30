@@ -29,7 +29,7 @@ $summary_classes = class_names(
   <?= attributes(['action' => $props['action']] + $props['attributes']); ?>
 >
   <div class="<?= e($summary_classes); ?>" role="group" aria-label="Errors in this form" tabindex="-1"<?= attributes(['hidden' => $error_count === 0]); ?>>
-    <p class="form-summary-title font-semibold js-form-summary-title">
+    <p class="form-summary-title font-medium js-form-summary-title">
       <?= $error_count === 1 ? 'Fix 1 field to continue' : 'Fix ' . $error_count . ' fields to continue'; ?>
     </p>
     <ul class="form-summary-list grid list-square gap-tight pl-indent-list js-form-summary-list">

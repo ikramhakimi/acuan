@@ -20,7 +20,7 @@ $variants = [
   'standalone' => 'rounded-item underline-offset-4 hover:underline',
   'nav'        => class_names(
     'flex items-center gap-related rounded-r-control border-l-2 px-row-x py-row-y-xs pointer-coarse:py-row-y-md',
-    $props['current'] ? 'border-primary bg-selected font-medium' : 'border-transparent hover:bg-hover active:bg-pressed'
+    $props['current'] ? 'border-inverse bg-selected font-medium text-strong' : 'border-transparent hover:bg-hover active:bg-pressed'
   ),
   'nav-subtle' => class_names(
     'flex items-center gap-related rounded-container px-row-x py-1.5 pointer-coarse:py-row-y-md',

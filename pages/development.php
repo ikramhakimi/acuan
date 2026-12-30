@@ -8,7 +8,7 @@ $counts       = array_count_values(array_column($tasks, 'status'));
 $done         = $counts['done'] ?? 0;
 $percent      = $total ? round(100 * $done / $total) : 0;
 $states       = [
-  'active'  => ['In progress', 'info', 'circle-dot', 'text-primary'],
+  'active'  => ['In progress', 'info', 'circle-dot', 'text-info'],
   'planned' => ['Planned', 'neutral', 'clock', 'text-muted'],
   'blocked' => ['Blocked', 'danger', 'circle-alert', 'text-danger'],
   'done'    => ['Done', 'success', 'circle-check', 'text-success'],
@@ -26,7 +26,7 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
 ?>
 <header class="flex flex-wrap items-center justify-between gap-item">
   <div>
-    <p class="flex items-center gap-related font-medium text-body">
+    <p class="flex items-center gap-related text-muted">
       Acuan <?php component('badge', ['label' => 'main']); ?>
     </p>
     <h1 class="mt-tight text-3xl font-semibold tracking-tight text-strong">Development dashboard</h1>
@@ -73,7 +73,7 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
     <section class="mt-group rounded-container-lg border border-border bg-surface p-container" id="new-components">
       <div class="flex flex-wrap items-center justify-between gap-related">
         <h2 class="text-xl font-semibold text-strong">New components</h2>
-        <span class="text-sm text-body"><?= e($completed); ?> of <?= e(count($candidates)); ?> done</span>
+        <span class="text-sm text-muted"><?= e($completed); ?> of <?= e(count($candidates)); ?> done</span>
       </div>
       <ul class="mt-item grid gap-item">
         <?php foreach ($candidates as $name => [$priority, $status, $purpose]): ?>
@@ -81,7 +81,7 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
           <li>
             <div class="flex flex-wrap items-center gap-related">
               <?php component('badge', ['label' => $priority, 'variant' => $priorities[$priority]]); ?>
-              <h3 class="flex-1 text-base font-semibold text-strong"><?= e($name); ?></h3>
+              <h3 class="flex-1 text-base font-medium text-strong"><?= e($name); ?></h3>
               <?php component('badge', ['label' => $label, 'variant' => $variant]); ?>
             </div>
             <p class="mt-tight text-body"><?= e($purpose); ?></p>
@@ -95,7 +95,7 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
       <ul class="mt-item grid gap-related">
         <?php foreach ($plan['consider'] as $name => $purpose): ?>
           <li>
-            <h3 class="text-base font-semibold text-strong"><?= e($name); ?></h3>
+            <h3 class="text-base font-medium text-strong"><?= e($name); ?></h3>
             <p class="text-body"><?= e($purpose); ?></p>
           </li>
         <?php endforeach; ?>
@@ -125,7 +125,7 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
             <?php component('button', [
               'label'      => $label . ' (' . ($key === 'all' ? $total : ($counts[$key] ?? 0)) . ')',
               'href'       => url('development') . ($key === 'all' ? '' : '?status=' . $key) . '#tasks',
-              'variant'    => $filter === $key ? 'primary' : 'secondary',
+              'variant'    => $filter === $key ? 'dark' : 'secondary',
               'size'       => 'sm',
               'attributes' => $filter === $key ? ['aria-current' => 'page'] : [],
             ]); ?>
@@ -142,7 +142,7 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
               <?php component('icon', ['name' => $icon, 'class' => 'shrink-0 ' . $color]); ?>
               <div class="flex-1">
                 <div class="flex flex-wrap items-center justify-between gap-related">
-                  <h3 class="text-base font-semibold text-strong"><?= e($task['title']); ?></h3>
+                  <h3 class="text-base font-medium text-strong"><?= e($task['title']); ?></h3>
                   <?php component('badge', ['label' => $label, 'variant' => $variant]); ?>
                 </div>
                 <p class="mt-tight text-body"><?= e($task['detail']); ?></p>
@@ -156,7 +156,7 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
     <section class="mt-group rounded-container-lg border border-border bg-surface p-container" id="blocks">
       <div class="flex flex-wrap items-center justify-between gap-related">
         <h2 class="text-xl font-semibold text-strong">Phase 2 · Blocks library</h2>
-        <span class="text-sm text-body"><?= e($blocks_done); ?> of <?= e(count($block_states)); ?> done</span>
+        <span class="text-sm text-muted"><?= e($blocks_done); ?> of <?= e(count($block_states)); ?> done</span>
       </div>
       <p class="mt-tight text-body">
         Start after the UI review, fixes and component checks are complete.
@@ -168,7 +168,7 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
           <li>
             <div class="flex items-center justify-between gap-related">
               <h3 class="text-base font-semibold text-strong"><?= e($category); ?></h3>
-              <span class="text-sm text-body"><?= e($category_done); ?> / <?= e(count($blocks)); ?></span>
+              <span class="text-sm text-muted"><?= e($category_done); ?> / <?= e(count($blocks)); ?></span>
             </div>
             <ul class="mt-tight flex flex-wrap gap-related">
               <?php foreach ($blocks as $name => $status): ?>
@@ -203,7 +203,7 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
       <dl class="mt-item grid gap-item lg:grid-cols-3">
         <?php foreach ($gallery['layouts'] as $columns => $examples): ?>
           <div>
-            <dt class="font-semibold text-strong"><?= e($columns); ?></dt>
+            <dt class="font-medium text-strong"><?= e($columns); ?></dt>
             <dd class="mt-tight text-body"><?= e($examples); ?></dd>
           </div>
         <?php endforeach; ?>

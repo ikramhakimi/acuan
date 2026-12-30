@@ -83,19 +83,19 @@ $panel_classes = class_names(
   'file-upload-panel grid justify-items-center gap-item rounded-container border border-dashed p-container py-section',
   'noscript:hidden',
   'text-center group-has-[input[aria-invalid=true]]/upload:border-danger',
-  'group-data-over/upload:border-primary group-data-over/upload:bg-selected',
+  'group-data-over/upload:border-primary group-data-over/upload:bg-checked',
   $props['disabled'] ? 'border-border bg-muted' : 'border-control bg-surface',
   'js-file-upload-panel'
 );
 
 $card_classes = class_names(
   'file-upload-item grid min-w-0 cursor-grab content-start overflow-hidden rounded-container border border-border',
-  'bg-surface data-over:border-primary data-over:bg-selected js-file-upload-item'
+  'bg-surface data-over:border-primary data-over:bg-checked js-file-upload-item'
 );
 
 // Without JavaScript the row still shows a current file, but it cannot show a new one.
 $row_classes = class_names(
-  'file-upload-row flex flex-wrap items-center gap-item rounded-container group-data-over/upload:bg-selected',
+  'file-upload-row flex flex-wrap items-center gap-item rounded-container group-data-over/upload:bg-checked',
   $has_value ? '' : 'noscript:hidden'
 );
 
@@ -144,12 +144,12 @@ $card_buttons = [
       <p class="file-upload-empty text-base text-body"><?= e($empty_label); ?></p>
       <?= $choose_label; ?>
     </div>
-    <div class="file-upload-files @container/upload grid gap-item rounded-container group-data-over/upload:bg-selected js-file-upload-files"
+    <div class="file-upload-files @container/upload grid gap-item rounded-container group-data-over/upload:bg-checked js-file-upload-files"
       hidden>
       <ul class="grid grid-cols-2 gap-item @narrow/upload:grid-cols-3 @reading/upload:grid-cols-4 js-file-upload-list"
         aria-label="Chosen files"></ul>
       <div class="file-upload-footer flex flex-wrap items-center gap-related">
-        <p class="mr-auto text-sm text-body tabular-nums js-file-upload-count"></p>
+        <p class="mr-auto text-sm text-muted tabular-nums js-file-upload-count"></p>
         <div class="flex gap-related">
           <?php component('button', $clear_button); ?>
         </div>
@@ -163,7 +163,7 @@ $card_buttons = [
         </div>
         <div class="grid min-w-0 p-inset pb-0">
           <p class="truncate text-base font-medium text-strong js-file-upload-name"></p>
-          <p class="text-sm text-body js-file-upload-meta"></p>
+          <p class="text-sm text-muted js-file-upload-meta"></p>
         </div>
         <div class="flex gap-related p-inset pointer-coarse:gap-item">
           <?php foreach ($card_buttons as $card_button): ?>
@@ -187,7 +187,7 @@ $card_buttons = [
           class="truncate text-base text-strong js-file-upload-name"
           <?= attributes(['data-empty' => $empty_label, 'data-value' => $value['name']]); ?>
         ><?= e($has_value ? $value['name'] : $empty_label); ?></p>
-        <p class="text-sm text-body js-file-upload-meta"><?= $has_value ? 'Current file' : ''; ?></p>
+        <p class="text-sm text-muted js-file-upload-meta"><?= $has_value ? 'Current file' : ''; ?></p>
       </div>
       <div class="flex gap-related noscript:hidden">
         <?= $choose_label; ?>

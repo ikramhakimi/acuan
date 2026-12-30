@@ -61,13 +61,13 @@ $has_current = fn (array $links): bool => in_array(true, array_column($links, 'c
         'class'      => 'sidebar-finder mb-item [&>.field-label]:sr-only noscript:hidden js-sidebar-finder',
         'attributes' => ['placeholder' => $sidebar['finder'], 'autocomplete' => 'off', 'spellcheck' => 'false'],
       ]); ?>
-      <p class="sidebar-status text-sm text-body js-sidebar-status" role="status"></p>
+      <p class="sidebar-status text-sm text-muted js-sidebar-status" role="status"></p>
     <?php endif; ?>
     <?php // Rows reach past the text on both sides, so chevrons line up with the brand. Each level starts at its title's text. ?>
     <div class="sidebar-groups -mx-row-x grid">
       <?php foreach ($sidebar['groups'] as $group): ?>
         <?php if (empty($group['title'])): ?>
-          <ul class="sidebar-list mx-row-x grid text-sm">
+          <ul class="sidebar-list mx-row-x grid">
             <?php foreach ($group['links'] as $link): ?>
               <li><?php component('link', $link + ['variant' => 'nav']); ?></li>
             <?php endforeach; ?>
@@ -88,7 +88,7 @@ $has_current = fn (array $links): bool => in_array(true, array_column($links, 'c
         <details class="sidebar-group group/nav" name="<?= e($sidebar['id']); ?>-groups"<?= attributes(['open' => $has_current($group_links)]); ?>>
           <?php include __DIR__ . '/sidebar-summary.php'; ?>
           <?php if (!empty($group['links'])): ?>
-            <ul class="sidebar-list grid text-sm">
+            <ul class="sidebar-list grid">
               <?php foreach ($group['links'] as $link): ?>
                 <li><?php component('link', $link + ['variant' => 'nav', 'class' => 'pl-9']); ?></li>
               <?php endforeach; ?>
@@ -101,14 +101,14 @@ $has_current = fn (array $links): bool => in_array(true, array_column($links, 'c
                 $summary = [
                   'title'         => $section['title'],
                   'count'         => count($section['links']),
-                  'class'         => 'pl-9 text-sm',
+                  'class'         => 'pl-9',
                   'chevron_class' => 'group-open/section:rotate-90',
                   'count_class'   => 'group-open/section:hidden',
                 ];
                 ?>
                 <details class="sidebar-section group/section" name="<?= e($sidebar['id']); ?>-sections"<?= attributes(['open' => $has_current($section['links'])]); ?>>
                   <?php include __DIR__ . '/sidebar-summary.php'; ?>
-                  <ul class="sidebar-list grid text-sm">
+                  <ul class="sidebar-list grid">
                     <?php foreach ($section['links'] as $link): ?>
                       <li><?php component('link', $link + ['variant' => 'nav', 'class' => 'pl-15']); ?></li>
                     <?php endforeach; ?>

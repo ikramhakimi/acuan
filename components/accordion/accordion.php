@@ -62,7 +62,7 @@ $summary_classes = class_names(
 );
 
 $panel_classes = class_names(
-  'accordion-panel pb-row-y-lg text-base wrap-anywhere text-body',
+  'accordion-panel pb-row-y-lg text-base leading-content wrap-anywhere text-body',
   variant($panel_variants, $props['variant'])
 );
 

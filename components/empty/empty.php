@@ -70,7 +70,7 @@ $title_classes = 'empty-title text-lg font-semibold text-strong';
         <h3 class="<?= e($title_classes); ?>"><?= e($props['title']); ?></h3>
       <?php endif; ?>
       <?php if ($props['description'] !== ''): ?>
-        <p class="empty-description"><?= e($props['description']); ?></p>
+        <p class="empty-description leading-content"><?= e($props['description']); ?></p>
       <?php endif; ?>
     </div>
   <?php endif; ?>

@@ -44,7 +44,7 @@ $comparison = [
   <?php component('button', ['label' => 'Log In', 'variant' => 'dark', 'shape' => 'pill']); ?>
 </div>
 
-<div class="grid items-center gap-section bg-mist px-container-lg py-page-y lg:grid-cols-2">
+<div class="grid items-center gap-section bg-background px-container-lg py-page-y lg:grid-cols-2">
   <div class="grid justify-items-start gap-group">
     <h3 class="text-4xl font-semibold tracking-tight text-balance text-strong lg:text-5xl">A Calm Room Starts with Less</h3>
     <p class="max-w-medium text-lg text-body">
@@ -61,9 +61,9 @@ $comparison = [
 <ul class="grid gap-group px-container-lg py-page-y sm:grid-cols-3">
   <?php foreach ($features as $feature): ?>
     <li class="grid content-start gap-related">
-      <?php component('icon', ['name' => $feature['icon'], 'class' => 'text-primary']); ?>
+      <?php component('icon', ['name' => $feature['icon'], 'class' => 'text-strong']); ?>
       <h4 class="text-lg font-semibold text-strong"><?= e($feature['title']); ?></h4>
-      <p><?= e($feature['text']); ?></p>
+      <p class="leading-content"><?= e($feature['text']); ?></p>
     </li>
   <?php endforeach; ?>
 </ul>

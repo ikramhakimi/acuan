@@ -12,7 +12,7 @@ $props = array_merge([
 ], $props);
 
 $variants = [
-  'neutral' => 'border-border bg-muted text-strong',
+  'neutral' => 'border-border bg-muted text-body',
   'info'    => 'border-transparent bg-info-subtle text-info',
   'success' => 'border-transparent bg-success-subtle text-success',
   'warning' => 'border-transparent bg-warning-subtle text-warning',
@@ -20,7 +20,7 @@ $variants = [
 ];
 
 $classes = class_names(
-  'badge inline-flex items-center rounded-full border px-pill-x py-pill-y text-xs font-medium',
+  'badge inline-flex items-center rounded-full border px-pill-x py-pill-y text-sm',
   variant($variants, $props['variant']),
   $props['class']
 );

@@ -21,7 +21,7 @@ $details = [
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Types</h2>
-  <p class="docs-section-description mt-tight text-body">Choose by what the items are, not by how the list looks.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Choose by what the items are, not by how the list looks.</p>
   <ul class="docs-lists mt-item divide-y divide-border">
     <li class="grid gap-item py-group sm:grid-cols-2">
       <div class="min-w-0">
@@ -88,7 +88,7 @@ $details = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Nested list</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Put the second list inside the item it belongs to, with mt-related above it. The bullet stays square.
     Gaps and indents are on
     <?php component('link', ['label' => 'Grouping', 'href' => $grouping_url]); ?>.
@@ -109,7 +109,7 @@ $details = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <?php foreach ($rules as $rule): ?>
       <li><?= e($rule); ?></li>
     <?php endforeach; ?>
@@ -118,7 +118,7 @@ $details = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Accessibility</h2>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Use real ul, ol and dl elements. Screen readers can then announce the type of list and the number of items.</li>
     <li>Do not type bullets or numbers as text. Let the list draw them.</li>
     <li>Add role="list" to a list without bullets or numbers when the item count matters. Safari may not announce it as a list otherwise.</li>

@@ -124,9 +124,9 @@ CODE,
     ],
     [
       'title'       => 'Plain tone',
-      'description' => 'No outline and 24px corners, for public pages. Needs a color behind it, such as bg-mist: on '
+      'description' => 'No outline and 24px corners, for public pages. Needs a color behind it, such as bg-muted: on '
         . 'bg-surface it disappears. Add shadow-lifted to class only when the card overlaps something.',
-      'scene'       => 'mist',
+      'scene'       => 'muted',
       'items'       => [
         [
           'title'       => 'Sample title',
@@ -139,7 +139,7 @@ CODE,
     ],
     [
       'title'       => 'Scene tone',
-      'description' => 'A light fill made from the text color around it, for a card on bg-ink or bg-mist. Set the text '
+      'description' => 'A light fill made from the text color around it, for a card on bg-ink. Set the text '
         . 'color on the scene, such as text-on-ink. Avoid ghost buttons here: their text stays dark.',
       'scene'       => 'ink',
       'items'       => [

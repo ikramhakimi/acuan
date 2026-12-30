@@ -12,7 +12,7 @@ $backdrops = ['bg-surface', 'bg-muted', 'bg-selected', 'bg-warning-border', 'bg-
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Usage</h2>
-  <p class="docs-section-description mt-tight text-body">In docs and dashboard, use a border before you reach for a shadow. On public pages, separate cards and sections with space and color first. Borders are 1px. A selected container adds a 1px inset ring in the same color, so its size does not change.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">In docs and dashboard, use a border before you reach for a shadow. On public pages, separate cards and sections with space and color first. Borders are 1px. A selected container adds a 1px inset ring in the same color, so its size does not change.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-surface p-container sm:grid-cols-2">
     <div class="rounded-container border border-border p-container">Container: border</div>
     <div class="rounded-control border border-field p-container">Field: field</div>
@@ -25,7 +25,7 @@ $backdrops = ['bg-surface', 'bg-muted', 'bg-selected', 'bg-warning-border', 'bg-
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">On colors and pictures</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     A gray border looks dirty on a color. Secondary buttons use border-border-overlay with bg-clip-padding and
     shadow-raised instead. Both are translucent, so they darken whatever is behind them.
     Dialogs, drawers, popovers and menus use the same border and clipping, because they also sit on top of other content.
@@ -45,7 +45,7 @@ $backdrops = ['bg-surface', 'bg-muted', 'bg-selected', 'bg-warning-border', 'bg-
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Focus with other states</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     The focus outline is 2px wide with a 2px gap. It sits outside the border, so a selected border stays visible.
     Fields, checkboxes, radios and switches get a primary border and a soft 2px outline without a gap. In the card
     variant, the outline is on the card. An invalid field keeps its danger border.
@@ -66,7 +66,7 @@ $backdrops = ['bg-surface', 'bg-muted', 'bg-selected', 'bg-warning-border', 'bg-
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Tokens</h2>
-  <p class="docs-section-description mt-tight text-body">Each name works with border-, for example border-control. Use outline-ring for focus, and outline-ring-soft for fields, checkboxes, radios and switches. Status borders are listed in
+  <p class="docs-section-description mt-tight leading-content text-body">Each name works with border-, for example border-control. Use outline-ring for focus, and outline-ring-soft for fields, checkboxes, radios and switches. Status borders are listed in
     <?php component('link', ['label' => 'Colors', 'href' => url('docs/foundations/colors')]); ?>.
   </p>
   <?php include APP_ROOT . '/pages/docs/partials/token-list.php'; ?>

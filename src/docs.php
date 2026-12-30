@@ -230,9 +230,10 @@ function token_groups(string ...$prefixes): array
 /** Size, line height and weight of a text role, read from its classes, e.g. "24px / 32px, weight 600". */
 function text_role_spec(string $classes, array $weights): string
 {
-  $values = token_values();
-  $weight = $weights['font-normal'][0];
-  $sizes  = [];
+  $values  = token_values();
+  $weight  = $weights['font-normal'][0];
+  $sizes   = [];
+  $leading = '';
 
   foreach (explode(' ', $classes) as $class) {
     $parts      = explode(':', $class);
@@ -243,12 +244,19 @@ function text_role_spec(string $classes, array $weights): string
       $weight = $weights[$utility][0];
     } elseif (isset($values['--' . $utility . '--line-height'])) {
       $sizes[] = $breakpoint . $values['--' . $utility] . ' / ' . $values['--' . $utility . '--line-height'];
+    } elseif (strpos($utility, 'leading-') === 0 && isset($values['--' . $utility])) {
+      $leading = $values['--' . $utility];
     }
   }
 
   // Without a size of its own, a role takes the body size.
   if ($sizes === []) {
     $sizes[] = $values['--text-base'] . ' / ' . $values['--text-base--line-height'];
+  }
+
+  // A leading class replaces the line height of every size.
+  if ($leading !== '') {
+    $sizes = array_map(fn ($size) => strtok($size, '/') . '/ ' . $leading, $sizes);
   }
 
   return implode(', ', $sizes) . ', weight ' . $weight;
@@ -287,6 +295,12 @@ function token_display_value(string $value): string
 function token_values(): array
 {
   return array_map('token_display_value', array_column(theme_declarations(), 'value', 'name'));
+}
+
+/** Name of the current font: the first one in a font token, without quotes, e.g. '--font-sans' => 'Google Sans'. */
+function font_family_name(string $token): string
+{
+  return trim((string) strtok(token_values()[$token] ?? '', ','), " \"'");
 }
 
 /** Usage notes for the token index: full name => [utility, role, foundation slug]. */

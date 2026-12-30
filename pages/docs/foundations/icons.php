@@ -6,12 +6,12 @@ $icon_names = array_map(
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Set</h2>
-  <p class="docs-section-description mt-tight text-body">Lucide outline icons. To add one, save its SVG in components/icon/svg/.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Lucide outline icons. To add one, save its SVG in components/icon/svg/.</p>
   <ul class="docs-icons mt-item grid grid-cols-2 gap-item sm:grid-cols-4">
     <?php foreach ($icon_names as $icon_name): ?>
       <li class="grid justify-items-center gap-related rounded-control border border-border bg-surface p-container">
         <?php component('icon', ['name' => $icon_name, 'size' => 'lg']); ?>
-        <span class="text-center font-mono text-xs"><?= e($icon_name); ?></span>
+        <span class="text-center font-mono text-sm"><?= e($icon_name); ?></span>
       </li>
     <?php endforeach; ?>
   </ul>
@@ -19,7 +19,7 @@ $icon_names = array_map(
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Sizes</h2>
-  <p class="docs-section-description mt-tight text-body">md and lg match the line height of the text beside them. sm is smaller than the 20px line of text-sm on purpose: a 20px icon looks too heavy there.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Each size matches the line height of the text beside it. sm matches the 16px line of text-xs and text-sm.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-surface p-container">
     <p class="flex items-center gap-related text-xs"><?php component('icon', ['name' => 'clock', 'size' => 'sm']); ?> sm, 16px, with text-xs</p>
     <p class="flex items-center gap-related text-sm"><?php component('icon', ['name' => 'clock', 'size' => 'sm']); ?> sm, 16px, with text-sm</p>
@@ -30,12 +30,12 @@ $icon_names = array_map(
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Quieter icons</h2>
-  <p class="docs-section-description mt-tight text-body">In a list or menu where every row has an icon, add opacity-60 to the icon so the label reads first. The icon keeps the text color, so it follows the label on hover and when current.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">In a list or menu where every row has an icon, add opacity-60 to the icon so the label reads first. The icon keeps the text color, so it follows the label on hover and when current.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-surface p-container">
     <p class="flex items-center gap-related"><?php component('icon', ['name' => 'calendar', 'size' => 'sm', 'class' => 'opacity-60']); ?> Default, opacity-60</p>
     <p class="flex items-center gap-related font-medium text-primary"><?php component('icon', ['name' => 'calendar', 'size' => 'sm']); ?> Current, full opacity</p>
   </div>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Use opacity-60, not text-muted. A muted icon stays gray when the label changes color.</li>
     <li>Return the icon to full opacity on the current item.</li>
     <li>Do not use it beside text-muted, where the icon becomes too faint, or on an icon without text.</li>
@@ -45,8 +45,8 @@ $icon_names = array_map(
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
-  <p class="docs-section-description mt-tight text-body">Icons support text. They rarely replace it.</p>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <p class="docs-section-description mt-tight leading-content text-body">Icons support text. They rarely replace it.</p>
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Pair an icon with text unless its meaning is obvious, such as close or search.</li>
     <li>For an icon-only action, label the button, not the icon. The button component does this with icon_only.</li>
     <li>Icons beside text are decoration, so screen readers skip them.</li>
@@ -56,7 +56,7 @@ $icon_names = array_map(
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">In a button</h2>
-  <p class="docs-section-description mt-tight text-body">Put the icon before the label. Arrows and chevrons go after it.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Put the icon before the label. Arrows and chevrons go after it.</p>
   <div class="docs-sample mt-item flex flex-wrap gap-item rounded-container border border-border bg-surface p-container">
     <?php component('button', ['label' => 'Add', 'icon' => 'plus']); ?>
     <?php component('button', [

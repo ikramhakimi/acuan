@@ -4,8 +4,8 @@
  * Data: $radio_option, with every key set: id, name, value, label, description, checked, required, disabled, variant
  *       and attributes. The error color comes from a parent with group/fieldset and aria-invalid.
  */
-// A card shows the focus outline itself. On its selected fill, a soft outline around the control is hard to see.
-// On hover, the card and its control get the selected border, without the fill.
+// A card shows the focus outline itself. On its checked fill, a soft outline around the control is hard to see.
+// On hover, the card and its control get the checked border, without the fill.
 $control_classes = class_names(
   'radio-control peer size-5 cursor-pointer appearance-none rounded-full border border-field bg-surface',
   'forced-colors:appearance-auto',
@@ -28,7 +28,7 @@ $variants = [
     'rounded-container border p-container group-aria-[invalid=true]/fieldset:border-danger',
     $radio_option['disabled']
       ? 'border-border bg-muted'
-      : 'group/choice border-field bg-surface hover:border-primary has-checked:border-primary has-checked:bg-selected',
+      : 'group/choice border-field bg-surface hover:border-primary has-checked:border-primary has-checked:bg-checked',
     'group-aria-[invalid=true]/fieldset:not-has-checked:hover:border-danger',
     'outline-ring-soft has-focus-visible:border-primary has-focus-visible:outline-2',
     'group-aria-[invalid=true]/fieldset:not-has-checked:has-focus-visible:border-danger'
@@ -62,7 +62,7 @@ $control_attributes = [
   <?php else: ?>
     <span class="radio-text grid min-w-0 gap-tight">
       <span class="radio-title font-medium" id="<?= e($radio_option['id']); ?>-label"><?= e($radio_option['label']); ?></span>
-      <span class="radio-description text-sm text-body" id="<?= e($radio_option['id']); ?>-description"><?= e($radio_option['description']); ?></span>
+      <span class="radio-description text-sm text-muted" id="<?= e($radio_option['id']); ?>-description"><?= e($radio_option['description']); ?></span>
     </span>
   <?php endif; ?>
 </label>

@@ -12,16 +12,17 @@ $state_samples = [
 $tokens = [
   'hover'    => ['bg-hover', 'Pointer is over a neutral control or item.'],
   'pressed'  => ['bg-pressed', 'Only while the control is being pressed.'],
-  'selected' => ['bg-selected', 'Stays until the choice changes. A light accent tint. Color is not enough, so it always needs a second cue.'],
+  'selected' => ['bg-selected', 'Stays until the choice changes. Neutral, so it does not compete with the main action. Always needs a second cue.'],
+  'checked'  => ['bg-checked', 'A checked card, or the area a file is dropped on. A light accent tint, with a primary border.'],
 ];
 
 // State => [look, behavior].
 $rules = [
-  'Hover'     => ['Neutral: bg-hover. Primary, dark and danger: their own -hover color. Tabs: text-primary, no fill. Radio and checkbox cards: border-primary, no fill.', 'Never the only way to find something.'],
-  'Pressed'   => ['Neutral: bg-pressed. Primary, dark and danger: their own -pressed color. Tabs: text-primary-pressed.', 'Ends when the press ends.'],
+  'Hover'     => ['Neutral: bg-hover. Primary, dark and danger: their own -hover color. Tabs: text-strong, no fill. Radio and checkbox cards: border-primary, no fill.', 'Never the only way to find something.'],
+  'Pressed'   => ['Neutral: bg-pressed. Primary, dark and danger: their own -pressed color. Tabs: text-strong.', 'Ends when the press ends.'],
   'Focus'     => ['2px ring outline with a 2px gap. Fields, checkboxes, radios and switches: primary border and a soft 2px outline without a gap.', 'Shows for keyboard use, and in text fields on click too. On top of any other state.'],
   'Selected'  => ['bg-selected with a second cue.', 'Stays during hover and focus.'],
-  'Checked'   => ['Primary fill with a check or dot.', 'Checkbox and radio.'],
+  'Checked'   => ['Primary fill with a check or dot. Cards add bg-checked and a primary border.', 'Checkbox and radio.'],
   'Read-only' => ['bg-muted, normal text and border.', 'Can be focused, copied and sent.'],
   'Disabled'  => ['bg-muted, muted text, light border.', 'Cannot be focused or sent. Say why nearby.'],
   'Invalid'   => ['border-danger with a message.', 'Stays during focus. Clears when the value is corrected.'],
@@ -30,7 +31,7 @@ $rules = [
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Neutral controls</h2>
-  <p class="docs-section-description mt-tight text-body">Each state is visible on both light surfaces.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Each state is visible on both light surfaces.</p>
   <div class="docs-sample mt-item grid overflow-hidden rounded-container border border-border sm:grid-cols-2">
     <?php foreach (['background' => 'bg-background', 'surface' => 'bg-surface'] as $level => $level_class): ?>
       <div class="grid justify-items-start gap-item p-container <?= e($level_class); ?>">
@@ -46,7 +47,7 @@ $rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Selected</h2>
-  <p class="docs-section-description mt-tight text-body">Fill alone looks like hover. Each control adds its own cue.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Fill alone looks like hover. Each control adds its own cue.</p>
   <div class="docs-sample mt-item grid gap-item rounded-container border border-border bg-surface p-container sm:grid-cols-2">
     <div class="grid content-start justify-items-start gap-related">
       <p class="font-medium text-strong">Menu option: check and weight</p>
@@ -70,7 +71,7 @@ $rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Fields and buttons</h2>
-  <p class="docs-section-description mt-tight text-body">Try each one with a pointer and with Tab.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Try each one with a pointer and with Tab.</p>
   <div class="docs-sample mt-item grid gap-item rounded-container border border-border bg-surface p-container">
     <div class="grid items-start gap-group sm:grid-cols-3">
       <?php component('input', ['label' => 'Read-only', 'name' => 'states_readonly', 'value' => 'SAMPLE-001', 'readonly' => true]); ?>
@@ -87,7 +88,7 @@ $rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     States add up: a selected item can also be hovered and focused, and every cue stays visible.
   </p>
   <dl class="mt-item divide-y divide-border">
@@ -103,8 +104,8 @@ $rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">When something closes</h2>
-  <p class="docs-section-description mt-tight text-body">Focus must never fall back to the top of the page.</p>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <p class="docs-section-description mt-tight leading-content text-body">Focus must never fall back to the top of the page.</p>
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Menu and dialog: back to the button that opened them.</li>
     <li>Alert: to return_focus if set, otherwise to the next control, otherwise to the page title.</li>
   </ul>

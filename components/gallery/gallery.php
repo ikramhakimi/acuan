@@ -31,7 +31,7 @@ $slide_classes = class_names(
 
 $thumb_classes = class_names(
   'gallery-thumb block w-full cursor-pointer overflow-hidden rounded-container border-2 border-transparent',
-  'transition-colors duration-fast motion-reduce:transition-none hover:border-control aria-[current=true]:border-primary',
+  'transition-colors duration-fast motion-reduce:transition-none hover:border-control aria-[current=true]:border-inverse',
   'outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 js-gallery-thumb'
 );
 ?>
@@ -64,7 +64,7 @@ $thumb_classes = class_names(
     </ul>
     <?php if ($has_many): ?>
       <p
-        class="gallery-count pointer-events-none absolute right-inset bottom-inset rounded-full bg-overlay px-pill-x py-pill-y text-xs font-medium text-on-inverse tabular-nums sm:hidden noscript:hidden"
+        class="gallery-count pointer-events-none absolute right-inset bottom-inset rounded-full bg-overlay px-pill-x py-pill-y text-sm font-medium text-on-inverse tabular-nums sm:hidden noscript:hidden"
         aria-hidden="true"
       >
         <span class="js-gallery-current">1</span> / <?= $count; ?>

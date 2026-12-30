@@ -40,7 +40,7 @@ $form_actions = [
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Widths</h2>
-  <p class="docs-section-description mt-tight text-body">Choose by content. The bars show relative size.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Choose by content. The bars show relative size.</p>
   <ul class="docs-widths mt-item grid gap-item">
     <?php foreach ($widths as $width => [$width_class, $usage]): ?>
       <li>
@@ -57,7 +57,7 @@ $form_actions = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Breakpoints</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Start with the small screen and add changes upward. These are Tailwind’s own values; skip md.
   </p>
   <dl class="mt-item divide-y divide-border">
@@ -75,7 +75,7 @@ $form_actions = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Public and dashboard pages</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Public pages have more space. Dashboard pages fit more on the screen. See the
     <?php component('link', ['label' => 'dashboard example', 'href' => url('dashboard')]); ?>.
   </p>
@@ -89,7 +89,7 @@ $form_actions = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Forms</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Use one column by default. Two columns suit short, related fields, and return to one below sm. Actions wrap instead of shrinking.
   </p>
   <div class="docs-sample mt-item grid gap-group">

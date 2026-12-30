@@ -18,7 +18,7 @@ $props = array_merge([
 ], $props);
 
 $sizes = [
-  'sm' => 'size-control-sm text-xs',
+  'sm' => 'size-control-sm text-sm',
   'md' => 'size-control-md text-sm',
   'lg' => 'size-control-lg text-base',
 ];
