@@ -28,6 +28,19 @@ $blocks_done  = count(array_keys($block_states, 'done', true));
 $status_badge = fn ($status) => ['label' => $states[$status][0], 'variant' => $states[$status][1], 'dot' => true];
 $count_text   = fn ($count, $of) => '<span class="text-sm leading-6 text-muted tabular-nums">'
   . e($count) . ' of ' . e($of) . ' done</span>';
+
+// A done task opens and closes like an accordion item.
+$details_classes = class_names(
+  '[interpolate-size:allow-keywords] open:[&>summary>svg]:rotate-180',
+  'details-content:h-0 details-content:overflow-y-clip open:details-content:h-auto',
+  'details-content:transition-[height,content-visibility] details-content:transition-discrete',
+  'details-content:duration-normal details-content:ease-move motion-reduce:details-content:transition-none'
+);
+$summary_classes = class_names(
+  'flex cursor-pointer list-none items-start gap-related rounded-control py-row-y-lg hover:underline',
+  'outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2 [&::-webkit-details-marker]:hidden'
+);
+$chevron_classes = 'mt-1 shrink-0 transition-transform duration-normal ease-move motion-reduce:transition-none';
 ?>
 <header class="flex flex-wrap items-center justify-between gap-item">
   <div>
@@ -135,21 +148,39 @@ $count_text   = fn ($count, $of) => '<span class="text-sm leading-6 text-muted t
   <?php else: ?>
     <ul class="divide-y divide-border">
       <?php foreach ($visible as $task): ?>
-        <li class="px-(--card-spacing) py-row-y-lg last:pb-0">
-          <div class="flex items-start justify-between gap-item">
-            <h3 class="py-0.5 text-base font-medium text-strong"><?= e($task['title']); ?></h3>
-            <?php component('badge', $status_badge($task['status']) + ['class' => 'shrink-0']); ?>
-          </div>
-          <p class="mt-tight"><?= e($task['detail']); ?></p>
-          <?php if (!empty($task['work'])): ?>
-            <ul class="mt-related grid list-disc gap-tight pl-5">
-              <?php foreach ($task['work'] as $item): ?>
-                <li><?= e($item); ?></li>
-              <?php endforeach; ?>
-            </ul>
-          <?php endif; ?>
-          <p class="mt-related font-mono text-sm text-muted"><?= e($task['code']); ?></p>
-        </li>
+        <?php ob_start(); ?>
+        <p><?= e($task['detail']); ?></p>
+        <?php if (!empty($task['work'])): ?>
+          <ul class="mt-related grid list-disc gap-tight pl-5">
+            <?php foreach ($task['work'] as $item): ?>
+              <li><?= e($item); ?></li>
+            <?php endforeach; ?>
+          </ul>
+        <?php endif; ?>
+        <p class="mt-related font-mono text-sm text-muted"><?= e($task['code']); ?></p>
+        <?php $task_body = ob_get_clean(); ?>
+
+        <?php if ($task['status'] === 'done'): ?>
+          <?php // Done tasks start closed. The summary holds the row padding, so the whole row opens the task. ?>
+          <li class="px-(--card-spacing)">
+            <details class="<?= e($details_classes); ?>">
+              <summary class="<?= e($summary_classes); ?>">
+                <h3 class="min-w-0 py-0.5 text-base font-medium text-strong"><?= e($task['title']); ?></h3>
+                <?php component('icon', ['name' => 'chevron-down', 'size' => 'sm', 'class' => $chevron_classes]); ?>
+                <?php component('badge', $status_badge($task['status']) + ['class' => 'ml-auto shrink-0']); ?>
+              </summary>
+              <div class="-mt-inset pb-row-y-lg"><?= $task_body; ?></div>
+            </details>
+          </li>
+        <?php else: ?>
+          <li class="px-(--card-spacing) py-row-y-lg last:pb-0">
+            <div class="flex items-start justify-between gap-item">
+              <h3 class="py-0.5 text-base font-medium text-strong"><?= e($task['title']); ?></h3>
+              <?php component('badge', $status_badge($task['status']) + ['class' => 'shrink-0']); ?>
+            </div>
+            <div class="mt-tight"><?= $task_body; ?></div>
+          </li>
+        <?php endif; ?>
       <?php endforeach; ?>
     </ul>
   <?php endif; ?>
