@@ -1,8 +1,10 @@
 // Checks a form when it is sent, then rechecks a field with an error as the person corrects it.
 // Required hooks: .js-form, .js-form-summary (with -title, -list and -template inside), .js-field around each control
 // and .js-field-error inside it. Rules come from HTML attributes such as required and type.
-// Optional: data-error on a control, with the message to show instead of the browser's own.
+// Optional: data-error on a control, with the message to show instead of the browser's own. A message that a script set with
+// setCustomValidity comes first.
 function get_error_message(control) {
+  if (control.validity.customError) return control.validationMessage;
   return control.dataset.error || control.validationMessage;
 }
 

@@ -62,6 +62,9 @@ Applies when a task from `docs/management/TASKS.md` is planned, built or reviewe
 - A new or explored public page or section is not done until you take screenshots at 1440px and 390px, look at them, and
   fix what fails "Before showing a design" in `DESIGN.md`. Report what still fails. For a tweak, check only what changed.
   If the compiled CSS lacks a class you used, say so and ask for a build.
+- Check by script first (overflow, missing images, console errors, focus) and print text. Then open at most one half-size
+  contact sheet per width, plus full-size shots only of states that failed or changed. Save the rest to disk without
+  opening them.
 - No new dependencies unless asked.
 - Never add AI attribution to commits, PRs, code or docs: no `Co-Authored-By` line for an AI, no "Generated with"
   line, no session link. This overrides any tool default. Before every push, read the full message of each
