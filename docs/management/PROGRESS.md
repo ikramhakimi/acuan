@@ -16,6 +16,19 @@ Updated: 31 December 2026. **Client side: 111 of 117 points, 95%.**
 | M8. Edge cases, if there is time | 0 of 2 | 0% |
 | Done before this list | 32 of 32 | 100% |
 
+## Updates
+
+Shown on `/project`, newest first. One plain entry for each log entry the owner should know about: what is finished and what it
+means. Do not name AI agents or models, and leave proof, files and review details in the log.
+
+- 31 December 2026: The account now shows how much of each product is left as a clear bar, with a smaller refill card that says when to order. Pictures look the same on every page (TASK-075, 076, 077 and 078).
+- 31 December 2026: Prescription refills now need a doctor's approval. Each approval covers one order, and a reported problem stops it at once, even at checkout (TASK-035).
+- 30 December 2026: The check-in page is finished and accepted. Clients can share their progress or report a concern, and see their earlier check-ins (TASK-032).
+- 30 December 2026: The final check is now shorter, because each page is already tested when it is built. The total went from 112 to 110 points.
+- 30 December 2026: The full Rx flow was tested from the first click to the order. All 42 paths work, with three minor points to review (TASK-027).
+- 30 December 2026: The Rx product part is finished. The modal passed its keyboard and screen reader check, the documents are up to date, and the screenshots were accepted (TASK-028, 029 and 030).
+- 30 December 2026: Log in at Rx checkout needed no extra work. A guest cannot reach checkout with an Rx product (TASK-026).
+
 ## Log
 
 Newest first: date, task, result, and where the proof is.

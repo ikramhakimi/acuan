@@ -9,7 +9,7 @@ Order of the milestones, for a mockup: what people see comes first. The tasks an
 | 3 | M3. Fix what gets in the way of a demo | All ways to log in or sign up end on the assessment sent page, with the answers saved | A visitor who clicks Google should not be sent back to the questions |
 | 4 | M4. Rx product (M4a to M4d) | After the doctor recommends an Rx product, the client can buy it from the account | Needs the assessment result in the account |
 | 5 | M5. After delivery | A client can go from delivery to a second order, for an everyday and an Rx product, and the demo controls open each new state | Needs orders, cards and the Rx rule |
-| 6 | M6. Supporting pages | No link on the client side goes to `#` | Can move to any point |
+| 6 | M6. Supporting pages | Every link on the client side leads somewhere | Can move to any point |
 | 7 | M7. Final check | Both flows are walked through in every state | After every page exists |
 | 8 | M8. Edge cases, if there is time | The cases a demo rarely shows also work | A mockup can be shown without them |
 

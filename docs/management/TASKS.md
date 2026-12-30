@@ -15,6 +15,8 @@ that used to be in `flows/` were moved here on 29 December 2026.
 - Assignee: **Developer** builds with that model, **Claude** built it in the chat, **Master** checks on the local site, which
   Codex cannot open, and **Owner** decides.
 - This is a mockup: pages and states a visitor can see come before edge cases. The owner agreed this order on 29 December 2026.
+- Titles and descriptions appear on `/project`. Write them in plain, full sentences about what the client or clinic gets, and
+  never name an AI agent or model in them. The same goes for the sections of NEXT-TASK.md that the page shows.
 - A Backlog task has draft criteria. The planner makes them specific and testable before the task is Ready.
 - A task that changes UI has 1440px, 390px, keyboard and focus in its own criteria. Do not plan a separate task for
   screenshots or keyboard checks. The owner agreed this on 30 December 2026, and TASK-041 was removed for it.
@@ -33,7 +35,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: high
 - Approved: 2026-12-29, owner: "approve TASK-011, guna effort high"
 - Depends on: None
-- Description: Account overview at `/account`: what happens next, products with days left, and a side panel with the refill and the doctor
+- Description: The account overview at `/account` shows what happens next, the client's products with the days left, and a side panel with the refill and the doctor
 - Acceptance criteria:
   - The sample person sees four products in different states, with the next dates
   - Order Refill puts the product in the cart
@@ -53,7 +55,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: medium
 - Approved: 2026-12-29, owner: "OK proceed"
 - Depends on: TASK-011
-- Description: Orders from the checkout join the sample orders on the account, each Placed, Shipped or Delivered, with dates. Today a new order replaces the last one
+- Description: Orders from the checkout join the sample orders on the account. Each one shows its dates and whether it is Placed, Shipped or Delivered
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
@@ -70,7 +72,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: medium
 - Approved: 2026-12-29, owner: "OK proceed"
 - Depends on: TASK-011, TASK-007
-- Description: Orders at `/account/orders`: one card per order with all its products, quantities, delivery, tracking, address and total, and Buy Again
+- Description: The orders page at `/account/orders` has one card per order, with its products, quantities, delivery, tracking, address, total and a Buy Again button
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
@@ -87,7 +89,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: high
 - Approved: 2026-12-29, owner: "approve TASK-008, guna effort high"
 - Depends on: TASK-007
-- Description: One place that works out the state of each product a client ordered, from the States table of the journey
+- Description: One shared rule works out the state of each product a client ordered, so every page shows the same state
 - Acceptance criteria:
   - Each of the ten product states can be returned, with its label and next action
   - Follow-up soon becomes Follow-up today 23 days after delivery, by the date in Malaysia
@@ -108,7 +110,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: high
 - Approved: 2026-12-30, owner: "approve TASK-013, guna effort high"
 - Depends on: None
-- Description: Assessment result: care plan with the doctor's message, Doctor's advice, and Closed with a restart button
+- Description: The result page shows the care plan with the doctor's message, the doctor's advice, or a closed assessment with a button to start again
 - Acceptance criteria:
   - Each demo assessment opens on its own page: two care plans, one doctor's advice and one closed
   - A care plan leads to the prescription or the cart, advice to WhatsApp or the clinic, and closed to a new assessment
@@ -130,7 +132,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: medium
 - Approved: 2026-12-30, owner: "approve TASK-014"
 - Depends on: None
-- Description: Doctor has a question: the question, a reply box and an optional photo
+- Description: When the doctor needs more information, the client sees the question, a reply box and an optional photo upload
 - Acceptance criteria:
   - Every client can open the demo assessment A-1126 with a question, and the four older demo cards are unchanged
   - The page shows the question and the date to reply by, 14 days after it was asked, in words that agree with the closed state
@@ -153,7 +155,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: high
 - Approved: 2026-12-30, owner: "ok proceed TASK-015"
 - Depends on: None
-- Description: A client whose doctor offers a free consultation books the clinic or a video call at `/account/consultation`, then sees it as booked, done, or missed and book again. A change waits for the clinic team's approval
+- Description: A client who is offered a free consultation books a clinic visit or a video call at `/account/consultation`. The page then shows it as booked, done or missed, with a way to book again. The clinic team approves any change
 - Acceptance criteria:
   - In Live, a logged in client sees the offer on `/account`. Its button opens `/account/consultation`, with the doctor's message and why it is free.
   - The form shows five days, all Monday to Friday and none before tomorrow in Malaysia, four times, and a choice between the clinic and a video call.
@@ -180,7 +182,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: medium
 - Approved: 2026-12-29, owner: "OK proceed"
 - Depends on: None
-- Description: Profile at `/account/profile`: name, email, phone, date of birth, address, notifications, password, download data and delete account. Checkout fills in the saved address
+- Description: The profile page at `/account/profile` covers name, email, phone, date of birth, address, notifications, password, data download and account deletion. Checkout fills in the saved address
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: each state shows one clear next step, or says when the client will hear from the clinic.
@@ -195,7 +197,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Assignee: Claude
 - Approved: 2026-12-29, owner: "OK proceed"
 - Depends on: None
-- Description: Prescriptions at `/account/prescriptions`. An active one goes in the cart, one pack at a time. An expired one leads to a new assessment. Assessments at `/account/assessments` list the doctor's note and the answers
+- Description: The prescriptions page is at `/account/prescriptions`. An active prescription can go in the cart, one pack at a time. An expired one leads to a new assessment. The assessments page at `/account/assessments` shows the doctor's note and the client's answers
 - Acceptance criteria:
   - An active prescription product can be ordered, and the packs left go down
   - A prescription product without an active prescription is refused by the cart
@@ -211,7 +213,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Assignee: Claude
 - Approved: 2026-12-29, owner: "OK proceed"
 - Depends on: None
-- Description: Avatar of 40px with initials in the navbar, with a menu: Overview, Orders, Assessments, Prescriptions, Profile, Log Out
+- Description: The navbar shows the client's initials, which open a menu with Overview, Orders, Assessments, Prescriptions, Profile and Log Out
 - Acceptance criteria:
   - The menu works with a mouse and a keyboard, and guests still see Login
 - Relevant files: `layouts/partials/site/navbar.php`, `layouts/partials/site/account-menu.php`, `pages/site/logout.php`
@@ -284,7 +286,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: high
 - Approved: 2026-12-30, owner: "ok proceed", then "commit dan run TASK-009"
 - Depends on: TASK-008, TASK-013
-- Description: A Preview button at the bottom of every client page opens a list of states. The account pages get 11 client states, from New Client to Prescription Expired. They replace waiting 60 seconds, and stand in for the dashboard
+- Description: A Preview button at the bottom of every client page opens a list of states. The account pages have 11, from New Client to Prescription Expired. They show each state at once, without the 60-second wait or the dashboard
 - Acceptance criteria:
   - A guest opens each account state in two clicks, or from its link
   - New Client shows the empty pages without demo cards. Live still shows the demo cards
@@ -309,7 +311,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: high
 - Approved: 2026-12-30, owner: "Run TASK-073", "I approve the spec in docs/management/NEXT-TASK.md as committed in f225af2". Then "ok proceed, tambah file tu dan run Codex semula", for `pages/site/checkout-complete.php`
 - Depends on: TASK-009
-- Description: States for the shop, product, cart, checkout, payment and confirmation pages, such as an empty cart, a sold out product and a form with errors
+- Description: The shop, product, cart, checkout, payment and confirmation pages can each preview their states, such as an empty cart, a sold out product or a form with errors
 - Acceptance criteria:
   - On `/product`, two clicks open each of In Stock, Sold Out and Needs a Prescription, on the product in the plan. They show Add to Cart, the sold out message, and See If I'm Eligible.
   - From `/cart` with an empty live cart, two clicks open each of the 13 states of the list, on the page in the plan, with status 200 and no redirect.
@@ -334,7 +336,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: high
 - Approved: 2026-12-30, owner: "approve TASK-074, run Codex"
 - Depends on: TASK-009, TASK-073
-- Description: States for the assessment, log in, register, forgot password and contact pages. The home, treatment, doctor and 404 pages got theirs in TASK-009
+- Description: The assessment, log in, register, forgot password and contact pages can each preview their states. The home, treatment, doctor and 404 pages were covered in TASK-009
 - Acceptance criteria:
   - From `/assessment-quiz`, two clicks open each of the 8 states of the list, on the page in the plan, with status 200 and no redirect.
   - First Question, Halfway and Last Question show steps 1, 6 and 10 of 10, with the earlier questions answered when going Back.
@@ -382,7 +384,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: medium
 - Approved: No
 - Depends on: None
-- Description: With `?from=assessment`, the Google and Apple buttons on `/login` and `/register` lose the answers, and the client lands back on the questions. The log in itself stays a mockup: a sample person, no connection to Google or Apple
+- Description: A client who logs in or registers with Google or Apple during an assessment keeps their answers and goes on to the assessment sent page. The log in is simulated, with a sample person and no connection to Google or Apple
 - Acceptance criteria:
   - Google and Apple on `/login` and `/register`, with `from=assessment`, end on the assessment sent page, and `/account` shows the assessment
   - The email form on both pages still does the same
@@ -401,7 +403,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: medium
 - Approved: No
 - Depends on: None
-- Description: Ask before a second assessment. Today it replaces the first one without a word, even when it is reviewed
+- Description: A client who already has an assessment is asked to confirm before a new one replaces it, even when a doctor has reviewed the first
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
@@ -418,7 +420,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: low
 - Approved: No
 - Depends on: None
-- Description: Link to the account from the assessment sent page and the order confirmation. A guest gets Create Account
+- Description: The assessment sent page and the order confirmation link to the account. A guest sees Create Account instead
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
@@ -435,7 +437,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: medium
 - Approved: No
 - Depends on: None
-- Description: Ask for a name and phone number on `/register`. Today the name is guessed from the email, and the clinic has no number to message
+- Description: The register page at `/register` asks for a name and phone number, so the clinic knows who the client is and how to reach them
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
@@ -452,7 +454,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 - Effort: medium
 - Approved: No
 - Depends on: None
-- Description: Forgot password page, with its "check your email" state
+- Description: A client who forgot their password can ask for a reset link, then sees a "check your email" message
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: all ways to log in or sign up end on the assessment sent page, with the answers saved.
@@ -474,7 +476,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, owner: "approve TASK-017, proceed build"
 - Depends on: None
-- Description: Pass the product to the assessment and keep it with the saved answers
+- Description: The product a client chose is passed to the assessment and saved with their answers
 - Acceptance criteria:
   - On `/shop`, open the dialog of one Rx product, close it, and open another. See If I'm Eligible opens `/assessment-quiz?product=` with the ID of the second one. The same button on an Rx product page and its dialog has the ID of that product. A Ctrl or Cmd click on Start Assessment on a card also has it.
   - "For" and the full product name show above the question on all 10 questions, also after a reload on question 5, and after opening `/assessment-quiz` without a product, with the answers and position kept.
@@ -501,7 +503,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, with TASK-017, in one spec
 - Depends on: None
-- Description: Show the product during the questions and on the account step
+- Description: The chosen product stays in view during the questions and on the account step
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
@@ -518,7 +520,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, with TASK-017, in one spec
 - Depends on: None
-- Description: Send it with sign up, Google, log in and confirm
+- Description: The chosen product is sent with the assessment whether the client registers, uses Google, logs in or confirms an existing account
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
@@ -535,7 +537,7 @@ all three.
 - Effort: low
 - Approved: 2026-12-30, owner: "This is a direct request from me, so build them yourself without Codex or the runner"
 - Depends on: None
-- Description: Add the missing health answers: heart, blood pressure, liver, kidney, mood, prostate, medicines and allergies
+- Description: The assessment also asks about heart, blood pressure, liver, kidney, mood and prostate conditions, medicines and allergies
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
@@ -554,7 +556,7 @@ all three.
 - Effort: high
 - Approved: 2026-12-30, owner: "approve TASK-021"
 - Depends on: TASK-017, TASK-018, TASK-019, TASK-020, TASK-013
-- Description: Sample rule for recommended, another product and needs a talk
+- Description: A sample rule decides whether the product is recommended, another product suits the client better, or the client needs to talk to the doctor
 - Acceptance criteria:
   - A man with a receding hairline and None of these, who asks about `RR-006`, gets a care plan 60 seconds after sending. `rx_decision()` is `recommended` with `RR-006`. The same with only `crown`, and with only `overall`.
   - The same man without finasteride under tried gets `alternative`: `RR-012` gives `RR-008`, `RR-013` gives `RR-009`, `RR-016` gives `RR-014` and `RR-017` gives `RR-015`. With finasteride each of the four is `recommended` as itself.
@@ -580,7 +582,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, owner: "approve TASK-022"
 - Depends on: TASK-017, TASK-018, TASK-019, TASK-020, TASK-013
-- Description: Show the decision in the account, with the next step
+- Description: The account shows the doctor's decision and the next step
 - Acceptance criteria:
   - `/account?state=rx-recommended`: the first card says Your Doctor Recommends Finox Pro, with the Finox Pro row, View Product and See Care Plan. Your Assessment does not show a second time.
   - `/account?state=rx-alternative`: the first card says Your Doctor Chose Finox Red, names Finox Pro in the text, and has the Finox Red row.
@@ -607,7 +609,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, owner: "approve TASK-023"
 - Depends on: TASK-017, TASK-018, TASK-019, TASK-020, TASK-013
-- Description: Show the state on cards, on the product page and in the modal
+- Description: Product cards, the product page and the prescription modal all show the doctor's decision
 - Acceptance criteria:
   - As a guest, `/shop` and `/product?id=RR-012` look and work as before: Start Assessment, See If I'm Eligible and the full dialog. With saved answers in the browser they say Continue Assessment.
   - `?state=pending` on both pages: every Rx product says In Review. Its dialog is Your Answers Are with Our Doctor, with View Account, View Full Details on a card, and the products without Rx. No steps and no See If I'm Eligible.
@@ -638,7 +640,7 @@ all three.
 - Effort: high
 - Approved: 2026-12-30, owner: "approve TASK-024"
 - Depends on: TASK-021, TASK-022, TASK-023
-- Description: Allow the recommended Rx product in the cart, one pack at a time
+- Description: A client can add the Rx product their doctor recommended to the cart, one pack at a time
 - Acceptance criteria:
   - In Live, a client who asks about `RR-012` and gets it can press Add to Cart on `/account`, on the result page, on the list, on the card and on the product page. Each puts one Finox Pro, 30 Capsules in the cart.
   - The same client can go through checkout and payment to the confirmation, and the order shows on `/account` and `/account/orders`.
@@ -665,7 +667,7 @@ all three.
 - Effort: medium
 - Approved: No
 - Depends on: TASK-021, TASK-022, TASK-023
-- Description: Remove Rx products from the cart on Log Out
+- Description: Logging out removes Rx products from the cart
 - Acceptance criteria:
   - Log Out takes prescription products out of the cart, and leaves everyday products in it
   - After Log Out, a prescription product sent by hand is refused
@@ -682,7 +684,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, owner: "close TASK-026 as already covered and update the docs"
 - Depends on: TASK-021, TASK-022, TASK-023
-- Description: Ask for a log in at checkout when the cart has an Rx product
+- Description: A client with an Rx product in the cart must log in before checkout
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: after the doctor recommends an Rx product, the client can buy it from the account.
@@ -701,7 +703,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, owner: "approve TASK-027"
 - Depends on: TASK-024, TASK-025, TASK-026
-- Description: Walk through each path in the flow, from click to order
+- Description: Every path in the Rx flow is tested, from the first click to the order
 - Acceptance criteria:
   - All 42 paths in section 1 have a result: passed, failed or minor, with the walk or the task that proves it.
   - Before the walks, the check for code changes finds none, or the paths it touches are walked too.
@@ -729,7 +731,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, owner: "TASK-028, TASK-029, TASK-030 aku nak buat sekaligus"
 - Depends on: TASK-024, TASK-025, TASK-026
-- Description: Keyboard, focus, Escape and screen reader names in the modal
+- Description: The Rx modal is tested for keyboard use, focus, the Escape key and screen reader names
 - Acceptance criteria:
   - The description is true on the local site
 - Relevant files: `layouts/partials/site/rx-dialog.php`, `pages/site/partials/rx-dialog.js`, `components/dialog/`
@@ -745,7 +747,7 @@ all three.
 - Effort: low
 - Approved: 2026-12-30, owner: "TASK-028, TASK-029, TASK-030 aku nak buat sekaligus"
 - Depends on: TASK-024, TASK-025, TASK-026
-- Description: Screenshots at 1440px and 390px. Needs a CSS and JS build from you if a new class or script is used
+- Description: The Rx pages are captured at desktop (1440px) and mobile (390px) width for review
 - Acceptance criteria:
   - The description is true on the local site
 - Relevant files: None. Nothing is changed
@@ -761,7 +763,7 @@ all three.
 - Effort: low
 - Approved: 2026-12-30, owner: "TASK-028, TASK-029, TASK-030 aku nak buat sekaligus"
 - Depends on: TASK-024, TASK-025, TASK-026
-- Description: Update `rx-product.md`, `cart-drawer.md` and the table in `README.md`
+- Description: The Rx product, cart drawer and flow overview documents match what was built
 - Acceptance criteria:
   - The description is true on the local site
 - Relevant files: `flows/rx-product.md`, `flows/cart-drawer.md`, `flows/README.md`
@@ -779,7 +781,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, owner: "approve TASK-036 + 033, proceed"
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016
-- Description: Concern and renewal reopen the one assessment as a new round. Built for renewal. The concern comes with TASK-032
+- Description: A concern or a renewal reopens the client's assessment as a new round, and keeps the earlier answers
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
@@ -796,7 +798,7 @@ all three.
 - Effort: high
 - Approved: 2026-12-30, owner: "approve TASK-031, proceed"
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016
-- Description: Follow-up states on the product card: soon, today, waiting for your reply, with your doctor, done, closed, stopped
+- Description: The product card shows where the follow-up stands: soon, today, waiting for the client's reply, with the doctor, done, closed or stopped
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
@@ -814,7 +816,7 @@ all three.
 - Effort: high
 - Approved: 2026-12-30, owner: "approve TASK-032, proceed"
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-036
-- Description: Check-in at `/account/checkin`: Progress and Concern, at least 2 photos, and the result for each answer
+- Description: On the check-in page at `/account/checkin`, a client shares their progress or reports a concern, adds at least 2 photos, and sees a result that fits their answers
 - Acceptance criteria:
   - The 18 criteria in the spec
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
@@ -831,7 +833,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, owner: "approve TASK-036 + 033, proceed"
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-036
-- Description: Renewal at `/account/renewal`, asking only the health questions after a recent check-in
+- Description: The renewal page at `/account/renewal` asks only the health questions when the client has checked in recently
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
@@ -848,7 +850,7 @@ all three.
 - Effort: medium
 - Approved: No
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016
-- Description: Next supply: Order Refill, Not Yet with a date, or Stopping
+- Description: When a supply runs low, the client chooses Order Refill, Not Yet with a date, or Stopping
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
@@ -884,7 +886,7 @@ all three.
 - Effort: low
 - Approved: 2026-12-30, owner: "This is a direct request from me, so build them yourself without Codex or the runner"
 - Depends on: None
-- Description: Point Book a consultation in the footer to the contact form with its topic chosen. Today it goes nowhere
+- Description: The Book a consultation link in the footer opens the contact form with the topic already chosen
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: no link on the client side goes to `#`.
@@ -901,7 +903,7 @@ all three.
 - Effort: low
 - Approved: 2026-12-30, owner: "This is a direct request from me, so build them yourself without Codex or the runner"
 - Depends on: None
-- Description: Give Results and case studies in the footer a page, or remove it. Today it goes nowhere
+- Description: The Results and case studies link in the footer gets its own page, or is removed
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: no link on the client side goes to `#`.
@@ -918,7 +920,7 @@ all three.
 - Effort: medium
 - Approved: 2026-12-30, owner: "This is a direct request from me, so build them yourself without Codex or the runner"
 - Depends on: None
-- Description: Privacy, shipping, refund and terms pages from one template, linked in the footer and on `/register`
+- Description: The privacy, shipping, refund and terms pages share one layout, with links in the footer and on the register page
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: no link on the client side goes to `#`.
@@ -937,7 +939,7 @@ all three.
 - Effort: medium
 - Approved: No
 - Depends on: TASK-001, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039
-- Description: Walk a few main flows that cross several tasks from start to finish, with and without an account
+- Description: A few main flows that cross several tasks are tested from start to finish, with and without an account
 - Acceptance criteria:
   - The planner names at most five main flows before Ready, and each one ends where it should on the local site
   - A path that an earlier task proved is skipped when its code has not changed since. The result names that task
@@ -955,7 +957,7 @@ all three.
 - Effort: low
 - Approved: No
 - Depends on: TASK-001, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039
-- Description: Update the two flows, `follow-ups.md`, `FLOW_LINKS` in `pages/site/data/flows.php` and the README table
+- Description: The two flow documents, the follow-up document (`follow-ups.md`), the flow links (`FLOW_LINKS` in `pages/site/data/flows.php`) and the overview table in the README match the finished site
 - Acceptance criteria:
   - The description is true on the local site
 - Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
@@ -973,7 +975,7 @@ all three.
 - Effort: medium
 - Approved: No
 - Depends on: None
-- Description: Refuse an assessment without answers. Today `/assessment-quiz-register` can be opened directly and sent empty
+- Description: An assessment without answers cannot be sent. Today, a visitor can open `/assessment-quiz-register` directly and send an empty one
 - Acceptance criteria:
   - The description is true on the local site
 - Relevant files: `flows/assessment.md`. The planner adds the code files before Ready
@@ -989,7 +991,7 @@ all three.
 - Effort: medium
 - Approved: No
 - Depends on: TASK-007
-- Description: Bring a client's records back when they log in again. Today Log Out deletes the assessment and orders
+- Description: A client who logs in again gets their records back. Today, logging out deletes the assessment and orders
 - Acceptance criteria:
   - The description is true on the local site
 - Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
@@ -1005,7 +1007,7 @@ all three.
 - Effort: -
 - Approved: No
 - Depends on: TASK-024
-- Description: Refuse an Rx product that the doctor did not recommend, also when a form is sent by hand. Built as part of TASK-024, so it has no points of its own. Close it when that criterion is met
+- Description: The server refuses an Rx product that the doctor did not recommend, even when a request is sent by hand. This was built with TASK-024, so it has no points of its own
 - Acceptance criteria:
   - The description is true on the local site
 - Relevant files: `flows/rx-product.md`. `can_order()` in `pages/site/data/account.php`
@@ -1021,7 +1023,7 @@ all three.
 - Assignee: Owner
 - Approved: No
 - Depends on: None
-- Description: Pharmacist confirms the legal status of each medicine, and whether it may be sold and shown online
+- Description: The pharmacist confirms the legal status of each medicine, and whether it may be sold and shown online
 - Acceptance criteria:
   - The owner records the answer in DECISIONS.md
 - Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
@@ -1035,7 +1037,7 @@ all three.
 - Assignee: Owner
 - Approved: No
 - Depends on: None
-- Description: Doctor approves the modal copy, the health answers and the real decision rules
+- Description: The doctor approves the modal copy, the health answers and the real decision rules
 - Acceptance criteria:
   - The owner records the answer in DECISIONS.md
 - Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
@@ -1049,7 +1051,7 @@ all three.
 - Assignee: Owner
 - Approved: No
 - Depends on: None
-- Description: Clinic decides on returns, discounts, how long a recommendation lasts and how many packs it covers
+- Description: The clinic decides on returns, discounts, how long a recommendation lasts and how many packs it covers
 - Acceptance criteria:
   - The owner records the answer in DECISIONS.md
 - Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready

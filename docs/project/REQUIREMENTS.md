@@ -17,11 +17,11 @@ and what is not decided. Do not copy rules here, and do not add a requirement th
 
 Moved from the old task files. These are not requirements until the owner decides.
 
-- Previews of the messages a client gets: order confirmed, doctor replied, order shipped, follow-up due.
-- Cancelling an order, or asking for the 14-day return.
-- What happens to the client when a payment fails. The mockup payment always works.
-- The flows do not mention the profile page, order history or forgot password, although they are tasks.
-- Each flow file also has its own open questions.
+- Should the mockup preview the messages a client gets, such as order confirmed, doctor replied, order shipped and follow-up due?
+- How does a client cancel an order, or ask for the 14-day return?
+- What does a client see when a payment fails? In the mockup, every payment works.
+- Should the flows cover the profile page, order history and forgot password? The pages exist, but the flows do not mention them.
+- Each flow document also lists its own open questions.
 
 ## Copy to improve
 

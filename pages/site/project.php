@@ -1,7 +1,7 @@
 <?php
 /**
  * Project monitor for the owner: the next task, what waits for a decision, and the way to the end.
- * Everything comes from docs/, which Claude keeps up to date. See data/project.php.
+ * Everything comes from docs/, which is updated with every task. See data/project.php.
  */
 require_once __DIR__ . '/data/data.php';
 require_once __DIR__ . '/data/project.php';
@@ -19,7 +19,7 @@ $status_texts = [
   'Backlog'          => ['Not started', 'neutral', 0],
   'Ready'            => ['Waiting for your approval', 'warning', 1],
   'Assigned'         => ['Approved, about to start', 'info', 2],
-  'In Progress'      => ['Codex is building it', 'info', 2],
+  'In Progress'      => ['Being built', 'info', 2],
   'Changes Required' => ['Being corrected', 'info', 2],
   'In Review'        => ['In review', 'info', 3],
   'Blocked'          => ['Stopped, needs your decision', 'danger', null],
@@ -37,7 +37,7 @@ $has_task   = $task !== null && $task['status'] !== 'Completed';
 $sections   = $spec['sections'] ?? [];
 $upcoming   = project_upcoming($tasks, 3);
 $questions  = project_list(project_sections(project_markdown('project/REQUIREMENTS'))['Not decided'] ?? '');
-$activity   = array_slice(project_list(project_sections(project_markdown('management/PROGRESS'))['Log'] ?? ''), 0, 5);
+$activity   = array_slice(project_list(project_sections(project_markdown('management/PROGRESS'))['Updates'] ?? ''), 0, 5);
 // 29 December 2026 => 29 Dec 2026.
 $activity   = preg_replace('/^(\d{1,2} [A-Z][a-z]{2})[a-z]*( \d{4}):/', '$1$2:', $activity);
 
@@ -57,10 +57,10 @@ if ($has_task && $task['status'] === 'Ready') {
   array_unshift($waiting, ['title' => 'Approve or change ' . $task['id'], 'text' => $task['title']]);
 }
 foreach ($in_review as $item) {
-  $waiting[] = ['title' => 'Say if ' . $item['id'] . ' is OK', 'text' => $item['title']];
+  $waiting[] = ['title' => 'Review ' . $item['id'], 'text' => $item['title']];
 }
 if ($in_review !== []) {
-  $waiting[] = ['title' => 'Commit what you accept', 'text' => 'Codex cannot start on files with uncommitted changes.'];
+  $waiting[] = ['title' => 'Commit what you accept', 'text' => 'The next task cannot start while its files have uncommitted changes.'];
 }
 
 // The milestone being worked on: the first one with work left. It starts open.
@@ -175,7 +175,7 @@ ob_start();
 <section class="project-waiting grid gap-item" aria-labelledby="project-waiting-title">
   <h2 class="text-2xl font-display font-semibold text-strong" id="project-waiting-title">Waiting for You</h2>
   <?php if ($waiting === []): ?>
-    <p>Nothing. Claude can continue.</p>
+    <p>Nothing right now. Work can continue.</p>
   <?php else: ?>
     <ul class="grid gap-item" role="list">
       <?php foreach ($waiting as $item): ?>
@@ -202,7 +202,7 @@ $side_content = ob_get_clean();
 
 // The next task.
 $next_title = 'No Task Is Planned';
-$next_text  = 'Ask Claude “What’s next?” in the chat to get a proposal.';
+$next_text  = 'Send “What’s next?” in the chat to get a proposal.';
 $next_html  = '';
 
 if ($has_task) {
@@ -232,9 +232,9 @@ if ($has_task) {
     </ol>
     <?php if ($task['status'] === 'Ready'): ?>
       <div class="project-answer grid gap-related">
-        <h3 class="text-base font-semibold text-strong">To start it, send this to Claude in the chat</h3>
+        <h3 class="text-base font-semibold text-strong">To start this task, send this message in the chat</h3>
         <?php component('code-block', ['code' => 'Approve ' . $task['id'], 'label' => 'Message that approves the task', 'language' => 'text']); ?>
-        <p>Nothing is built until you do. To change it, tell Claude what you want instead.</p>
+        <p>Nothing is built until you approve it. To change the plan, describe what you want instead.</p>
       </div>
     <?php endif; ?>
     <?php if ($details !== []): ?>
@@ -270,7 +270,7 @@ ob_start();
 $roadmap_html = ob_get_clean();
 
 $question_items = array_merge($questions, array_values(array_map(
-  fn (array $item): string => 'Clinic: ' . $item['description'] . '.',
+  fn (array $item): string => 'Before launch: ' . lcfirst($item['description']) . '.',
   $owner_tasks
 )));
 
@@ -287,7 +287,7 @@ $cards = [
   ],
   'questions' => [
     'title'       => 'Questions That Can Wait',
-    'description' => 'None of these stops the work now. Answer them in the chat when you know.',
+    'description' => 'None of these holds up the work. Answer them in the chat when you are ready.',
     'content'     => $question_items === [] ? '<p>No open questions.</p>' : $list_html($question_items),
   ],
   'activity'  => [
@@ -309,7 +309,7 @@ page_shell([
   'header'  => [
     'eyebrow' => 'Project',
     'title'   => 'What Happens Next',
-    'text'    => 'What Claude wants to build, what waits for you, and how far the work is.',
+    'text'    => 'The next task, the decisions that wait for you, and how far the work has come.',
     'media'   => $header_media,
   ],
   'menu'    => ['label' => 'On this page', 'links' => $menu_links],
