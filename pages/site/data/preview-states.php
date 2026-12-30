@@ -44,10 +44,16 @@ function preview_states(string $page): array
       'quiz-first'    => $step('assessment-quiz', 'First Question', 'Nothing answered yet') + ['question' => 1],
       'quiz-half'     => $step('assessment-quiz', 'Halfway', 'Question 6 of 10') + ['question' => 6],
       'quiz-last'     => $step('assessment-quiz', 'Last Question', 'Question 10 of 10') + ['question' => 10],
+      'quiz-product'  => $step(
+        'assessment-quiz', 'Last Question, for a Product', 'Asked about Finox Pro'
+      ) + ['question' => 10, 'product' => 'RR-012'],
       'quiz-sent'     => $step('assessment-quiz', 'Already Sent', 'Answers are with our doctor', 'pending'),
       'quiz-reviewed' => $step('assessment-quiz', 'Already Reviewed', 'Asks before starting again', 'plan'),
       'send-guest'    => $step('assessment-quiz-register', 'Send Answers, Guest', 'Creates an account first'),
       'send-account'  => $step('assessment-quiz-register', 'Send Answers, Logged In', 'Only confirms', 'new'),
+      'send-product'  => $step(
+        'assessment-quiz-register', 'Send Answers, for a Product', 'Asked about Finox Pro, as a guest'
+      ) + ['product' => 'RR-012'],
       'sent'          => $step('assessment-quiz-complete', 'Assessment Sent', 'What happens next', 'pending'),
     ];
 

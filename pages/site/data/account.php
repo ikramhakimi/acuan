@@ -304,6 +304,25 @@ function order_again(string $number): array
   return ['ok' => true, 'message' => $added . ($added === 1 ? ' product' : ' products') . ' added to your cart.' . $note];
 }
 
+/** Only a published prescription product can accompany an assessment. */
+function assessment_product($id): ?array
+{
+  $product = is_string($id) ? shop_products()[$id] ?? null : null;
+
+  return ($product['prescription'] ?? false) === true ? $product : null;
+}
+
+/** A preview takes its product only from the selected state. */
+function requested_assessment_product(): ?array
+{
+  $key = preview_state();
+  $id  = $key === 'live'
+    ? $_POST['product'] ?? $_GET['product'] ?? null
+    : preview_group()['states'][$key]['product'] ?? null;
+
+  return assessment_product($id);
+}
+
 /** Assessment answers from a form, as question => list of values. Leaves out anything that is not a real answer. */
 function clean_answers(array $answers): array
 {
@@ -339,11 +358,14 @@ function save_assessment(string $json): void
     return;
   }
 
-  $answers = json_decode($json, true);
+  $payload = json_decode($json, true);
+  $answers = clean_answers(is_array($payload) ? $payload : []);
+  $product = $answers === [] ? null : assessment_product($payload['product'] ?? null);
 
   $_SESSION['assessment'] = [
     'number'  => 'A-' . random_int(2000, 9999),
-    'answers' => clean_answers(is_array($answers) ? $answers : []),
+    'answers' => $answers,
+    'product' => $product['id'] ?? '',
     'sent_at' => time(),
   ];
 }

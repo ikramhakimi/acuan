@@ -16,18 +16,27 @@ $page_title       = 'Create Your Account | RR HairClinic';
 $page_description = 'Create a free account to send your hair assessment to our doctor.';
 $page_current     = 'assessment-quiz-register';
 
-$assessment = require __DIR__ . '/data/assessment.php';
+$assessment   = require __DIR__ . '/data/assessment.php';
+$quiz_product = requested_assessment_product();
+$preview_key  = preview_state();
+$back_href    = $preview_key === 'live'
+  ? url(assessment_quiz_path($quiz_product['id'] ?? ''))
+  : preview_url($preview_key === 'send-product' ? 'quiz-product' : 'quiz-last');
 
 $assessment_header = [
-  'back_href' => preview_state() === 'live' ? url('assessment-quiz') : preview_url('quiz-last'),
+  'back_href' => $back_href,
   'status'    => 'Assessment complete',
   'percent'   => 100,
   'help_href' => $assessment['help_href'],
 ];
 
 // Without JavaScript the answers arrive as a form post. With it, assessment.js fills in the hidden field.
-$account      = site_account();
-$answers      = clean_answers($_POST);
+$account = site_account();
+$answers = clean_answers($_POST);
+if ($answers !== [] && $quiz_product !== null) {
+  $answers['product'] = $quiz_product['id'];
+}
+
 $answers_html = '<input class="js-assessment-answers" type="hidden" name="answers"'
   . attributes(['value' => $answers === [] ? '' : json_encode($answers)]) . '>';
 
@@ -69,7 +78,22 @@ $privacy_note = 'Your answers stay private, are seen only by our clinical team a
     <h1 class="text-3xl font-display font-semibold text-pretty text-strong" id="assessment-register-title">
       Send Your Answers to Our Doctor
     </h1>
-    <p class="text-pretty"><?= e($intro); ?></p>
+    <p class="text-pretty js-assessment-intro"<?= attributes(['hidden' => $quiz_product !== null]); ?>>
+      <?= e($intro); ?>
+    </p>
+    <p
+      class="text-pretty js-assessment-product"
+      <?= attributes(['data-id' => $quiz_product['id'] ?? '', 'hidden' => $quiz_product === null]); ?>
+    >
+      <?php if ($account === null): ?>
+        Create a free account to get the doctor's answer about
+        <span class="js-assessment-product-name"><?= e($quiz_product['name'] ?? ''); ?></span>.
+        You will hear from us within 24 hours.
+      <?php else: ?>
+        Our doctor will review your answers and reply about
+        <span class="js-assessment-product-name"><?= e($quiz_product['name'] ?? ''); ?></span> within 24 hours.
+      <?php endif; ?>
+    </p>
   </div>
   <?php if ($account !== null): ?>
     <?php component('form', [

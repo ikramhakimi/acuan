@@ -34,7 +34,7 @@ $name_link = component_html('link', [
       <div class="<?= e($cart_classes); ?>">
         <?php component('button', [
           'label'      => 'Start Assessment',
-          'href'       => url('assessment-quiz'),
+          'href'       => url(assessment_quiz_path($product['id'])),
           'variant'    => 'dark',
           'shape'      => 'pill',
           'class'      => 'js-assessment-start js-rx-open',

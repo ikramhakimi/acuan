@@ -12,12 +12,15 @@ if (assessment_status() === 'question') {
   redirect_to('account/assessments/' . strtolower(own_assessment_number()));
 }
 
+$quiz_product = requested_assessment_product();
+$quiz_path    = assessment_quiz_path($quiz_product['id'] ?? '');
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   require_same_origin();
   if (assessment_status() === 'reviewed') {
     $_SESSION['assessment']['restart'] = true;
   }
-  redirect_to('assessment-quiz');
+  redirect_to($quiz_path);
 }
 
 $page_title       = 'Hair Assessment | RR HairClinic';
@@ -77,7 +80,7 @@ if (!can_start_assessment()) {
           'attributes' => ['target' => '_blank', 'rel' => 'noopener', 'aria-label' => 'Ask on WhatsApp (opens in a new tab)'],
         ]); ?>
       <?php else: ?>
-        <form method="post" action="<?= e(url('assessment-quiz')); ?>">
+        <form method="post" action="<?= e(url($quiz_path)); ?>">
           <?php component('button', [
             'label'   => 'Start New Assessment',
             'type'    => 'submit',
@@ -102,7 +105,7 @@ if ($preview_key !== 'live') {
   $preview_quiz    = json_encode([
     'question' => $question_number,
     'answers'  => array_intersect_key($answers, array_slice($questions, 0, $question_number - 1)),
-    'next'     => preview_url('send-guest'),
+    'next'     => preview_url($preview_key === 'quiz-product' ? 'send-product' : 'send-guest'),
   ]);
 }
 
@@ -120,6 +123,12 @@ $answer_classes = class_names(
 ?>
 <div class="assessment mx-auto w-full max-w-medium">
   <h1 class="sr-only">Hair Assessment</h1>
+  <p
+    class="mb-related text-xs text-muted js-assessment-product"
+    <?= attributes(['data-id' => $quiz_product['id'] ?? '', 'hidden' => $quiz_product === null]); ?>
+  >
+    For <span class="js-assessment-product-name"><?= e($quiz_product['name'] ?? ''); ?></span>
+  </p>
   <form
     class="assessment-form grid gap-section js-assessment"
     method="post"
@@ -127,6 +136,9 @@ $answer_classes = class_names(
     autocomplete="off"
     <?= attributes(['data-preview-quiz' => $preview_quiz]); ?>
   >
+    <?php if ($quiz_product !== null): ?>
+      <input type="hidden" name="product" value="<?= e($quiz_product['id']); ?>">
+    <?php endif; ?>
     <?php foreach (array_keys($questions) as $index => $name): ?>
       <?php
       $question = $questions[$name] + [

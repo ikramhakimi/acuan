@@ -72,7 +72,7 @@ flowchart TD
 
 ### How the case is handled
 
-1. **The answers enter Open.** They have no doctor yet. An Rx product the client asked about travels with them.
+1. **The answers enter Open.** They have no doctor yet. An Rx product the client asked about travels with them (**Exists**).
 2. **A doctor claims the case.** It moves to that doctor's Mine. The first claim wins, and a second doctor is told who has
    it. The doctor can release a case that has no decision yet.
 3. **The doctor decides.** One of three:
@@ -167,7 +167,7 @@ Wireland agreed most of these, but its demo does not have them yet. Here they ar
 | --- | --- | --- |
 | `pages/site/assessment-quiz.php`, `assessment-quiz-register.php`, `assessment-quiz-complete.php` | Questions, account and confirmation | Works |
 | `pages/site/data/assessment.php` | The 10 questions | Works |
-| `pages/site/data/account.php` | Saves the answers, and gives the sample decision | Works. Needs rounds and statuses |
+| `pages/site/data/account.php` | Saves the answers with the Rx product they are about, and gives the sample decision | Works. Needs rounds and statuses |
 | `pages/site/account-consultation.php`, `pages/site/data/consultation.php` | Booking a consultation, its states and sample times | Mockup |
 | `pages/dashboard/assessments.php` | The queue: Mine, Open, All Active and Reviewed | Planned |
 | `pages/dashboard/assessment.php` | One case: answers, photos, history and the decision | Planned |
