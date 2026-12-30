@@ -3,7 +3,7 @@ $head_title   = ($page_title ?? 'Docs') . ' | Acuan design system';
 $head_noindex = true;
 
 $nav_paths = [
-  'Overview'    => ['docs' => 'Getting started', 'docs/overview' => 'Design system'],
+  'Overview'    => ['docs' => 'Getting started', 'docs/overview' => 'Design system', 'docs/showcase' => 'Showcase'],
   'Foundations' => ['docs/foundations' => 'Overview'],
   'Components'  => ['docs/components' => 'Overview'],
 ];
