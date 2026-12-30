@@ -97,7 +97,7 @@ accessible name.
 - `save_check_in()`: the outcome is `doctor` with a problem or an open request, otherwise `done`.
 - `product_state()`: when the result of the last check-in is `little` or `done`, treat the outcome `doctor` as `done`. Otherwise the card goes back to With your doctor after the refill is ordered.
 - Card of an approved request: key `approved`, label Refill approved, variant `success`, text "Your doctor approved your next pack. You can order one now.", action
-  `refill`. With a new pack on its way, the status stays On its way and only the text and button change, as today.
+  `refill`. With a new pack on its way, the status says Refill on its way and only the text and button change, as today.
 - Result page: "Your Doctor Approved Your Next Pack", "You can order one pack of {product}." The main button is Order Refill with the price, then Back to Account.
 - With a problem, while the doctor reads it: the request "is kept", as today. After the answer, on the card: "Your refill request is on hold." On the result page: "Your
   refill request for {product} is on hold. Check in again when your doctor says you can continue." An ordered request is not mentioned.

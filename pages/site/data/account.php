@@ -252,7 +252,7 @@ function account_products(bool $with_demo = false): array
       // A new pack is on its way, but the client already uses an earlier one.
       if (!$items[$id]['delivered'] && $order['state'] === 'delivered') {
         $items[$id]['delivered'] = true;
-        $items[$id]['follow_up'] = earlier_pack_state($order, $id) + $items[$id]['follow_up'];
+        $items[$id]['follow_up'] = earlier_pack_state($order, $id, $items[$id]['state']) + $items[$id]['follow_up'];
       }
     }
   }

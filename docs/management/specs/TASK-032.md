@@ -35,7 +35,7 @@ A check-in is about one product. It belongs to the latest delivered order with t
 | Product row | Buttons |
 | --- | --- |
 | Follow-up soon, today, waiting for your reply, closed. Done, for an Rx product | **Check In** |
-| On its way, when an earlier pack was delivered | **Check In**, with "Already using it? Tell us how it's going." The status stays On its way |
+| On its way, when an earlier pack was delivered | **Check In**, with "How is it going so far? Check in any time." The status says Refill on its way |
 | Done, for an everyday product | Order Refill, and the link **Report a Problem** |
 | With your doctor, after a check-in, and Doctor's advice | **See Check-in**, and the link **Report a Problem** |
 | Stopped, renew, and With your doctor without a saved check-in | As today, and the link **Report a Problem** |

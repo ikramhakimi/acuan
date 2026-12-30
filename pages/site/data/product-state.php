@@ -137,15 +137,20 @@ function check_in_state(string $order_key, string $product_id, string $outcome):
   return $state;
 }
 
-/** Text and next step of a pack in use, while a new one is on its way. The status stays that of the new one. */
-function earlier_pack_state(array $order, string $product_id): array
+/**
+ * What changes for a pack in use, while a new one is ordered or on its way. $order is the delivered one, $new_state the
+ * state of the new one. The status stays that of the new one, but names it as a refill once it is on its way.
+ */
+function earlier_pack_state(array $order, string $product_id, string $new_state): array
 {
   $outcome = $_SESSION['follow_ups'][follow_up_key($order)][$product_id]['outcome'] ?? '';
   $state   = check_in_state(follow_up_key($order), $product_id, $outcome);
 
-  return $state === null
-    ? ['text' => 'Already using it? Tell us how it’s going.', 'action' => 'check_in']
-    : ['text' => $state['text'], 'action' => $state['action']];
+  $label   = $new_state === 'shipped' ? ['label' => 'Refill on its way'] : [];
+
+  return $label + ($state === null
+    ? ['text' => 'How is it going so far? Check in any time.', 'action' => 'check_in']
+    : ['text' => $state['text'], 'action' => $state['action']]);
 }
 
 /** The status and next step for one product in one order, as of the given time at the clinic. */
