@@ -137,11 +137,13 @@ $highlights = [
           'label'         => 'Start Free Assessment',
           'icon'          => 'arrow-up-right',
           'icon_position' => 'end',
+          'size'          => 'lg',
         ]); ?>
         <?php component('button', [
           'label'   => 'Shop Hair Care',
           'href'    => '#products-compare',
           'variant' => 'secondary',
+          'size'    => 'lg',
         ]); ?>
       </div>
     </div>
