@@ -2,3 +2,11 @@ Options -Indexes
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [L]
+
+# PHP can print a warning before src/bootstrap.php turns errors off, for example for a form over post_max_size.
+<IfModule php_module>
+  php_flag display_errors Off
+</IfModule>
+<IfModule php7_module>
+  php_flag display_errors Off
+</IfModule>
