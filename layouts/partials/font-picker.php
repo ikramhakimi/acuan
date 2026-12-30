@@ -67,12 +67,18 @@ $font_options = $token_option + array_column($fonts, 'family', 'family');
           'code'     => '--font-sans: ' . $token_stack . ';',
           'label'    => 'Font token',
           'language' => 'css',
+          'feedback' => 'toast',
         ]); ?>
       </div>
     </div>
     <div class="grid min-w-0 gap-related js-font-picker-link" hidden>
       <p>Then add the font to <span class="font-mono text-sm">layouts/partials/head.php</span>:</p>
-      <?php component('code-block', ['code' => ' ', 'label' => 'Font link', 'language' => 'html']); ?>
+      <?php component('code-block', [
+        'code'     => ' ',
+        'label'    => 'Font link',
+        'language' => 'html',
+        'feedback' => 'toast',
+      ]); ?>
     </div>
   </div>
 </div>
