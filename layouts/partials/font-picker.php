@@ -4,22 +4,24 @@
  * Needs font-preview.php in <head>. Include it on local requests only, once per page.
  */
 $google_fonts = [
+  'Be Vietnam Pro',
   'DM Sans',
   'Figtree',
   'Geist',
   'Google Sans Flex',
-  'Hanken Grotesk',
+  // 'Hanken Grotesk',
   'IBM Plex Sans',
   'Instrument Sans',
   'Inter',
-  'Manrope',
+  // 'Manrope',
   'Onest',
   'Outfit',
-  'Plus Jakarta Sans',
-  'Public Sans',
-  'Source Sans 3',
-  'Strichpunkt Sans',
-  'Work Sans',
+  // 'Plus Jakarta Sans',
+  // 'Public Sans',
+  'Rethink Sans',
+  // 'Source Sans 3',
+  // 'Strichpunkt Sans',
+  // 'Work Sans',
 ];
 
 $token_font  = font_family_name('--font-sans');
