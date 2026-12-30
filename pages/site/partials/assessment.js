@@ -9,7 +9,7 @@
 // .js-assessment-product holds the server's data-id and .js-assessment-product-name on both assessment pages.
 // On the account step it replaces .js-assessment-intro when there is a product.
 // A form with data-send is posted from its last step, and its answers are never kept in the browser. data-start is the step to
-// open first after an error. Such a form can have a step with photos: see photo-step.js.
+// open first after an error. Such a form can have a step with file-upload components.
 // In a preview, data-preview-quiz supplies the question, earlier answers and next URL. Progress stays on the page.
 const STORAGE_KEY = "rr-assessment";
 const ADVANCE_DELAY = 180; // Long enough to see the chosen answer before the next question.
@@ -110,6 +110,16 @@ function clear_conflicts(input) {
   });
 }
 
+// An error from the server goes away once there is a new photo.
+function clear_photo_error(input) {
+  if (input.type !== "file" || input.files.length === 0) return;
+
+  const error = input.closest(".js-field").querySelector(".js-field-error");
+  error.textContent = "";
+  error.hidden = true;
+  input.removeAttribute("aria-invalid");
+}
+
 function init_assessment(form, preview, saved) {
   const steps = [...form.querySelectorAll(".js-assessment-step")];
   const back = document.querySelector(".js-assessment-back");
@@ -171,6 +181,7 @@ function init_assessment(form, preview, saved) {
 
   form.addEventListener("change", (event) => {
     clear_conflicts(event.target);
+    clear_photo_error(event.target);
     refresh_buttons(event.target.closest(".js-assessment-step"));
     save_answers();
   });

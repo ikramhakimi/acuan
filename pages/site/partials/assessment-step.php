@@ -1,7 +1,7 @@
 <?php
 /**
  * Component: assessment step
- * Purpose:   One question per screen, for the assessment and the renewal. Behaviour is in assessment.js and photo-step.js.
+ * Purpose:   One question per screen, for the assessment and the renewal. Behaviour is in assessment.js.
  * Structure: Fieldset > title, description, error, answers, and Continue when a click on an answer does not move on.
  * Data:      assessment_step(): name, a question of data/assessment.php or data/renewal.php, and options: active, values (the
  *            answers to check), error and next_label. photo_step(): photos as name => [label, hint], and options: title,
@@ -16,6 +16,9 @@ const ASSESSMENT_TITLE = 'assessment-title text-3xl font-semibold tracking-tight
 const ASSESSMENT_ANSWER = 'assessment-answer flex cursor-pointer items-center justify-between gap-item rounded-container border border-field '
   . 'bg-surface p-container font-medium text-strong hover:border-primary has-checked:border-primary has-checked:bg-selected '
   . 'outline-ring-soft has-focus-visible:border-primary has-focus-visible:outline-2';
+
+// Per photo, after it is made smaller. Three of them fit in the 8 MB that PHP accepts for one form.
+const PHOTO_MAX_SIZE = 2 * 1024 * 1024;
 
 function assessment_step(string $name, array $question, array $options = []): void
 {
@@ -113,32 +116,22 @@ function photo_step(array $photos, array $options): void
     <?php if ($options['error'] !== ''): ?>
       <p class="assessment-error mt-related text-danger" id="photos-error"><?= e($options['error']); ?></p>
     <?php endif; ?>
-    <div class="assessment-photos mt-group grid gap-inset">
+    <div class="assessment-photos mt-group grid gap-group">
       <?php foreach ($photos as $name => $photo): ?>
-        <?php $error = $options['errors'][$name] ?? ''; ?>
-        <div class="assessment-photo grid gap-tight js-photo">
-          <label class="<?= e(ASSESSMENT_ANSWER); ?>">
-            <input
-              class="sr-only js-photo-input"
-              type="file"
-              name="<?= e($name); ?>"
-              accept="image/jpeg,image/png"
-              required
-              aria-describedby="photo-<?= e($name); ?>-hint photo-<?= e($name); ?>-error"
-              <?= attributes(['aria-invalid' => $error === '' ? '' : 'true']); ?>
-            >
-            <span class="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-control bg-muted">
-              <?php component('icon', ['name' => 'image']); ?>
-              <img class="absolute inset-0 size-full object-cover js-photo-preview" alt="" hidden>
-            </span>
-            <span class="grid min-w-0 flex-1">
-              <span><?= e($photo['label']); ?></span>
-              <span class="font-normal text-body text-pretty" id="photo-<?= e($name); ?>-hint"><?= e($photo['hint']); ?></span>
-              <span class="font-normal text-body js-photo-status" role="status"></span>
-            </span>
-          </label>
-          <p class="text-sm text-danger js-photo-error" id="photo-<?= e($name); ?>-error" role="alert"<?= attributes(['hidden' => $error === '']); ?>><?= e($error); ?></p>
-        </div>
+        <?php component('file-upload', [
+          'label'        => $photo['label'],
+          'name'         => $name,
+          'id'           => 'photo-' . $name,
+          'accept'       => 'image/jpeg,image/png',
+          'max_size'     => PHOTO_MAX_SIZE,
+          'shrink_to'    => 1600,
+          'icon'         => 'image',
+          'button_label' => 'Choose Photo',
+          'empty_label'  => 'No photo chosen',
+          'hint'         => $photo['hint'],
+          'error'        => $options['errors'][$name] ?? '',
+          'required'     => true,
+        ]); ?>
       <?php endforeach; ?>
     </div>
     <p class="mt-item"><?= e($options['note']); ?></p>

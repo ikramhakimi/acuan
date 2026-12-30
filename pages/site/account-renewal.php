@@ -2,7 +2,7 @@
 /**
  * Renewal of a prescription that ended: /account/renewal?prescription=rx-1187. Photos, then a few questions, one per screen.
  * It opens a new round of the assessment that the prescription came from: see data/renewal.php. After a recent check-in only the
- * health question is left. Behaviour is in partials/assessment.js and partials/photo-step.js. The form posts here.
+ * health question is left. Behaviour is in partials/assessment.js. The form posts here.
  * Mockup: photos are checked and never stored.
  */
 require_once __DIR__ . '/partials/account-page.php';

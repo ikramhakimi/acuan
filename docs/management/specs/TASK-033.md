@@ -86,7 +86,7 @@ renew" and "already with our doctor".
 ### 4. Photos
 
 - Each photo shows a small preview and can be changed. JPG or PNG. `reply_photo_error()` checks each one on the server.
-- The browser makes each photo at most 1,600 px on its longest side before sending. A file it cannot read shows "Choose a JPG or PNG photo."
+- The browser makes each photo at most 1,600 px on its longest side before sending. A file it cannot use shows the message of `file-upload`, with the file name.
 - Mockup: photos are checked and never stored. Only their number is kept, as with a reply to the doctor.
 
 ### 5. Sending
@@ -108,7 +108,7 @@ renew" and "already with our doctor".
 ### 7. Shared code
 
 - The markup of a question moves from `assessment-quiz.php` to a partial that both pages use. The HTML of the quiz stays the same.
-- `assessment.js` gets an option for a form that is sent at the last step and not kept in the browser. The photo step has its own small script.
+- `assessment.js` gets an option for a form that is sent at the last step and not kept in the browser. The photo step uses the `file-upload` component.
   TASK-032 uses both again.
 
 ### 8. Preview states
@@ -129,8 +129,8 @@ In Prescription Expired, Renew Prescription opens Photos. Send to My Doctor in t
 ## Allowed files
 
 - New: `pages/site/account-renewal.php`, `pages/site/data/renewal.php` (rounds, questions, rules), `pages/site/partials/assessment-step.php`,
-  `pages/site/partials/photo-step.js`
-- `src/routes.php`: the route. `scripts/app.js`: the line that loads the photo script
+  `components/file-upload/` (from `main`; it replaced `photo-step.js` on 2026-12-30, by the owner's decision)
+- `src/routes.php`: the route. `scripts/app.js`: comes from `main`
 - `pages/site/assessment-quiz.php`: use the partial. `pages/site/partials/assessment.js`: the option of part 7
 - `layouts/partials/site/assessment-header.php`: labels and exit link as optional values
 - `pages/site/account.php`, `account-prescriptions.php`, `account-assessments.php`, `account-assessment.php`, `partials/account-page.php`
