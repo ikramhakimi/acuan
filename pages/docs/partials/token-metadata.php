@@ -80,6 +80,7 @@ return [
   '--color-success-soft'               => ['bg-success-soft', 'Fill of a small success label, such as a badge.', 'colors'],
   '--color-success-border'             => ['border-success-border', 'Outline around success-subtle.', 'colors'],
   '--color-warning'                    => ['text-warning', 'Needs attention soon.', 'colors'],
+  '--color-warning-bright'             => ['bg-warning-bright', 'Shapes without text, such as the fill of a progress bar. Too light for text, or behind it.', 'colors'],
   '--text-color-on-warning'            => ['text-on-warning', 'Titles and important text on a solid warning fill.', 'colors'],
   '--text-color-on-warning-body'       => ['text-on-warning-body', 'Body text on a solid warning fill.', 'colors'],
   '--text-color-on-warning-muted'      => ['text-on-warning-muted', 'Hints and metadata on a solid warning fill.', 'colors'],

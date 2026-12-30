@@ -143,6 +143,7 @@ $status_tokens = [
   'success-soft'                  => ['bg-success-soft', 'Fill of a small success label, such as a badge.'],
   'success-border'                => ['bg-success-border', 'Outline around success-subtle.'],
   'warning'                       => ['bg-warning', 'Needs attention soon.'],
+  'warning-bright'                => ['bg-warning-bright', 'Shapes without text, such as the fill of a progress bar.'],
   '--text-color-on-warning'       => ['bg-(--text-color-on-warning)', 'Titles and important text on a solid warning fill.'],
   '--text-color-on-warning-body'  => ['bg-(--text-color-on-warning-body)', 'Body text on a solid warning fill.'],
   '--text-color-on-warning-muted' => ['bg-(--text-color-on-warning-muted)', 'Hints and metadata on a solid warning fill.'],
