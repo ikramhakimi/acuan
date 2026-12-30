@@ -219,7 +219,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-075 · Same thin edge on every picture
 
-- Status: In Review
+- Status: Completed
 - Priority: High
 - Size: M
 - Assignee: Claude
@@ -237,7 +237,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-076 · Clearer product rows with supply left
 
-- Status: In Review
+- Status: Completed
 - Priority: High
 - Size: S
 - Assignee: Claude
@@ -255,7 +255,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-077 · Refill card in the side panel
 
-- Status: In Review
+- Status: Completed
 - Priority: High
 - Size: M
 - Assignee: Claude
@@ -270,7 +270,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
   - The date counts back 2 working days. When that is today or earlier, the card says to order today
   - Nothing overflows at 1440px and 390px
 - Relevant files: `pages/site/account.php`
-- Verification: Checked by script on 31 December 2026 at 1440px and 390px: the card in the preview Refill Due, with order by 5 January for 7 days left. The text for 2 days or less was not seen on a page, because no preview has it. Order Refill itself was not changed or tested again. The owner then asked for a border and shadow on the card, which were added. Code review passed on 31 December 2026 after its findings were fixed. Review in `docs/reviews/CODE-REVIEW.md`
+- Verification: Checked by script on 31 December 2026 at 1440px and 390px: the card in the preview Refill Due, with order by 5 January for 7 days left. The text for 2 days or less was not seen on a page, because no preview has it. Order Refill itself was not changed or tested again. The owner then asked for a border and shadow on the card, which were added. The owner closed the task on 31 December 2026: "ok, tandakan Completed" Code review passed on 31 December 2026 after its findings were fixed. Review in `docs/reviews/CODE-REVIEW.md`
 
 ## M2. Demo controls
 
@@ -352,7 +352,7 @@ Progress: `php .agents/skills/flow-pm/progress.php`
 
 ### TASK-078 · Grouped list of preview states
 
-- Status: In Review
+- Status: Completed
 - Priority: High
 - Size: M
 - Assignee: Claude

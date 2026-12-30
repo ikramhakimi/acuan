@@ -3,8 +3,7 @@
 31 December 2026, branch `sites-RRClinic`. `rr-task-033`, with TASK-031, 033 and 036, is merged in. M4 is done, and M5, the time after delivery, has
 TASK-034 left. TASK-035 is completed. No next task is chosen yet. `NEXT-TASK.md` still holds the spec of TASK-035.
 
-- **In Review:** TASK-075, 076, 077 and 078, built by Claude. Reviewed and committed, not pushed. They wait for the owner to call them Completed.
-- **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032, 033, 035, 036, 037, 038, 039, 070, 071, 072, 073 and 074. The account pages show
+- **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032, 033, 035, 036, 037, 038, 039, 070, 071, 072, 073, 074, 075, 076, 077 and 078. The account pages show
   demo records to every client, at the owner's request. Keep them.
 - **Open points of TASK-027, for the owner:** Start Free Assessment on an Rx product page loses the product, the decision comes after the refill panel at
   390px, and a long email breaks on the confirmation page. See `docs/reviews/CODE-REVIEW.md`.

@@ -2,12 +2,12 @@
 
 Copy of the last run of `php .agents/skills/flow-pm/progress.php`. When they differ, the script is right.
 
-Updated: 31 December 2026. **Client side: 104 of 117 points, 89%.**
+Updated: 31 December 2026. **Client side: 111 of 117 points, 95%.**
 
 | Milestone | Points done | Progress |
 | --- | --- | --- |
-| M1. Account pages | 25 of 30 | 83% |
-| M2. Demo controls | 8 of 10 | 80% |
+| M1. Account pages | 30 of 30 | 100% |
+| M2. Demo controls | 10 of 10 | 100% |
 | M3. Fix what gets in the way of a demo | 5 of 5 | 100% |
 | M4. Rx product, not counting the finished modal | 18 of 18 | 100% |
 | M5. After delivery | 12 of 14 | 86% |
@@ -20,6 +20,7 @@ Updated: 31 December 2026. **Client side: 104 of 117 points, 89%.**
 
 Newest first: date, task, result, and where the proof is.
 
+- 31 December 2026: TASK-075, 076, 077 and 078, picture edges, product rows, refill card and preview groups, completed. Built by Claude. The code review passed after fixes, and the owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 31 December 2026: TASK-035, the refill approval for prescription products, completed. Built by Claude. The code review passed after one correction, and the owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 31 December 2026: TASK-075, 076, 077 and 078 added at the owner's request and built by Claude. They are In Review. The total went from 110 to 117 points, so 93% became 87%. No work was lost. Proof in TASKS.
 - 30 December 2026: TASK-032, the check-in page, completed. Built by Claude, with the section Your Check-ins added at the owner's request. The code review passed after one correction, and the owner accepted the UI. Proof in TASKS and `docs/reviews/`.
