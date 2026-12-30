@@ -20,6 +20,12 @@ function asset(string $path): string
   return url($path) . (is_file($file) ? '?v=' . filemtime($file) : '');
 }
 
+/** True when the request comes from this computer. Development tools show only then. */
+function is_local_request(): bool
+{
+  return in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
+}
+
 /** Renders components/<name>/<name>.php. The component reads its data from $props. */
 function component(string $name, array $props = []): void
 {

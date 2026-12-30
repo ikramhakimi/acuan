@@ -19,5 +19,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= e(asset('build/app.css')); ?>">
+  <?php if (is_local_request()): ?>
+    <?php include __DIR__ . '/font-preview.php'; ?>
+  <?php endif; ?>
   <script src="<?= e(asset('build/app.js')); ?>" defer></script>
 </head>

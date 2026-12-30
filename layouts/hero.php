@@ -15,5 +15,8 @@ $head_noindex = true;
   <main class="hero-main outline-hidden" id="main" tabindex="-1">
     <?= $content; ?>
   </main>
+  <?php if (is_local_request()): ?>
+    <?php include __DIR__ . '/partials/site/font-switcher.php'; ?>
+  <?php endif; ?>
 </body>
 </html>

@@ -40,5 +40,8 @@ $main_spacing    = $has_band ? 'pb-page-y' : 'py-page-y';
   <?php if ($preview_group !== []): ?>
     <?php include __DIR__ . '/partials/site/preview-switcher.php'; ?>
   <?php endif; ?>
+  <?php if (is_local_request()): ?>
+    <?php include __DIR__ . '/partials/site/font-switcher.php'; ?>
+  <?php endif; ?>
 </body>
 </html>

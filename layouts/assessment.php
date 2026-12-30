@@ -18,5 +18,8 @@ $preview_spacing = $preview_group === [] ? ''
   <?php if ($preview_group !== []): ?>
     <?php include __DIR__ . '/partials/site/preview-switcher.php'; ?>
   <?php endif; ?>
+  <?php if (is_local_request()): ?>
+    <?php include __DIR__ . '/partials/site/font-switcher.php'; ?>
+  <?php endif; ?>
 </body>
 </html>
