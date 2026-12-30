@@ -3,11 +3,13 @@
  * Component: button
  * Purpose:   Triggers an action, or links to a page when `href` is set.
  * Structure: <a> with href, otherwise <button>. A disabled link renders as a disabled <button>.
- *            Optional icon beside the label, or on its own with icon_only. Loading behaviour is in button.js.
+ *            Optional count after the label. Optional icon beside them, or on its own with icon_only.
+ *            Loading behaviour is in button.js.
  * Data:      See button.docs.php.
  */
 $props = array_merge([
   'label'         => '',
+  'count'         => '',
   'variant'       => 'primary',
   'size'          => 'md',
   'shape'         => 'default',
@@ -30,6 +32,15 @@ $variants = [
   'dark'      => 'border-transparent bg-inverse text-on-inverse shadow-raised hover:bg-inverse-hover active:bg-inverse-pressed',
   'ghost'     => 'border-transparent bg-transparent text-strong hover:bg-hover active:bg-pressed',
   'danger'    => 'border-transparent bg-danger text-on-danger shadow-raised hover:bg-danger-hover active:bg-danger-pressed',
+];
+
+// The count is quieter than the label. On dark, it gets lighter with the fill so it stays readable.
+$count_colors = [
+  'primary'   => 'text-on-primary-muted',
+  'secondary' => 'text-muted',
+  'dark'      => 'text-on-inverse-muted group-hover/button:text-on-inverse-body group-active/button:text-on-inverse-body',
+  'ghost'     => 'text-muted',
+  'danger'    => 'text-on-danger-muted',
 ];
 
 // The after: layer extends the hit area to 44px on touch screens without changing the visible size.
@@ -78,6 +89,7 @@ $icon_nudges = [
 
 $is_link     = $props['href'] !== '' && !$props['disabled'];
 $has_icon    = $props['icon'] !== '';
+$has_count   = !$props['icon_only'] && (string) $props['count'] !== '';
 $has_spinner = !$is_link && ($props['loading'] || $props['type'] === 'submit');
 
 $classes = class_names(
@@ -92,6 +104,11 @@ $classes = class_names(
   variant($variants, $props['variant']),
   $props['class'],
   'js-button'
+);
+
+$count_classes = class_names(
+  'button-count font-normal tabular-nums group-disabled/button:text-inherit',
+  variant($count_colors, $props['variant'])
 );
 
 // An icon needs the label as its name. With text, attributes can set a longer one, such as “Remove Alex”.
@@ -134,6 +151,9 @@ $icon_props = [
 <?php endif; ?>
 <?php if (!$props['icon_only']): ?>
   <?= e($props['label']); ?>
+<?php endif; ?>
+<?php if ($has_count): ?>
+  <span class="<?= e($count_classes); ?>"><?= e($props['count']); ?></span>
 <?php endif; ?>
 <?php if ($has_icon && $is_icon_end): ?>
   <?php component('icon', $icon_props); ?>

@@ -35,6 +35,7 @@ CODE,
       ['spinner', 'Shown while loading. It replaces the icon.'],
       ['icon', 'Optional. Before the label, or after it with icon_position.'],
       ['label', 'Always required. With icon_only, only screen readers get it.'],
+      ['count', 'Optional. A quieter number after the label.'],
     ],
   ],
   'accessibility' => [
@@ -93,6 +94,15 @@ CODE,
       ],
     ],
     [
+      'title'       => 'Count',
+      'description' => 'Shows how many items a filter or view holds. Zero is shown too. The color follows the variant.',
+      'items'       => [
+        ['label' => 'All', 'count' => 7, 'variant' => 'dark', 'size' => 'sm'],
+        ['label' => 'Planned', 'count' => 5, 'variant' => 'secondary', 'size' => 'sm'],
+        ['label' => 'Blocked', 'count' => 0, 'variant' => 'secondary', 'size' => 'sm'],
+      ],
+    ],
+    [
       'title'       => 'Loading',
       'description' => 'Keeps focus and ignores clicks. A submit button starts loading by itself when its form is sent.',
       'items'       => [
@@ -112,6 +122,7 @@ CODE,
   'related'       => ['button-group', 'link', 'menu', 'form'],
   'props'         => [
     ['label', 'string', "''", 'Button text. Required, also with icon_only.'],
+    ['count', 'int|string', "''", 'Number after the label. 0 is shown, an empty string is not. Ignored with icon_only.'],
     ['variant', 'string', "'primary'", 'primary, secondary, dark, ghost or danger.'],
     ['size', 'string', "'md'", 'sm, compact, md or lg.'],
     ['shape', 'string', "'default'", 'default or pill.'],
