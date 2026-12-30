@@ -297,7 +297,7 @@ function token_values(): array
   return array_map('token_display_value', array_column(theme_declarations(), 'value', 'name'));
 }
 
-/** Name of the current font: the first one in a font token, without quotes, e.g. '--font-sans' => 'Google Sans'. */
+/** Current font name: the first one in a font token, without quotes, e.g. '--font-sans' => 'Strichpunkt Sans'. */
 function font_family_name(string $token): string
 {
   return trim((string) strtok(token_values()[$token] ?? '', ','), " \"'");

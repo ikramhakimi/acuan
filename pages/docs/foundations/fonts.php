@@ -6,7 +6,7 @@ $text_roles  = $typography['roles'];
 
 // The names come from styles/tokens.css, so they always match the current fonts.
 $families = [
-  'font-sans' => [font_family_name('--font-sans'), 'All interface and page text. Falls back to the system font.'],
+  'font-sans' => [font_family_name('--font-sans'), 'All interface and page text. Falls back to Google Sans Flex, then Inter.'],
   'font-mono' => [font_family_name('--font-mono'), 'Code, token names and reference numbers. Falls back to the system mono font.'],
 ];
 

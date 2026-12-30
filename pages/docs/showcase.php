@@ -44,6 +44,12 @@ $scenes = [
   </nav>
 </header>
 
+<?php if (is_local_request()): ?>
+  <section class="showcase-font mt-group" id="font-preview">
+    <?php include APP_ROOT . '/layouts/partials/font-picker.php'; ?>
+  </section>
+<?php endif; ?>
+
 <?php foreach ($scenes as $id => $section): ?>
   <section class="showcase-section mt-section" id="<?= e($id); ?>">
     <?php include __DIR__ . '/partials/overview-heading.php'; ?>

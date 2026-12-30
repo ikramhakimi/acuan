@@ -15,6 +15,13 @@ app's base URL. The route is available to loopback requests only. Keep sensitive
 Each sprint task has equal weight. Only completed tasks count toward the percentage.
 The dashboard reads the saved file on every request. Git commits do not change task status automatically.
 
+## Font preview
+
+Choose a sans font on the dashboard or in the Showcase to see it on every page. The choice stays in
+`localStorage`, in this browser only, until you go back to the current token. To keep a font, copy the
+line into `styles/tokens.css`, and the link into `layouts/partials/head.php` when the picker shows one.
+Add fonts to the list in `layouts/partials/font-picker.php`. Like the dashboard, it works on loopback requests only.
+
 ## New components
 
 Track proposals under `components` in priority order. Each name maps to a priority, status and use case.

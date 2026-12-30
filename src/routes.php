@@ -15,7 +15,7 @@ $routes = [
   '/docs/components/{slug}'  => ['page' => 'docs/component', 'layout' => 'docs'],
 ];
 
-if (in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+if (is_local_request()) {
   $routes['/development'] = ['page' => 'development', 'layout' => 'showcase'];
 }
 
