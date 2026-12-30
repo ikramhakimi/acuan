@@ -280,19 +280,47 @@ function account_prescriptions(bool $with_demo = false): array
   return $prescriptions;
 }
 
-/** Whether the person can order a product now. A prescription product needs an active prescription. */
+/** Whether this client ordered the product since sending the current assessment. */
+function rx_ordered(array $product): bool
+{
+  $sent_at = $_SESSION['assessment']['sent_at'] ?? null;
+  if ($sent_at === null || site_account() === null) {
+    return false;
+  }
+
+  foreach (session_orders() as $order) {
+    if ($order['at'] < $sent_at) {
+      continue;
+    }
+
+    foreach ($order['lines'] as $line) {
+      if ($line['product']['id'] === $product['id']) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
+/** An active prescription covers its remaining packs. A recommendation covers one order. */
 function can_order(array $product): bool
 {
   if (!$product['prescription']) {
     return can_add_to_cart($product);
   }
 
-  $active = array_filter(
-    account_prescriptions(true),
-    fn (array $item): bool => $item['is_active'] && $item['product']['id'] === $product['id']
-  );
+  if ($product['stock'] <= 0 || site_account() === null) {
+    return false;
+  }
 
-  return $product['stock'] > 0 && $active !== [];
+  foreach (account_prescriptions(true) as $item) {
+    if ($item['is_active'] && $item['product']['id'] === $product['id']) {
+      return true;
+    }
+  }
+
+  return (rx_decision()['product']['id'] ?? '') === $product['id'] && !rx_ordered($product);
 }
 
 /** Puts everything from an earlier order in the cart again. Returns the same as cart_change(). */

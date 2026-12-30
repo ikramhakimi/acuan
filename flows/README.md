@@ -38,7 +38,7 @@ flowchart TD
 | [Dashboard operations](dashboard-operations.md) | How products, orders, follow-ups and assessments hand work to each other | Planned |
 | [Cart drawer](cart-drawer.md) | Empty cart, shop, adding and changing products, assessment, checkout | Complete as a mockup |
 | [Cart drawer tasks](cart-drawer-tasks.md) | Pointer to the task list, `docs/management/TASKS.md` | Moved |
-| [Rx product](rx-product.md) | Prescription products: why a doctor comes first, assessment, sign up, recommendation, buying | Modal built, the rest planned |
+| [Rx product](rx-product.md) | Prescription products: why a doctor comes first, assessment, sign up, recommendation, buying | Built, except the log in at checkout |
 | [Rx product tasks](rx-product-tasks.md) | Pointer to the task list, `docs/management/TASKS.md` | Moved |
 
 ## Where to start

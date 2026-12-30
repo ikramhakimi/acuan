@@ -178,6 +178,14 @@ Errors, "Nothing chosen".
 
 On `/shop`, Logged In shows the active prescription.
 
+### TASK-024: the recommended product is ordered
+
+Right after Rx Recommended in **Client journey**, **Shop** and **Product**, where it opens RR-012:
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `rx-ordered` | Rx Ordered | The recommended pack is paid |
+
 ### Later tasks
 
 A task that adds a state to a page also adds it to `preview-states.php`: TASK-031 to TASK-035 for follow-ups, check-in and

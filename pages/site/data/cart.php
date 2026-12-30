@@ -246,6 +246,13 @@ function cart_change(string $action, string $id, int $quantity): array
   }
 
   if (!can_order($product)) {
+    if ((rx_decision()['product']['id'] ?? '') === $id && rx_ordered($product)) {
+      return [
+        'ok'      => false,
+        'message' => 'You have already ordered this product. Your doctor checks in with you before the next pack.',
+      ];
+    }
+
     return ['ok' => false, 'message' => 'This product needs a prescription. Start with the free assessment.'];
   }
 

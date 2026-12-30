@@ -97,7 +97,11 @@ $assurances = [
       <?php if ($can_buy): ?>
         <p>You can order one pack at a time.</p>
       <?php else: ?>
-        <p>Our doctor says this product suits you.</p>
+        <?php if (rx_ordered($product)): ?>
+          <p>You have ordered your pack. Your doctor checks in with you before the next one.</p>
+        <?php else: ?>
+          <p>Our doctor says this product suits you.</p>
+        <?php endif; ?>
         <?php component('button', [
           'label' => 'See Care Plan',
           'href'  => preview_account_url(assessment_url(own_assessment_number())),

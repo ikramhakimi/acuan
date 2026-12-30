@@ -1,7 +1,8 @@
 # Rx product
 
 Last checked against the code: 30 December 2026. The modal, the product in the assessment and the sample decision are built.
-The account and the shop show the decision. The rest is planned, except the parts marked **Exists**.
+The account and the shop show the decision, and the recommended product can be ordered. The rest is planned, except the parts marked
+**Exists**.
 The task list and effort are in [rx-product-tasks.md](rx-product-tasks.md).
 
 ## Goal
@@ -33,8 +34,6 @@ flowchart TD
   status -->|With the doctor| wait[Answers under review]
   status -->|Recommended| page[Product page with Add to Cart]
   status -->|Not recommended| talk[Talk to our doctor]
-  classDef planned stroke-dasharray:5 4
-  class page planned
 ```
 
 ### Starting or continuing an assessment
@@ -64,8 +63,6 @@ flowchart TD
   review -->|Talk first| talk[Talk to our doctor]
   account --> page[Product page with Add to Cart]
   alternative --> page
-  classDef planned stroke-dasharray:5 4
-  class account,alternative,page planned
 ```
 
 ### From product to checkout
@@ -80,7 +77,7 @@ flowchart TD
   talk -->|WhatsApp| chat[Clinic team]
   cart --> checkout[Checkout · Log in for Rx]
   classDef planned stroke-dasharray:5 4
-  class page,checkout planned
+  class checkout planned
 ```
 
 ## The modal
@@ -145,6 +142,7 @@ Do not add a law, a poison group or a penalty to the copy until the clinic has c
 | With the doctor | In Review | "Your Answers Are with Our Doctor". View Account, and products without Rx |
 | Doctor has a question | Reply to Doctor | "Our Doctor Has a Question". Reply to Doctor, and products without Rx |
 | Recommended | Recommended for You, and Add to Cart | None. The card opens the product page |
+| Recommended, and ordered | Recommended for You. View Product on the card, and See Care Plan on the page | None. The card opens the product page |
 | Another product fits better | Talk to Our Doctor | Names the product the doctor chose, with a link to it, and products without Rx |
 | Needs a talk first | Talk to Our Doctor | "Our doctor would like to ask you more first." WhatsApp, and products without Rx |
 | Sold out | Sold out | None. The product page offers WhatsApp |
@@ -155,14 +153,18 @@ All of these exist (**Exists**, `rx_state()` in `pages/site/data/account.php`).
   the product they are about. The rest say Start Assessment.
 - A recommendation covers the named product only. The other Rx products stay closed.
 - An active prescription also counts as Recommended for You, except when the last decision about that product says otherwise.
-- Until Add to Cart opens for a recommended product, its card says View Product and its page says See Care Plan.
 
 ## Buying after a recommendation
 
-- Add to Cart opens for the recommended product, one pack at a time.
-- The server decides. A form sent by hand for any other Rx product is refused (**Exists** for all Rx products).
+- Add to Cart opens for the recommended product, one pack at a time, in the account, the shop and on its page (**Exists**).
+- One recommendation covers one order. After it, the account says Already ordered, and the product page says "You have ordered your pack. Your
+  doctor checks in with you before the next one." (**Exists**)
+- The next pack waits for a check-in and the doctor's approval, or a new assessment. See [client-journey.md](client-journey.md).
+- An active prescription is separate: its product can be ordered while it has packs left (**Exists**).
+- The server decides, with `can_order()` in `pages/site/data/account.php`. A form sent by hand for any other Rx product is refused (**Exists**).
+- A new assessment replaces the last one, so the product of the old decision leaves the cart (**Exists**).
 - Checkout asks for a log in when the cart has an Rx product.
-- Log Out clears the assessment but keeps the cart, so Rx products must leave the cart at the same time.
+- Log Out clears the assessment but keeps the cart, so Rx products leave the cart at the same time (**Exists**).
 
 ## Mockup
 
@@ -181,7 +183,7 @@ All of these exist (**Exists**, `rx_state()` in `pages/site/data/account.php`).
 - After a recent illness or surgery the doctor asks a question first. Once the client replies, they still need a talk.
 - The decision is the first card on `/account`, with the product or Message Us. The result page and the list show the doctor's message, and the
   product after the everyday picks. The products inside a recommended kit are not also listed one by one (**Exists**).
-- Until Add to Cart opens for a recommended product, its row shows View Product. `RR-006` can be ordered through the demo prescription.
+- `RR-006` can always be ordered by a logged-in client through the demo prescription, while it has packs left.
 - Someone who starts the assessment without a product gets the everyday picks, or a question first after an illness.
 
 ## Files
@@ -196,8 +198,8 @@ All of these exist (**Exists**, `rx_state()` in `pages/site/data/account.php`).
 | `pages/site/partials/cart.js` | **Built.** Closes the modal before the cart opens |
 | `pages/site/assessment-quiz.php`, `assessment-quiz-register.php`, `assessment-quiz-complete.php`, `login.php`, `register.php` | **Built.** Show and send the product |
 | `pages/site/data/assessment.php` | **Built.** More answers in the health question |
-| `pages/site/data/account.php` | **Built.** Keep the product with the sent answers, clear it on Log Out, the sample decision and the state in the shop |
-| `pages/site/data/cart.php` | **Built:** which products without Rx to offer. Planned: allow only the recommended Rx product |
+| `pages/site/data/account.php` | **Built.** Keep the product with the sent answers, clear it on Log Out, the sample decision, the state in the shop and who can order |
+| `pages/site/data/cart.php` | **Built.** Which products without Rx to offer, and the message for a refused Rx product |
 | `pages/site/account.php`, `account-assessment.php`, `account-assessments.php`, `partials/account-page.php` | **Built.** Show the decision |
 | `pages/site/checkout.php` | Planned: ask for a log in |
 
@@ -220,4 +222,4 @@ For the clinic, before launch. None of them stops the mockup.
 - **Showing names and prices.** Confirm that Rx products may be shown to the public under the Medicines (Advertisement
   and Sale) Act 1956, and whether the pages need approval.
 - **Returns and discounts.** Confirm whether the 14-day return and the 10% set offer apply to Rx products and kits.
-- **How long a recommendation lasts**, and how many packs it covers.
+- **How long a recommendation lasts**, and how many packs it covers. The mockup allows one order of one pack, without an end date.

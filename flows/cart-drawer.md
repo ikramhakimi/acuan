@@ -126,4 +126,5 @@ This is a clickable mockup. Everything a visitor enters stays in their own PHP s
 - Every cart form also works without JavaScript, through `/cart`.
 - Saved assessment answers are cleared on Exit and on the complete page.
 - The product photo is the `photo` field of its record in `pages/site/data/clinic-products.php`.
-- Rx products cannot go in the cart.
+- An Rx product goes in the cart only when the doctor recommended it or a prescription for it is active, one pack at a time. See
+  [rx-product.md](rx-product.md).

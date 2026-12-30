@@ -2,6 +2,15 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-024, attempt 1 · 30 December 2026 · Passed
+
+Reviewed: `.agents/runs/TASK-024/attempt-1/task.diff`, by the `code-reviewer` agent. Codex built it. The master ran the checks that reading
+cannot prove.
+
+- No findings. Only the 5 allowed files changed.
+- Note: the comment at the top of `pages/site/data/clinic-products.php` still says Rx products cannot go in the cart. The file was outside the spec.
+- Older fault, open for the owner: at 390px an order number can break after a hyphen, as in "RR-261230-" and "6142".
+
 ## TASK-023, attempt 2 · 30 December 2026 · Passed after one correction
 
 Reviewed: `.agents/runs/TASK-023/attempt-1/task.diff` and `attempt-2/task.diff`, by the `code-reviewer` agent.

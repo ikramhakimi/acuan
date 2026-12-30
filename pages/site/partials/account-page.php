@@ -176,6 +176,8 @@ function account_rx_row(array $assessment): void
       'variant'    => 'secondary',
       'attributes' => ['aria-label' => 'Add to Cart: ' . $product['name']],
     ]);
+  } elseif (rx_ordered($product)) {
+    echo '<p>Already ordered</p>';
   } else {
     component('button', [
       'label'      => 'View Product',

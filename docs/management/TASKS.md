@@ -553,21 +553,30 @@ all three.
 
 ### TASK-024 · Allow the recommended Rx product in the cart
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: M
 - Assignee: Developer
 - Model: gpt-6.3-astra
 - Effort: high
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-024"
 - Depends on: TASK-021, TASK-022, TASK-023
 - Description: Allow the recommended Rx product in the cart, one pack at a time
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: after the doctor recommends an Rx product, the client can buy it from the account.
-  - A form sent by hand for an Rx product that the doctor did not recommend is refused
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - In Live, a client who asks about `RR-012` and gets it can press Add to Cart on `/account`, on the result page, on the list, on the card and on the product page. Each puts one Finox Pro, 30 Capsules in the cart.
+  - The same client can go through checkout and payment to the confirmation, and the order shows on `/account` and `/account/orders`.
+  - A client who asks about `RR-012` and gets Finox Red can add `RR-008`. `RR-012` sent by hand is refused.
+  - With a kit, such as `RR-016`, the kit can be added. `RR-012` inside it, sent by hand on its own, is refused.
+  - Sent by hand, an Rx product is refused for a guest, before the 60 seconds are over, while the doctor has a question, and after a talk. The exception is `RR-006`, with its demo prescription, for a logged-in client.
+  - A second pack is refused with "You can order one pack of a prescription product at a time.", with add and with update.
+  - After the order, the account says Already ordered, the product page says "You have ordered your pack.", and the product sent by hand is refused with the new message. `RR-006` can still be ordered while its prescription has packs left.
+  - With the product in the cart, Log Out removes it. After a new assessment is sent, the product of the old decision is no longer in the cart or the checkout.
+  - `?state=rx-recommended` and `?state=rx-alternative`: Add to Cart for the chosen product on `/account`, `/shop` and `/product`, with the sticky bar on its product page. `RR-008` in the second.
+  - `?state=rx-ordered` on `/account`, `/account/orders`, `/shop` and `/product?id=RR-012` shows the texts of section 2 and the order.
+  - The other preview states, the everyday products and the guest pages are as before.
+  - Nothing overflows or overlaps at 1440px and 390px. The new controls work with the keyboard. No PHP warning on 7.4 and 8.x.
+- Relevant files: `pages/site/data/account.php`, `pages/site/data/cart.php`, `pages/site/partials/account-page.php`, `pages/site/partials/product-buy.php`, `pages/site/data/preview-states.php`. Spec in `docs/management/NEXT-TASK.md`
+- Verification: Checked on 30 December 2026, all 12 criteria met. On the local site, 55 checks with `curl` sessions passed on PHP 7.4 and 8.2: the recommended product, Finox Red in its place, a kit, a guest, the 60 seconds of review, a question, a talk, the second pack, the order, Log Out and a new assessment. In Chrome at 390px, Add to Cart worked with the keyboard in all five places and the client got to the confirmation. At 1440px and 390px nothing overflows in `rx-recommended`, `rx-alternative` and `rx-ordered`. The HTML of the other preview states, the everyday products and the guest pages is the same as before. No PHP warning on 7.4 and 8.2. Built by Codex in one attempt. Code review passed. The owner accepted the UI: "UI OK". Review in `docs/reviews/CODE-REVIEW.md`
 
 ### TASK-025 · Remove Rx products on log out
 
@@ -913,7 +922,7 @@ all three.
 
 ### TASK-070 · Refuse other Rx products on the server
 
-- Status: Backlog
+- Status: Completed
 - Priority: Low
 - Size: -
 - Assignee: Master
@@ -924,8 +933,8 @@ all three.
 - Description: Refuse an Rx product that the doctor did not recommend, also when a form is sent by hand. Built as part of TASK-024, so it has no points of its own. Close it when that criterion is met
 - Acceptance criteria:
   - The description is true on the local site
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `flows/rx-product.md`. `can_order()` in `pages/site/data/account.php`
+- Verification: Checked on 30 December 2026 with TASK-024: another Rx product sent by hand was refused for a guest, during the review, during a question, after a talk, after another product was chosen, and inside a kit. Review in `docs/reviews/CODE-REVIEW.md`
 
 ## Clinic decisions before launch
 

@@ -113,6 +113,7 @@ function preview_states(string $page): array
         'pending'        => $state('With Our Doctor', 'Answers sent, no decision yet', 'A-1042') + $target,
         'question'       => $state('Doctor Has a Question', "Waiting for the client's reply", 'A-1126') + $target,
         'rx-recommended' => $state('Rx Recommended', 'The product they asked about', 'A-1042') + $target,
+        'rx-ordered'     => $state('Rx Ordered', 'The recommended pack is paid', 'A-1042') + $target,
         'rx-alternative' => $state('Another Rx Fits Better', 'Finox Red instead of Finox Pro', 'A-1042') + $target,
         'rx-talk'        => $state('Rx Needs a Talk', 'The doctor asks more first', 'A-1042') + $target,
       ];
@@ -155,6 +156,7 @@ function preview_states(string $page): array
     'plan'           => $state('Care Plan Ready', 'Products and a prescription, nothing ordered', 'A-1042'),
     'advice'         => $state("Doctor's Advice", 'No products, a clinic visit instead', 'A-0714'),
     'rx-recommended' => $state('Rx Recommended', 'The product they asked about', 'A-1042'),
+    'rx-ordered'     => $state('Rx Ordered', 'The recommended pack is paid', 'A-1042'),
     'rx-alternative' => $state('Another Rx Fits Better', 'Finox Red instead of Finox Pro', 'A-1042'),
     'rx-talk'        => $state('Rx Needs a Talk', "Doctor's advice, no products", 'A-1042'),
     'closed'         => $state('Assessment Closed', 'No reply within 14 days', 'A-0562'),
@@ -236,7 +238,7 @@ function preview_session(string $key, array $state): array
     return $session;
   }
 
-  // Before the first order the assessment belongs to the session, as it would for a new client in Live.
+  // The assessment belongs to the session, as it would for a new client in Live.
   $account = [
     'id'            => 'danial.lee@example.com',
     'name'          => 'Danial Lee',
@@ -285,7 +287,27 @@ function preview_session(string $key, array $state): array
     $assessment['reviewed']      = $rx['issued'];
   }
 
-  return ['account' => $account, 'assessment' => $assessment, 'preview_records' => $records];
+  $session = ['account' => $account, 'assessment' => $assessment, 'preview_records' => $records];
+  if ($key === 'rx-ordered') {
+    $order = [
+      'number'   => 'RR-' . clinic_date('ymd', $now) . '-6142',
+      'date'     => clinic_date('j F Y', $now),
+      'state'    => 'ordered',
+      'arrival'  => 'Arrives in 1–2 working days',
+      'tracking' => '',
+      'lines'    => [$assessment['product'] => 1],
+      'details'  => $sample['orders'][0]['details'] + [
+        'name'    => $account['name'],
+        'email'   => $account['email'],
+        'phone'   => $account['phone'],
+        'payment' => 'card',
+      ],
+    ];
+    $session['order']  = preview_confirmation_order($order, $account['id']);
+    $session['orders'] = [$session['order']];
+  }
+
+  return $session;
 }
 
 /** The sample offer in one state. The check-in and the offer are always earlier than a consultation in the past. */
