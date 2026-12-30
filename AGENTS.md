@@ -48,6 +48,23 @@ Aim for exceptional work in all open-ended design, not only prototypes.
 Before changing UI, read `styles/tokens.css`, the implementation and `<name>.docs.php` of the components involved, and
 the relevant Foundations page. Read `DESIGN.md` when present and apply it to the surfaces it covers.
 
+**Foundations lookup.** Before writing markup, open the page for each thing you are about to build, in
+`pages/docs/foundations/`. Start from its classes instead of inventing new ones. Read only the pages the task needs.
+
+| Building | Read |
+| --- | --- |
+| Lines between rows, items or card parts | `dividers.php` |
+| Bullets, steps, rows, labels with values | `lists.php` |
+| Cards, insets, anything inside a card, z-index | `layering.php`, `surfaces.php` |
+| Spacing between and inside groups | `grouping.php` |
+| Page width, columns, breakpoints | `layout.php` |
+| Headings and text roles | `fonts.php` |
+| Form fields, validation, errors | `forms.php` |
+| Buttons, controls, hover, focus, disabled | `sizing.php`, `states.php` |
+| Colors, borders, radius, shadows, icons, motion | the page with that name |
+
+Depart from a visual default only for a design reason, and name it in the report.
+
 - **Components**: improving a shared component includes its default design, and callers receive the change. Check
   direct and composed uses first, such as buttons in a button group. Preserve documented behavior, sizing and
   composition, and adapt affected callers. Add a variant for a distinct use case, or when callers must keep their look.
@@ -167,6 +184,7 @@ wait for or ask about credentials, infrastructure, legal or launch tasks.
 - Check by script first and print text: overflow, missing images, console errors and focus.
 - For new or redesigned pages, sections, blocks and components, including `/docs`, inspect screenshots at 1440px and
   390px. Fix failures against the brief and the checklist in `DESIGN.md` when present.
+- Compare new markup with the Foundations pages it used. Fix differences that have no design reason.
 - Test changed interactions as well as appearance: keyboard, focus, relevant states and reduced motion. For a shared
   component, include representative callers and a composed use. For a precise change, check only what it affects.
 - Open at most one half-size contact sheet per width, plus full-size shots of states that failed or changed.
