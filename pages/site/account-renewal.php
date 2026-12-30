@@ -8,6 +8,11 @@
 require_once __DIR__ . '/partials/account-page.php';
 require_once __DIR__ . '/partials/assessment-step.php';
 
+// First, because a post from another site comes without the session cookie and would only look like a guest.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  require_same_origin();
+}
+
 account_or_login();
 
 $preview_key  = preview_state();
@@ -33,8 +38,6 @@ if ($preview_key === 'renew-errors') {
   $photo_errors = ['front' => 'Choose a JPG or PNG photo.'];
   $errors       = ['photos' => 'Nothing was sent. Choose your 3 photos again.', 'usage' => $answer_error('usage')];
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  require_same_origin();
-
   // An old or repeated form only shows where the renewal is now.
   if ($prescription === null) {
     redirect_to($open_renewal === null ? 'account/prescriptions' : 'account/renewal');
