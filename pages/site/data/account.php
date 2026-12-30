@@ -23,6 +23,17 @@ const SAMPLE_NOTES = [
   'closed'   => '',
 ];
 
+// The same for a client who asked about an Rx product, by the state of rx_decision().
+// {asked} and {product} are product names.
+const SAMPLE_RX_NOTES = [
+  'recommended' => 'I read your answers, and {product} suits what you told me. Read about the side effects before you start, '
+    . 'and message us if anything feels wrong.',
+  'alternative' => 'You asked about {asked}. You haven’t tried finasteride before, so I’d start with {product} instead. '
+    . 'Read about the side effects before you start, and message us if anything feels wrong.',
+  'talk'        => 'Thank you for your answers. I’d like to ask you more before I can say if {asked} is right for you. '
+    . 'Message us, or come and see us at the clinic.',
+];
+
 // Requested Pro product => alternative for a client who has not tried finasteride.
 const SAMPLE_RX_ALTERNATIVES = [
   'RR-012' => 'RR-008',
@@ -537,10 +548,29 @@ function rx_decision(): array
   ];
 }
 
+/** The doctor's message for an outcome. It names the products when the client asked about an Rx product. */
+function assessment_note(string $outcome, array $rx, ?array $requested): string
+{
+  if ($outcome === 'question') {
+    return '';
+  }
+
+  if ($rx['state'] === '' || $requested === null) {
+    return SAMPLE_NOTES[$outcome] ?? '';
+  }
+
+  return strtr(SAMPLE_RX_NOTES[$rx['state']], [
+    '{asked}'   => product_base_name($requested),
+    '{product}' => $rx['product'] === null ? '' : product_base_name($rx['product']),
+  ]);
+}
+
 /**
  * Assessments of the person, newest first, then the demo ones that every client sees:
- * [number, outcome, sent, doctor, reviewed, note, prescription, answers, picks, asked, reply_by, question, reply].
- * picks are products. question is '' when the doctor asked nothing. reply is that of assessment_reply().
+ * [number, outcome, sent, doctor, reviewed, note, prescription, answers, picks, rx, requested, asked, reply_by, question,
+ * reply].
+ * picks are everyday products, without those inside a kit in rx. rx is that of rx_decision(), and requested the Rx product
+ * the client asked about, or null. question is '' when the doctor asked nothing. reply is that of assessment_reply().
  */
 function account_assessments(): array
 {
@@ -553,26 +583,40 @@ function account_assessments(): array
       'reply'   => $reply,
       // A demo assessment stays with the doctor after the reply, until Log Out.
       'outcome' => $reply === null ? $item['outcome'] : '',
-    ] + $item + ['question' => '', 'asked' => '', 'reply_by' => ''];
+    ] + $item + [
+      'question'  => '',
+      'asked'     => '',
+      'reply_by'  => '',
+      'rx'        => ['state' => '', 'product' => null],
+      'requested' => null,
+    ];
   }, demo_records()['assessments']);
 
   // The review of the one sent in this session is pretend: see REVIEW_SECONDS.
   if (assessment_status() !== 'none') {
-    $sent    = $_SESSION['assessment'];
-    $number  = own_assessment_number();
-    $reply   = assessment_reply($number);
-    $outcome = assessment_outcome();
-    $asked   = $sent['sent_at'] + REVIEW_SECONDS;
+    $sent      = $_SESSION['assessment'];
+    $number    = own_assessment_number();
+    $reply     = assessment_reply($number);
+    $outcome   = assessment_outcome();
+    $asked     = $sent['sent_at'] + REVIEW_SECONDS;
+    $rx        = rx_decision();
+    $requested = assessment_product($sent['product'] ?? null);
+    $in_kit    = $rx['product']['items'] ?? [];
     array_unshift($assessments, [
       'number'       => $number,
       'outcome'      => $outcome,
       'sent'         => clinic_date('j F Y', $sent['sent_at']),
       'doctor'       => 'rujhan',
       'reviewed'     => $sent['reviewed'] ?? clinic_date('j F Y', $reply['at'] ?? $sent['sent_at']),
-      'note'         => $outcome === 'question' ? '' : SAMPLE_NOTES[$outcome] ?? '',
+      'note'         => assessment_note($outcome, $rx, $requested),
       'prescription' => $sent['prescription'] ?? '',
       'answers'      => $sent['answers'],
-      'picks'        => doctor_picks(),
+      'picks'        => array_values(array_filter(
+        doctor_picks(),
+        fn (array $pick): bool => !in_array($pick['id'], $in_kit, true)
+      )),
+      'rx'           => $rx,
+      'requested'    => $requested,
       'question'     => $outcome === 'question' || $reply !== null ? SAMPLE_NOTES['question'] : '',
       'asked'        => clinic_date('j F Y', $asked),
       'reply_by'     => clinic_date('j F Y', $asked + REPLY_DAYS * 86400),

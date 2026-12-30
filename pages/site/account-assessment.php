@@ -68,7 +68,6 @@ $titles       = [
   'closed'   => 'Assessment Closed',
 ];
 $outcome      = $assessment['outcome'];
-$shop         = require __DIR__ . '/data/shop.php';
 $ordered_ids  = array_map(fn (array $item): string => $item['product']['id'], account_products());
 $prescription = array_column(account_prescriptions(true), null, 'number')[$assessment['prescription']] ?? null;
 
@@ -153,23 +152,18 @@ if ($outcome === 'question') {
   );
 }
 
-if ($assessment['picks'] !== [] || $prescription !== null) {
+if ($assessment['picks'] !== [] || $assessment['rx']['product'] !== null || $prescription !== null) {
   page_section_card(
     'products',
     'Products for You',
     'Your doctor picked these. You decide what to buy.',
-    fn () => account_assessment_picks($assessment['picks'], $ordered_ids, $prescription)
+    fn () => account_assessment_picks($assessment, $ordered_ids, $prescription)
   );
 }
 
 if ($outcome === 'advice') {
-  $question = 'Hi, I have a question about my assessment ' . $assessment['number'] . '.';
   page_section_card('contact', 'Talk to Us', 'Ask a question on WhatsApp, or arrange a visit.', fn () => $render_buttons([
-    [
-      'label'      => 'Message Us',
-      'href'       => whatsapp_url($shop['whatsapp'], $question),
-      'attributes' => ['target' => '_blank', 'rel' => 'noopener', 'aria-label' => 'Message Us on WhatsApp (opens in a new tab)'],
-    ],
+    account_message_button($assessment),
     ['label' => 'Visit the Clinic', 'href' => url('contact'), 'variant' => 'secondary'],
   ]));
 }

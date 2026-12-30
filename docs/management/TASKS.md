@@ -495,20 +495,30 @@ all three.
 
 ### TASK-022 · Show the decision in the account
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: M
 - Assignee: Developer
 - Model: claude-opus-5-6
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-022"
 - Depends on: TASK-017, TASK-018, TASK-019, TASK-020, TASK-013
 - Description: Show the decision in the account, with the next step
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: each state in the flow can be reached by answering the questions.
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - `/account?state=rx-recommended`: the first card says Your Doctor Recommends Finox Pro, with the Finox Pro row, View Product and See Care Plan. Your Assessment does not show a second time.
+  - `/account?state=rx-alternative`: the first card says Your Doctor Chose Finox Red, names Finox Pro in the text, and has the Finox Red row.
+  - `/account?state=rx-talk`: the first card says Your Doctor Wants to Talk First and names Finox Pro. Message Us opens WhatsApp with the assessment number and the product, and See Advice opens the result page. No product row.
+  - See Care Plan opens the result page in the same state. The message is the one from the table in the spec, and Products for You ends with the Rx product. The list at `/account/assessments` shows the same message and rows.
+  - In Live, the same three answers sent through the assessment give the same three results 60 seconds after sending. Before that, the account says that the doctor is reading the answers, without a decision.
+  - In Live, a client who asks about `RR-006` and gets it sees Add to Cart on the card, and it puts Finas Blue in the cart. For `RR-012` they see View Product, which opens `/product?id=RR-012`.
+  - With a kit, such as `RR-014`, the row says "Set", there is no PHP warning, and `RR-001` and `RR-002` are not listed as separate picks. The empty cart still suggests them.
+  - With a product and a recent illness, the question card shows as today. After the reply and 60 seconds, the card of the talk state shows.
+  - Without a product, the care plan, advice, question and closed states look as before. So do all the older preview states and the demo records.
+  - Product names, messages and links are escaped. The accessible names of Add to Cart and View Product include the product.
+  - Nothing overflows or overlaps at 1440px and 390px, also with the longest name, Root Activator Pro Starter Kit. All controls work with the keyboard and show focus.
+  - No PHP warning on 7.4 and 8.x, also for an assessment without a `product` key.
+- Relevant files: `pages/site/data/account.php`, `pages/site/partials/account-page.php`, `pages/site/account.php`, `pages/site/account-assessment.php`, `pages/site/account-assessments.php`, `pages/site/data/preview-states.php`. Spec in `docs/management/NEXT-TASK.md`
+- Verification: Checked on 30 December 2026, all 12 criteria met. On the local site, eight sets of answers sent with `curl` gave the expected decision after 60 seconds: recommended, another product, a talk, both kit cases, a question and then a talk after the reply, and no decision without a product. `RR-006` went into the cart, and `RR-012` sent by hand was refused. The HTML of 129 older pages is the same as before, apart from the three new preview items. No PHP warning on 7.4, 8.2 and 8.3, also without a `product` key. In Chrome at 1440px and 390px nothing overflows, and the controls of the card work with the keyboard and show focus. Built by Claude. Code review passed without findings. The owner accepted the UI: "UI OK". Review in `docs/reviews/CODE-REVIEW.md`
 
 ### TASK-023 · Show the decision in the shop
 

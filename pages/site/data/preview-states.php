@@ -134,16 +134,19 @@ function preview_states(string $page): array
   }
 
   $states += [
-    'pending'  => $state('With Our Doctor', 'Assessment sent, no answer yet', 'A-1042'),
-    'question' => $state('Doctor Has a Question', "Waiting for the client's reply", 'A-1126'),
-    'plan'     => $state('Care Plan Ready', 'Products and a prescription, nothing ordered', 'A-1042'),
-    'advice'   => $state("Doctor's Advice", 'No products, a clinic visit instead', 'A-0714'),
-    'closed'   => $state('Assessment Closed', 'No reply within 14 days', 'A-0562'),
-    'ordered'  => $state('Order Placed', 'Paid, not shipped yet', 'A-1042'),
-    'shipped'  => $state('On Its Way', 'Shipped, with tracking', 'A-1042'),
-    'using'    => $state('On Treatment', 'Delivered, enough left', 'A-1042'),
-    'refill'   => $state('Refill Due', '7 days left', 'A-1042'),
-    'expired'  => $state('Prescription Expired', 'A new review is needed to order', 'A-1042'),
+    'pending'        => $state('With Our Doctor', 'Assessment sent, no answer yet', 'A-1042'),
+    'question'       => $state('Doctor Has a Question', "Waiting for the client's reply", 'A-1126'),
+    'plan'           => $state('Care Plan Ready', 'Products and a prescription, nothing ordered', 'A-1042'),
+    'advice'         => $state("Doctor's Advice", 'No products, a clinic visit instead', 'A-0714'),
+    'rx-recommended' => $state('Rx Recommended', 'The product they asked about', 'A-1042'),
+    'rx-alternative' => $state('Another Rx Fits Better', 'Finox Red instead of Finox Pro', 'A-1042'),
+    'rx-talk'        => $state('Rx Needs a Talk', "Doctor's advice, no products", 'A-1042'),
+    'closed'         => $state('Assessment Closed', 'No reply within 14 days', 'A-0562'),
+    'ordered'        => $state('Order Placed', 'Paid, not shipped yet', 'A-1042'),
+    'shipped'        => $state('On Its Way', 'Shipped, with tracking', 'A-1042'),
+    'using'          => $state('On Treatment', 'Delivered, enough left', 'A-1042'),
+    'refill'         => $state('Refill Due', '7 days left', 'A-1042'),
+    'expired'        => $state('Prescription Expired', 'A new review is needed to order', 'A-1042'),
   ] + $consultations;
 
   if ($profile) {
@@ -242,13 +245,20 @@ function preview_session(string $key, array $state): array
     'answers' => $assessments[$state['number']]['answers'],
     'sent_at' => $now - $days_ago * 86400,
   ];
-  if ($key !== 'pending') {
+  if (strpos($key, 'rx-') === 0) {
+    // Without an outcome, rx_decision() decides from these answers, as in Live.
+    $assessment['product'] = 'RR-012';
+  } elseif ($key !== 'pending') {
     $assessment['outcome'] = $key;
   }
 
   if ($key === 'question') {
     // The question in SAMPLE_NOTES asks about a recent illness.
     $assessment['answers']['health'] = ['illness'];
+  } elseif ($key === 'rx-alternative') {
+    $assessment['answers']['tried'] = ['shampoo'];
+  } elseif ($key === 'rx-talk') {
+    $assessment['answers']['health'] = ['pressure'];
   } elseif ($key === 'closed') {
     $assessment['reviewed'] = clinic_date('j F Y', $now - 86400);
   } elseif ($key === 'plan') {

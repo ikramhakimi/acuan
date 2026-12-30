@@ -19,8 +19,8 @@ $ordered_ids = array_map(fn (array $item): string => $item['product']['id'], acc
 $render_assessment = function (array $item) use ($ordered_ids): void {
   account_assessment_message($item);
   // With a prescription, the products are on the result page only.
-  if ($item['picks'] !== [] && $item['prescription'] === '') {
-    account_assessment_picks($item['picks'], $ordered_ids);
+  if (($item['picks'] !== [] || $item['rx']['product'] !== null) && $item['prescription'] === '') {
+    account_assessment_picks($item, $ordered_ids);
   }
   account_assessment_answers($item);
   $labels = ['' => 'See Assessment', 'question' => 'Reply to Doctor'];

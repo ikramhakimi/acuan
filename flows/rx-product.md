@@ -1,7 +1,7 @@
 # Rx product
 
 Last checked against the code: 30 December 2026. The modal, the product in the assessment and the sample decision are built.
-No page shows the decision with its product yet. The rest is planned, except the parts marked **Exists**.
+The account shows the decision with its product. The rest is planned, except the parts marked **Exists**.
 The task list and effort are in [rx-product-tasks.md](rx-product-tasks.md).
 
 ## Goal
@@ -65,7 +65,7 @@ flowchart TD
   account --> page[Product page with Add to Cart]
   alternative --> page
   classDef planned stroke-dasharray:5 4
-  class sent,review,account,alternative,talk,page planned
+  class account,alternative,page planned
 ```
 
 ### From product to checkout
@@ -129,7 +129,7 @@ Do not add a law, a poison group or a penalty to the copy until the clinic has c
   a free account to get the doctor's answer about Finox Pro, 30 Capsules." (**Exists**)
 - Links from an Rx product open `/assessment-quiz?product=<ID>`. The last product wins, and the answers stay. A link without
   a product keeps the saved one (**Exists**).
-- The server accepts only an Rx product. It is kept as `product` with the sent assessment, and no page shows it there yet (**Exists**).
+- The server accepts only an Rx product. It is kept as `product` with the sent assessment, and the account names it with the decision (**Exists**).
 - Saved answers stay in the browser until they are sent, so people can stop and come back (**Exists**).
 - An account holder skips the form and only confirms (**Exists**).
 - The health question asks what a doctor needs to decide on these medicines: heart disease, low or high blood pressure,
@@ -172,7 +172,9 @@ A recommendation covers the named product only. The other Rx products stay close
 - Every answer in the health question except None of these counts as a health condition, also high stress and allergies.
 - Other changes, such as patchy bald spots, do not matter when the hairline, crown or overall thinning is also chosen.
 - After a recent illness or surgery the doctor asks a question first. Once the client replies, they still need a talk.
-- Needs a talk first shows as Doctor's advice on the account. The other two show as a care plan with the everyday picks, until TASK-022.
+- The decision is the first card on `/account`, with the product or Message Us. The result page and the list show the doctor's message, and the
+  product after the everyday picks. The products inside a recommended kit are not also listed one by one (**Exists**).
+- Until Add to Cart opens for a recommended product, its row shows View Product. `RR-006` can be ordered through the demo prescription.
 - Someone who starts the assessment without a product gets the everyday picks, or a question first after an illness.
 
 ## Files
@@ -189,7 +191,8 @@ A recommendation covers the named product only. The other Rx products stay close
 | `pages/site/data/assessment.php` | **Built.** More answers in the health question |
 | `pages/site/data/account.php` | **Built:** keep the product with the sent answers, clear it on Log Out, and the sample decision |
 | `pages/site/data/cart.php` | **Built:** which products without Rx to offer. Planned: allow only the recommended Rx product |
-| `pages/site/account.php`, `checkout.php` | Show the decision, and ask for a log in |
+| `pages/site/account.php`, `account-assessment.php`, `account-assessments.php`, `partials/account-page.php` | **Built.** Show the decision |
+| `pages/site/checkout.php` | Planned: ask for a log in |
 
 ## Rules
 

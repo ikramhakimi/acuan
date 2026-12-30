@@ -152,11 +152,20 @@ The home, treatment, doctor and 404 pages got Guest, Logged In and Items in Cart
 **Consultation**: `/account/consultation` lists only Live, New Client ("No consultation offered yet"), these six, and `consult-errors`, With
 Errors, "Nothing chosen".
 
+### TASK-022: the doctor's decision
+
+**Client journey**, on every account page, after Doctor's Advice:
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `rx-recommended` | Rx Recommended | The product they asked about |
+| `rx-alternative` | Another Rx Fits Better | Finox Red instead of Finox Pro |
+| `rx-talk` | Rx Needs a Talk | Doctor's advice, no products |
+
 ### Later tasks
 
 A task that adds a state to a page also adds it to `preview-states.php`: TASK-023 and TASK-024 for the shop and product with an active
-prescription, which look the same as without one until then, TASK-021 and TASK-022 for the doctor's
-decision, and TASK-031 to TASK-035 for follow-ups, check-in and renewal.
+prescription, which look the same as without one until then, and TASK-031 to TASK-035 for follow-ups, check-in and renewal.
 
 ## Left out
 

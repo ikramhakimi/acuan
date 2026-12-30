@@ -4,6 +4,7 @@ Newest first. Only decisions the owner made or approved.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 30 December 2026 | The decision about an Rx product is the first card on `/account`, above the demo question. Until TASK-024, an Rx product that cannot be ordered yet shows View Product. When the doctor chooses a kit, its products are not also listed one by one | The flow did not say. Approved with the spec of TASK-022 |
 | 30 December 2026 | In the sample Rx rule, every health answer except None of these is a health condition. Patchy bald spots do not matter when the hairline, crown or overall thinning is also chosen. After a reply about an illness, a client who asked about an Rx product gets advice, not a care plan | The flow did not say. Approved with the spec of TASK-021 |
 | 30 December 2026 | Only a client whose doctor offers a free consultation books online, after an assessment and a check-in. A walk-in is paid. At the clinic or by video call, and still free after a missed one | The owner gave the rule. Approved with the spec of TASK-015 |
 | 30 December 2026 | Clients can request a change to a booking, and the operations team must approve it. A first booking needs no approval. The 24 hours in the refund policy is advice: a later request is still accepted until the start | The owner gave the rule for approval, and accepted the 24 hours as advice. Approved with the spec of TASK-015 |

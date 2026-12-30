@@ -16,8 +16,13 @@ $items         = account_products(true);
 $events        = account_events(true);
 $review        = assessment_status();
 $outcome       = assessment_outcome();
-$questions     = array_filter(account_assessments(), fn (array $item): bool => $item['outcome'] === 'question');
+$assessments   = account_assessments();
+$questions     = array_filter($assessments, fn (array $item): bool => $item['outcome'] === 'question');
 $question      = reset($questions) ?: null;
+// The session's own assessment comes first. A question about it has its own card.
+$rx_assessment = in_array($outcome, ['plan', 'advice'], true) && $assessments[0]['rx']['state'] !== ''
+  ? $assessments[0]
+  : null;
 $consultation  = consultation();
 $consult_state = consultation_state($consultation);
 $shop          = require __DIR__ . '/data/shop.php';
@@ -87,7 +92,51 @@ $render_products = function () use ($items): void {
   <?php
 };
 
+// What the doctor decided about the Rx product the client asked about, with the next step.
+$render_rx = function () use ($rx_assessment): void {
+  $has_product = $rx_assessment['rx']['product'] !== null;
+  $result_href = preview_account_url(assessment_url($rx_assessment['number']));
+
+  if ($has_product) {
+    ?>
+    <ul class="<?= e(ACCOUNT_TILE); ?>" role="list">
+      <?php account_rx_row($rx_assessment); ?>
+    </ul>
+    <?php
+  }
+  ?>
+  <div class="<?= e(ACCOUNT_TILE); ?>">
+    <div class="flex flex-wrap gap-related py-row-y-md">
+      <?php if ($has_product): ?>
+        <?php component('button', ['label' => 'See Care Plan', 'href' => $result_href]); ?>
+      <?php else: ?>
+        <?php component('button', account_message_button($rx_assessment)); ?>
+        <?php component('button', ['label' => 'See Advice', 'href' => $result_href, 'variant' => 'secondary']); ?>
+      <?php endif; ?>
+    </div>
+  </div>
+  <?php
+};
+
 ob_start();
+if ($rx_assessment !== null) {
+  $rx_asked = product_base_name($rx_assessment['requested']);
+  $rx_name  = $rx_assessment['rx']['product'] === null ? '' : product_base_name($rx_assessment['rx']['product']);
+  $rx_cards = [
+    'recommended' => ['Your Doctor Recommends ' . $rx_name, 'You asked about it, and it suits what you told us.'],
+    'alternative' => [
+      'Your Doctor Chose ' . $rx_name,
+      'You asked about ' . $rx_asked . '. Our doctor thinks this fits you better.',
+    ],
+    'talk'        => [
+      'Your Doctor Wants to Talk First',
+      'You asked about ' . $rx_asked . '. Our doctor would like to ask you more.',
+    ],
+  ];
+  [$rx_title, $rx_text] = $rx_cards[$rx_assessment['rx']['state']];
+
+  page_section_card('assessment', $rx_title, $rx_text, $render_rx, '', component_html('status', ASSESSMENT_STATUSES[$outcome]));
+}
 if ($question !== null) {
   page_section_card(
     'question',
@@ -165,8 +214,9 @@ if (account_orders() === []) {
   });
 }
 
-// The sample client already has a reviewed assessment on its own page. An open question has its own card, at the top.
-if ($review !== 'question' && (account_sample() === null || $review !== 'none')) {
+// The sample client already has a reviewed assessment on its own page. An open question or an Rx decision has its own
+// card, at the top.
+if ($rx_assessment === null && $review !== 'question' && (account_sample() === null || $review !== 'none')) {
   $review_text = $review_texts[$outcome] ?? $review_texts[$review];
   page_section_card('assessment', 'Your Assessment', $review_text['text'], function () use ($review, $review_text): void {
     ?>

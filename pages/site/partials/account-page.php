@@ -161,12 +161,59 @@ function account_assessment_messages(array $assessment): void
   <?php
 }
 
+/** The Rx product the doctor chose, as one row. $assessment is a record of account_assessments() with a product in rx. */
+function account_rx_row(array $assessment): void
+{
+  $product = $assessment['rx']['product'];
+  $note    = $assessment['rx']['state'] === 'alternative'
+    ? 'Our doctor chose this instead of ' . product_base_name($assessment['requested']) . '.'
+    : 'The product you asked about.';
+
+  ob_start();
+  if (can_order($product)) {
+    account_cart_form(['action' => 'add', 'id' => $product['id']], [
+      'label'      => 'Add to Cart',
+      'variant'    => 'secondary',
+      'attributes' => ['aria-label' => 'Add to Cart: ' . $product['name']],
+    ]);
+  } else {
+    component('button', [
+      'label'      => 'View Product',
+      'href'       => product_url($product['id']),
+      'variant'    => 'secondary',
+      'attributes' => ['aria-label' => 'View Product: ' . $product['name']],
+    ]);
+  }
+  $button = ob_get_clean();
+
+  account_product_row(
+    $product,
+    (($product['size'] ?? '') ?: 'Set') . ', ' . site_price($product['price']) . ', prescription',
+    $button,
+    '<p>' . e($note) . '</p>'
+  );
+}
+
+/** Button that asks about an assessment on WhatsApp. The message names the Rx product the client asked about. */
+function account_message_button(array $assessment): array
+{
+  $shop  = require __DIR__ . '/../data/shop.php';
+  $about = $assessment['requested'] === null ? '' : ' and ' . product_base_name($assessment['requested']);
+  $text  = 'Hi, I have a question about my assessment ' . $assessment['number'] . $about . '.';
+
+  return [
+    'label'      => 'Message Us',
+    'href'       => whatsapp_url($shop['whatsapp'], $text),
+    'attributes' => ['target' => '_blank', 'rel' => 'noopener', 'aria-label' => 'Message Us on WhatsApp (opens in a new tab)'],
+  ];
+}
+
 /**
- * Products of a care plan. $ordered_ids are the ones the client already has. $prescription is a record of
- * account_prescriptions(), or null. Its product comes last. While the prescription is active, it shows the dosage and can
- * be ordered again.
+ * Products of a care plan: the picks of $assessment, then the Rx product the doctor chose. $ordered_ids are the ones the
+ * client already has. $prescription is a record of account_prescriptions(), or null. Its product comes last. While the
+ * prescription is active, it shows the dosage and can be ordered again.
  */
-function account_assessment_picks(array $picks, array $ordered_ids, ?array $prescription = null): void
+function account_assessment_picks(array $assessment, array $ordered_ids, ?array $prescription = null): void
 {
   $cart_button = function (array $product): string {
     ob_start();
@@ -180,13 +227,16 @@ function account_assessment_picks(array $picks, array $ordered_ids, ?array $pres
   };
   ?>
   <ul class="<?= e(ACCOUNT_TILE . ' ' . ACCOUNT_ROWS); ?>" role="list" aria-label="Doctor’s picks">
-    <?php foreach ($picks as $pick): ?>
+    <?php foreach ($assessment['picks'] as $pick): ?>
       <?php account_product_row(
         $pick,
         $pick['size'] . ', ' . site_price($pick['price']),
         in_array($pick['id'], $ordered_ids, true) ? '<p>Already ordered</p>' : $cart_button($pick)
       ); ?>
     <?php endforeach; ?>
+    <?php if ($assessment['rx']['product'] !== null): ?>
+      <?php account_rx_row($assessment); ?>
+    <?php endif; ?>
     <?php if ($prescription !== null): ?>
       <?php
       $product = $prescription['product'];
