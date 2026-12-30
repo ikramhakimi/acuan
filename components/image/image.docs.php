@@ -35,13 +35,14 @@ CODE,
     'notes' => [
       'Set a ratio when images sit side by side, so they line up.',
       'cover crops to fill the ratio. Use contain when every part must show, such as a diagram.',
+      'The edge keeps a pale picture apart from a pale page. Do not add a border or overlay-border around the component.',
       'Images load when they come near the screen. For the first one in view, pass loading as eager.',
     ],
   ],
   'anatomy'       => [
     'root'  => ['image', '<figure> that sets the width.'],
     'parts' => [
-      ['media', 'The <img>, on a muted background while it loads.'],
+      ['media', 'The <img>, with a thin edge, on a muted background while it loads.'],
       ['caption', 'Optional text under the image.'],
     ],
   ],
@@ -81,7 +82,7 @@ CODE,
     ],
     [
       'title'       => 'In a card',
-      'description' => 'Use flush, so the card sets the corners.',
+      'description' => 'Use flush, so the card sets the corners and the edge.',
       'component'   => 'card',
       'items'       => [
         [
@@ -111,7 +112,7 @@ CODE,
     ['caption', 'string', "''", 'Text under the image.'],
     ['ratio', 'string', "'auto'", 'auto, video, photo, square or portrait.'],
     ['fit', 'string', "'cover'", 'cover or contain.'],
-    ['variant', 'string', "'default'", 'default has rounded corners. flush has none.'],
+    ['variant', 'string', "'default'", 'default has rounded corners and a thin edge. flush has neither.'],
     ['class', 'string', "''", 'Extra layout classes, such as a width.'],
     ['attributes', 'array', '[]', 'Extra attributes on the <img>, such as width, height, srcset or loading.'],
   ],
