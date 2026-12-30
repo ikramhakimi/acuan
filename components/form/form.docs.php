@@ -51,7 +51,7 @@ CODE,
 CODE,
     'notes' => [
       'Rules come from HTML attributes, such as required and type.',
-      'Set data-error on a control to replace the browser’s own message.',
+      'Set data-error on a control to replace the browser’s own message. A message set with setCustomValidity comes first.',
       'Always check the data again on the server.',
     ],
   ],
