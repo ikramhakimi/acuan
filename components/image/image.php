@@ -1,8 +1,9 @@
 <?php
 /**
  * Component: image
- * Purpose:   Image with a fixed ratio, rounded corners and an optional caption.
+ * Purpose:   Image with a fixed ratio, rounded corners, a thin edge and an optional caption.
  * Structure: <figure> > <img>, <figcaption>. The muted background holds the space while the file loads.
+ *            The edge is overlay-border from styles/app.css. It is drawn on the picture and takes no space.
  * Data:      See image.docs.php.
  */
 $props = array_merge([
@@ -30,7 +31,7 @@ $fits = [
 ];
 
 $variants = [
-  'default' => 'rounded-container',
+  'default' => 'rounded-container overlay-border',
   'flush'   => '',
 ];
 

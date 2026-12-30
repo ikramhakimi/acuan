@@ -9,6 +9,16 @@ $tokens = [
 ];
 
 $backdrops = ['bg-surface', 'bg-muted', 'bg-selected', 'bg-warning-border', 'bg-primary'];
+
+$pictures = [
+  ['src' => url('samples/homeware/rounded-vase.webp'), 'alt' => 'Rounded vase', 'caption' => 'Image'],
+  [
+    'src'     => url('samples/homeware/rounded-vase.webp'),
+    'alt'     => 'Rounded vase',
+    'caption' => 'Flush, without an edge',
+    'variant' => 'flush',
+  ],
+];
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Usage</h2>
@@ -40,6 +50,21 @@ $backdrops = ['bg-surface', 'bg-muted', 'bg-selected', 'bg-warning-border', 'bg-
       <img class="absolute inset-0 size-full object-cover object-bottom" src="<?= e(asset('images/avatars/male-02.jpeg')); ?>" alt="">
       <?php component('button', ['label' => 'Next', 'variant' => 'secondary', 'icon' => 'arrow-right', 'icon_position' => 'end']); ?>
     </div>
+  </div>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-xl font-semibold text-strong">Edge of a picture</h2>
+  <p class="docs-section-description mt-tight leading-content text-body">
+    Every picture with its own corners gets a thin edge, so a pale photo does not fade into a pale page. Image and Avatar
+    have it already. For a picture without them, put overlay-border on the element that has the rounded corners. It is
+    drawn on top of the picture and takes no space. Leave it out when the picture fills a card or frame that has its own
+    border, and never put two edges on the same picture.
+  </p>
+  <div class="docs-sample mt-item grid grid-cols-2 gap-item rounded-container border border-border bg-surface p-container sm:grid-cols-4">
+    <?php foreach ($pictures as $picture): ?>
+      <?php component('image', $picture + ['ratio' => 'square']); ?>
+    <?php endforeach; ?>
   </div>
 </section>
 
