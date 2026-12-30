@@ -6,8 +6,8 @@ return [
   'demo'          => [
     'items' => [
       [
-        'src'     => url('samples/landscape-1.svg'),
-        'alt'     => 'Sample landscape with hills and a pale sun',
+        'src'     => url('samples/homeware/wall-shelves.webp'),
+        'alt'     => 'Two white shelves with a vase, a mug, a bowl, a canister and a lamp',
         'caption' => 'Sample caption.',
         'ratio'   => 'video',
         'class'   => 'max-w-medium',
@@ -15,8 +15,8 @@ return [
     ],
     'code'  => <<<'CODE'
 <?php component('image', [
-  'src'     => url('samples/landscape-1.svg'),
-  'alt'     => 'Sample landscape with hills and a pale sun',
+  'src'     => url('samples/homeware/wall-shelves.webp'),
+  'alt'     => 'Two white shelves with a vase, a mug, a bowl, a canister and a lamp',
   'caption' => 'Sample caption.',
   'ratio'   => 'video',
   'class'   => 'max-w-medium',
@@ -54,8 +54,8 @@ CODE,
       'title'       => 'Ratios',
       'description' => 'video is 16:9, photo is 4:3, square is 1:1 and portrait is 3:4. auto keeps the ratio of the file.',
       'items'       => array_map(fn ($ratio) => [
-        'src'     => url('samples/landscape-2.svg'),
-        'alt'     => 'Sample landscape in gray',
+        'src'     => url('samples/homeware/desk-flat-lay.webp'),
+        'alt'     => 'Blank notebook, pen, mug and bowl on a desk',
         'caption' => $ratio,
         'ratio'   => $ratio,
         'class'   => 'max-w-40',
@@ -68,8 +68,8 @@ CODE,
       'title'       => 'Fit',
       'description' => 'The same portrait in a 16:9 space: cover crops it, contain shows all of it.',
       'items'       => array_map(fn ($fit) => [
-        'src'     => url('samples/portrait.svg'),
-        'alt'     => 'Sample portrait landscape',
+        'src'     => url('samples/homeware/stool-stack.webp'),
+        'alt'     => 'Canister, bowl and mug stacked on a stool',
         'caption' => $fit,
         'ratio'   => 'video',
         'fit'     => $fit,
@@ -89,7 +89,7 @@ CODE,
           'description' => 'Sample description.',
           'class'       => 'max-w-xs',
           'media'       => component_html('image', [
-            'src'     => url('samples/square.svg'),
+            'src'     => url('samples/homeware/rounded-vase.webp'),
             'ratio'   => 'video',
             'variant' => 'flush',
           ]),

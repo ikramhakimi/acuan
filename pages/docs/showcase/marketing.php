@@ -2,40 +2,39 @@
 /** Showcase scene: a public page. Its headings follow the public page sizes. Sample data only. */
 $nav_items = [
   [
-    'label' => 'Product',
+    'label' => 'Shop',
     'items' => [
-      ['label' => 'Planning', 'href' => '#marketing'],
-      ['label' => 'Reports', 'href' => '#marketing'],
+      ['label' => 'Lighting', 'href' => '#marketing'],
+      ['label' => 'Tableware', 'href' => '#marketing'],
     ],
   ],
-  ['label' => 'Pricing', 'href' => '#marketing'],
+  ['label' => 'Stores', 'href' => '#marketing'],
   ['label' => 'Contact', 'href' => '#marketing'],
 ];
 
 $features = [
-  ['icon' => 'list-checks', 'title' => 'Plan Together', 'text' => 'Put every task, date and owner in one shared list.'],
-  ['icon' => 'message-square', 'title' => 'Talk in Context', 'text' => 'Keep each question beside the work it is about.'],
-  ['icon' => 'shield-check', 'title' => 'Stay in Control', 'text' => 'Choose who can see, edit and share each project.'],
+  ['icon' => 'shapes', 'title' => 'Simple Shapes', 'text' => 'Quiet forms that sit well beside what you already own.'],
+  ['icon' => 'truck', 'title' => 'Careful Delivery', 'text' => 'Packed by hand and brought to your door in 2 to 4 days.'],
+  ['icon' => 'shield-check', 'title' => 'Five-Year Promise', 'text' => 'If a part fails, we repair or replace it for free.'],
 ];
 
 $comparison = [
   'before' => [
-    'src'   => url('samples/landscape-1.svg'),
-    'alt'   => 'Sample landscape in gray',
+    'src'   => url('samples/homeware/empty-room.webp'),
+    'alt'   => 'Empty white room with a window',
     'label' => 'Before',
-    'class' => 'grayscale',
   ],
   'after'  => [
-    'src'   => url('samples/landscape-1.svg'),
-    'alt'   => 'The same landscape in indigo',
+    'src'   => url('samples/homeware/furnished-room.webp'),
+    'alt'   => 'The same room with a sofa, a side table and a lamp',
     'label' => 'After',
   ],
-  'label'  => 'Divider between gray and indigo',
+  'label'  => 'Divider between the empty and furnished room',
 ];
 ?>
 <?php component('announcement', [
-  'message'     => 'Version 2 is here, with faster reports.',
-  'link'        => ['label' => 'See what is new', 'href' => '#marketing'],
+  'message'     => 'The new lamp collection is here.',
+  'link'        => ['label' => 'See the lamps', 'href' => '#marketing'],
   'label'       => 'Sample announcement',
   'dismissible' => true,
 ]); ?>
@@ -47,13 +46,13 @@ $comparison = [
 
 <div class="grid items-center gap-section bg-mist px-container-lg py-page-y lg:grid-cols-2">
   <div class="grid justify-items-start gap-group">
-    <h3 class="text-4xl font-semibold tracking-tight text-balance text-strong lg:text-5xl">Good Work Starts with a Clear Plan</h3>
+    <h3 class="text-4xl font-semibold tracking-tight text-balance text-strong lg:text-5xl">A Calm Room Starts with Less</h3>
     <p class="max-w-medium text-lg text-body">
-      One place for your team to plan, talk and finish projects on time.
+      Simple furniture and lighting that make a room feel finished, not full.
     </p>
     <div class="flex flex-wrap gap-related">
-      <?php component('button', ['label' => 'Get Started', 'size' => 'lg', 'shape' => 'pill', 'icon' => 'arrow-right', 'icon_position' => 'end']); ?>
-      <?php component('button', ['label' => 'Book a Demo', 'size' => 'lg', 'shape' => 'pill', 'variant' => 'secondary']); ?>
+      <?php component('button', ['label' => 'Shop Now', 'size' => 'lg', 'shape' => 'pill', 'icon' => 'arrow-right', 'icon_position' => 'end']); ?>
+      <?php component('button', ['label' => 'Find a Store', 'size' => 'lg', 'shape' => 'pill', 'variant' => 'secondary']); ?>
     </div>
   </div>
   <?php component('comparison', $comparison); ?>
@@ -71,16 +70,16 @@ $comparison = [
 
 <div class="grid items-center gap-section bg-ink px-container-lg py-page-y text-on-ink lg:grid-cols-2">
   <?php component('video', [
-    'src'    => url('samples/video.mp4'),
-    'label'  => 'Sample video of a sun over hills',
-    'poster' => url('samples/video-poster.svg'),
+    'src'    => url('samples/homeware/lamp-push-in.mp4'),
+    'label'  => 'A table lamp turning on in a white room',
+    'poster' => url('samples/homeware/furnished-room.webp'),
     'tracks' => [
-      ['src' => url('samples/video-captions.vtt'), 'srclang' => 'en', 'label' => 'English'],
+      ['src' => url('samples/homeware/lamp-push-in.vtt'), 'srclang' => 'en', 'label' => 'English'],
     ],
   ]); ?>
   <div class="grid justify-items-start gap-group">
-    <h4 class="text-3xl font-semibold tracking-tight text-balance">See a project go from idea to done</h4>
-    <p class="text-lg text-on-ink-body">A two-minute tour of planning, reports and sharing.</p>
-    <?php component('button', ['label' => 'Start Free Trial', 'size' => 'lg', 'shape' => 'pill', 'variant' => 'secondary']); ?>
+    <h4 class="text-3xl font-semibold tracking-tight text-balance">One lamp changes the whole room</h4>
+    <p class="text-lg text-on-ink-body">Watch the Dome Table Lamp light up a quiet corner.</p>
+    <?php component('button', ['label' => 'View the Lamp', 'size' => 'lg', 'shape' => 'pill', 'variant' => 'secondary']); ?>
   </div>
 </div>

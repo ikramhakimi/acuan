@@ -14,7 +14,7 @@ I recommend changing the style and leaving the markup as it is.
 TEXT;
 
 $image_html = '<div class="w-60 max-w-full">'
-  . component_html('image', ['src' => url('samples/landscape-1.svg'), 'alt' => 'Sample landscape', 'ratio' => 'photo'])
+  . component_html('image', ['src' => url('samples/homeware/desk-flat-lay.webp'), 'alt' => 'Blank notebook, pen, mug and bowl on a desk', 'ratio' => 'photo'])
   . '</div>';
 
 $file_html = '<div class="flex items-center gap-item">'

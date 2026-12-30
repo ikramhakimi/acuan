@@ -1,10 +1,10 @@
 <?php
 
 $sample_items = [
-  ['src' => url('samples/square.svg'), 'alt' => 'Sample square landscape in indigo'],
-  ['src' => url('samples/landscape-1.svg'), 'alt' => 'Sample landscape with hills and a pale sun'],
-  ['src' => url('samples/landscape-2.svg'), 'alt' => 'Second sample landscape'],
-  ['src' => url('samples/portrait.svg'), 'alt' => 'Sample portrait landscape'],
+  ['src' => url('samples/homeware/dome-table-lamp.webp'), 'alt' => 'White table lamp with a dome shade'],
+  ['src' => url('samples/homeware/dome-table-lamp-three-quarter.webp'), 'alt' => 'The lamp from slightly above'],
+  ['src' => url('samples/homeware/dome-table-lamp-pair.webp'), 'alt' => 'The large and small lamp side by side'],
+  ['src' => url('samples/homeware/design-studio.webp'), 'alt' => 'The lamp on a worktable'],
 ];
 
 return [

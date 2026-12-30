@@ -1,14 +1,13 @@
 <?php
 
 $sample_before = [
-  'src'   => url('samples/landscape-1.svg'),
-  'alt'   => 'Sample landscape in gray',
-  'class' => 'grayscale',
+  'src' => url('samples/homeware/empty-room.webp'),
+  'alt' => 'Empty white room with a window',
 ];
 
 $sample_after = [
-  'src' => url('samples/landscape-1.svg'),
-  'alt' => 'The same landscape in indigo',
+  'src' => url('samples/homeware/furnished-room.webp'),
+  'alt' => 'The same room with a sofa, a side table and a lamp',
 ];
 
 $sample_wireframe = <<<'HTML'
@@ -29,8 +28,8 @@ HTML;
 
 $sample_tabs = [
   ['label' => 'Version 1', 'after' => $sample_after],
-  ['label' => 'Version 2', 'after' => ['alt' => 'The same landscape in green', 'class' => 'hue-rotate-270'] + $sample_after],
-  ['label' => 'Version 3', 'after' => ['alt' => 'The same landscape in red', 'class' => 'hue-rotate-90'] + $sample_after],
+  ['label' => 'Version 2', 'after' => ['alt' => 'The furnished room in a warm tone', 'class' => 'sepia'] + $sample_after],
+  ['label' => 'Version 3', 'after' => ['alt' => 'The furnished room in dim light', 'class' => 'brightness-75'] + $sample_after],
 ];
 
 return [
@@ -41,24 +40,23 @@ return [
       [
         'before' => $sample_before + ['label' => 'Before'],
         'after'  => $sample_after + ['label' => 'After'],
-        'label'  => 'Divider between gray and indigo',
+        'label'  => 'Divider between the empty and furnished room',
         'class'  => 'max-w-medium',
       ],
     ],
     'code'  => <<<'CODE'
 <?php component('comparison', [
   'before' => [
-    'src'   => url('samples/landscape-1.svg'),
-    'alt'   => 'Sample landscape in gray',
+    'src'   => url('samples/homeware/empty-room.webp'),
+    'alt'   => 'Empty white room with a window',
     'label' => 'Before',
-    'class' => 'grayscale',
   ],
   'after'  => [
-    'src'   => url('samples/landscape-1.svg'),
-    'alt'   => 'The same landscape in indigo',
+    'src'   => url('samples/homeware/furnished-room.webp'),
+    'alt'   => 'The same room with a sofa, a side table and a lamp',
     'label' => 'After',
   ],
-  'label'  => 'Divider between gray and indigo',
+  'label'  => 'Divider between the empty and furnished room',
   'class'  => 'max-w-medium',
 ]); ?>
 CODE,
@@ -108,7 +106,7 @@ CODE,
         [
           'before'  => $sample_before,
           'after'   => $sample_after,
-          'label'   => 'Divider between gray and indigo, without labels',
+          'label'   => 'Divider between the empty and furnished room, without labels',
           'value'   => 25,
           'caption' => 'Sample caption.',
           'class'   => 'max-w-medium',
@@ -118,7 +116,7 @@ CODE,
 <?php component('comparison', [
   'before'  => ['src' => $before_src, 'alt' => $before_alt],
   'after'   => ['src' => $after_src, 'alt' => $after_alt],
-  'label'   => 'Divider between gray and indigo',
+  'label'   => 'Divider between the empty and furnished room',
   'value'   => 25,
   'caption' => 'Sample caption.',
 ]); ?>
@@ -131,7 +129,7 @@ CODE,
         [
           'before'        => $sample_before,
           'after'         => $sample_after,
-          'label'         => 'Divider between gray and indigo, with two ratios',
+          'label'         => 'Divider between the empty and furnished room, with two ratios',
           'ratio'         => 'photo',
           'ratio_desktop' => 'video',
           'class'         => 'max-w-medium',
@@ -141,7 +139,7 @@ CODE,
 <?php component('comparison', [
   'before'        => ['src' => $before_src, 'alt' => $before_alt],
   'after'         => ['src' => $after_src, 'alt' => $after_alt],
-  'label'         => 'Divider between gray and indigo',
+  'label'         => 'Divider between the empty and furnished room',
   'ratio'         => 'photo',
   'ratio_desktop' => 'video',
 ]); ?>
@@ -155,7 +153,7 @@ CODE,
           'id'     => 'comparison-tabs',
           'before' => $sample_before + ['label' => 'Before'],
           'tabs'   => $sample_tabs,
-          'label'  => 'Divider between gray and the chosen version',
+          'label'  => 'Divider between the empty room and the chosen version',
           'ratio'  => 'square',
           'class'  => 'max-w-narrow',
         ],
@@ -181,7 +179,7 @@ CODE,
           'before' => $sample_before + ['label' => 'Before'],
           'after'  => $sample_after + ['label' => 'After'],
           'info'   => ['title' => 'Sample title', 'meta' => 'Sample detail'],
-          'label'  => 'Divider between gray and indigo, with info',
+          'label'  => 'Divider between the empty and furnished room, with info',
           'ratio'  => 'square',
           'class'  => 'max-w-narrow',
         ],
@@ -203,7 +201,7 @@ CODE,
         [
           'before' => $sample_before,
           'after'  => $sample_after,
-          'label'  => 'Divider between gray and indigo, on hover',
+          'label'  => 'Divider between the empty and furnished room, on hover',
           'mode'   => 'hover',
           'class'  => 'max-w-medium',
         ],
@@ -212,7 +210,7 @@ CODE,
 <?php component('comparison', [
   'before' => ['src' => $before_src, 'alt' => $before_alt],
   'after'  => ['src' => $after_src, 'alt' => $after_alt],
-  'label'  => 'Divider between gray and indigo',
+  'label'  => 'Divider between the empty and furnished room',
   'mode'   => 'hover',
 ]); ?>
 CODE,

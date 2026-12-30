@@ -2,20 +2,20 @@
 
 $sample_video = [
   'type'    => 'video',
-  'src'     => url('samples/video.mp4'),
-  'alt'     => 'Sample video of a sun over hills',
-  'poster'  => url('samples/video-poster.svg'),
+  'src'     => url('samples/homeware/lamp-push-in.mp4'),
+  'alt'     => 'A table lamp turning on in a white room',
+  'poster'  => url('samples/homeware/furnished-room.webp'),
   'caption' => 'Videos pause when you move on or close the lightbox.',
 ];
 
 $sample_items = [
   [
-    'src'     => url('samples/landscape-1.svg'),
-    'alt'     => 'Sample landscape with hills and a pale sun',
+    'src'     => url('samples/homeware/design-studio.webp'),
+    'alt'     => 'White worktable with a lamp, a stool and a wall shelf',
     'caption' => 'Each item can have its own caption.',
   ],
-  ['src' => url('samples/portrait.svg'), 'alt' => 'Sample portrait landscape'],
-  ['src' => url('samples/square.svg'), 'alt' => 'Sample square landscape in indigo'],
+  ['src' => url('samples/homeware/stool-stack.webp'), 'alt' => 'Canister, bowl and mug stacked on a stool'],
+  ['src' => url('samples/homeware/dome-table-lamp.webp'), 'alt' => 'White table lamp with a dome shade'],
   $sample_video,
 ];
 
@@ -32,17 +32,17 @@ return [
   'label' => 'Sample gallery',
   'items' => [
     [
-      'src'     => url('samples/landscape-1.svg'),
-      'alt'     => 'Sample landscape with hills and a pale sun',
+      'src'     => url('samples/homeware/design-studio.webp'),
+      'alt'     => 'White worktable with a lamp, a stool and a wall shelf',
       'caption' => 'Each item can have its own caption.',
     ],
-    ['src' => url('samples/portrait.svg'), 'alt' => 'Sample portrait landscape'],
-    ['src' => url('samples/square.svg'), 'alt' => 'Sample square landscape in indigo'],
+    ['src' => url('samples/homeware/stool-stack.webp'), 'alt' => 'Canister, bowl and mug stacked on a stool'],
+    ['src' => url('samples/homeware/dome-table-lamp.webp'), 'alt' => 'White table lamp with a dome shade'],
     [
       'type'    => 'video',
-      'src'     => url('samples/video.mp4'),
-      'alt'     => 'Sample video of a sun over hills',
-      'poster'  => url('samples/video-poster.svg'),
+      'src'     => url('samples/homeware/lamp-push-in.mp4'),
+      'alt'     => 'A table lamp turning on in a white room',
+      'poster'  => url('samples/homeware/furnished-room.webp'),
       'caption' => 'Videos pause when you move on or close the lightbox.',
     ],
   ],

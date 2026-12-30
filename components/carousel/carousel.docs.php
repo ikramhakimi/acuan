@@ -4,7 +4,7 @@ $sample_item = fn (int $number): string => component_html('card', [
   'title'       => 'Guide ' . $number,
   'description' => 'A short description of the guide.',
   'media'       => component_html('image', [
-    'src'     => url($number % 2 === 0 ? 'samples/landscape-2.svg' : 'samples/landscape-1.svg'),
+    'src'     => url($number % 2 === 0 ? 'samples/homeware/desk-flat-lay.webp' : 'samples/homeware/wall-shelves.webp'),
     'ratio'   => 'photo',
     'variant' => 'flush',
   ]),
