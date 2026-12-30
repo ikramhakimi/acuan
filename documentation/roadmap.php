@@ -51,7 +51,7 @@ return [
     'Combobox'   => ['P1', 'planned', 'Search long option lists with keyboard support.'],
     'Toast'      => ['P2', 'planned', 'Confirm actions without moving focus.'],
     'Progress'   => ['P2', 'planned', 'Show completion for uploads and quizzes.'],
-    'Stepper'    => ['P3', 'planned', 'Show the current step in a multi-step form.'],
+    'Stepper'    => ['P3', 'done', 'Show the current step in a multi-step form.'],
   ],
   'consider'   => [
     'Skeleton'     => 'Reserve space while product cards load.',

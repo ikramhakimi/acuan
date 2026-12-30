@@ -32,6 +32,7 @@ function component_groups(): array
       'switch'         => 'toggle-right',
       'slider'         => 'sliders-horizontal',
       'quiz'           => 'list-checks',
+      'stepper'        => 'git-commit-horizontal',
     ],
     'Layout'       => [
       'card'      => 'panel-top',

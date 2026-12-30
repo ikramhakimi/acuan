@@ -40,8 +40,8 @@ function clear_error(field, control) {
   }
 }
 
-// One invalid control per field, in page order.
-function check_fields(form) {
+// One invalid control per field, in page order. Takes a form, or a fieldset to check only a part of it.
+export function check_fields(form) {
   const invalid_controls = new Map();
 
   for (const control of form.elements) {
