@@ -4,7 +4,7 @@ $ease_values     = design_tokens('ease');
 
 $durations = [
   'fast'   => ['duration-fast', 'Color changes on hover and press.'],
-  'normal' => ['duration-normal', 'Menus, tooltips, toasts and accordions.'],
+  'normal' => ['duration-normal', 'Menus, tooltips, toasts, accordions and collapses.'],
   'slow'   => ['duration-slow', 'Dialogs and drawers.'],
 ];
 

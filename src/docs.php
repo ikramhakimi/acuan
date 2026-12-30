@@ -41,6 +41,7 @@ function component_groups(): array
       'frame'     => 'frame',
       'tabs'      => 'folder',
       'accordion' => 'list-collapse',
+      'collapse'  => 'unfold-vertical',
       'carousel'  => 'gallery-horizontal',
       'separator' => 'separator-horizontal',
       'sidebar'   => 'panel-left',

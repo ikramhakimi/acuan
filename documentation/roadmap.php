@@ -84,8 +84,8 @@ return [
     [
       'code'   => 'COMP-006',
       'title'  => 'Build the Collapse component',
-      'status' => 'planned',
-      'detail' => 'One button shows or hides one panel. Accordion stays the choice for a list of headings.',
+      'status' => 'done',
+      'detail' => 'One button shows or hides one panel, or the rest of a long text. Opens for errors, links and find in page.',
       'work'   => [
         'Set the options, and when to use it instead of Accordion',
         'Use Button as the trigger, next to the panel or elsewhere on the page',
@@ -159,7 +159,7 @@ return [
     'Toast'      => ['P2', 'done', 'Confirm actions without moving focus.'],
     'Progress'   => ['P2', 'done', 'Shows completion for uploads and quizzes. Quiz keeps its own question bar.'],
     'Stepper'    => ['P3', 'done', 'Show the current step in a multi-step form.'],
-    'Collapse'   => ['P3', 'planned', 'Show or hide one section, such as advanced options or long text.'],
+    'Collapse'   => ['P3', 'done', 'Show or hide one section, such as advanced options or long text.'],
   ],
   'consider'   => [
     'Skeleton'     => 'Reserve space while product cards load.',

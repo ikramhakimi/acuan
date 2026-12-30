@@ -7,6 +7,26 @@ foreach (DateTimeZone::listIdentifiers() as $zone) {
 }
 asort($time_zones);
 
+$format_fields = component_html('select', [
+  'label'   => 'Date format',
+  'name'    => 'showcase_date_format',
+  'options' => ['short' => '31/12/2026', 'long' => '31 December 2026', 'iso' => '2026-12-31'],
+  'value'   => 'long',
+]) . component_html('input', [
+  'label'      => 'Currency code',
+  'name'       => 'showcase_currency',
+  'value'      => 'MYR',
+  'hint'       => 'Three letters, such as MYR or USD.',
+  'required'   => true,
+  'class'      => 'max-w-48',
+  'attributes' => [
+    'autocomplete' => 'off',
+    'pattern'      => '[A-Z]{3}',
+    'maxlength'    => 3,
+    'data-error'   => 'Enter a currency code of three capital letters.',
+  ],
+]);
+
 $setting_groups = [
   [
     'title'       => 'Profile',
@@ -58,6 +78,11 @@ $setting_groups = [
         'name'    => 'showcase_week',
         'options' => ['monday' => 'Monday', 'saturday' => 'Saturday', 'sunday' => 'Sunday'],
         'value'   => 'monday',
+      ],
+      'collapse'     => [
+        'id'      => 'showcase-formats',
+        'trigger' => ['label' => 'Date and Number Formats'],
+        'content' => $format_fields,
       ],
       'radio'        => [
         'legend'  => 'Plan',

@@ -150,7 +150,7 @@ return [
   '--shadow-modal'                     => ['shadow-modal', 'Surfaces above an overlay.', 'shadows'],
   '--shadow-lifted'                    => ['shadow-lifted', 'A card that overlaps an object or panel on a public page.', 'shadows'],
   '--transition-duration-fast'         => ['duration-fast', 'Color changes.', 'motion'],
-  '--transition-duration-normal'       => ['duration-normal', 'Menus, tooltips and accordions.', 'motion'],
+  '--transition-duration-normal'       => ['duration-normal', 'Menus, tooltips, accordions and collapses.', 'motion'],
   '--transition-duration-slow'         => ['duration-slow', 'Dialogs and drawers.', 'motion'],
   '--ease-enter'                       => ['ease-enter', 'Elements that appear.', 'motion'],
   '--ease-exit'                        => ['ease-exit', 'Elements that leave.', 'motion'],

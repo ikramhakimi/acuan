@@ -237,7 +237,7 @@ CODE,
 CODE,
     ],
   ],
-  'related'       => ['tabs', 'card', 'frame'],
+  'related'       => ['collapse', 'tabs', 'card', 'frame'],
   'props'         => [
     ['id', 'string', "''", 'Unique ID. Required, because it links the items so only one is open at a time.'],
     ['items', 'array', '[]', 'List of items: title, start, meta, content, open and disabled. Start, meta and content are raw HTML, so escape dynamic values with e() first.'],
