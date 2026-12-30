@@ -152,7 +152,7 @@ function set_steps_title(array $steps): string
   return end($steps['offers'])['missing'] === [] ? 'Pay Less with the Set' : 'Complete the Set';
 }
 
-/** One or two sentences below the title. */
+/** One or two sentences with the title. The product page gets one short sentence, because it stands beside the title. */
 function set_steps_text(array $steps): string
 {
   $products = shop_products();
@@ -169,12 +169,19 @@ function set_steps_text(array $steps): string
     return 'All of these are in your cart, in the ' . $products[end($steps['held'])]['name'] . '.';
   }
 
-  $offers = $steps['offers'];
-  $offer  = end($offers);
+  $offers  = $steps['offers'];
+  $offer   = end($offers);
+  $is_cart = $steps['viewing'] === '';
 
   if (count($offers) > 1) {
     $smaller = $offers[0]['set'];
     $added   = array_diff($offer['set']['items'], $smaller['items']);
+
+    if (!$is_cart) {
+      return 'The ' . set_short_name($offer['set']['id']) . ' adds the ' . set_join(array_map('set_short_name', $added))
+        . ' for ' . set_price($offer['set']['price'] - $smaller['price']) . ' more than the '
+        . set_short_name($smaller['id']) . '.';
+    }
 
     return 'The ' . set_short_name($offer['set']['id']) . ' is ' . set_price($offer['set']['price'] - $smaller['price'])
       . ' more than the ' . set_short_name($smaller['id']) . ' and adds the ' . set_join(array_map('set_short_name', $added))
@@ -187,10 +194,16 @@ function set_steps_text(array $steps): string
 
   $names  = set_join(array_map('set_short_name', $offer['missing']));
   $change = set_price(abs($offer['extra']));
-  $alone  = count($offer['missing']) === 1 ? ' On its own it costs ' : ' On their own they cost ';
+  $text   = $offer['extra'] < 0
+    ? 'Get the ' . $names . ' and pay ' . $change . ' less.'
+    : 'Add the ' . $names . ' for ' . $change . ' more.';
 
-  return ($offer['extra'] < 0 ? 'Get the ' . $names . ' and pay ' . $change . ' less.' : 'Add the ' . $names . ' for ' . $change . ' more.')
-    . $alone . set_price(set_separate_price($offer['missing'])) . '.';
+  if (!$is_cart) {
+    return $text;
+  }
+
+  return $text . (count($offer['missing']) === 1 ? ' On its own it costs ' : ' On their own they cost ')
+    . set_price(set_separate_price($offer['missing'])) . '.';
 }
 
 /** Exactly what the button of an offer does. */
