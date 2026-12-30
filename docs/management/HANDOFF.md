@@ -1,9 +1,9 @@
 # Handoff
 
-30 December 2026, branch `sites-RRClinic`. TASK-073 and TASK-074 are completed and committed, not pushed. TASK-015 is
-completed, and its changes are not committed yet. `NEXT-TASK.md` still holds its spec. No next task is chosen yet.
+30 December 2026, branch `sites-RRClinic`. TASK-015, 020, 037, 038, 039, 073 and 074 are completed. `NEXT-TASK.md` still holds the
+spec of an earlier task. No next task is chosen yet.
 
-- **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 071, 072, 073 and 074. The account pages show
+- **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 020, 037, 038, 039, 071, 072, 073 and 074. The account pages show
   demo records to every client, at the owner's request. Keep them.
 - **Open points of TASK-001 and 005, for the owner:** a log in from the assessment without any answers still sends an empty assessment, and
   the last step of the assessment accepts any text as a phone number. See `docs/reviews/CODE-REVIEW.md`.

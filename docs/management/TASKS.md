@@ -440,7 +440,7 @@ all three.
 
 ### TASK-020 · Add the missing health answers
 
-- Status: In Review
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Claude
@@ -453,7 +453,7 @@ all three.
   - The description is true on the local site
   - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
 - Relevant files: `pages/site/data/assessment.php`, `flows/rx-product.md`
-- Verification: Checked on 30 December 2026: 8 new answers before "None of these", old keys and order kept, still 10 questions. "None of these" clears them, and sent answers show in the account. Not checked: the milestone check, which needs the other tasks of M4. The sample decision does not use the new answers yet, see TASK-021. Built by Claude at the owner's direct request, commit 6f20a50. Waits for an independent code review and the owner's OK
+- Verification: Checked on 30 December 2026: 8 new answers before "None of these", old keys and order kept, still 10 questions. "None of these" clears them, and sent answers show in the account. Not checked: the milestone check, which needs the other tasks of M4. The sample decision does not use the new answers yet, see TASK-021. Built by Claude at the owner's direct request, commit 6f20a50. Code review passed, in another chat than the one that built it. The owner accepted the UI: "ok UI OK, merge lepas TASK-074 siap"
 
 ## M4b. Rx: doctor's decision
 
@@ -737,7 +737,7 @@ all three.
 
 ### TASK-037 · Footer link to book a consultation
 
-- Status: In Review
+- Status: Completed
 - Priority: Low
 - Size: S
 - Assignee: Claude
@@ -750,11 +750,11 @@ all three.
   - The description is true on the local site
   - Part of the milestone check: no link on the client side goes to `#`.
 - Relevant files: `layouts/partials/site/footer.php`
-- Verification: Checked on 30 December 2026: the link opens `/contact?topic=appointment` with Visiting the clinic chosen. Built by Claude at the owner's direct request, commit 6f20a50. Waits for an independent code review and the owner's OK
+- Verification: Checked on 30 December 2026: the link opens `/contact?topic=appointment` with Visiting the clinic chosen. Built by Claude at the owner's direct request, commit 6f20a50. Code review passed, in another chat than the one that built it. The owner accepted the UI: "ok UI OK, merge lepas TASK-074 siap"
 
 ### TASK-038 · Results and case studies link
 
-- Status: In Review
+- Status: Completed
 - Priority: Low
 - Size: S
 - Assignee: Claude
@@ -767,11 +767,11 @@ all three.
   - The description is true on the local site
   - Part of the milestone check: no link on the client side goes to `#`.
 - Relevant files: `layouts/partials/site/footer.php`
-- Verification: Checked on 30 December 2026: the link was removed, because it has no page. No link in the footer goes to `#`. Built by Claude at the owner's direct request, commit 6f20a50. Waits for an independent code review and the owner's OK
+- Verification: Checked on 30 December 2026: the link was removed, because it has no page. No link in the footer goes to `#`. Built by Claude at the owner's direct request, commit 6f20a50. Code review passed, in another chat than the one that built it. The owner accepted the UI: "ok UI OK, merge lepas TASK-074 siap"
 
 ### TASK-039 · Privacy, shipping, refund and terms pages
 
-- Status: In Review
+- Status: Completed
 - Priority: Low
 - Size: M
 - Assignee: Claude
@@ -783,8 +783,8 @@ all three.
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: no link on the client side goes to `#`.
-- Relevant files: `pages/site/policy.php`, `pages/site/data/policies.php`, `layouts/partials/site/footer.php`, `layouts/site.php`, `src/routes.php`. Still to change: `pages/site/register.php`
-- Verification: Checked on 30 December 2026: four pages at `/policies/<slug>`, linked in the footer, with no PHP error and no overflow at 1440px and 390px. Still to do: the privacy link on `/register`, left out at the owner's request while TASK-074 changes that page. The copy is a mockup that the clinic must confirm. Built by Claude at the owner's direct request, commit 6f20a50. Waits for an independent code review and the owner's OK
+- Relevant files: `pages/site/policy.php`, `pages/site/data/policies.php`, `layouts/partials/site/footer.php`, `layouts/site.php`, `src/routes.php`, `pages/site/register.php`
+- Verification: Checked on 30 December 2026: four pages at `/policies/<slug>`, linked in the footer, with no PHP error and no overflow at 1440px and 390px. The privacy link on `/register` was added after TASK-074, and works in Live and in both previews. The copy is a mockup that the clinic must confirm. Built by Claude at the owner's direct request, commit 6f20a50. Code review passed, in another chat than the one that built it. The owner accepted the UI: "ok UI OK, merge lepas TASK-074 siap"
 
 ## M7. Final check
 

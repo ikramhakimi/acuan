@@ -2,6 +2,14 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-020, 037, 038 and 039 · 30 December 2026 · Passed
+
+Reviewed: commits 6f20a50 and ea9c5ad, by the master agent, in another chat than the one that built them.
+
+- No findings in the code. An unknown policy gives a 404, and no link on the client side goes to `#`.
+- The policy copy agrees with the delivery, returns, reply and consultation texts on the site. The clinic must still confirm all of it.
+- Not reviewed by another agent: the privacy link on `/register`, added by the master afterwards and tested.
+
 ## TASK-015, attempt 1 · 30 December 2026 · Passed
 
 Reviewed: `.agents/runs/TASK-015/attempt-1/task.diff`, by the `code-reviewer` agent. Claude built it. The master ran the checks that reading cannot

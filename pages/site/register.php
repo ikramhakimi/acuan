@@ -86,6 +86,12 @@ component('input-password', [
   'attributes'   => ['minlength' => '8', 'data-error' => $password_error],
 ]);
 
+$privacy_link = component_html('link', [
+  'label' => 'Privacy Policy',
+  'href'  => url('policies/privacy'),
+  'class' => 'font-medium text-strong',
+]);
+
 $auth = [
   'action'       => url('register') . $query,
   'title'        => 'Create Your Account',
@@ -94,7 +100,7 @@ $auth = [
   'fields'       => ob_get_clean(),
   'hidden'       => $from === 'assessment' ? '<input class="js-assessment-answers" type="hidden" name="answers" value="">' : '',
   'note'         => '<p class="auth-consent text-center text-sm text-pretty">'
-    . 'By creating an account, you agree to our Privacy Policy.</p>',
+    . 'By creating an account, you agree to our ' . $privacy_link . '.</p>',
   'submit'       => 'Create Account',
   'switch_text'  => 'Already have an account?',
   'switch_label' => 'Log in',
