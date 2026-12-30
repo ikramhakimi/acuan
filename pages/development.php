@@ -141,6 +141,14 @@ $count_text   = fn ($count, $of) => '<span class="text-sm leading-6 text-muted t
             <?php component('badge', $status_badge($task['status']) + ['class' => 'shrink-0']); ?>
           </div>
           <p class="mt-tight"><?= e($task['detail']); ?></p>
+          <?php if (!empty($task['work'])): ?>
+            <ul class="mt-related grid list-disc gap-tight pl-5">
+              <?php foreach ($task['work'] as $item): ?>
+                <li><?= e($item); ?></li>
+              <?php endforeach; ?>
+            </ul>
+          <?php endif; ?>
+          <p class="mt-related font-mono text-sm text-muted"><?= e($task['code']); ?></p>
         </li>
       <?php endforeach; ?>
     </ul>

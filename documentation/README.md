@@ -9,8 +9,11 @@ app's base URL. The route is available to loopback requests only. Keep sensitive
 
 1. Edit the sprint name, review date and tasks in `roadmap.php`. Put the most important work first.
 2. Set each task to `planned`, `active`, `blocked` or `done`. Include the reason for a block in the detail.
-3. Record the result of a completed task in its detail. Refresh the dashboard to check the totals.
-4. Keep future work under `later`. Move it into `tasks` when it enters the sprint.
+3. List the work in a task under `work`, one line per item. Use one task per component.
+4. Give each task the next free `code` for its type: `COMP-` for a component, `REV-` for a review.
+   Keep the code when the task moves, and never reuse it.
+5. Record the result of a completed task in its detail. Refresh the dashboard to check the totals.
+6. Keep future work under `later`. Move it into `tasks` when it enters the sprint.
 
 Each sprint task has equal weight. Only completed tasks count toward the percentage.
 The dashboard reads the saved file on every request. Git commits do not change task status automatically.
