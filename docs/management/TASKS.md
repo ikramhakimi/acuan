@@ -16,6 +16,8 @@ that used to be in `flows/` were moved here on 29 December 2026.
   Codex cannot open, and **Owner** decides.
 - This is a mockup: pages and states a visitor can see come before edge cases. The owner agreed this order on 29 December 2026.
 - A Backlog task has draft criteria. The planner makes them specific and testable before the task is Ready.
+- A task that changes UI has 1440px, 390px, keyboard and focus in its own criteria. Do not plan a separate task for
+  screenshots or keyboard checks. The owner agreed this on 30 December 2026, and TASK-041 was removed for it.
 
 Progress: `php .agents/skills/flow-pm/progress.php`
 
@@ -850,23 +852,7 @@ all three.
 
 ## M7. Final check
 
-### TASK-040 · Walk through both flows
-
-- Status: Backlog
-- Priority: Low
-- Size: M
-- Assignee: Master
-- Model: claude-opus-5-6
-- Effort: high
-- Approved: No
-- Depends on: TASK-001, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039
-- Description: Click through every state and every arrow of both flows, with and without an account
-- Acceptance criteria:
-  - The description is true on the local site
-- Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
-- Verification: Not started
-
-### TASK-041 · Screenshots, keyboard and focus
+### TASK-040 · Short walk through the main flows
 
 - Status: Backlog
 - Priority: Low
@@ -876,9 +862,11 @@ all three.
 - Effort: medium
 - Approved: No
 - Depends on: TASK-001, TASK-003, TASK-004, TASK-005, TASK-006, TASK-007, TASK-008, TASK-009, TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-027, TASK-028, TASK-029, TASK-030, TASK-031, TASK-032, TASK-033, TASK-034, TASK-035, TASK-036, TASK-037, TASK-038, TASK-039
-- Description: Screenshots at 1440px and 390px, keyboard and focus
+- Description: Walk a few main flows that cross several tasks from start to finish, with and without an account
 - Acceptance criteria:
-  - The description is true on the local site
+  - The planner names at most five main flows before Ready, and each one ends where it should on the local site
+  - A path that an earlier task proved is skipped when its code has not changed since. The result names that task
+  - No error status, PHP warning, JavaScript error or sideways scroll at 1440px and 390px, checked by script
 - Relevant files: `flows/client-journey.md`. The planner adds the code files before Ready
 - Verification: Not started
 
