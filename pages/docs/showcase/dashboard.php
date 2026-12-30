@@ -28,6 +28,14 @@ $project_tabs = [
     ['Mobile app launch', 'Sam Lee', '28 January', '$38,000'],
     ['Customer survey', 'Kim Wong', '3 February', '$4,250'],
     ['Office move', 'Robin Shah', '20 February', '$21,900'],
+    ['Help center rewrite', 'Jamie Lim', '27 February', '$7,600'],
+    ['Partner portal', 'Sam Lee', '6 March', '$29,500'],
+    ['Billing upgrade', 'Alex Tan', '13 March', '$16,200'],
+    ['Security review', 'Robin Shah', '20 March', '$9,800'],
+    ['Spring campaign', 'Kim Wong', '2 April', '$18,300'],
+    ['Data migration', 'Sam Lee', '10 April', '$24,000'],
+    ['Staff training', 'Jamie Lim', '24 April', '$5,400'],
+    ['Product photos', 'Kim Wong', '8 May', '$3,900'],
   ],
   'Completed' => [
     ['Annual report', 'Jamie Lim', '12 December', '$6,800'],
@@ -68,16 +76,37 @@ $sidebar_groups = [
   ],
 ];
 
+// The page number is for the Active tab, the only one with more than one page.
+$projects_per_page = 4;
+
 $tabs = [];
 foreach ($project_tabs as $label => $rows) {
+  $page_count = (int) ceil(count($rows) / $projects_per_page);
+  $page       = max(1, min((int) ($_GET['projects_page'] ?? 1), $page_count));
+  $first      = ($page - 1) * $projects_per_page;
+  $page_rows  = array_slice($rows, $first, $projects_per_page);
+
+  $pagination_html = component_html('pagination', [
+    'page'       => $page,
+    'page_count' => $page_count,
+    'href'       => '#showcase-projects-tab-0',
+    'param'      => 'projects_page',
+    'label'      => $label . ' projects pages',
+    'align'      => 'end',
+    'class'      => 'sm:flex-1',
+  ]);
+
+  $range = ($first + 1) . '–' . ($first + count($page_rows)) . ' of ' . count($rows) . ' projects';
+
   $tabs[] = [
     'label'   => $label,
     'content' => component_html('table', [
       'label'   => $label . ' projects',
       'columns' => $project_columns,
-      'rows'    => $rows,
+      'rows'    => $page_rows,
       'class'   => 'mt-item',
-    ]),
+    ]) . '<div class="mt-item flex flex-col items-end gap-item sm:flex-row sm:items-center">'
+      . '<p class="text-sm text-muted tabular-nums">' . e($range) . '</p>' . $pagination_html . '</div>',
   ];
 }
 ?>

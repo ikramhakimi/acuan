@@ -14,6 +14,7 @@ function component_groups(): array
       'menu'         => 'square-menu',
       'nav-menu'     => 'menu',
       'breadcrumb'   => 'chevron-right',
+      'pagination'   => 'ellipsis',
     ],
     'Forms'        => [
       'form'           => 'clipboard-list',

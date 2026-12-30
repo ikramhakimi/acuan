@@ -7,7 +7,7 @@ $scenes = [
   'dashboard' => [
     'nav'         => 'Dashboard',
     'title'       => 'App dashboard',
-    'description' => 'Sidebar, breadcrumb, cards, tabs, table, avatars, badges and statuses.',
+    'description' => 'Sidebar, breadcrumb, cards, tabs, table, pagination, avatars, badges and statuses.',
   ],
   'settings'  => [
     'nav'         => 'Settings',

@@ -7,8 +7,8 @@ return [
   'tasks'      => [
     [
       'title'  => 'Build the Pagination component',
-      'status' => 'active',
-      'detail' => 'Page links, current page and narrow screens, for tables and product listings.',
+      'status' => 'done',
+      'detail' => 'Links work without JavaScript and keep filters. Fits at 390px with five-digit page numbers.',
     ],
     [
       'title'  => 'Review the docs at desktop and mobile widths',
@@ -47,7 +47,7 @@ return [
     ],
   ],
   'components' => [
-    'Pagination' => ['P1', 'active', 'Navigate long tables and search results.'],
+    'Pagination' => ['P1', 'done', 'Navigate long tables and search results.'],
     'Combobox'   => ['P1', 'planned', 'Search long option lists with keyboard support.'],
     'Toast'      => ['P2', 'planned', 'Confirm actions without moving focus.'],
     'Progress'   => ['P2', 'planned', 'Show completion for uploads and quizzes.'],
