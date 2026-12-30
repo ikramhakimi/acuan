@@ -1,5 +1,12 @@
 <?php
 /** Showcase scene: a settings form with most kinds of field. Sample data only. */
+$time_zones = [];
+foreach (DateTimeZone::listIdentifiers() as $zone) {
+  // "Asia/Kuala_Lumpur" becomes "Kuala Lumpur, Asia".
+  $time_zones[$zone] = implode(', ', array_reverse(explode('/', str_replace('_', ' ', $zone))));
+}
+asort($time_zones);
+
 $setting_groups = [
   [
     'title'       => 'Profile',
@@ -38,11 +45,19 @@ $setting_groups = [
     'title'       => 'Preferences',
     'description' => 'Used for dates, reports and new projects.',
     'fields'      => [
+      'combobox'     => [
+        'label'      => 'Time zone',
+        'name'       => 'showcase_zone',
+        'options'    => $time_zones,
+        'value'      => 'Asia/Kuala_Lumpur',
+        'required'   => true,
+        'attributes' => ['data-error' => 'Choose a time zone.'],
+      ],
       'select'       => [
-        'label'   => 'Time zone',
-        'name'    => 'showcase_zone',
-        'options' => ['kl' => 'Kuala Lumpur', 'london' => 'London', 'new-york' => 'New York'],
-        'value'   => 'kl',
+        'label'   => 'Week starts on',
+        'name'    => 'showcase_week',
+        'options' => ['monday' => 'Monday', 'saturday' => 'Saturday', 'sunday' => 'Sunday'],
+        'value'   => 'monday',
       ],
       'radio'        => [
         'legend'  => 'Plan',

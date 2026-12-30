@@ -28,6 +28,7 @@ function component_groups(): array
       'file-upload'    => 'upload',
       'textarea'       => 'text-align-start',
       'select'         => 'chevrons-up-down',
+      'combobox'       => 'search',
       'checkbox'       => 'square-check',
       'radio'          => 'circle-dot',
       'switch'         => 'toggle-right',

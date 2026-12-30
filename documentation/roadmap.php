@@ -37,8 +37,8 @@ return [
     [
       'code'   => 'COMP-003',
       'title'  => 'Build the Combobox component',
-      'status' => 'planned',
-      'detail' => 'Search long option lists with keyboard support.',
+      'status' => 'done',
+      'detail' => 'Finds one option by typing. Tested with 425 options and in a dialog. A plain select without JavaScript.',
       'work'   => [
         'Set the options and form value, and when to use it instead of Select',
         'Reuse the field label, hint and error',
@@ -120,7 +120,7 @@ return [
   ],
   'components' => [
     'Pagination' => ['P1', 'done', 'Navigate long tables and search results.'],
-    'Combobox'   => ['P1', 'planned', 'Search long option lists with keyboard support.'],
+    'Combobox'   => ['P1', 'done', 'Search long option lists with keyboard support.'],
     'Toast'      => ['P2', 'planned', 'Confirm actions without moving focus.'],
     'Progress'   => ['P2', 'done', 'Shows completion for uploads and quizzes. Quiz keeps its own question bar.'],
     'Stepper'    => ['P3', 'done', 'Show the current step in a multi-step form.'],
