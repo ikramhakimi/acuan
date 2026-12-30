@@ -123,6 +123,14 @@ $example_fields = [
   <p class="docs-description mt-related max-w-reading text-lg text-body">
     The colors, type, spacing and components behind every page, on one page.
   </p>
+  <div class="docs-showcase-link mt-item">
+    <?php component('button', [
+      'label'         => 'View Showcase',
+      'href'          => url('docs/showcase'),
+      'icon'          => 'arrow-right',
+      'icon_position' => 'end',
+    ]); ?>
+  </div>
 
   <ul class="docs-color-strip mt-group grid grid-cols-5 overflow-hidden rounded-container border border-border sm:grid-cols-10" aria-label="Main colors">
     <?php foreach ($strip_colors as $name => $color_classes): ?>
