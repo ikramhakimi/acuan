@@ -2,6 +2,16 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-027, walk through the Rx flow · 30 December 2026 · Passed
+
+A check by the master on the local site. No code changed, so there was no diff to review. No path failed. Minor, open for the owner:
+
+- Start Free Assessment on an Rx product page does not take the product along. The client gets a care plan with everyday picks, and no answer about
+  that product. Two links on the page do this. `pages/site/partials/product-information.php:35`, `pages/site/partials/product-assessment.php`.
+- At 390px on `/account`, the refill and doctor panel comes before the doctor's decision, so the decision starts near the bottom of the first screen.
+- At 390px on the confirmation page, a long email address breaks in the middle: "test.client@example.co" and "m".
+- Note: `rx_ordered()` counts an order made in the same second as a new assessment. Only a script can be that fast.
+
 ## TASK-024, attempt 1 · 30 December 2026 · Passed
 
 Reviewed: `.agents/runs/TASK-024/attempt-1/task.diff`, by the `code-reviewer` agent. Codex built it. The master ran the checks that reading

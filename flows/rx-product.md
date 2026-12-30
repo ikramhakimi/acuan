@@ -1,8 +1,7 @@
 # Rx product
 
-Last checked against the code: 30 December 2026. The modal, the product in the assessment and the sample decision are built.
-The account and the shop show the decision, and the recommended product can be ordered. The rest is planned, except the parts marked
-**Exists**.
+Last checked against the code and the local site: 30 December 2026. The whole flow is built as a mockup, from the modal to the order of
+the recommended product. Only the next pack, after a check-in, is planned. The parts marked **Exists** are built.
 The task list and effort are in [rx-product-tasks.md](rx-product-tasks.md).
 
 ## Goal
@@ -17,6 +16,7 @@ Rx products are the records with `'prescription' => true` in `pages/site/data/cl
 
 - The photo, name or Start Assessment button of an Rx card, in the shop and in "You may also like".
 - See If I'm Eligible on an Rx product page. The page itself opens as normal, because a dialog must not open by itself.
+- See If I'm Eligible in Two Ways to Start, lower on an Rx product page. It goes to the questions without the modal.
 
 A click with Ctrl, Cmd or the middle button still opens the product page in a new tab. Without JavaScript, the photo and
 name open the product page, and the buttons open the assessment.
@@ -32,8 +32,9 @@ flowchart TD
   product[Click an Rx product] --> status{Assessment status}
   status -->|Not started or unfinished| modal[Why a doctor comes first]
   status -->|With the doctor| wait[Answers under review]
+  status -->|Doctor has a question| question[Reply to the doctor]
   status -->|Recommended| page[Product page with Add to Cart]
-  status -->|Not recommended| talk[Talk to our doctor]
+  status -->|Another product or a talk| talk[Talk to our doctor]
 ```
 
 ### Starting or continuing an assessment
@@ -51,13 +52,15 @@ flowchart TD
 
 ### The doctor's decision
 
-The doctor reviews the answers with the requested product and can recommend it, choose a better fit or ask to talk.
+The doctor reviews the answers with the requested product and can recommend it, choose a better fit, ask a question or ask to talk.
 
 ```mermaid
 flowchart TD
   quiz[10 questions] --> register[Sign up, Google or log in]
   register --> sent[Answers sent with the requested product]
   sent --> review{Doctor's decision}
+  review -->|Has a question| question[Reply in the account]
+  question -->|Reviewed again| talk
   review -->|Recommended| account[Account · Add to Cart is open]
   review -->|Another Rx fits better| alternative[Account · Add the other Rx]
   review -->|Talk first| talk[Talk to our doctor]
@@ -75,15 +78,14 @@ flowchart TD
   page[Product page with Add to Cart] -->|Add to Cart| cart
   talk[Talk to our doctor] -->|Add without Rx| cart
   talk -->|WhatsApp| chat[Clinic team]
-  cart --> checkout[Checkout · Log in for Rx]
-  classDef planned stroke-dasharray:5 4
-  class checkout planned
+  cart --> checkout[Checkout]
 ```
 
 ## The modal
 
 One `dialog` component, size `xl`, shared by every Rx product on the page. From 768px the product fills the left side. On
-small screens it is a row above the steps.
+small screens it is a row above the steps. The table is the version before an assessment is sent. After that, the title, lead and main action
+follow the state, and the steps, gains and reasons are hidden. See States.
 
 | Part | Content |
 | --- | --- |
@@ -149,7 +151,7 @@ Do not add a law, a poison group or a penalty to the copy until the clinic has c
 
 All of these exist (**Exists**, `rx_state()` in `pages/site/data/account.php`).
 
-- With the doctor and Doctor has a question show on every Rx product, because no new assessment can be sent. The other states show only on
+- With the doctor and Doctor has a question show on every Rx product without an active prescription, because no new assessment can be sent. The other states show only on
   the product they are about. The rest say Start Assessment.
 - A recommendation covers the named product only. The other Rx products stay closed.
 - An active prescription also counts as Recommended for You, except when the last decision about that product says otherwise.
@@ -163,7 +165,7 @@ All of these exist (**Exists**, `rx_state()` in `pages/site/data/account.php`).
 - An active prescription is separate: its product can be ordered while it has packs left (**Exists**).
 - The server decides, with `can_order()` in `pages/site/data/account.php`. A form sent by hand for any other Rx product is refused (**Exists**).
 - A new assessment replaces the last one, so the product of the old decision leaves the cart (**Exists**).
-- Checkout asks for a log in when the cart has an Rx product.
+- Only a logged-in client can put an Rx product in the cart, so checkout has no log in step of its own for it (**Exists**).
 - Log Out clears the assessment but keeps the cart, so Rx products leave the cart at the same time (**Exists**).
 
 ## Mockup
@@ -194,19 +196,25 @@ All of these exist (**Exists**, `rx_state()` in `pages/site/data/account.php`).
 | `pages/site/partials/rx-dialog.js` | **Built.** Opens the modal and fills in the product |
 | `layouts/site.php`, `scripts/app.js` | **Built.** Load the two files above |
 | `pages/site/partials/product-card.php`, `product-buy.php` | **Built.** Open the modal and show the state |
+| `pages/site/partials/set-steps.php` | **Built.** Two Ways to Start, on the page of an Rx product |
 | `pages/site/partials/assessment.js` | **Built.** Keeps the product with the saved answers |
 | `pages/site/partials/cart.js` | **Built.** Closes the modal before the cart opens |
 | `pages/site/assessment-quiz.php`, `assessment-quiz-register.php`, `assessment-quiz-complete.php`, `login.php`, `register.php` | **Built.** Show and send the product |
 | `pages/site/data/assessment.php` | **Built.** More answers in the health question |
 | `pages/site/data/account.php` | **Built.** Keep the product with the sent answers, clear it on Log Out, the sample decision, the state in the shop and who can order |
+| `pages/site/data/data.php` | **Built.** What a card or page tells the modal about its product, in `rx_attributes()` |
+| `pages/site/data/preview-states.php` | **Built.** The states in the preview switcher |
 | `pages/site/data/cart.php` | **Built.** Which products without Rx to offer, and the message for a refused Rx product |
 | `pages/site/account.php`, `account-assessment.php`, `account-assessments.php`, `partials/account-page.php` | **Built.** Show the decision |
-| `pages/site/checkout.php` | Planned: ask for a log in |
+| `pages/site/checkout.php` | No change needed. It reads the cart, which leaves out an Rx product that the person cannot order |
 
 ## Rules
 
 - Use the existing `dialog`, `badge`, `button` and `status` components. No change to core components is needed.
-- Focus returns to the clicked product when the modal closes. Escape and the close button both work.
+- Focus starts on Close, stays in the modal, and returns to the clicked product when it closes. A click on the photo returns it to the name.
+  Escape, the close button and a click outside all close it.
+- The modal takes its name and description from its title and lead, which change with the product and the state.
+- When the content is taller than the screen, it can be scrolled with the arrow keys, and the main action stays in view.
 - Never word it as an obstacle. Say what people get: a doctor's answer, free, within 24 hours.
 - No countdowns, no pre-ticked boxes, and no discount to push an Rx product.
 - Side effects are one click away from the modal, never hidden behind the assessment.

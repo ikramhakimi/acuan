@@ -597,86 +597,98 @@ all three.
 
 ### TASK-026 · Ask for a log in at Rx checkout
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Developer
 - Model: gpt-6.2-sol
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, owner: "close TASK-026 as already covered and update the docs"
 - Depends on: TASK-021, TASK-022, TASK-023
 - Description: Ask for a log in at checkout when the cart has an Rx product
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: after the doctor recommends an Rx product, the client can buy it from the account.
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `pages/site/data/account.php`, `pages/site/data/cart.php`, `flows/rx-product.md`
+- Verification: Closed on 30 December 2026 as already covered, with no code change. The log in comes before the cart, so a guest never has an Rx product at checkout. On the local site with `curl` sessions: a guest is refused all 12 Rx products and the reorder of a demo order. Log Out removes `RR-006`, and the recommended `RR-007`, from the cart and the checkout, also when the checkout or payment page was already open. Another client who logs in does not get the Rx product of the first. A guest session forced to hold all 12 gives none in `cart_lines()`, which the checkout, the payment and the order all read. Buying the recommended product from the account up to the confirmation was checked in TASK-024
 
 ## M4d. Rx: check
 
 ### TASK-027 · Walk through the Rx flow
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Master
 - Model: claude-opus-5-6
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-027"
 - Depends on: TASK-024, TASK-025, TASK-026
 - Description: Walk through each path in the flow, from click to order
 - Acceptance criteria:
-  - The description is true on the local site
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - All 42 paths in section 1 have a result: passed, failed or minor, with the walk or the task that proves it.
+  - Before the walks, the check for code changes finds none, or the paths it touches are walked too.
+  - Walk 1: a guest who clicks the photo of Finox Pro, 30 Capsules gets to a confirmation with one `RR-012` for RM 150.00, only by clicking and typing on the pages. Before the 60 seconds are over, `RR-012` says In Review and has no Add to Cart. After the order, the order is on `/account/orders`, the account says Already ordered, and the product page says "You have ordered your pack."
+  - Walk 2: the account says Your Doctor Chose Finox Red. The order has one `RR-008` for RM 110.00 and no `RR-012`.
+  - Walk 3: the account says Your Doctor Wants to Talk First. The link of Message Us has the assessment number and Finox Red. RR Duo Signature can be ordered from the dialog, and `RR-009` has no Add to Cart.
+  - Walk 4: the questions open for Finox Pro, 30 Capsules without the dialog. The shop says Reply to Doctor, then In Review after the reply, then Talk to Our Doctor 60 seconds later.
+  - Walk 5: Cmd click opens the product page in a new tab. Continue Assessment on `RR-007` opens question 4 with the 3 answers kept, for Finas Blue, 100 Capsules. The guest orders RR Duo Signature without a log in.
+  - Walk 6: the first session orders `RR-016` for RM 360.00, the second `RR-014` for RM 340.00, each with one `RR-003`. Undo puts the kit back.
+  - Walk 7: after a new assessment with the same answers, `RR-012` can be ordered once more, and then is refused. `RR-006` can be ordered twice, and then the shop says Start Assessment for it. Log Out leaves only `RR-001` in the cart.
+  - Walk 8: the same result as Walk 1, with links and forms from the HTML only.
+  - Walk 9: the account shows a care plan with everyday picks and no card about an Rx product. `RR-012` still says Start Assessment.
+  - No page in the walks answers with an error status, shows a PHP warning or writes a JavaScript error in the console. No page in Walks 1 to 5 scrolls sideways.
+  - After the task, `git status` shows changes in `docs/` and `flows/` only, besides `DESIGN.md`, which had changes before.
+- Relevant files: No application file changes. Records in `docs/management/`, findings in `docs/reviews/CODE-REVIEW.md`, and `flows/rx-product.md` where a text does not match the site. Spec in `docs/management/NEXT-TASK.md`
+- Verification: Checked on 30 December 2026, all 13 criteria met. All 42 paths pass: 35 walked, and 7 on the proof of TASK-017, 021, 023, 024 and 026, whose code has not changed. Walks 1 to 5 in Chrome with 77 checks, each in its own empty browser session, at 1440px and 390px. Walks 6 to 9 with `curl` sessions and 73 checks. Seven orders of an Rx product or kit were placed from a doctor's decision, and two of `RR-006` from the prescription. No error status, no line in the PHP log, no JavaScript error and no sideways scroll. The totals of Walk 6 are RM 409.00 and RM 389.00, the kit and `RR-003`; the checkout shows the regular prices and takes off the saving. Failures on the first runs came from the test scripts, and those walks were run again in full. The State field at checkout was set by script, not by clicking. No code change. Three minor points for the owner in `docs/reviews/CODE-REVIEW.md`
 
 ### TASK-028 · Modal keyboard and screen reader check
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Master
 - Model: claude-opus-5-6
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, owner: "TASK-028, TASK-029, TASK-030 aku nak buat sekaligus"
 - Depends on: TASK-024, TASK-025, TASK-026
 - Description: Keyboard, focus, Escape and screen reader names in the modal
 - Acceptance criteria:
   - The description is true on the local site
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `layouts/partials/site/rx-dialog.php`, `pages/site/partials/rx-dialog.js`, `components/dialog/`
+- Verification: Checked on 30 December 2026 in Chrome with real key presses, at 1440px and 390px, in the 5 states that open the modal, on the shop and the product page. No code change and no fault found. Focus starts on Close, Tab and Shift+Tab stay in the modal, and every stop has a visible outline. Escape, Close and a click outside close it, and focus returns to what opened it, or to the name after a click on the photo. Name and description follow the product and state. Headings, lists, buttons and "opens in a new tab" have names in the accessibility tree. Add with the keyboard closes the modal, opens the cart and announces the change, and a lost connection is announced in the modal. Touch targets are 44px on touch screens, text contrast is 4.5:1 or more, reduced motion is followed, and at 320 by 568 the content scrolls with the arrow keys. Not checked: a real screen reader such as VoiceOver, Safari and Firefox. Log in `.agents/runs/TASK-028/`
 
 ### TASK-029 · Rx screenshots
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Master
 - Model: claude-opus-5-6
 - Effort: low
-- Approved: No
+- Approved: 2026-12-30, owner: "TASK-028, TASK-029, TASK-030 aku nak buat sekaligus"
 - Depends on: TASK-024, TASK-025, TASK-026
 - Description: Screenshots at 1440px and 390px. Needs a CSS and JS build from you if a new class or script is used
 - Acceptance criteria:
   - The description is true on the local site
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: None. Nothing is changed
+- Verification: Screenshots taken on 30 December 2026 at 1440px and 390px: the modal, shop, product page, account, result page, assessment, cart and checkout, in their Rx states. No sideways scroll, missing picture or script error. No build was needed. One older fault, already known: at 390px, Continue Assessment is 180px wide on a photo of 165px. Pictures in `.agents/runs/TASK-029/`, with one sheet per page in `overview/`. The owner accepted them on 30 December 2026: "TASK-029 OK"
 
 ### TASK-030 · Update the Rx documents
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
-- Assignee: Developer
-- Model: gpt-6.2-sol
+- Assignee: Master
+- Model: claude-opus-5-6
 - Effort: low
-- Approved: No
+- Approved: 2026-12-30, owner: "TASK-028, TASK-029, TASK-030 aku nak buat sekaligus"
 - Depends on: TASK-024, TASK-025, TASK-026
 - Description: Update `rx-product.md`, `cart-drawer.md` and the table in `README.md`
 - Acceptance criteria:
   - The description is true on the local site
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `flows/rx-product.md`, `flows/cart-drawer.md`, `flows/README.md`
+- Verification: Done on 30 December 2026 by the master, because two of the files had uncommitted changes and Codex could not start. `rx-product.md`: the Doctor has a question path, Two Ways to Start, the keyboard rules and three files. `cart-drawer.md`: checked against the code for the first time since 27 December, with the new `/cart` layout, sets, states, pages and files. `README.md`: the status of the Rx flow. On the local site `/flows`, `/flows/rx-product` and `/flows/cart-drawer` draw all diagrams at both sizes. No independent review, because no code changed
 
 ## M5. After delivery
 

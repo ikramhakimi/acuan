@@ -1,6 +1,6 @@
 # Cart drawer
 
-Last checked against the code: 27 December 2026. The task list is in [cart-drawer-tasks.md](cart-drawer-tasks.md).
+Last checked against the code: 30 December 2026. The task list is in [cart-drawer-tasks.md](cart-drawer-tasks.md).
 
 ## Goal
 
@@ -10,7 +10,10 @@ Let people add and change products without leaving the page, and give an empty c
 
 - The cart button in the navbar.
 - Add to Cart on a product page or product card. The drawer opens after the product is added.
-- `/cart` shows the same contents as a page. It is used without JavaScript, and has no product suggestions.
+- Add in the modal of an Rx product. The modal closes first. See [rx-product.md](rx-product.md).
+- Buy Again and Add to Cart in the account.
+- `/cart` shows the same cart as a page, with its own layout, the order steps and a summary. It works without JavaScript. The cart button
+  on the cart and checkout pages opens it, because they have no drawer.
 
 ## Flow
 
@@ -38,7 +41,7 @@ flowchart TD
   quiz[10 questions] --> register[Sign up, Google or log in]
   register --> complete[Answers sent]
   complete -->|Browse products| shop[Shop]
-  complete -->|After review| picks[Doctor's picks in the empty cart and account]
+  complete -->|After a care plan| picks[Doctor's picks in the empty cart and account]
   picks -->|Add| lines[Cart lines and total]
   shop -->|Add to Cart| lines
 ```
@@ -54,7 +57,7 @@ flowchart TD
   lines -->|Swap to Set or Add| updated[Updated cart lines and total]
   checkout --> payment[Atome in 3 payments or pay in full]
   payment -->|Confirm Payment| done[Order confirmed]
-  done --> account[Account · Assessment and latest order]
+  done -->|See Your Orders or Create Account| account[Account · Orders]
 ```
 
 ## Mockup
@@ -62,12 +65,12 @@ flowchart TD
 This is a clickable mockup. Everything a visitor enters stays in their own PHP session, for up to 30 days.
 
 - There is no database, payment, email or real doctor review.
-- Any email and password log in. Passwords are not read or kept. Google logs in as a sample person.
+- Any email and password log in. Passwords are not read or kept. Google and Apple log in as a sample person.
 - The assessment counts as reviewed 60 seconds after it is sent, so both states can be shown.
   Change `REVIEW_SECONDS` in `pages/site/data/account.php`.
-- Doctor's picks follow a sample rule: no styling powder for scalp concerns, otherwise all three single products.
+- Doctor's picks follow a sample rule: no styling powder for scalp concerns, otherwise all three single products. Only a care plan has picks.
 - The 10% banner is sample copy. The cart does not apply it.
-- Log Out clears the account, assessment and order, and keeps the cart.
+- Log Out clears the account, assessment and orders. It keeps the cart, without its Rx products.
 
 ## States
 
@@ -76,10 +79,14 @@ This is a clickable mockup. Everything a visitor enters stays in their own PHP s
 | Empty | Start Free Assessment, Browse Products and three products to add |
 | Empty, assessment unfinished | The button says Continue Assessment |
 | Empty, with the doctor | A note that the answers are being reviewed, and View Assessment |
-| Empty, reviewed | The doctor's picks, ready to add |
+| Empty, doctor has a question | Reply to Doctor, and Browse Products |
+| Empty, reviewed with a care plan | The doctor's picks, ready to add, and View Assessment |
+| Empty, reviewed without products | A note that there is news about the assessment, and View Assessment |
 | Has products | Lines, quantity and Remove. In the drawer, the total and Checkout stay in view while the rest scrolls |
-| A set fits the cart | An offer to swap single products for the set, with the saving |
-| Other suggestions | "Complete your routine", or "You may also like" when no routine fits |
+| Has an Rx product | One pack at most, so the quantity cannot go up |
+| A set fits the cart | In the drawer, one set to swap to, with the saving. On `/cart`, "Complete the Set" compares the sets side by side |
+| Other suggestions | Up to three single products: "You may also like", or "Everyday hair care" in an empty cart |
+| Rx product refused | What to do first: start the assessment, or wait for the doctor's check-in after an order. The cart does not change |
 | Not enough stock | "Only 15 left. Choose a lower quantity." The cart does not change |
 | No connection | "Could not update your cart. Check your connection and try again." |
 | Product removed | A line with Undo, once. Focus moves to Undo |
@@ -97,22 +104,26 @@ This is a clickable mockup. Everything a visitor enters stays in their own PHP s
 | `/checkout` | Contact, delivery and payment method | Mockup |
 | `/checkout/payment` | Stands in for Atome or the card provider | Mockup |
 | `/checkout/complete` | Order confirmation | Mockup |
-| `/login` | Log in | Mockup |
-| `/account` | Assessment, doctor's picks and latest order | Mockup |
+| `/login`, `/register` | Log in, or create an account | Mockup |
+| `/account` | What the doctor decided, what is next and the products in use | Mockup |
+| `/account/orders` | Every order, with Buy Again | Mockup |
 
 ## Files
 
 | File | Role |
 | --- | --- |
 | `layouts/partials/site/cart-drawer.php` | The drawer |
-| `pages/site/partials/cart-contents.php` | Empty state, lines and total, in the drawer and on `/cart` |
-| `pages/site/partials/cart-suggestions.php` | Set offer and suggested products |
+| `pages/site/partials/cart-contents.php` | Lines and total in the drawer |
+| `pages/site/partials/cart-page.php` | Lines, summary and suggestions on `/cart` |
+| `pages/site/partials/cart-empty.php`, `cart-undo.php` | Empty cart by assessment state, and Undo, in both |
+| `pages/site/partials/cart-suggestions.php`, `cart-set-offer.php` | Suggested products and the set offer in the drawer |
+| `pages/site/partials/set-steps.php`, `pages/site/data/sets.php` | Complete the Set, on `/cart` and product pages |
 | `pages/site/partials/cart.js` | Sends cart forms, updates the drawer and the count |
 | `pages/site/data/cart.php` | Cart rules: add, update, remove, swap and stock limits |
 | `pages/site/data/account.php` | Account, assessment and order mockup |
 | `pages/site/data/checkout.php` | Fields of the checkout form |
 | `pages/site/checkout.php`, `pages/site/checkout-payment.php`, `pages/site/checkout-complete.php` | Checkout pages |
-| `pages/site/partials/order-summary.php` | Products and total on the checkout pages |
+| `pages/site/partials/sidebar-order.php`, `order-steps.php` | Order summary and steps, on `/cart` and the checkout pages |
 | `pages/site/login.php`, `pages/site/account.php` | Log in and account |
 | `pages/site/cart.php` | Receives cart forms and shows the cart page |
 | `pages/site/shop.php` | Shop page |
