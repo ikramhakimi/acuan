@@ -24,6 +24,7 @@ function component_groups(): array
       'input-group'    => 'text-cursor-input',
       'input-number'   => 'hash',
       'input-password' => 'eye-off',
+      'file-upload'    => 'upload',
       'textarea'       => 'text-align-start',
       'select'         => 'chevrons-up-down',
       'checkbox'       => 'square-check',
