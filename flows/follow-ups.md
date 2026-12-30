@@ -170,6 +170,9 @@ flowchart TD
 | Stopped | Completed, last 14 days | Stopped |
 | Needs Renewal | Completed, last 14 days | Renew your prescription |
 
+The client side of these states is a mockup on `/account`, in `pages/site/data/product-state.php`. Until the pages below exist, a check-in opens
+WhatsApp, and a renewal opens the prescriptions page. The queue is still planned.
+
 ## Files
 
 | File | Role | Status |

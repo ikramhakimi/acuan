@@ -60,8 +60,8 @@ The pill must not cover the fixed bars: `product-bar` on the product page, and `
 | `closed` | Assessment Closed | No reply within 14 days |
 | `ordered` | Order Placed | Paid, not shipped yet |
 | `shipped` | On Its Way | Shipped, with tracking |
-| `using` | On Treatment | Delivered, enough left |
-| `refill` | Refill Due | 7 days left |
+| `using` | On Treatment | Delivered, follow-up soon |
+| `refill` | Refill Due | 7 days left, follow-up today |
 | `expired` | Prescription Expired | A new review is needed to order |
 
 On the page of one assessment, New Client is left out, and each state opens the assessment that belongs to it.
@@ -152,11 +152,23 @@ The home, treatment, doctor and 404 pages got Guest, Logged In and Items in Cart
 **Consultation**: `/account/consultation` lists only Live, New Client ("No consultation offered yet"), these six, and `consult-errors`, With
 Errors, "Nothing chosen".
 
+### TASK-031: follow-ups
+
+**Client journey** and **Profile**, after Refill Due. Follow-up soon is On Treatment, and Follow-up today is Refill Due.
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `follow-retry` | Follow-up, No Reply Yet | We messaged, and will try again |
+| `follow-doctor` | Follow-up with Doctor | A problem from the check-in |
+| `follow-done` | Follow-up Done | Going well, can order again |
+| `follow-closed` | Follow-up Closed | No reply after three messages |
+| `follow-stopped` | Treatment Stopped | The client chose to stop |
+
 ### Later tasks
 
 A task that adds a state to a page also adds it to `preview-states.php`: TASK-023 and TASK-024 for the shop and product with an active
 prescription, which look the same as without one until then, TASK-021 and TASK-022 for the doctor's
-decision, and TASK-031 to TASK-035 for follow-ups, check-in and renewal.
+decision, and TASK-032 to TASK-035 for follow-ups, check-in and renewal.
 
 ## Left out
 

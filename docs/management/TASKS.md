@@ -659,21 +659,21 @@ all three.
 
 ### TASK-031 · Follow-up states on the product card
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: M
-- Assignee: Developer
+- Assignee: Claude
 - Model: claude-opus-5-6
 - Effort: high
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-031, proceed"
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016
 - Description: Follow-up states on the product card: soon, today, waiting for your reply, with your doctor, done, closed, stopped
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
   - The demo controls from TASK-009 open each of these states
-- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `pages/site/account.php`, `pages/site/data/preview-states.php`. Flow: `flows/follow-ups.md`. Spec: `docs/management/specs/TASK-031.md`
+- Verification: Checked on 30 December 2026, all 11 criteria of the spec met: the seven states and Prescription Expired in two clicks at 1440px and 390px, buttons and WhatsApp messages, Live with each outcome set by a script, sold out, Order Refill, Log Out, and the live session unchanged by previews. No PHP warning on 7.4 and 8.2, no JavaScript error, no overflow. Tested again after TASK-017 was merged in. Code review passed without findings. The owner accepted the UI: "UI TASK-031 OK"
 
 ### TASK-032 · Check-in page
 
