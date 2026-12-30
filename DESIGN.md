@@ -23,17 +23,6 @@ sits quietly around the object.
 - Fintech gives the proof: live-looking interface pieces, such as a score, a plan or a match.
 - Depth comes from color, light, scale and overlap. It does not come from outlines.
 
-## What to borrow
-
-Borrow the principle named here, not the brand, the artwork or the copy.
-
-| Reference | Borrow | Leave |
-| --- | --- | --- |
-| [Numan](https://www.numan.com/) | One hue across the page: tinted background, dark ink section, saturated button. A product render much larger than its text. | The all-capitals headline. |
-| [Noah](https://www.ofnoah.sg/), [Zoey](https://www.ofzoey.sg/) | A soft glow behind the main object. Small cards that overlap it. Light and dark sections in turn. A score as the hero image. | Tiny, faint labels. |
-| [Stripe](https://stripe.com/en-my) | One vivid color moment on a quiet page. Working interface pieces shown on a gradient. Two-tone headlines. | The hairline grid and outlined tiles. |
-| [AlignUI](https://pro.alignui.com/) | White cards lifted by soft, layered shadows. Careful small details. | The ruler lines, dashed dividers and gray palette. |
-
 ## Principles
 
 ### 1. Separate with color, not lines
