@@ -68,6 +68,7 @@ function component_groups(): array
       'popover'      => 'picture-in-picture-2',
       'tooltip'      => 'info',
       'empty'        => 'inbox',
+      'progress'     => 'gauge',
       'shimmer'      => 'loader-circle',
     ],
   ];

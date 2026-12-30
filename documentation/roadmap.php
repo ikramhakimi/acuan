@@ -50,7 +50,7 @@ return [
     'Pagination' => ['P1', 'active', 'Navigate long tables and search results.'],
     'Combobox'   => ['P1', 'planned', 'Search long option lists with keyboard support.'],
     'Toast'      => ['P2', 'planned', 'Confirm actions without moving focus.'],
-    'Progress'   => ['P2', 'planned', 'Show completion for uploads and quizzes.'],
+    'Progress'   => ['P2', 'done', 'Shows completion for uploads and quizzes. Quiz keeps its own question bar.'],
     'Stepper'    => ['P3', 'planned', 'Show the current step in a multi-step form.'],
   ],
   'consider'   => [
