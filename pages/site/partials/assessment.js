@@ -8,6 +8,8 @@
 // .js-assessment-prefill with data-name and data-value on a link that ticks one answer before the visitor gets there.
 // .js-assessment-product holds the server's data-id and .js-assessment-product-name on both assessment pages.
 // On the account step it replaces .js-assessment-intro when there is a product.
+// A form with data-send is posted from its last step, and its answers are never kept in the browser. data-start is the step to
+// open first after an error. Such a form can have a step with photos: see photo-step.js.
 // In a preview, data-preview-quiz supplies the question, earlier answers and next URL. Progress stays on the page.
 const STORAGE_KEY = "rr-assessment";
 const ADVANCE_DELAY = 180; // Long enough to see the chosen answer before the next question.
@@ -93,6 +95,9 @@ function get_values(step) {
 }
 
 function can_leave(step) {
+  const photos = get_inputs(step).filter((input) => input.type === "file");
+  if (photos.length > 0) return photos.every((input) => input.files.length > 0 && !("busy" in input.dataset));
+
   return "optional" in step.dataset || get_values(step).length > 0;
 }
 
@@ -109,11 +114,13 @@ function init_assessment(form, preview, saved) {
   const steps = [...form.querySelectorAll(".js-assessment-step")];
   const back = document.querySelector(".js-assessment-back");
   const progress = document.querySelector(".js-assessment-progress");
+  const is_sent = "send" in form.dataset;
   let index = preview ? saved.question - 1 : Math.min(Math.max(Math.trunc(saved.index), 0), steps.length - 1);
   let is_arrow_down = false;
+  let is_sending = false;
 
   function save_answers() {
-    if (preview) return;
+    if (preview || is_sent) return;
     const answers = Object.fromEntries(steps.map((step) => [step.dataset.name, get_values(step)]));
     save({ index, answers, product: saved.product });
   }
@@ -153,6 +160,11 @@ function init_assessment(form, preview, saved) {
       return;
     }
 
+    if (is_sent && !preview) {
+      form.requestSubmit();
+      return;
+    }
+
     save_answers();
     window.location.href = preview ? saved.next : form.action;
   }
@@ -179,9 +191,18 @@ function init_assessment(form, preview, saved) {
 
   // Enter in an answer submits the form, so it means Continue.
   form.addEventListener("submit", (event) => {
+    if (is_sent && !preview && index === steps.length - 1 && can_leave(steps[index]) && !is_sending) {
+      is_sending = true;
+      return;
+    }
+
     event.preventDefault();
+    if (is_sending) return;
     advance_from(steps[index]);
   });
+
+  // The browser can bring this page back after it was sent.
+  window.addEventListener("pageshow", () => { is_sending = false; });
 
   // On the first question, Back is a normal link.
   back.addEventListener("click", (event) => {
@@ -193,11 +214,14 @@ function init_assessment(form, preview, saved) {
   // The browser must not check questions that are not on screen.
   form.noValidate = true;
   steps.forEach((step) => {
-    const values = saved.answers[step.dataset.name] ?? [];
-    get_inputs(step).forEach((input) => { input.checked = values.includes(input.value); });
+    if (!is_sent || preview) {
+      const values = saved.answers[step.dataset.name] ?? [];
+      get_inputs(step).forEach((input) => { input.checked = values.includes(input.value); });
+    }
     refresh_buttons(step);
   });
   show_step();
+  if (is_sent && "start" in form.dataset) steps[index].querySelector(".js-assessment-title").focus();
 }
 
 export function init_assessments() {
@@ -210,6 +234,11 @@ export function init_assessments() {
 
   document.querySelectorAll(".js-assessment-exit").forEach((link) => link.addEventListener("click", clear_saved));
   if (document.querySelector(".js-assessment-complete")) clear_saved();
+  if (form && "send" in form.dataset) {
+    init_assessment(form, false, { index: Number(form.dataset.start) || 0, answers: {} });
+    return;
+  }
+
   const fields = document.querySelectorAll(".js-assessment-answers");
   if (form || fields.length) {
     const saved = read_saved();

@@ -1,6 +1,7 @@
 <?php
 /**
- * Prescriptions of the client. An active one can be ordered, one pack at a time. An expired one needs a new review.
+ * Prescriptions of the client. An active one can be ordered, one pack at a time. One that ended needs a renewal: see
+ * data/renewal.php.
  * A client without prescriptions sees the demo ones, with the empty message below them.
  */
 require_once __DIR__ . '/partials/account-page.php';
@@ -15,7 +16,8 @@ $doctors       = require __DIR__ . '/data/doctors.php';
 $prescriptions = account_prescriptions(true);
 $review        = assessment_status();
 
-$render_prescription = function (array $item) use ($doctors, $review): void {
+$render_prescription = function (array $item) use ($doctors): void {
+  $renewal = $item['renewal'];
   $refills = $item['refills'] === 0 ? 'None' : $item['refills'] . ($item['refills'] === 1 ? ' pack' : ' packs');
   ?>
   <ul class="<?= e(ACCOUNT_TILE); ?>" role="list">
@@ -39,17 +41,38 @@ $render_prescription = function (array $item) use ($doctors, $review): void {
           'attributes' => ['aria-label' => 'Add to Cart: ' . $item['product']['name']],
         ]); ?>
         <p>One pack at a time.</p>
-      <?php else: ?>
+      <?php elseif ($renewal['state'] === 'plan'): ?>
+        <p>
+          Renewed as
+          <?php component('link', [
+            'label' => $renewal['new_number'],
+            'href'  => '#' . strtolower($renewal['new_number']),
+          ]); ?>.
+        </p>
+      <?php elseif ($renewal['state'] !== ''): ?>
+        <?php
+        $is_pending = $renewal['state'] === 'pending';
+        $label      = $is_pending ? 'See Renewal' : 'See Doctor’s Advice';
+        component('button', [
+          'label'      => $label,
+          'href'       => preview_account_url(assessment_url($item['assessment'])),
+          'variant'    => 'secondary',
+          'attributes' => ['aria-label' => $label . ': ' . $item['number']],
+        ]);
+        ?>
+        <p class="min-w-0">
+          <?= $is_pending ? 'You will hear from us within 24 hours.' : 'Your doctor would like to talk before you order again.'; ?>
+        </p>
+      <?php elseif ($item['can_renew']): ?>
         <?php component('button', [
           'label'      => 'Renew Prescription',
-          // A new assessment would replace one that is with the doctor or waits for a reply.
-          'href'       => in_array($review, ['pending', 'question'], true)
-            ? preview_account_url(url('account/assessments'))
-            : url('assessment-quiz'),
+          'href'       => renewal_url($item['number']),
           'variant'    => 'secondary',
           'attributes' => ['aria-label' => 'Renew Prescription ' . $item['number']],
         ]); ?>
         <p class="min-w-0">A doctor reviews you again before you can order.</p>
+      <?php else: ?>
+        <p>You have a newer prescription for this product.</p>
       <?php endif; ?>
     </div>
   </div>
@@ -59,7 +82,9 @@ $render_prescription = function (array $item) use ($doctors, $review): void {
 ob_start();
 foreach ($prescriptions as $item) {
   $status = ['label' => 'Expired', 'variant' => 'neutral'];
-  if ($item['is_active']) {
+  if ($item['renewal']['state'] === 'pending') {
+    $status = ['label' => 'With our doctor', 'variant' => 'warning'];
+  } elseif ($item['is_active']) {
     $status = ['label' => 'Active', 'variant' => 'success'];
   } elseif ($item['is_valid']) {
     $status = ['label' => 'No packs left', 'variant' => 'warning'];

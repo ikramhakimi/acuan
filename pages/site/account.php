@@ -63,10 +63,15 @@ $render_follow_up = function (array $item) use ($shop): void {
   $text       = $item['follow_up']['text'];
   $action     = $item['follow_up']['action'];
   $can_refill = $action === 'refill' && can_order($item['product']);
+  $ended      = in_array($action, ['renew', 'advice'], true) ? ended_prescription($item['product']['id']) : null;
   $links      = [
     'check_in' => ['Check In on WhatsApp', whatsapp_url($shop['whatsapp'], 'Hi, I’d like to check in about ' . $name . '.')],
     'whatsapp' => ['Message Us', whatsapp_url($shop['whatsapp'], 'Hi, I’d like to start ' . $name . ' again.')],
-    'renew'    => ['See Prescription', preview_account_url(url('account/prescriptions'))],
+    'renew'    => ['Renew Prescription', $ended === null ? url('account/prescriptions') : renewal_url($ended['number'])],
+    'advice'   => [
+      'See Doctor’s Advice',
+      preview_account_url($ended === null ? url('account/assessments') : assessment_url($ended['assessment'])),
+    ],
   ];
 
   if ($action === 'refill' && !$can_refill) {
@@ -85,7 +90,7 @@ $render_follow_up = function (array $item) use ($shop): void {
       <?php
       [$label, $href] = $links[$action];
       $attributes     = ['aria-label' => $label . ': ' . $name];
-      if ($action !== 'renew') {
+      if (in_array($action, ['check_in', 'whatsapp'], true)) {
         $attributes = [
           'target'     => '_blank',
           'rel'        => 'noopener',

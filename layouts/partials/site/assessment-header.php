@@ -2,13 +2,20 @@
 /**
  * Header of the assessment. From lg: brand, Back with progress, and Help. Below lg, Help and Exit are in a drawer.
  * assessment.js updates the progress, makes Back go to the previous question, and clears the answers on Exit.
- * Data: $assessment_header with back_href, status, percent (0 to 100) and help_href.
+ * Data: $assessment_header with back_href, status, percent (0 to 100) and help_href. Optional: progress_label, exit_label,
+ *       exit_href, and exit_class, which is empty when there are no answers in the browser to clear.
  */
+$assessment_header += [
+  'progress_label' => 'Assessment progress',
+  'exit_label'     => 'Exit Assessment',
+  'exit_href'      => url(),
+  'exit_class'     => 'js-assessment-exit',
+];
 $percent = $assessment_header['percent'];
 
 $progress_attributes = [
   'role'           => 'progressbar',
-  'aria-label'     => 'Assessment progress',
+  'aria-label'     => $assessment_header['progress_label'],
   'aria-valuemin'  => '0',
   'aria-valuemax'  => '100',
   'aria-valuenow'  => (string) $percent,
@@ -96,11 +103,11 @@ $new_tab = ['target' => '_blank', 'rel' => 'noopener'];
       'attributes' => $new_tab + ['aria-label' => 'Contact Support on WhatsApp (opens in a new tab)'],
     ],
     [
-      'label'   => 'Exit Assessment',
+      'label'   => $assessment_header['exit_label'],
       'variant' => 'secondary',
       'size'    => 'lg',
-      'href'    => url(),
-      'class'   => 'w-full js-assessment-exit',
+      'href'    => $assessment_header['exit_href'],
+      'class'   => class_names('w-full', $assessment_header['exit_class']),
     ],
   ],
 ]); ?>

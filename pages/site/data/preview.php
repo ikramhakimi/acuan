@@ -45,6 +45,8 @@ function preview_url(string $key): string
     unset($query['sent'], $query['doctor'], $query['topic']);
   } elseif ($path === '/account/consultation') {
     unset($query['change']);
+  } elseif ($path === '/account/renewal') {
+    unset($query['prescription']);
   }
 
   $href = url($path);
