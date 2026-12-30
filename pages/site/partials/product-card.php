@@ -88,7 +88,7 @@ $name_link = component_html('link', [
     <?php endif; ?>
   </div>
   <div class="grid">
-    <p class="product-card-label text-xs text-muted mb-1"><?= e($product_label); ?></p>
+    <p class="product-card-label text-sm text-muted mb-1"><?= e($product_label); ?></p>
     <?php if ($product_level === 4): ?>
       <h4 class="product-card-name text-lg font-semibold text-strong"><?= $name_link; ?></h4>
     <?php else: ?>
@@ -97,7 +97,7 @@ $name_link = component_html('link', [
     <p class="product-card-price flex flex-wrap items-baseline gap-related">
       <?= e(site_price($product['price'])); ?>
       <?php if (!empty($product['regular_price'])): ?>
-        <s class="text-xs text-muted">
+        <s class="text-sm text-muted">
           <span class="sr-only">Regular price </span><?= e(site_price($product['regular_price'])); ?>
         </s>
       <?php endif; ?>

@@ -32,7 +32,7 @@ foreach ([3, 6, 12] as $month) {
           <span><span class="font-semibold text-strong">4.9</span> · 500+ Google reviews</span>
         </p>
       </div>
-      <h1 class="home-hero-title max-w-4xl text-4xl font-semibold tracking-tight text-balance text-strong sm:text-5xl lg:text-6xl">
+      <h1 class="home-hero-title max-w-4xl text-4xl font-semibold tracking-tight text-balance text-strong sm:text-5xl">
         Hair Transplant &amp; Hair Loss Treatment in Malaysia
       </h1>
       <p class="home-hero-note text-muted">Free Online Assessment · Doctor review within 24 hours</p>

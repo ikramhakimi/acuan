@@ -55,7 +55,7 @@ $label_classes = class_names(
     </span>
   </label>
   <?php if ($props['hint'] !== ''): ?>
-    <p class="switch-hint text-sm text-body" id="<?= e($id); ?>-hint"><?= e($props['hint']); ?></p>
+    <p class="switch-hint text-sm text-muted" id="<?= e($id); ?>-hint"><?= e($props['hint']); ?></p>
   <?php endif; ?>
   <p
     class="switch-error text-sm text-danger js-field-error"

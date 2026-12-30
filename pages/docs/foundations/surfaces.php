@@ -1,24 +1,26 @@
 <?php
 $tokens = [
-  'background'               => ['bg-background', 'The page itself.'],
-  'surface'                  => ['bg-surface', 'Cards, inputs, sidebars, menus and dialogs.'],
-  'muted'                    => ['bg-muted', 'Inset areas inside a surface: code, and read-only or disabled fields.'],
-  'inverse'                  => ['bg-inverse', 'Tooltips, toasts and dark buttons that must stand out from any surface.'],
-  'inverse-hover'            => ['bg-inverse-hover', 'Dark button on hover. Lighter, because inverse is almost black.'],
-  'inverse-pressed'          => ['bg-inverse-pressed', 'Dark button while pressed.'],
-  '--text-color-on-inverse'  => ['bg-(--text-color-on-inverse)', 'Text on inverse.'],
-  'overlay'                  => ['bg-overlay', 'Dims the page behind a dialog.'],
-  'overlay-strong'           => ['bg-overlay-strong', 'Hides the page behind an image or video in a lightbox.'],
-  'mist'                     => ['bg-mist', 'Light section on a public page.'],
-  'ink'                      => ['bg-ink', 'Dark section on a public page.'],
-  'ink-accent'               => ['bg-ink-accent', 'Accent text and icons on ink.'],
-  '--text-color-on-ink'      => ['bg-(--text-color-on-ink)', 'Titles and important text on ink.'],
-  '--text-color-on-ink-body' => ['bg-(--text-color-on-ink-body)', 'Body text on ink.'],
+  'background'                    => ['bg-background', 'The page itself.'],
+  'surface'                       => ['bg-surface', 'Cards, inputs, sidebars, menus and dialogs.'],
+  'muted'                         => ['bg-muted', 'Inset areas inside a surface: code, and read-only or disabled fields.'],
+  'inverse'                       => ['bg-inverse', 'Tooltips, toasts and dark buttons that must stand out from any surface.'],
+  'inverse-hover'                 => ['bg-inverse-hover', 'Dark button on hover. Lighter, because inverse is almost black.'],
+  'inverse-pressed'               => ['bg-inverse-pressed', 'Dark button while pressed.'],
+  '--text-color-on-inverse'       => ['bg-(--text-color-on-inverse)', 'Text on inverse.'],
+  '--text-color-on-inverse-body'  => ['bg-(--text-color-on-inverse-body)', 'Body text on inverse.'],
+  '--text-color-on-inverse-muted' => ['bg-(--text-color-on-inverse-muted)', 'Hints and metadata on inverse.'],
+  'overlay'                       => ['bg-overlay', 'Dims the page behind a dialog.'],
+  'overlay-strong'                => ['bg-overlay-strong', 'Hides the page behind an image or video in a lightbox.'],
+  'ink'                           => ['bg-ink', 'Dark section on a public page.'],
+  'ink-accent'                    => ['bg-ink-accent', 'Accent text and icons on ink.'],
+  '--text-color-on-ink'           => ['bg-(--text-color-on-ink)', 'Titles and important text on ink.'],
+  '--text-color-on-ink-body'      => ['bg-(--text-color-on-ink-body)', 'Body text on ink.'],
+  '--text-color-on-ink-muted'     => ['bg-(--text-color-on-ink-muted)', 'Hints and metadata on ink.'],
 ];
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Levels</h2>
-  <p class="docs-section-description mt-tight text-body">Build up from background to surface to muted. See Layering for full examples.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Build up from background to surface to muted. See Layering for full examples.</p>
   <div class="docs-sample mt-item rounded-container border border-border bg-background p-container">
     <p class="font-mono text-sm">background</p>
     <div class="mt-related rounded-container border border-border bg-surface p-container">
@@ -32,7 +34,7 @@ $tokens = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Muted and hover on each surface</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Muted almost disappears on background, so add a border there. Hover has its own, darker color that shows on both.
   </p>
   <div class="docs-sample mt-item grid overflow-hidden rounded-container border border-border sm:grid-cols-2">
@@ -51,7 +53,7 @@ $tokens = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Floating surfaces</h2>
-  <p class="docs-section-description mt-tight text-body">Menus and dialogs also use surface. A shadow or an overlay lifts them off the page.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Menus and dialogs also use surface. A shadow or an overlay lifts them off the page.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-background p-container sm:grid-cols-2">
     <div class="grid place-items-center rounded-control bg-overlay p-container">
       <p class="rounded-container-lg border border-border-overlay bg-surface bg-clip-padding p-container shadow-modal">Dialog on overlay</p>
@@ -64,26 +66,23 @@ $tokens = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Scenes</h2>
-  <p class="docs-section-description mt-tight text-body">
-    Public pages can give a whole section one color. Mist and ink are mixed from primary, so they follow a rebrand.
-    The dashboard does not use them.
+  <p class="docs-section-description mt-tight leading-content text-body">
+    Public pages can give a whole section a dark color. Ink is mixed from primary, so it follows a rebrand.
+    For a light section, use bg-background or bg-surface.
+    The dashboard does not use it.
   </p>
-  <div class="docs-sample mt-item grid gap-item sm:grid-cols-2">
-    <div class="grid gap-tight rounded-scene bg-mist p-container-xl">
-      <p class="font-medium text-primary">text-primary</p>
-      <p class="text-lg font-semibold text-strong">Mist, with text-strong</p>
-      <p class="text-body">Body text uses text-body. Do not use text-muted here.</p>
-    </div>
+  <div class="docs-sample mt-item">
     <div class="grid gap-tight rounded-scene bg-ink p-container-xl">
       <p class="font-medium text-ink-accent">text-ink-accent</p>
       <p class="text-lg font-semibold text-on-ink">Ink, with text-on-ink</p>
       <p class="text-on-ink-body">Body text uses text-on-ink-body.</p>
+      <p class="text-sm text-on-ink-muted">Hints use text-on-ink-muted.</p>
     </div>
   </div>
 </section>
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Tokens</h2>
-  <p class="docs-section-description mt-tight text-body">Each name works with bg-, for example bg-surface.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Each name works with bg-, for example bg-surface.</p>
   <?php include APP_ROOT . '/pages/docs/partials/token-list.php'; ?>
 </section>

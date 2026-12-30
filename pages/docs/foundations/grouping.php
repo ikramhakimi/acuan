@@ -31,7 +31,7 @@ $indents = [
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Gaps</h2>
-  <p class="docs-section-description mt-tight text-body">The closer the relationship, the smaller the gap. The same names work as margins, such as mt-section.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">The closer the relationship, the smaller the gap. The same names work as margins, such as mt-section.</p>
   <ul class="docs-gaps mt-item divide-y divide-border">
     <?php foreach ($gaps as $name => [$bar_class, $usage]): ?>
       <li class="flex items-center gap-item py-row-y-md">
@@ -50,7 +50,7 @@ $indents = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Padding</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     A gap separates neighbors. Padding separates content from the edge around it. Padding should be at least as large as the gaps inside.
     Button and field padding is on
     <?php component('link', ['label' => 'Sizing', 'href' => url('docs/foundations/sizing')]); ?>.
@@ -87,7 +87,7 @@ $indents = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Example</h2>
-  <p class="docs-section-description mt-tight text-body">Two groups in a large card: gap-item inside a group, gap-group between groups.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Two groups in a large card: gap-item inside a group, gap-group between groups.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-group bg-surface p-container-lg">
     <div class="grid gap-item" role="group" aria-labelledby="group-contact">
       <h3 class="font-semibold text-strong" id="group-contact">Contact</h3>
@@ -107,7 +107,7 @@ $indents = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Which tool to use</h2>
-  <p class="docs-section-description mt-tight text-body">Start at the top and stop when the groups are clear.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Start at the top and stop when the groups are clear.</p>
   <ol class="mt-item grid list-decimal gap-related pl-indent-list">
     <li>Spacing</li>
     <li>A heading</li>
@@ -118,7 +118,7 @@ $indents = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Text in a group</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Give each group one title, and make it smaller than the title of the surface around it. See
     <?php component('link', ['label' => 'Fonts', 'href' => url('docs/foundations/fonts')]); ?>
     for the full hierarchy.

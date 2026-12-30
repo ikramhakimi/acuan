@@ -3,11 +3,11 @@
  * Preview and Code tabs for one example on a component page.
  * Data: $name (component), $example (items, and optional code), $demo_id and $demo_label.
  *       An example can set component, to show another component than the page's own, and overlay, to put
- *       the preview on the color behind a dialog. scene (mist or ink) puts it on that scene color.
+ *       the preview on the color behind a dialog. scene (muted or ink) puts it on that color.
  */
 $scene_classes = [
-  'mist' => 'rounded-b-container bg-mist text-strong',
-  'ink'  => 'rounded-b-container bg-ink text-on-ink',
+  'muted' => 'rounded-b-container bg-muted text-strong',
+  'ink'   => 'rounded-b-container bg-ink text-on-ink',
 ];
 
 $preview_classes = class_names(

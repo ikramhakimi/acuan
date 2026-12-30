@@ -22,12 +22,12 @@ $surface_rules = [
   'Separate parts'      => ['gap-section and a section title', 'border-t border-border, edge to edge'],
   'Add a layer'         => ['A card: border-border bg-surface', 'An inset: bg-muted, no border'],
   'Put a card in it'    => ['Yes', 'Avoid. Use an inset, a divider or a gap'],
-  'Least visible text'  => ['text-muted', 'text-muted, but text-body on an inset'],
+  'Least visible text'  => ['text-muted', 'text-muted'],
 ];
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">From background to card to inset</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Three levels are enough: the page, a card on it, and an inset inside the card. Each level needs a reason.
   </p>
   <div class="docs-sample mt-item grid gap-item rounded-container border border-border bg-background p-container">
@@ -43,7 +43,7 @@ $surface_rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Inside a card</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Start with gaps. Add an inset for a detail that stands apart, and a divider between content and actions.
   </p>
   <div class="docs-sample mt-item rounded-container border border-border bg-background p-container">
@@ -67,7 +67,7 @@ $surface_rules = [
         <div class="grid gap-tight rounded-control bg-muted p-inset">
           <h4 class="font-semibold text-strong">Note</h4>
           <p>Inset: bg-muted, no border.</p>
-          <p class="text-sm text-body">Text here uses the first two levels only.</p>
+          <p class="text-sm text-muted">Hints here use text-muted too.</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-related border-t border-border p-container">
@@ -76,7 +76,7 @@ $surface_rules = [
       </div>
     </div>
   </div>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>The default card is gap-item between groups and p-container around them, both 16px. A large card uses gap-group and p-container-lg, both 24px.</li>
     <li>Row dividers stop at the padding. The divider above the actions runs edge to edge, so it reads as stronger.</li>
     <li>Do not put a card in a card. Two borders this close compete with each other. For several panels under one heading, use Frame.</li>
@@ -85,7 +85,7 @@ $surface_rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Directly on background</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Content does not always need a card. Titles, gaps and dividers can do the work on their own.
   </p>
   <div class="docs-sample mt-item grid gap-section rounded-container border border-border bg-background p-container">
@@ -97,7 +97,7 @@ $surface_rules = [
       <dl class="grid grid-cols-2 gap-item sm:grid-cols-3">
         <?php foreach ($visit_details as $detail => $value): ?>
           <div>
-            <dt class="text-sm text-body"><?= e($detail); ?></dt>
+            <dt class="text-sm text-muted"><?= e($detail); ?></dt>
             <dd class="tabular-nums"><?= e($value); ?></dd>
           </div>
         <?php endforeach; ?>
@@ -132,7 +132,7 @@ $surface_rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong" id="surface-rules">Which to use where</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Try them in this order: gap, title, divider, layer. More on
     <?php component('link', ['label' => 'Grouping', 'href' => url('docs/foundations/grouping')]); ?> and
     <?php component('link', ['label' => 'Dividers', 'href' => url('docs/foundations/dividers')]); ?>.
@@ -161,7 +161,7 @@ $surface_rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Order of floating elements</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     These cover the page instead of sitting in it. Each layer covers the one before it. Page content has no z-index.
   </p>
   <ol class="docs-layers isolate mt-item pt-3">
@@ -178,13 +178,14 @@ $surface_rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Native dialog and popover</h2>
-  <p class="docs-section-description mt-tight text-body">
-    The browser puts these above every z-index, in the order they open. The dialog, menu, popover and tooltip components use them.
+  <p class="docs-section-description mt-tight leading-content text-body">
+    The browser puts these above every z-index, in the order they open. The dialog, menu, popover, toast and tooltip components use them.
   </p>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>showModal() opens above everything and blocks the page. show() does neither, so it still needs z-dialog.</li>
     <li>A menu opened inside a dialog is not cut off by it. The first Escape closes the menu, the second the dialog.</li>
     <li>Focus returns to the button that opened each one.</li>
+    <li>A modal blocks everything outside it, even in the top layer. A toast moves into the open modal, so it still works there.</li>
   </ul>
   <div class="docs-sample mt-item rounded-container border border-border bg-surface p-container">
     <?php component('dialog', [
@@ -208,8 +209,8 @@ $surface_rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
-  <p class="docs-section-description mt-tight text-body">Keep every layer in this list.</p>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <p class="docs-section-description mt-tight leading-content text-body">Keep every layer in this list.</p>
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Do not use numbers such as z-50 or z-[999]. If something is hidden, check its parent first.</li>
     <li>Add isolate to a component that uses z-index inside, so it cannot cover the rest of the page.</li>
   </ul>

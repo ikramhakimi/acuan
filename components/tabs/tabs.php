@@ -25,8 +25,8 @@ $list_variants = [
 
 $tab_classes = class_names(
   'tabs-tab -mb-px h-control-md shrink-0 cursor-pointer rounded-t-control border-b-2 border-transparent px-row-x',
-  'text-base font-medium whitespace-nowrap text-body hover:text-primary active:text-primary-pressed',
-  'aria-selected:border-primary aria-selected:text-strong transition-colors duration-fast motion-reduce:transition-none',
+  'text-base font-medium whitespace-nowrap text-body hover:text-strong active:text-strong',
+  'aria-selected:border-inverse aria-selected:text-strong transition-colors duration-fast motion-reduce:transition-none',
   'outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2 pointer-coarse:h-control-lg',
   'js-tabs-tab'
 );

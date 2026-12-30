@@ -280,7 +280,7 @@ ob_start();
   <?php if ($results !== []): ?>
     <section class="treatment-results mx-auto grid w-full max-w-page grid-cols-1 gap-section px-gutter py-section" aria-labelledby="results-title">
       <div class="grid gap-item sm:justify-items-center sm:text-center">
-        <p class="text-xs text-muted uppercase">Results</p>
+        <p class="text-sm text-muted uppercase">Results</p>
         <h2 class="text-3xl font-display font-semibold text-balance text-strong lg:text-5xl" id="results-title">Twelve months, side by side</h2>
         <p class="text-pretty">Drag to compare. Results vary from person to person.</p>
       </div>
@@ -308,7 +308,7 @@ ob_start();
         <li class="treatment-card relative grid min-w-0 content-start gap-item">
           <?php component('image', ['src' => asset($all_details[$item['id']]['photo']['src']), 'ratio' => 'square']); ?>
           <div>
-            <p class="mb-1 text-xs text-muted"><?= e($item['type']); ?></p>
+            <p class="mb-1 text-sm text-muted"><?= e($item['type']); ?></p>
             <h3 class="font-semibold text-lg text-pretty text-strong">
               <?php component('link', [
                 'label'   => $item['name'],

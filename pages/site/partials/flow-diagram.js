@@ -71,7 +71,7 @@ async function draw_diagrams(diagrams) {
   const colors = {
     surface: token_color("--color-surface"),
     mist: token_color("--color-mist"),
-    selected: token_color("--color-selected"),
+    selected: token_color("--color-checked"),
     control: token_color("--color-control"),
     primary: token_color("--color-primary"),
     text: token_color("--text-color-strong"),

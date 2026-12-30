@@ -40,8 +40,8 @@ function clear_error(field, control) {
   }
 }
 
-// One invalid control per field, in page order.
-function check_fields(form) {
+// One invalid control per field, in page order. Takes a form, or a fieldset to check only a part of it.
+export function check_fields(form) {
   const invalid_controls = new Map();
 
   for (const control of form.elements) {
@@ -50,7 +50,8 @@ function check_fields(form) {
     const field = control.closest(".js-field");
     if (!field || invalid_controls.has(field)) continue;
 
-    if (control.validity.valid) {
+    // Sends the browser's invalid event, so a closed collapse around the field opens.
+    if (control.checkValidity()) {
       clear_error(field, control);
     } else {
       show_error(field, control);

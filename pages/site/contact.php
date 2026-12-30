@@ -145,7 +145,7 @@ ob_start();
   <section class="contact-main mx-auto grid w-full max-w-page items-start gap-section px-gutter lg:grid-cols-2" aria-labelledby="contact-title">
     <div class="grid gap-section">
       <div class="grid gap-item">
-        <h1 class="text-5xl font-display font-semibold text-balance text-strong sm:text-7xl" id="contact-title">Talk to the Clinic</h1>
+        <h1 class="text-5xl font-display font-semibold text-balance text-strong" id="contact-title">Talk to the Clinic</h1>
         <p class="max-w-medium text-base text-pretty">Ask about your hair, a treatment or an order. A real person answers.</p>
       </div>
       <ul class="contact-channels grid gap-related" role="list">

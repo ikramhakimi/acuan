@@ -18,7 +18,7 @@ $palettes = [
     ],
   ],
   'indigo' => [
-    'usage'  => 'Accent: primary actions, checked, selected and keyboard focus',
+    'usage'  => 'Accent: primary actions, checked controls and keyboard focus',
     'shades' => [
       50  => 'bg-indigo-50',
       100 => 'bg-indigo-100',
@@ -101,15 +101,17 @@ $palettes = [
 
 $text_tokens = [
   '--text-color-strong' => ['bg-(--text-color-strong)', 'Headings, titles, labels, text in inputs, selects and textareas, and other important text.'],
-  '--text-color-body'   => ['bg-(--text-color-body)', 'Body text, descriptions and hints.'],
-  '--text-color-muted'  => ['bg-(--text-color-muted)', 'Metadata, such as timestamps, and placeholders. Use on background and surface only: it is too light on bg-muted.'],
+  '--text-color-body'   => ['bg-(--text-color-body)', 'Body text and descriptions.'],
+  '--text-color-muted'  => ['bg-(--text-color-muted)', 'Hints, captions, metadata such as timestamps and counts, and placeholders.'],
 ];
 
 $action_tokens = [
-  'primary'                 => ['bg-primary', 'Main action on a page or section.'],
-  'primary-hover'           => ['bg-primary-hover', 'Primary action on hover.'],
-  'primary-pressed'         => ['bg-primary-pressed', 'Primary action while pressed.'],
-  '--text-color-on-primary' => ['bg-(--text-color-on-primary)', 'Text on primary.'],
+  'primary'                       => ['bg-primary', 'Main action on a page or section.'],
+  'primary-hover'                 => ['bg-primary-hover', 'Primary action on hover.'],
+  'primary-pressed'               => ['bg-primary-pressed', 'Primary action while pressed.'],
+  '--text-color-on-primary'       => ['bg-(--text-color-on-primary)', 'Text on primary.'],
+  '--text-color-on-primary-body'  => ['bg-(--text-color-on-primary-body)', 'Body text on primary.'],
+  '--text-color-on-primary-muted' => ['bg-(--text-color-on-primary-muted)', 'Hints and metadata on primary.'],
 ];
 
 // variant => recipe. Secondary, dark and ghost have no color of their own; they use shared roles.
@@ -122,30 +124,54 @@ $action_recipes = [
 ];
 
 $status_tokens = [
-  'info'                   => ['bg-info', 'Updates that need no action.'],
-  'info-subtle'            => ['bg-info-subtle', 'Background behind info text.'],
-  'info-border'            => ['bg-info-border', 'Outline around info-subtle.'],
-  'success'                => ['bg-success', 'Completed or confirmed.'],
-  'success-subtle'         => ['bg-success-subtle', 'Background behind success text.'],
-  'success-border'         => ['bg-success-border', 'Outline around success-subtle.'],
-  'warning'                => ['bg-warning', 'Needs attention soon.'],
-  'warning-subtle'         => ['bg-warning-subtle', 'Background behind warning text.'],
-  'warning-border'         => ['bg-warning-border', 'Outline around warning-subtle.'],
-  'danger'                 => ['bg-danger', 'Errors and destructive actions.'],
-  'danger-hover'           => ['bg-danger-hover', 'Destructive button on hover.'],
-  'danger-pressed'         => ['bg-danger-pressed', 'Destructive button while pressed.'],
-  '--text-color-on-danger' => ['bg-(--text-color-on-danger)', 'Text on a danger button.'],
-  'danger-subtle'          => ['bg-danger-subtle', 'Background behind danger text.'],
-  'danger-border'          => ['bg-danger-border', 'Outline around danger-subtle.'],
+  'info'                          => ['bg-info', 'Updates that need no action.'],
+  '--text-color-on-info'          => ['bg-(--text-color-on-info)', 'Titles and important text on a solid info fill.'],
+  '--text-color-on-info-body'     => ['bg-(--text-color-on-info-body)', 'Body text on a solid info fill.'],
+  '--text-color-on-info-muted'    => ['bg-(--text-color-on-info-muted)', 'Hints and metadata on a solid info fill.'],
+  '--text-color-info-strong'      => ['bg-(--text-color-info-strong)', 'Titles and important text on info-subtle.'],
+  '--text-color-info-muted'       => ['bg-(--text-color-info-muted)', 'Hints and metadata on info-subtle.'],
+  'info-subtle'                   => ['bg-info-subtle', 'Background behind info text.'],
+  'info-soft'                     => ['bg-info-soft', 'Fill of a small info label, such as a badge.'],
+  'info-border'                   => ['bg-info-border', 'Outline around info-subtle.'],
+  'success'                       => ['bg-success', 'Completed or confirmed.'],
+  '--text-color-on-success'       => ['bg-(--text-color-on-success)', 'Titles and important text on a solid success fill.'],
+  '--text-color-on-success-body'  => ['bg-(--text-color-on-success-body)', 'Body text on a solid success fill.'],
+  '--text-color-on-success-muted' => ['bg-(--text-color-on-success-muted)', 'Hints and metadata on a solid success fill.'],
+  '--text-color-success-strong'   => ['bg-(--text-color-success-strong)', 'Titles and important text on success-subtle.'],
+  '--text-color-success-muted'    => ['bg-(--text-color-success-muted)', 'Hints and metadata on success-subtle.'],
+  'success-subtle'                => ['bg-success-subtle', 'Background behind success text.'],
+  'success-soft'                  => ['bg-success-soft', 'Fill of a small success label, such as a badge.'],
+  'success-border'                => ['bg-success-border', 'Outline around success-subtle.'],
+  'warning'                       => ['bg-warning', 'Needs attention soon.'],
+  '--text-color-on-warning'       => ['bg-(--text-color-on-warning)', 'Titles and important text on a solid warning fill.'],
+  '--text-color-on-warning-body'  => ['bg-(--text-color-on-warning-body)', 'Body text on a solid warning fill.'],
+  '--text-color-on-warning-muted' => ['bg-(--text-color-on-warning-muted)', 'Hints and metadata on a solid warning fill.'],
+  '--text-color-warning-strong'   => ['bg-(--text-color-warning-strong)', 'Titles and important text on warning-subtle.'],
+  '--text-color-warning-muted'    => ['bg-(--text-color-warning-muted)', 'Hints and metadata on warning-subtle.'],
+  'warning-subtle'                => ['bg-warning-subtle', 'Background behind warning text.'],
+  'warning-soft'                  => ['bg-warning-soft', 'Fill of a small warning label, such as a badge.'],
+  'warning-border'                => ['bg-warning-border', 'Outline around warning-subtle.'],
+  'danger'                        => ['bg-danger', 'Errors and destructive actions.'],
+  'danger-hover'                  => ['bg-danger-hover', 'Destructive button on hover.'],
+  'danger-pressed'                => ['bg-danger-pressed', 'Destructive button while pressed.'],
+  '--text-color-on-danger'        => ['bg-(--text-color-on-danger)', 'Titles, important text and button labels on danger.'],
+  '--text-color-on-danger-body'   => ['bg-(--text-color-on-danger-body)', 'Body text on danger.'],
+  '--text-color-on-danger-muted'  => ['bg-(--text-color-on-danger-muted)', 'Hints and metadata on danger.'],
+  '--text-color-danger-strong'    => ['bg-(--text-color-danger-strong)', 'Titles and important text on danger-subtle.'],
+  '--text-color-danger'          => ['bg-(--text-color-danger)', 'Error text, and body text on danger-subtle.'],
+  '--text-color-danger-muted'     => ['bg-(--text-color-danger-muted)', 'Hints and metadata on danger-subtle.'],
+  'danger-subtle'                 => ['bg-danger-subtle', 'Background behind danger text.'],
+  'danger-soft'                   => ['bg-danger-soft', 'Fill of a small danger label, such as a badge.'],
+  'danger-border'                 => ['bg-danger-border', 'Outline around danger-subtle.'],
 ];
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">How to use color</h2>
-  <p class="docs-section-description mt-tight text-body">Pick a token by its job. Each token points to one palette shade, so a rebrand happens in one file.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Pick a token by its job. Each token points to one palette shade, so a rebrand happens in one file.</p>
   <dl class="docs-suffixes mt-item grid gap-related">
     <div class="sm:flex sm:gap-item">
       <dt class="w-28 shrink-0 font-mono text-sm font-medium text-strong">text-on-</dt>
-      <dd>Text on a filled color, such as text-on-primary on bg-primary.</dd>
+      <dd>Text on a filled color, such as text-on-primary on bg-primary. Add -body or -muted for the lower levels.</dd>
     </div>
     <div class="sm:flex sm:gap-item">
       <dt class="w-28 shrink-0 font-mono text-sm font-medium text-strong">-hover</dt>
@@ -160,11 +186,15 @@ $status_tokens = [
       <dd>A light background for a status color.</dd>
     </div>
     <div class="sm:flex sm:gap-item">
+      <dt class="w-28 shrink-0 font-mono text-sm font-medium text-strong">-soft</dt>
+      <dd>One shade darker than subtle, so a small label without a border still shows its shape.</dd>
+    </div>
+    <div class="sm:flex sm:gap-item">
       <dt class="w-28 shrink-0 font-mono text-sm font-medium text-strong">-border</dt>
       <dd>The outline around a subtle background.</dd>
     </div>
   </dl>
-  <p class="mt-item">
+  <p class="mt-item leading-content">
     Background, line and interaction colors have their own pages:
     <?php component('link', ['label' => 'Surfaces', 'href' => url('docs/foundations/surfaces')]); ?>,
     <?php component('link', ['label' => 'Borders', 'href' => url('docs/foundations/borders')]); ?> and
@@ -174,7 +204,7 @@ $status_tokens = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Text</h2>
-  <p class="docs-section-description mt-tight text-body">Three levels: important text, body text and metadata. Most text is body text.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Three levels: important text, body text, and hints or metadata. Most text is body text.</p>
   <div class="docs-sample mt-item grid gap-tight rounded-container border border-border bg-surface p-container">
     <p class="font-semibold text-strong">Follow-up visit</p>
     <p class="text-body">Bring your last report.</p>
@@ -186,7 +216,7 @@ $status_tokens = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Actions</h2>
-  <p class="docs-section-description mt-tight text-body">Primary uses the indigo accent, so the main action stands out from the zinc interface.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Primary uses the indigo accent, so the main action stands out from the zinc interface. Navigation, tabs and filters show the current item in neutral colors.</p>
   <ul class="docs-sample mt-item divide-y divide-border rounded-container border border-border bg-surface px-container">
     <?php foreach ($action_recipes as $action_variant => $recipe): ?>
       <li class="grid items-center gap-related py-row-y-lg sm:grid-cols-4">
@@ -201,7 +231,7 @@ $status_tokens = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Status</h2>
-  <p class="docs-section-description mt-tight text-body">Always pair the color with a clear label.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Always pair the color with a clear label.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-surface p-container sm:grid-cols-2">
     <?php component('alert', ['title' => 'Info', 'message' => 'The schedule changes next week.']); ?>
     <?php component('alert', ['title' => 'Success', 'message' => 'Changes saved.', 'variant' => 'success']); ?>
@@ -214,7 +244,7 @@ $status_tokens = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Palette</h2>
-  <p class="docs-section-description mt-tight text-body">Six hues are in use. Zinc covers the interface, indigo is the accent, and the others show status.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Six hues are in use. Zinc covers the interface, indigo is the accent, and the others show status.</p>
   <ul class="docs-palettes mt-item grid gap-group">
     <?php foreach ($palettes as $hue => $palette): ?>
       <li>

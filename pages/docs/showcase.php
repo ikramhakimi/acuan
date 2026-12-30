@@ -7,7 +7,7 @@ $scenes = [
   'dashboard' => [
     'nav'         => 'Dashboard',
     'title'       => 'App dashboard',
-    'description' => 'Sidebar, breadcrumb, cards, tabs, table, avatars, badges and statuses.',
+    'description' => 'Sidebar, breadcrumb, cards, tabs, table, pagination, avatars, badges and statuses.',
   ],
   'settings'  => [
     'nav'         => 'Settings',
@@ -43,6 +43,12 @@ $scenes = [
     <?php endforeach; ?>
   </nav>
 </header>
+
+<?php if (is_local_request()): ?>
+  <section class="showcase-font mt-group" id="font-preview">
+    <?php include APP_ROOT . '/layouts/partials/font-picker.php'; ?>
+  </section>
+<?php endif; ?>
 
 <?php foreach ($scenes as $id => $section): ?>
   <section class="showcase-section mt-section" id="<?= e($id); ?>">

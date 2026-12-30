@@ -80,7 +80,7 @@ CODE,
       ],
     ],
   ],
-  'related'       => ['radio', 'input', 'menu'],
+  'related'       => ['combobox', 'radio', 'input', 'menu'],
   'props'         => [
     ['label', 'string', "''", 'Visible label. Always set one.'],
     ['name', 'string', "''", 'Field name.'],

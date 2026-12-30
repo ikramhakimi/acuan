@@ -11,8 +11,6 @@ $head_noindex = true;
   <main class="showcase-main mx-auto w-full min-w-0 max-w-wide px-gutter py-section outline-hidden lg:px-gutter-lg" id="main" tabindex="-1">
     <?= $content; ?>
   </main>
-  <?php if (is_local_request()): ?>
-    <?php include __DIR__ . '/partials/site/font-switcher.php'; ?>
-  <?php endif; ?>
+  <?php component('toast'); ?>
 </body>
 </html>

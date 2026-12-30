@@ -32,7 +32,7 @@ $fieldset_attributes = [
   </legend>
   <div class="fieldset-content grid gap-related pointer-coarse:gap-0"><?= $props['content']; ?></div>
   <?php if ($props['hint'] !== ''): ?>
-    <p class="fieldset-hint text-sm text-body" id="<?= e($props['id']); ?>-hint"><?= e($props['hint']); ?></p>
+    <p class="fieldset-hint text-sm text-muted" id="<?= e($props['id']); ?>-hint"><?= e($props['hint']); ?></p>
   <?php endif; ?>
   <p
     class="fieldset-error text-sm text-danger js-field-error"

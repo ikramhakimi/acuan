@@ -9,10 +9,10 @@ $decision = 'mx-1 size-3 rotate-45';
 
 $diagram_keys = [
   '.node:not(.linked):not(.planned) > rect' => [$step, 'border-control bg-surface', 'Step'],
-  '.node.linked:not(.planned)'              => [$step, 'border-primary bg-selected', 'Opens a page'],
+  '.node.linked:not(.planned)'              => [$step, 'border-primary bg-checked', 'Opens a page'],
   '.node.planned:not(.linked) > rect'       => [$step, 'border-dashed border-control bg-surface', 'Planned'],
   '.node.linked.planned'                    => [
-    $step, 'border-dashed border-primary bg-selected', 'Planned · Opens a page',
+    $step, 'border-dashed border-primary bg-checked', 'Planned · Opens a page',
   ],
   '.node:not(.planned) > polygon'           => [$decision, 'border-control bg-surface', 'Decision'],
   '.node.planned > polygon'                 => [$decision, 'border-dashed border-control bg-surface', 'Planned decision'],

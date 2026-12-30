@@ -76,7 +76,7 @@ $text_sizes = [
   'sm'      => 'min-h-control-sm text-sm',
   'compact' => 'min-h-control-compact text-base',
   'md'      => 'min-h-control-md text-base',
-  'lg'      => 'min-h-control-lg text-lg',
+  'lg'      => 'min-h-control-lg text-base',
 ];
 
 $text_classes = class_names(

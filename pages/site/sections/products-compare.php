@@ -18,7 +18,7 @@ $routine_sets      = array_slice(
   <div class="home-products-container mx-auto w-full max-w-page px-gutter grid grid-cols-1 gap-section lg:gap-page-y">
     <div class="home-products-featured grid gap-section">
       <div class="home-products-heading grid gap-item sm:justify-items-center sm:text-center">
-        <p class="text-xs text-muted uppercase">Our Products</p>
+        <p class="text-sm text-muted uppercase">Our Products</p>
         <h2 class="max-w-reading text-3xl font-display font-semibold text-balance text-strong lg:text-5xl">
           Shop everyday hair care on its own or save more with a routine set
         </h2>

@@ -15,7 +15,7 @@ $props = array_merge([
 <?php else: ?>
   <div class="<?= e(class_names('separator flex w-full items-center gap-3', $props['class'])); ?>">
     <span class="separator-line h-px flex-1 bg-border" aria-hidden="true"></span>
-    <span class="separator-label text-sm text-body"><?= e($props['label']); ?></span>
+    <span class="separator-label text-sm text-muted"><?= e($props['label']); ?></span>
     <span class="separator-line h-px flex-1 bg-border" aria-hidden="true"></span>
   </div>
 <?php endif; ?>

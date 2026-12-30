@@ -90,7 +90,7 @@ $dialog_attributes = [
   <div class="dialog-heading grid min-w-0 gap-tight wrap-anywhere">
     <h2 class="dialog-title text-lg font-semibold text-strong" id="<?= e($props['id']); ?>-title"><?= e($props['title']); ?></h2>
     <?php if ($has_description): ?>
-      <p class="dialog-description text-body" id="<?= e($props['id']); ?>-description">
+      <p class="dialog-description leading-content text-body" id="<?= e($props['id']); ?>-description">
         <?= e($props['description']); ?>
       </p>
     <?php endif; ?>

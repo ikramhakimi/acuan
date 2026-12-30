@@ -62,7 +62,7 @@ $hair_cycle_items = array_map(function (array $result) use ($hair_cycle_photos, 
 <section class="home-hair-cycle py-section md:py-page-y" aria-labelledby="home-hair-cycle-title">
   <div class="home-hair-cycle-container mx-auto grid w-full max-w-page grid-cols-1 gap-section px-gutter">
     <div class="home-hair-cycle-heading grid gap-item sm:justify-items-center sm:text-center">
-      <p class="text-xs text-muted uppercase">How Hair Grows</p>
+      <p class="text-sm text-muted uppercase">How Hair Grows</p>
       <h2
         class="max-w-reading text-3xl font-display font-semibold text-balance text-strong lg:text-5xl"
         id="home-hair-cycle-title"
@@ -82,7 +82,7 @@ $hair_cycle_items = array_map(function (array $result) use ($hair_cycle_photos, 
             <?php component('icon', ['name' => $phase['icon']]); ?>
           </span>
           <div class="min-w-0">
-            <p class="text-xs text-muted"><?= e($phase['meta']); ?></p>
+            <p class="text-sm text-muted"><?= e($phase['meta']); ?></p>
             <h3 class="mt-tight text-xl font-semibold text-strong">
               <span class="sr-only">Phase <?= e($index + 1); ?>: </span><?= e($phase['title']); ?>
             </h3>

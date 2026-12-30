@@ -114,7 +114,7 @@ if ($preview_key !== 'live') {
 <div class="assessment mx-auto w-full max-w-medium">
   <h1 class="sr-only">Hair Assessment</h1>
   <p
-    class="mb-related text-xs text-muted js-assessment-product"
+    class="mb-related text-sm text-muted js-assessment-product"
     <?= attributes(['data-id' => $quiz_product['id'] ?? '', 'hidden' => $quiz_product === null]); ?>
   >
     For <span class="js-assessment-product-name"><?= e($quiz_product['name'] ?? ''); ?></span>

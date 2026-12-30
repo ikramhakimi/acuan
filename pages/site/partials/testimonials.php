@@ -13,8 +13,8 @@ $slide_total  = count($testimonials);
   aria-label="From our customers"
 >
   <div class="testimonials-header flex h-6 items-start justify-between gap-item">
-    <p class="text-xs font-medium text-strong">From Our Customers</p>
-    <span class="testimonials-mark text-6xl font-bold select-none" aria-hidden="true">“</span>
+    <p class="text-sm font-medium text-strong">From Our Customers</p>
+    <span class="testimonials-mark text-5xl font-bold select-none" aria-hidden="true">“</span>
   </div>
   <div class="testimonials-slides grid flex-1" aria-live="polite" aria-atomic="true">
     <?php foreach ($testimonials as $index => $testimonial): ?>
@@ -40,7 +40,7 @@ $slide_total  = count($testimonials);
           ]); ?>
           <div class="min-w-0">
             <p class="font-medium text-strong"><?= e($testimonial['name']); ?></p>
-            <p class="text-xs"><?= e($testimonial['place']); ?></p>
+            <p class="text-sm"><?= e($testimonial['place']); ?></p>
           </div>
         </figcaption>
       </figure>
@@ -61,7 +61,7 @@ $slide_total  = count($testimonials);
           </button>
         <?php endforeach; ?>
       </div>
-      <p class="testimonials-count text-xs tabular-nums" aria-hidden="true">
+      <p class="testimonials-count text-sm tabular-nums" aria-hidden="true">
         <span class="js-testimonials-current">1</span> / <?= e($slide_total); ?>
       </p>
     </div>

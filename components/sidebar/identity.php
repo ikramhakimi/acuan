@@ -26,7 +26,7 @@ $identity_link_classes = class_names(
 <?php if ($identity['avatar'] !== []): ?>
   <?php component('avatar', ['size' => 'sm', 'decorative' => true] + $identity['avatar']); ?>
 <?php elseif ($identity['icon'] !== ''): ?>
-  <span class="sidebar-identity-icon flex size-control-sm shrink-0 items-center justify-center rounded-control bg-primary text-on-primary">
+  <span class="sidebar-identity-icon flex size-control-sm shrink-0 items-center justify-center rounded-control bg-inverse text-on-inverse">
     <?php component('icon', ['name' => $identity['icon'], 'size' => 'sm']); ?>
   </span>
 <?php endif; ?>

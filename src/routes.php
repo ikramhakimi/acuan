@@ -2,7 +2,7 @@
 
 // URL => page file in pages/ and layout file in layouts/.
 // {slug} matches lowercase letters, numbers and hyphens, and is available as $route_params['slug'].
-return [
+$routes = [
   '/'                             => ['page' => 'site/home', 'layout' => 'site'],
   '/home-2'                       => ['page' => 'site/home-2', 'layout' => 'site'],
   '/hero'                         => ['page' => 'site/hero', 'layout' => 'hero'],
@@ -46,7 +46,15 @@ return [
   '/docs/foundations/{slug}'      => ['page' => 'docs/foundation', 'layout' => 'docs'],
   '/docs/components'              => ['page' => 'docs/components', 'layout' => 'docs'],
   '/docs/components/{slug}'       => ['page' => 'docs/component', 'layout' => 'docs'],
-] + (is_dir(APP_ROOT . '/prototypes/_kit') ? [
-  // Local UI prototypes. The folder is not in git, so the route exists only where the kit does.
-  '/prototypes/{slug}'            => ['page' => '../prototypes/_kit/page', 'layout' => '../prototypes/_kit/layout'],
-] : []);
+];
+
+// Local UI prototypes. The folder is not in git, so the route exists only where the kit does.
+if (is_dir(APP_ROOT . '/prototypes/_kit')) {
+  $routes['/prototypes/{slug}'] = ['page' => '../prototypes/_kit/page', 'layout' => '../prototypes/_kit/layout'];
+}
+
+if (is_local_request()) {
+  $routes['/development'] = ['page' => 'development', 'layout' => 'showcase'];
+}
+
+return $routes;

@@ -15,11 +15,9 @@ function init_finder(nav) {
   const groups = [...nav.querySelectorAll("details")];
   let saved_groups = null;
 
-  // <details> with the same name close each other, so they lose it while several groups have a match.
   function open_groups() {
-    saved_groups ??= groups.map(({ name, open }) => ({ name, open }));
+    saved_groups ??= groups.map(({ open }) => open);
 
-    groups.forEach((group) => group.removeAttribute("name"));
     groups.forEach((group) => {
       group.hidden = !group.querySelector("li:not([hidden])");
       group.open = !group.hidden;
@@ -27,10 +25,9 @@ function init_finder(nav) {
   }
 
   function restore_groups() {
-    saved_groups?.forEach(({ name, open }, index) => {
+    saved_groups?.forEach((open, index) => {
       groups[index].hidden = false;
       groups[index].open = open;
-      groups[index].setAttribute("name", name);
     });
     saved_groups = null;
   }

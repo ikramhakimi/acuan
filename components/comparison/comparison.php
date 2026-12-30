@@ -87,7 +87,7 @@ $grip_classes = class_names(
 );
 
 // Dark see-through pill, readable on light and dark pictures.
-$label_classes = 'comparison-label absolute top-container rounded-full bg-inverse/60 px-row-x py-row-y-sm text-xs font-medium '
+$label_classes = 'comparison-label absolute top-container rounded-full bg-inverse/60 px-row-x py-row-y-sm text-sm font-medium '
   . 'uppercase text-on-inverse';
 
 $control_attributes = [
@@ -207,6 +207,6 @@ $tab_classes = class_names(
     <?php endif; ?>
   </div>
   <?php if ($props['caption'] !== ''): ?>
-    <figcaption class="comparison-caption text-sm text-body"><?= e($props['caption']); ?></figcaption>
+    <figcaption class="comparison-caption text-sm text-muted"><?= e($props['caption']); ?></figcaption>
   <?php endif; ?>
 </figure>

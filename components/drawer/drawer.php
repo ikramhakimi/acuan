@@ -121,7 +121,7 @@ $drawer_attributes = [
     <div class="drawer-heading grid min-w-0 gap-tight wrap-anywhere">
       <h2 class="drawer-title text-lg font-semibold text-strong" id="<?= e($props['id']); ?>-title"><?= e($props['title']); ?></h2>
       <?php if ($has_description): ?>
-        <p class="drawer-description text-body" id="<?= e($props['id']); ?>-description">
+        <p class="drawer-description leading-content text-body" id="<?= e($props['id']); ?>-description">
           <?= e($props['description']); ?>
         </p>
       <?php endif; ?>

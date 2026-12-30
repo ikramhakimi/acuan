@@ -37,7 +37,7 @@ $alert_attributes = [
 <div class="<?= e($classes); ?>"<?= attributes($alert_attributes); ?>>
   <div class="alert-body grid gap-tight">
     <?php if ($props['title'] !== ''): ?>
-      <p class="alert-title font-semibold"><?= e($props['title']); ?></p>
+      <p class="alert-title font-medium"><?= e($props['title']); ?></p>
     <?php endif; ?>
     <?php if ($props['message'] !== ''): ?>
       <p class="alert-message"><?= e($props['message']); ?></p>

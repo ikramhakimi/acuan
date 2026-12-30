@@ -24,7 +24,7 @@ $has_current    = $has_sub_items && in_array(true, array_column($item['items'], 
 $has_row_action = !$has_sub_items && ($item['action'] !== [] || $item['menu'] !== []);
 
 // The line on the left marks the current page without relying on color alone.
-$current_classes = 'bg-selected font-medium text-strong before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-primary';
+$current_classes = 'bg-selected font-medium text-strong before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-inverse';
 
 $row_classes = class_names(
   'sidebar-item relative flex min-h-8 w-full min-w-0 cursor-pointer items-center gap-related rounded-control px-row-x text-left',
@@ -37,6 +37,11 @@ $row_classes = class_names(
   $has_sub_items ? 'js-sidebar-item js-sidebar-parent' : 'js-sidebar-item'
 );
 
+// The icon is quieter than the label, except on the current page and when only the icon shows.
+$icon_class = $item['current']
+  ? ''
+  : class_names('opacity-60', $is_icon ? 'lg:group-data-collapsed/sidebar:opacity-100' : '');
+
 $row_attributes = [
   'data-label'   => $item['label'],
   'aria-current' => $item['current'] ? 'page' : '',
@@ -44,11 +49,11 @@ $row_attributes = [
 ?>
 <?php ob_start(); ?>
 <?php if ($item['icon'] !== ''): ?>
-  <?php component('icon', ['name' => $item['icon'], 'size' => 'sm']); ?>
+  <?php component('icon', ['name' => $item['icon'], 'size' => 'sm', 'class' => $icon_class]); ?>
 <?php endif; ?>
 <span class="<?= e(class_names('sidebar-item-label min-w-0 truncate', $icon_sr_only)); ?>"><?= e($item['label']); ?></span>
 <?php if ((string) $item['badge'] !== ''): ?>
-  <span class="<?= e(class_names('sidebar-item-badge ml-auto shrink-0 text-xs font-medium text-body tabular-nums', $icon_sr_only)); ?>"><?= e($item['badge']); ?></span>
+  <span class="<?= e(class_names('sidebar-item-badge ml-auto shrink-0 text-sm text-body tabular-nums', $icon_sr_only)); ?>"><?= e($item['badge']); ?></span>
 <?php endif; ?>
 <?php $row_content = ob_get_clean(); ?>
 <li class="sidebar-list-item relative min-w-0">

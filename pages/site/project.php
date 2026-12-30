@@ -226,7 +226,7 @@ if ($has_task) {
         <?php $is_reached = $current_step !== null && $index <= $current_step; ?>
         <li class="grid gap-related"<?= attributes(['aria-current' => $index === $current_step ? 'step' : '']); ?>>
           <span class="h-1 rounded-full <?= $is_reached ? 'bg-primary' : 'bg-border'; ?>" aria-hidden="true"></span>
-          <span class="text-xs sm:text-sm <?= $index === $current_step ? 'font-medium text-strong' : 'text-body'; ?>"><?= e($step); ?></span>
+          <span class="text-sm <?= $index === $current_step ? 'font-medium text-strong' : 'text-body'; ?>"><?= e($step); ?></span>
         </li>
       <?php endforeach; ?>
     </ol>

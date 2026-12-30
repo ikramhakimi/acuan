@@ -3,11 +3,13 @@
  * Component: button
  * Purpose:   Triggers an action, or links to a page when `href` is set.
  * Structure: <a> with href, otherwise <button>. A disabled link renders as a disabled <button>.
- *            Optional icon beside the label, or on its own with icon_only. Loading behaviour is in button.js.
+ *            Optional count after the label. Optional icon beside them, or on its own with icon_only.
+ *            Loading behaviour is in button.js.
  * Data:      See button.docs.php.
  */
 $props = array_merge([
   'label'         => '',
+  'count'         => '',
   'variant'       => 'primary',
   'size'          => 'md',
   'shape'         => 'default',
@@ -32,12 +34,21 @@ $variants = [
   'danger'    => 'border-transparent bg-danger text-on-danger shadow-raised hover:bg-danger-hover active:bg-danger-pressed',
 ];
 
+// The count is quieter than the label. On dark, it gets lighter with the fill so it stays readable.
+$count_colors = [
+  'primary'   => 'text-on-primary-muted',
+  'secondary' => 'text-muted',
+  'dark'      => 'text-on-inverse-muted group-hover/button:text-on-inverse-body group-active/button:text-on-inverse-body',
+  'ghost'     => 'text-muted',
+  'danger'    => 'text-on-danger-muted',
+];
+
 // The after: layer extends the hit area to 44px on touch screens without changing the visible size.
 $sizes = [
   'sm'      => 'h-control-sm text-sm pointer-coarse:after:-inset-y-2.25',
   'compact' => 'h-control-compact text-base pointer-coarse:after:-inset-y-1.75',
   'md'      => 'h-control-md text-base pointer-coarse:after:-inset-y-1.25',
-  'lg'      => 'h-control-lg text-lg',
+  'lg'      => 'h-control-lg text-base',
 ];
 
 $shapes = [
@@ -59,25 +70,17 @@ $squares = [
   'lg'      => 'w-control-lg',
 ];
 
-// Icons have empty space inside their box. Beside a label, a negative margin moves them out by about that much,
-// so both sides of the button look equally padded.
-$icon_nudges = [
-  'start' => [
-    'sm'      => '-ml-0.5',
-    'compact' => '-ml-tight',
-    'md'      => '-ml-tight',
-    'lg'      => '-ml-tight',
-  ],
-  'end'   => [
-    'sm'      => '-mr-0.5',
-    'compact' => '-mr-tight',
-    'md'      => '-mr-tight',
-    'lg'      => '-mr-tight',
-  ],
+// Icon sizes without a label. Beside a label the icon is always sm, close to the size of the text.
+$only_icon_sizes = [
+  'sm'      => 'sm',
+  'compact' => 'md',
+  'md'      => 'md',
+  'lg'      => 'lg',
 ];
 
 $is_link     = $props['href'] !== '' && !$props['disabled'];
 $has_icon    = $props['icon'] !== '';
+$has_count   = !$props['icon_only'] && (string) $props['count'] !== '';
 $has_spinner = !$is_link && ($props['loading'] || $props['type'] === 'submit');
 
 $classes = class_names(
@@ -94,6 +97,11 @@ $classes = class_names(
   'js-button'
 );
 
+$count_classes = class_names(
+  'button-count font-normal tabular-nums group-disabled/button:text-inherit',
+  variant($count_colors, $props['variant'])
+);
+
 // An icon needs the label as its name. With text, attributes can set a longer one, such as “Remove Alex”.
 $aria_label = $props['icon_only'] ? $props['label'] : ($props['attributes']['aria-label'] ?? '');
 
@@ -106,10 +114,12 @@ $button_attributes = [
 
 $link_attributes = ['aria-label' => $aria_label] + $props['attributes'];
 
-// Compact has the same text size as medium, so it has the same icon size too.
-$icon_size   = $props['size'] === 'compact' ? 'md' : $props['size'];
-$start_nudge = $props['icon_only'] ? '' : variant($icon_nudges['start'], $props['size']);
-$end_nudge   = $props['icon_only'] ? '' : variant($icon_nudges['end'], $props['size']);
+$icon_size   = $props['icon_only'] ? variant($only_icon_sizes, $props['size']) : 'sm';
+
+// Icons have empty space inside their box. Beside a label, a negative margin moves them out by about that much,
+// so both sides of the button look equally padded.
+$start_nudge = $props['icon_only'] ? '' : '-ml-0.5';
+$end_nudge   = $props['icon_only'] ? '' : '-mr-0.5';
 $is_icon_end = !$props['icon_only'] && $props['icon_position'] === 'end';
 
 $icon_props = [
@@ -134,6 +144,9 @@ $icon_props = [
 <?php endif; ?>
 <?php if (!$props['icon_only']): ?>
   <?= e($props['label']); ?>
+<?php endif; ?>
+<?php if ($has_count): ?>
+  <span class="<?= e($count_classes); ?>"><?= e($props['count']); ?></span>
 <?php endif; ?>
 <?php if ($has_icon && $is_icon_end): ?>
   <?php component('icon', $icon_props); ?>

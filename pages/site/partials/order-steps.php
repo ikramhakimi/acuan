@@ -23,7 +23,7 @@ $step_classes = [
     <?php foreach (array_values($order_steps) as $index => $step): ?>
       <?php $step_status = $index < $step_current ? 'done' : ($index === $step_current ? 'current' : 'next'); ?>
       <li class="flex items-center gap-related"<?= attributes(['aria-current' => $step_status === 'current' ? 'step' : '']); ?>>
-        <span class="<?= e(class_names('grid size-6 place-items-center rounded-full border text-xs font-medium', $step_classes[$step_status])); ?>" aria-hidden="true">
+        <span class="<?= e(class_names('grid size-6 place-items-center rounded-full border text-sm font-medium', $step_classes[$step_status])); ?>" aria-hidden="true">
           <?php if ($step_status === 'done'): ?>
             <?php component('icon', ['name' => 'check', 'size' => 'sm']); ?>
           <?php else: ?>

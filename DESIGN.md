@@ -132,7 +132,7 @@ Check each one against "Before showing a design", then show me the screenshots.
 | --- | --- |
 | Scene colors | `bg-mist` with `text-strong`, `text-body` and `text-primary`. `bg-ink` with `text-on-ink`, `text-on-ink-body` and `text-ink-accent`. |
 | Corners | `rounded-container-lg` (12px) for section panels, `rounded-container` (8px) for cards and pictures. Do not use `rounded-tile` or `rounded-scene`. |
-| Display title | `text-6xl sm:text-7xl`, for one headline per page. `text-8xl` from `lg` when it is a few words. |
+| Display title | `text-4xl sm:text-5xl`, for one headline per page. 40px is the largest size in the scale. |
 | Overlapping card | `shadow-lifted`, with no border. |
 | Card without an outline | `card` with `tone` set to `plain` or `scene`. |
 | Body text | `text-base` (14px). |

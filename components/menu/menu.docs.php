@@ -43,7 +43,7 @@ CODE,
     'parts' => [
       ['trigger', 'A button. Secondary by default.'],
       ['item', 'Button, or a link when href is set.'],
-      ['icon', 'Optional, before the label. Options show a check instead.'],
+      ['icon', 'Optional, 16px, before the label. Quieter than the label, except on a danger item. Options show a check instead.'],
     ],
   ],
   'accessibility' => [
@@ -70,7 +70,7 @@ CODE,
           'id'      => 'more-menu',
           'trigger' => ['label' => 'More actions', 'icon' => 'ellipsis', 'icon_only' => true],
           'items'   => [
-            ['label' => 'View props', 'href' => '#props-title', 'icon' => 'arrow-right'],
+            ['label' => 'View props', 'href' => '#props-title', 'icon' => 'list'],
           ],
         ],
       ],

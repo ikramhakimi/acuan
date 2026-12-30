@@ -15,7 +15,7 @@ const ASSESSMENT_TITLE = 'assessment-title text-3xl font-semibold tracking-tight
 
 // The same border, fill and focus as a checkbox card, so both kinds of question look alike.
 const ASSESSMENT_ANSWER = 'assessment-answer flex cursor-pointer items-center justify-between gap-item rounded-container border border-field '
-  . 'bg-surface p-container font-medium text-strong hover:border-primary has-checked:border-primary has-checked:bg-selected '
+  . 'bg-surface p-container font-medium text-strong hover:border-primary has-checked:border-primary has-checked:bg-checked '
   . 'outline-ring-soft has-focus-visible:border-primary has-focus-visible:outline-2';
 
 // Per photo, after it is made smaller. Three of them fit in the 8 MB that PHP accepts for one form.

@@ -23,7 +23,7 @@ $action_classes = class_names(
 <section class="home-treatments scroll-mt-section py-section md:py-page-y" id="treatments" aria-labelledby="home-treatments-title">
   <div class="home-treatments-container mx-auto grid w-full max-w-page gap-section px-gutter">
     <div class="home-treatments-heading grid gap-item sm:justify-items-center sm:text-center">
-      <p class="text-xs text-muted uppercase">Treatments</p>
+      <p class="text-sm text-muted uppercase">Treatments</p>
       <h2
         class="max-w-reading text-3xl font-display font-semibold text-balance text-strong lg:text-5xl"
         id="home-treatments-title"
@@ -50,7 +50,7 @@ $action_classes = class_names(
             </div>
           </div>
           <div class="treatment-card-content">
-            <p class="mb-1 text-xs text-muted"><?= e($treatment['type']); ?></p>
+            <p class="mb-1 text-sm text-muted"><?= e($treatment['type']); ?></p>
             <h3 class="text-lg font-semibold text-pretty text-strong">
               <?php component('link', ['label' => $treatment['name'], 'href' => url('treatments/' . $treatment['slug']), 'variant' => 'standalone']); ?>
             </h3>

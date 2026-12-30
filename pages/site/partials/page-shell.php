@@ -24,9 +24,9 @@ function page_shell_header(array $header): void
       <div class="page-hero-content grid content-end justify-items-start gap-group">
         <div class="grid gap-item">
           <?php if ($header['eyebrow'] !== ''): ?>
-            <p class="text-xs text-muted uppercase"><?= e($header['eyebrow']); ?></p>
+            <p class="text-sm text-muted uppercase"><?= e($header['eyebrow']); ?></p>
           <?php endif; ?>
-          <h1 class="text-5xl font-display font-semibold text-balance text-strong lg:text-6xl"><?= e($header['title']); ?></h1>
+          <h1 class="text-5xl font-display font-semibold text-balance text-strong"><?= e($header['title']); ?></h1>
           <p class="max-w-medium text-base text-pretty"><?= e($header['text']); ?></p>
         </div>
         <?= $header['actions']; ?>

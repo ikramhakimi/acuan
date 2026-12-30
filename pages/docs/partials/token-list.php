@@ -13,7 +13,7 @@ $token_values = token_values();
       <div class="docs-token-body grid min-w-0 flex-1 gap-x-item sm:grid-cols-2">
         <div>
           <p class="docs-token-name font-mono text-sm font-medium text-strong"><?= e($full_name); ?></p>
-          <p class="docs-token-value font-mono text-sm text-body"><?= e($token_values[$full_name] ?? 'Not in tokens.css'); ?></p>
+          <p class="docs-token-value font-mono text-sm text-muted"><?= e($token_values[$full_name] ?? 'Not in tokens.css'); ?></p>
         </div>
         <p class="docs-token-usage"><?= e($usage); ?></p>
       </div>

@@ -37,7 +37,7 @@ CODE,
   'examples'      => [
     [
       'title'       => 'Sizes',
-      'description' => 'Use sm beside text-xs and text-sm, md beside body text, and lg beside text-lg or on its own.',
+      'description' => 'Use sm beside text-xs and text-sm, and in menu and list rows. Use md beside other body text, and lg beside text-lg or on its own.',
       'items'       => [
         ['name' => 'calendar', 'size' => 'sm'],
         ['name' => 'calendar', 'size' => 'md'],

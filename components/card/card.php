@@ -80,7 +80,7 @@ $title_classes = class_names(
           <h3 class="<?= e($title_classes); ?>"><?= e($props['title']); ?></h3>
         <?php endif; ?>
         <?php if ($props['description'] !== ''): ?>
-          <p class="<?= e(class_names('card-description text-base', $body_class)); ?>"><?= e($props['description']); ?></p>
+          <p class="<?= e(class_names('card-description text-base leading-content', $body_class)); ?>"><?= e($props['description']); ?></p>
         <?php endif; ?>
       </div>
       <?php if ($props['header_action'] !== ''): ?>

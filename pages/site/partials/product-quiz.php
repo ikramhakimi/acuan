@@ -133,7 +133,7 @@ $answer_classes = class_names(
                       </div>
                       <span class="grid min-w-0 flex-1">
                         <span class="font-medium text-strong underline-offset-4 group-hover/product:underline"><?= e($item['name']); ?></span>
-                        <span class="text-xs text-muted"><?= e($item['category']); ?></span>
+                        <span class="text-sm text-muted"><?= e($item['category']); ?></span>
                       </span>
                       <span class="shrink-0 tabular-nums"><?= e(site_price($item['price'])); ?></span>
                     </a>
@@ -156,7 +156,7 @@ $answer_classes = class_names(
             <div class="product-quiz-assessment mt-auto grid gap-related">
               <?php // Placeholder: does nothing until there is an assessment page. ?>
               <?php component('button', ['label' => 'Continue Assessment', 'size' => 'lg', 'class' => 'w-full']); ?>
-              <p class="text-center text-xs">
+              <p class="text-center text-sm">
                 Free · <?= e($quiz_concerns[$value]['questions_left']); ?>
                 <?= empty($quiz_concerns[$value]['skip']) ? 'more questions' : 'questions'; ?> · No commitment
               </p>
@@ -164,7 +164,7 @@ $answer_classes = class_names(
           </div>
         <?php endforeach; ?>
       </div>
-      <div class="product-quiz-footer flex items-center justify-between gap-item text-xs">
+      <div class="product-quiz-footer flex items-center justify-between gap-item text-sm">
         <p>This is not a diagnosis.</p>
         <button
           class="relative cursor-pointer rounded-item font-medium text-strong underline-offset-4 outline-ring after:absolute after:-inset-3.5 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 noscript:hidden js-product-quiz-restart"

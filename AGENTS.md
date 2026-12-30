@@ -1,46 +1,165 @@
-# AGENTS.md
+# Acuan
 
-PHP + Tailwind project: production-grade design system in `main`; UI mockups on project branches.
-Priorities: maintainability, readability, accessibility, consistency.
+Acuan is a brand-neutral PHP and Tailwind CSS v4 design system and starter. Develop the system on
+`main`. Build projects that use it on project branches. Keep project branding, content and data out of `main`.
 
-Acuan is a brand-neutral design system and starter. Keep the branding, content and data of the projects that use it out of `main`.
+Agents have freedom over design within the requested scope. They answer for the quality of the result, the
+integrity of the system and the evidence that it works.
 
-## Structure
+## Precedence
 
-- `public/`: the only web-accessible folder. `index.php` is the entry point; `build/` is compiled output, never edit it.
-- `src/`: bootstrap, router, helpers. Add pages to `src/routes.php`.
-- `components/<name>/`: `<name>.php`, `<name>.docs.php`, and `<name>.css` / `<name>.js` only when needed.
-- `layouts/`, `pages/`: page shells and page templates.
-- `styles/`: `app.css` (Tailwind entry and imports), `tokens.css` (design tokens) and `fonts.css` (`@font-face`).
-- `scripts/app.js`: JS entry.
+1. The user's request and its explicit limits.
+2. **Requirements**: scope, compatibility, accessibility, data safety, experiment isolation, branches, Git and
+   verification. They apply in every mode. A general design request does not waive them.
+3. **Visual defaults**: typography, spacing, grids, color, depth, motion style and composition, here and in
+   `pages/docs/foundations/`. They are starting points. Change them when the design is better for it.
 
-Rules come in three tiers:
-- **Strict**: never break without explicit user permission.
-- **Default**: follow unless there is a clear reason not to; if you deviate, say why.
-- **Creative latitude**: use your judgment and propose better ideas.
+Accessibility and behavior rules in Foundations and component docs are requirements, not visual defaults.
 
----
+## Scope
 
-## Strict — Branches
+Read the object, outcome and limits of a request before its verb. No keyword unlocks design freedom.
 
-`main` holds the design system. Every other branch is a project built on it.
+- **Opinion, review or proposal**: "What do you think of this card?" Answer in chat. Do not create or edit files
+  unless asked.
+- **Precise change**: "Improve the button spacing." Change only the named property or surface. A request about
+  one page stays on that page. Mention other ideas in one sentence.
+- **Open-ended work**: "Improve the alert." "Build a hero." Choose the visual direction, composition, interaction,
+  content and implementation. This applies to new and existing work.
 
-- Create, update and delete core code in `main` only: `components/`, shared behaviour in `src/`, shared tokens and
-  the `/docs` pages. If a project needs a core change, make it in `main` first, then merge `main` into the branch.
-- A project branch holds its own pages, `src/routes.php`, layouts, partials, sections, `public/` assets, brand values
-  and public page tokens in `styles/tokens.css`, and extra JS. In `scripts/app.js` and `styles/app.css`, add only the
-  lines that load them.
-- Merge `main` into project branches. Never merge a project branch into `main`. To bring a generic change back,
-  copy only the core files to `main` and check that no project content comes with them.
-- A public page token is one that only the project's public pages use. Add it in its own commented group at the end of
-  `@theme`. Do not change what a shared token means.
-- If the current branch is wrong for the change, say so before editing.
-- Check a project branch before pushing it:
-  - `git diff --name-only main...HEAD -- components src styles scripts ':!src/routes.php'` lists core files that
-    differ from `main`. Only the exceptions above are allowed.
-  - `git log --oneline HEAD..main` lists `main` commits the branch does not have yet.
+Ask only when a choice materially changes the outcome or breaks compatibility. Otherwise choose a sensible
+direction, state it in one line and continue. Visual choices, CSS, JS and tokens need no advance approval or notice.
 
-## Strict — Agent Workflow
+## Design ambition
+
+Aim for exceptional work in all open-ended design, not only prototypes.
+
+- Start with a clear idea suited to the task. Then shape hierarchy, composition, typography, imagery, interaction,
+  motion and content around it.
+- Existing examples show what Acuan can do today. They are not a ceiling. Invent patterns and extend the system.
+- Do not settle for the first safe layout, or use a visual default to justify a plain result. Compare different
+  directions when useful, pick one and refine it after seeing it rendered.
+- Match the expression to the context. A complex form may need calm and predictability. A marketing block may need
+  bold type, imagery and motion. Quiet design can be exceptional too.
+- Judge the result by clarity, usability, accessibility, craft, coherence and fit with its context.
+
+## Developing the system
+
+Before changing UI, read `styles/tokens.css`, the implementation and `<name>.docs.php` of the components involved, and
+the relevant Foundations page. Read `DESIGN.md` when present and apply it to the surfaces it covers.
+
+**Foundations lookup.** Before writing markup, open the page for each thing you are about to build, in
+`pages/docs/foundations/`. Start from its classes instead of inventing new ones. Read only the pages the task needs.
+
+| Building | Read |
+| --- | --- |
+| Lines between rows, items or card parts | `dividers.php` |
+| Bullets, steps, rows, labels with values | `lists.php` |
+| Cards, insets, anything inside a card, z-index | `layering.php`, `surfaces.php` |
+| Spacing between and inside groups | `grouping.php` |
+| Page width, columns, breakpoints | `layout.php` |
+| Headings and text roles | `fonts.php` |
+| Form fields, validation, errors | `forms.php` |
+| Buttons, controls, hover, focus, disabled | `sizing.php`, `states.php` |
+| An icon beside a label, or an icon-only action | `icons.php` |
+| Colors, borders, radius, shadows, icons, motion | the page with that name |
+
+Depart from a visual default only for a design reason, and name it in the report.
+
+- **Components**: improving a shared component includes its default design, and callers receive the change. Check
+  direct and composed uses first, such as buttons in a button group. Preserve documented behavior, sizing and
+  composition, and adapt affected callers. Add a variant for a distinct use case, or when callers must keep their look.
+- **Tokens**: use semantic tokens for shared color, type, radius, shadow, control size, motion and layers. Add one for
+  a reusable role that is missing, and keep the meaning of existing ones. Keep local geometry and optical corrections
+  as scoped values. Do not bypass a token for a slightly different value, or create one for a single use.
+- **Conventions**: a system-wide change must be in scope. Update its Foundations page in the same change.
+- **Docs**: every component has a `<name>.docs.php`. Register new components in `component_groups()` in `src/docs.php`.
+- **Gallery, showcase and blocks**: read the matching section of `documentation/README.md` first. Keep the component
+  docs as the full reference. Give repeated demos unique IDs and separate form groups. Sample content is fictional.
+
+A roadmap entry does not start work, and a direct request does not wait for the roadmap. Exploring one block does not
+start the blocks library.
+
+## Visual defaults
+
+- **Type**: start with the documented scale and text roles, with `text-base` (14px / 20px) for ordinary interface text.
+  Adapt when content, density, hierarchy or reading distance calls for it.
+- **Grid**: use standard columns and spans for simple layouts. Use custom tracks, intrinsic sizing or other techniques
+  when they express the composition more clearly or respond better.
+- **Depth**: docs and dashboards start with subtle borders. Elsewhere use space, color, imagery, overlap and shadow
+  as the composition needs.
+- **Code**: prefer utilities and existing behavior where they express the design clearly. Use scoped CSS or JS when it
+  adds clarity or capability. Avoid duplicate styling and competing implementations.
+
+## Prototype mode
+
+Use this for experiments and alternatives: a component idea, block, section or page. Raw values, new visual
+languages and invented copy are welcome.
+
+- Keep styles, scripts and data local. Do not change shared components, shared tokens or production surfaces unless
+  the request includes them.
+- Keep alternatives reviewable side by side. Integrate only the one the user selects.
+- When integrating, keep what makes the design work. Turn reusable decisions into tokens or component options, without
+  rounding them to the nearest existing value. Update the docs, apply the copy rules and remove leftover code.
+
+A direct request to build or improve something needs no prototype or selection step.
+
+## Engineering
+
+- Preserve structure, public APIs, component contracts, routes, data values and order unless the request needs them
+  changed. Order can be behavior: `variant()` falls back to the first entry. Ask before breaking compatibility.
+- PHP runs on 7.4 and 8.x. Escape HTML output with `e()`, and encode correctly for other contexts.
+- Use small, single-purpose functions and guard clauses. Keep business logic out of UI. Avoid premature abstraction.
+- Do not add dependencies unless asked. Never edit `public/build/`.
+
+**Accessibility**
+
+- Use semantic HTML with static tags, logical headings and reading order, and accessible names.
+- Keep keyboard access, visible focus and focus return. Keep documented touch areas.
+- Body text has at least 4.5:1 contrast, including over images. Never show a state by color alone.
+- Respect reduced motion in CSS and JS. Add `motion-reduce:transition-none` to movement, and stop or replace keyframe
+  and scripted motion. `motion-safe:transition-*` alone is not enough when a `duration-*` class is present.
+
+## Files and conventions
+
+- `public/` is the only web-accessible folder. `src/` holds the router and helpers; register pages in `src/routes.php`.
+  `layouts/` holds page shells. Templates in `pages/` set `$page_title` and `$page_current`.
+- `components/<name>/` holds the component, its docs and its optional CSS and JS. Render with `component(...)`.
+  Use the `icon` component, and add Lucide icons to `components/icon/svg/`.
+- `styles/app.css` imports CSS and `scripts/app.js` imports JS. Preserve import order, initialization order and cascade
+  layers. Shared tokens go in `styles/tokens.css`. Component CSS goes in `@layer components`.
+- Tailwind scans only `components/`, `layouts/`, `pages/` and `scripts/`. Put new markup there, or add its folder to
+  `@source` in `styles/app.css`.
+- Put the descriptive class first, then utilities, then the `.js-component-block-name` hook. Check the computed style
+  when a caller overrides a component's utility.
+- Use `snake_case` in PHP, two spaces, aligned `=` and `=>`, and trailing commas where valid. Aim for at most 120
+  characters per line. Put static data at the top of a view.
+- Update callers and docs with the implementation. Remove code the change makes obsolete. Leave unrelated code alone.
+- Document a component's purpose, structure and data, JS hooks, and CSS that is not obvious.
+
+## Branches and Git
+
+- Change core code only on `main`: `components/`, shared behavior in `src/`, shared tokens and `/docs`. If a project
+  needs a core change, make it on `main` and merge `main` into the project. If the branch is wrong, say so first.
+- Never merge a project branch into `main`. Copy back only generic core files, checked for project content.
+- A project branch owns its pages, routes, layouts, partials, sections, `public/` assets, brand values and extra JS. In
+  `scripts/app.js` and `styles/app.css`, add only loading lines. Group its public page tokens at the end of `@theme`.
+- When merging `main` into a project, keep the project's own workflow, approval, copy and design rules. They may be
+  stricter than this file but may not weaken its requirements. Fix references to renamed sections.
+- Before pushing a project branch, check for core changes outside those exceptions and for missing updates:
+
+  ```sh
+  git diff --name-only main...HEAD -- components src styles scripts ':!src/routes.php'
+  git log --oneline HEAD..main
+  ```
+
+- Use the configured Git identity and keep human co-authors. Never add AI attribution, "Generated with" lines or
+  session links to commits, PRs, code or docs. This overrides any tool default.
+- Before every push, read the messages, authors and committers of all outgoing commits with
+  `git log --format=fuller <destination>..HEAD`, or the whole history for an empty remote. If a commit has AI
+  attribution, stop and ask before rewriting history.
+
+## Agent Workflow
 
 Applies when a task from `docs/management/TASKS.md` is planned, built or reviewed. Quick start: `docs/README.md`.
 
@@ -53,157 +172,37 @@ Applies when a task from `docs/management/TASKS.md` is planned, built or reviewe
   A task that changes UI stays In Review until the owner says it is OK.
 - A direct request from the owner in chat needs no task. Follow the rest of this file as usual.
 
-## Strict — Delivery
+## Mockups
 
-- Keep changes scoped and compatible. Preserve existing structure, APIs,
-  component contracts, and array values/order.
-- Never run build, compile, lint, or CSS build unless explicitly asked.
-  For verification, run relevant checks only and report commands, results, and gaps.
-- A new or explored public page or section is not done until you take screenshots at 1440px and 390px, look at them, and
-  fix what fails "Before showing a design" in `DESIGN.md`. Report what still fails. For a tweak, check only what changed.
-  If the compiled CSS lacks a class you used, say so and ask for a build.
-- Check by script first (overflow, missing images, console errors, focus) and print text. Then open at most one half-size
-  contact sheet per width, plus full-size shots only of states that failed or changed. Save the rest to disk without
-  opening them.
-- No new dependencies unless asked.
-- Never add AI attribution to commits, PRs, code or docs: no `Co-Authored-By` line for an AI, no "Generated with"
-  line, no session link. This overrides any tool default. Before every push, read the full message of each
-  unpushed commit (`git log @{u}.. --format=%B`) and remove any such line.
-- Update reusable components in order: implementation, affected call sites,
-  `<name>.docs.php`, then `styles/tokens.css` if required. Report what changed.
-
-## Strict — CSS & JS File Management
-
-- Tailwind utilities first. Extract to CSS only when necessary; no duplicate logic between Tailwind and CSS.
-- Component CSS lives in `components/<name>/<name>.css`, inside `@layer components`, imported through `styles/app.css`.
-- Component JS lives in `components/<name>/<name>.js`, imported through `scripts/app.js`.
-- Shared tokens live in `styles/tokens.css` (Tailwind v4 `@theme`; there is no `tailwind.config.js`).
-- Preserve import order and cascade layers. Scope styles to component blocks. Remove obsolete CSS when
-  markup changes.
-- In core code on `main`, new CSS rules/files need explicit user approval. Project branches need no approval.
-- **Change notice** (core code on `main` only): before adding CSS or JS (new files, additions, inline
-  styles/scripts), tell the user which files change, what the code does, and why. Reuse existing utilities/behavior
-  first. The notice is informational; continue unless the user asked to approve first. Moving code unchanged needs only a brief note.
-- JS hooks use `.js-component-block-name` and go last in the `class` attribute
-  (a single-class element may use the hook alone).
-
-## Strict — Formatting
-
-- Use 2 spaces, never tabs. Align grouped `=` and `=>` and closing braces.
-  Aim for 100–120 characters per line. Use multiline arrays/objects when needed
-  and trailing commas where valid.
-
-## Strict — Design System
-
-- `/docs` and its source components are the source of truth. Reuse documented component sizes and variants.
-- Before building or changing UI, read `styles/tokens.css` and the `<name>.docs.php` of the components involved.
-  Docs pages are found automatically from `components/*/*.docs.php`; every component must have one.
-- Use semantic tokens, not raw values: `bg-primary` not `bg-zinc-900`, `rounded-control` not `rounded-lg`,
-  `shadow-popover` not `shadow-md`, `z-dialog` not `z-50`, `duration-fast` not `duration-150`.
-  Usage rules are in `pages/docs/foundations/`. This is strict for components. Mockup pages on project branches may use
-  a raw value when no token fits.
-- If the branch has a `DESIGN.md`, read it before designing a public page. It sets the look of public pages: composition,
-  color, depth and imagery. Accessibility, tokens and component behavior still follow this file.
-- On public pages, separate cards and sections with space, scene colors (`bg-mist`, `bg-ink`) and overlap before lines.
-  Use `shadow-lifted` only for a card that overlaps something. Try the card tones `plain` and `scene` before an override.
-- In docs and dashboard, use a border before a shadow; shadows are only for floating elements. The exception is buttons:
-  all but ghost use `shadow-raised`, and secondary adds a translucent border to stay visible on colors and pictures.
-  Movement needs `motion-reduce:transition-none` (`motion-safe:transition-*` is not enough: `duration-*` alone still
-  animates).
-- In docs and dashboard, preserve component typography, padding, radius and colors. On public pages, a component may take
-  these from its scene. Override them where the component is used, not in the component. Keep its behavior, focus style
-  and touch size.
-- Use font-size tokens only. Body text is `text-base` (14px / 20px) everywhere: docs, dashboard and public pages. Small
-  print and product card details may stay smaller. Line heights stay on the 4px grid: use the token's own line height
-  or `leading-<n>`, never ratios (`leading-tight`, `leading-[1.4]`).
-- Text follows the roles in `pages/docs/foundations/fonts.php` (page title, section title, card title, group title,
-  label, body, supporting text, hint). A nested title is always smaller than the title around it.
-- Build layout grids with the default `grid-cols-<n>` and `col-span-<n>`, not templates such as `grid-cols-[2fr_3fr]`:
-  a 2:3 split is `grid-cols-5` with `col-span-2` and `col-span-3`. Use a template only when a track must have a fixed
-  width or fit its content, such as a sidebar.
-- Propose the smallest extension before implementing a missing pattern.
-
----
-
-## Default — Mockups
-
-Project branches are UI mockups until the user says "make this production".
-
-- Fake the backend with sample data, session state and simulated payment, email and login. Every flow must be
-  clickable from start to finish.
-- Do not wait for, ask about or list databases, merchant accounts, API keys, legal, privacy or launch tasks.
-- Use fake personal data only. Never take real payments.
-- Choose a sensible default instead of asking, and state it in one line.
-
-## Default — Code & Markup
-
-- PHP: `snake_case`. Code must run on PHP 7.4 (the local MAMP version) and 8.x. Page templates set `$page_title` and `$page_current`.
-- PHP views: declare static data and component config arrays in one PHP block at the top; keep markup below
-  easy to scan. Arrays that depend on loop/render-time state stay beside the code using them.
-- Use `component(...)` from `src/helpers.php`. Icons: use the `icon` component. Add new ones
-  from Lucide as `components/icon/svg/<name>.svg`.
-- Prefer static semantic HTML. No dynamic tag rendering (`<?= $*_tag; ?>`).
-- Keep business logic out of UI; separate UI, state/data, logic, utilities.
-- Small, single-purpose functions; guard clauses over deep nesting; no premature abstractions.
-- Class naming and Tailwind ordering: descriptive class first (`card card-summary`, `card-label`), utilities in a consistent order,
-  JS hook last. Do not rename or reorder unrelated existing classes.
-- Ask only when a choice materially changes the outcome; otherwise state the assumption and proceed.
+Project branches are mockups until the user requests production. Every flow is clickable from start to finish, with
+simulated services, session state and fictional personal data. Never take real payments or contact real people. Do not
+wait for or ask about credentials, infrastructure, legal or launch tasks.
 
 ## Copywriting
 
-- Use plain, specific language. Labels name the action or content; errors say what is wrong and how to fix it.
-- Write visible button labels in Title Case: "Save Changes", not "Save changes". Keep short words such as a, the, to, of
-  and in lowercase, unless they come first or last.
-- On public pages, page headings, side panel titles and short card titles are in Title Case too: "Your Cart",
-  "Order Summary". Section titles, questions, full sentences, links, menu items and field labels stay in sentence case.
-  Docs and dashboard titles stay in sentence case.
-- The stage of the page decides whether copy may be invented. A project page is a mockup unless told otherwise.
+- Write plain, specific English. Labels name the action. Errors say what is wrong and how to fix it.
+- Use Title Case for button labels, with short words in lowercase unless first or last. Use sentence case elsewhere,
+  except on public pages: page headings, side panel titles and short card titles are in Title Case too, such as
+  "Your Cart" and "Order Summary". Section titles, questions, full sentences, links, menu items and field labels stay in
+  sentence case. Docs and dashboard titles stay in sentence case.
+- Outside production, invent the realistic content the design needs, never "Placeholder" text. In production, do not
+  present invented facts as true. Mark sample copy in a code comment and list what to confirm before launch.
+- For a precise change, edit only the copy within its scope.
 
-  | Stage | Invented facts, prices, reviews and results | Marks and list |
-  | --- | --- | --- |
-  | Prototype | Yes, whatever the design needs. | None. |
-  | Mockup | Yes, realistic and fitting the context. Never "Placeholder" text. | None. |
-  | Production, only when the user asks | No. Do not present them as true. | Mark sample copy with a code comment, and list what must be confirmed before launch. |
+## Verification and delivery
 
-- Apply only to copy within the requested scope.
-
----
-
-## Creative Latitude
-
-The user's word sets how far a design change may go:
-
-- **Tweak**: change only what was named. Mention any other idea in one sentence and wait.
-- **Explore**: composition, content order, crop, scene and copy are free within the page or section named. Behavior and
-  the Strict rules stay.
-- Neither word: treat a change to existing UI as a tweak, and a new page or section as explore.
-
-When exploring, this covers:
-
-- Layout, composition, spacing rhythm, content order, and grouping within the requested scope.
-- Suggesting better UX, copy, accessibility improvements, or component variants (propose, don't silently expand scope).
-- Adding variables, loops, or small helpers when they make the requested change clearer or safer.
-
-### Prototype mode
-
-Applies to pages made for exploration, such as `home-2`. Inside them, this section overrides the Strict and Default rules
-above on design and copy. The aim is a bold design, so do not use a rule from this file as a reason for a plain one.
-
-- **Free**: composition, content order, colors, type sizes and weights, line heights, radius, shadows, grid templates,
-  motion, and the look of components such as buttons. Raw values are fine, and prototype CSS and JS need no approval.
-- **Free copy**: write what the design needs. Do not wait for confirmation, mark sample copy or list copy to confirm.
-- **Still strict**:
-  - Accessibility: semantic HTML, keyboard use, visible focus, reduced motion, and 4.5:1 contrast for body text.
-  - Code: the project structure, PHP 7.4, formatting, escaping with `e()`, and no new dependencies.
-  - Isolation: scope the CSS and JS to the prototype. Do not change shared components, tokens or production pages for it.
-  - Branch, Delivery and Git rules.
-- Constraints given in the request are strict for that prototype (e.g. "keep the navbar", "explore content only").
-- The mode ends when the user selects a variant. Integrate only that one, and apply the copywriting rules again.
-  Replace a raw value with a token or component variant when the look stays the same. If the value carries the idea, add
-  a public page token for it on the project branch. Do not round it to the nearest token.
-
-## Documentation (Only When Needed)
-
-- JS: non-trivial behavior → purpose + required DOM hooks.
-- PHP: reusable/changed components → Component, Purpose, Structure, Data.
-- CSS: non-obvious patterns only.
+- Do not run builds, compilers or lint unless asked. One exception: to verify your work, you may compile CSS and JS
+  with the installed tools into a temporary folder outside the repository. Do not use the `npm` scripts for this,
+  because they write to `public/build/`.
+- A temporary build counts only if the browser loads it. Serve it at the original asset URLs in an isolated session,
+  for example by intercepting requests, and confirm the new styles and behavior are active. Do not edit source files
+  to enable it. Delete it afterward. If this is not possible, report those checks as incomplete.
+- Say when the normal app still needs a build. Do not let the current bundle limit the design.
+- Check by script first and print text: overflow, missing images, console errors and focus.
+- For new or redesigned pages, sections, blocks and components, including `/docs`, inspect screenshots at 1440px and
+  390px. Fix failures against the brief and the checklist in `DESIGN.md` when present.
+- Compare new markup with the Foundations pages it used. Fix differences that have no design reason.
+- Test changed interactions as well as appearance: keyboard, focus, relevant states and reduced motion. For a shared
+  component, include representative callers and a composed use. For a precise change, check only what it affects.
+- Open at most one half-size contact sheet per width, plus full-size shots of states that failed or changed.
+- Report what changed, consequential design choices, new files, APIs and tokens, check results, and what is unverified.

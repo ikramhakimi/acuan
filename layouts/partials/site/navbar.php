@@ -40,7 +40,7 @@ ob_start();
     'attributes' => ['data-dialog' => 'cart-drawer'],
   ]); ?>
   <span
-    class="navbar-cart-count pointer-events-none absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-on-primary tabular-nums js-cart-count"
+    class="navbar-cart-count pointer-events-none absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-sm font-medium text-on-primary tabular-nums js-cart-count"
     aria-hidden="true"
     <?= attributes(['hidden' => $cart_count === 0]); ?>
   ><?= $cart_count; ?></span>

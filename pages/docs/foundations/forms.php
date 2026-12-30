@@ -6,7 +6,7 @@ $sample_actions = [
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Try it</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Send the form empty, then correct a field. Nothing is saved; a valid form reloads this page.
   </p>
   <?php ob_start(); ?>
@@ -58,8 +58,8 @@ $sample_actions = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Order of a field</h2>
-  <p class="docs-section-description mt-tight text-body">Label, control, hint, error. In a row, the hint moves under the label and the error stays under the control.</p>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <p class="docs-section-description mt-tight leading-content text-body">Label, control, hint, error. In a row, the hint moves under the label and the error stays under the control.</p>
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Always show a label. A placeholder disappears as soon as people type.</li>
     <li>Mark required fields with “(required)”, not only with a color or an asterisk.</li>
     <li>Keep the hint when an error shows. Screen readers read the hint first, then the error.</li>
@@ -70,7 +70,7 @@ $sample_actions = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Groups</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Related choices need a shared question. Radio has one built in; put several checkboxes in a fieldset.
   </p>
   <div class="docs-sample mt-item grid gap-item rounded-container border border-border bg-surface p-container sm:grid-cols-2">
@@ -91,19 +91,19 @@ $sample_actions = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">When to validate</h2>
-  <p class="docs-section-description mt-tight text-body">Do not interrupt people while they are still typing.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Do not interrupt people while they are still typing.</p>
   <ol class="mt-item grid list-decimal gap-related pl-indent-list">
     <li>Check everything when the form is sent.</li>
     <li>Show an error on each field, and a summary at the top that links to them. Focus moves to the summary.</li>
     <li>After that, recheck a field with an error on every change, so the error goes away once it is fixed.</li>
     <li>While the form is being sent, its button shows a spinner and ignores clicks.</li>
   </ol>
-  <p class="mt-item">Always check again on the server. Browser checks are a convenience, not protection.</p>
+  <p class="mt-item leading-content">Always check again on the server. Browser checks are a convenience, not protection.</p>
 </section>
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Error messages</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Say how to fix it: “Enter a full phone number”, not “Invalid input”. Set data-error on the control; without it, the browser’s own message shows.
   </p>
 </section>

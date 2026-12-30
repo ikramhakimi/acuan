@@ -24,7 +24,7 @@ CODE,
   'anatomy'       => [
     'root'  => ['link', 'A single <a>.'],
     'parts' => [
-      ['icon', 'Optional, before the label. For the nav and nav-subtle variants.'],
+      ['icon', 'Optional, 16px, before the label. For the nav and nav-subtle variants.'],
       ['label', 'The text. Always required.'],
     ],
   ],

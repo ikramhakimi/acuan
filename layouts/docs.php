@@ -100,6 +100,7 @@ $content_classes = class_names(
       <?php include __DIR__ . '/partials/toc.php'; ?>
     <?php endif; ?>
   </div>
+  <?php component('toast'); ?>
   <?php if (is_local_request()): ?>
     <?php include __DIR__ . '/partials/site/font-switcher.php'; ?>
   <?php endif; ?>

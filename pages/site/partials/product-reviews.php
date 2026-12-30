@@ -14,7 +14,7 @@ $rating_counts = array_count_values(array_column($reviews, 'rating'));
   <div class="product-reviews-summary grid grid-cols-1 content-start gap-group lg:col-span-4">
     <h2 class="text-3xl font-display font-semibold text-strong lg:text-4xl" id="reviews-title">Customer reviews</h2>
     <div class="flex items-center gap-item">
-      <p class="text-6xl font-semibold tracking-tight text-strong tabular-nums">
+      <p class="text-5xl font-semibold tracking-tight text-strong tabular-nums">
         <?= e(number_format($rating, 1)); ?><span class="sr-only"> out of 5</span>
       </p>
       <div class="grid gap-tight">

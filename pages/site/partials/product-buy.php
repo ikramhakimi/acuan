@@ -73,7 +73,7 @@ $assurances = [
           $size_classes = class_names(
             'product-size grid rounded-container border p-inset text-strong outline-ring',
             'focus-visible:outline-2 focus-visible:outline-offset-2',
-            $is_current ? 'border-primary bg-selected' : 'border-field bg-surface hover:bg-hover active:bg-pressed'
+            $is_current ? 'border-primary bg-checked' : 'border-field bg-surface hover:bg-hover active:bg-pressed'
           );
           ?>
           <li>

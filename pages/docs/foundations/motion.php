@@ -4,7 +4,7 @@ $ease_values     = design_tokens('ease');
 
 $durations = [
   'fast'   => ['duration-fast', 'Color changes on hover and press.'],
-  'normal' => ['duration-normal', 'Menus, tooltips and accordions.'],
+  'normal' => ['duration-normal', 'Menus, tooltips, toasts, accordions and collapses.'],
   'slow'   => ['duration-slow', 'Dialogs and drawers.'],
 ];
 
@@ -24,7 +24,7 @@ $easings = [
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Duration</h2>
-  <p class="docs-section-description mt-tight text-body">Larger elements take longer. Nothing takes more than 300ms.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Larger elements take longer. Nothing takes more than 300ms.</p>
   <div class="group docs-sample mt-item rounded-container border border-border bg-surface p-container">
     <label class="inline-flex cursor-pointer items-center gap-related font-medium text-strong" for="motion-duration">
       <input class="size-4 accent-primary" id="motion-duration" type="checkbox"> Move the squares
@@ -48,7 +48,7 @@ $easings = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Easing</h2>
-  <p class="docs-section-description mt-tight text-body">These squares all use duration-slow.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">These squares all use duration-slow.</p>
   <div class="group docs-sample mt-item rounded-container border border-border bg-surface p-container">
     <label class="inline-flex cursor-pointer items-center gap-related font-medium text-strong" for="motion-easing">
       <input class="size-4 accent-primary" id="motion-easing" type="checkbox"> Move the squares
@@ -72,8 +72,8 @@ $easings = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Appear and leave</h2>
-  <p class="docs-section-description mt-tight text-body">
-    Menus fade. Dialogs fade and move 16px. Drawers slide in from their edge. All leave the way they came, and change at once with reduced motion.
+  <p class="docs-section-description mt-tight leading-content text-body">
+    Menus fade. Dialogs fade and move 16px. Drawers slide in from their edge. Toasts move 16px in from their edge, then fade out. The others leave the way they came, and all change at once with reduced motion.
   </p>
   <div class="docs-sample mt-item flex flex-wrap gap-item rounded-container border border-border bg-surface p-container">
     <?php component('menu', [
@@ -92,7 +92,7 @@ $easings = [
     <?php foreach ($recipes as $recipe_title => $recipe): ?>
       <div>
         <dt class="font-medium text-strong"><?= e($recipe_title); ?></dt>
-        <dd class="font-mono text-sm wrap-break-word text-body"><?= e($recipe); ?></dd>
+        <dd class="font-mono text-sm wrap-break-word text-muted"><?= e($recipe); ?></dd>
       </div>
     <?php endforeach; ?>
   </dl>
@@ -100,8 +100,8 @@ $easings = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
-  <p class="docs-section-description mt-tight text-body">Motion explains a change. It is never decoration.</p>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <p class="docs-section-description mt-tight leading-content text-body">Motion explains a change. It is never decoration.</p>
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Animate opacity and transform. Avoid width, height, top and left.</li>
     <li>Add motion-reduce:transition-none to movement. People who ask for reduced motion then see the change at once.</li>
     <li>Color changes on hover can stay for everyone. Write transition-colors duration-fast.</li>

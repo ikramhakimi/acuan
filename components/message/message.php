@@ -26,7 +26,7 @@ $is_end     = $props['align'] === 'end';
 
 $default_variants = [
   'start' => 'muted',
-  'end'   => 'primary',
+  'end'   => 'tinted',
 ];
 
 $default_variant = $props['variant'] !== '' ? $props['variant'] : variant($default_variants, $props['align']);

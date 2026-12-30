@@ -124,7 +124,7 @@ CODE,
   'examples'      => [
     [
       'title'       => 'Variants',
-      'description' => 'Without a variant, start is muted and end is primary. Ghost has no frame, for long or rich content.',
+      'description' => 'Without a variant, start is muted and end is tinted. Ghost has no frame, for long or rich content.',
       'items'       => [
         ['name' => 'Sam Lee', 'hide_name' => true, 'bubbles' => [['text' => 'Muted, for other people.']]],
         ['name' => 'You', 'hide_name' => true, 'align' => 'end', 'bubbles' => [['text' => 'Primary, for the reader.']]],
@@ -372,7 +372,7 @@ CODE,
     ['hide_name', 'bool', 'false', 'Shows the name to screen readers only.'],
     ['avatar', 'array', '[]', 'Props of Avatar. Leave empty for no avatar. The name comes from the message unless set.'],
     ['align', 'string', "'start'", 'start or end.'],
-    ['variant', 'string', "''", 'primary, muted, tinted, outline, danger or ghost. Empty means muted at the start, primary at the end.'],
+    ['variant', 'string', "''", 'primary, muted, tinted, outline, danger or ghost. Empty means muted at the start, tinted at the end.'],
     [
       'bubbles',
       'array',

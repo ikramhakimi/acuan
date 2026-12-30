@@ -101,7 +101,7 @@ $rules = [
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Density</h2>
-  <p class="docs-section-description mt-tight text-body">
+  <p class="docs-section-description mt-tight leading-content text-body">
     Lines are always 1px. Their size is the space around them, in three steps.
   </p>
   <dl class="docs-densities mt-item grid gap-item sm:grid-cols-3">
@@ -116,7 +116,7 @@ $rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Types and sizes</h2>
-  <p class="docs-section-description mt-tight flex items-center gap-related text-body">
+  <p class="docs-section-description mt-tight flex items-center gap-related leading-content text-body">
     <span class="size-4 shrink-0 rounded-item border border-info-border bg-info-subtle"></span>
     Space on each side of the line
   </p>
@@ -149,7 +149,7 @@ $rules = [
                 </div>
               <?php endif; ?>
               <p class="mt-related text-sm font-medium text-strong"><?= e($densities[$density][0]); ?></p>
-              <p class="font-mono text-sm text-body"><?= e($size); ?></p>
+              <p class="font-mono text-sm text-muted"><?= e($size); ?></p>
             </li>
           <?php endforeach; ?>
         </ul>
@@ -160,7 +160,7 @@ $rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Examples</h2>
-  <p class="docs-section-description mt-tight text-body">All of these use the default density.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">All of these use the default density.</p>
   <div class="mt-item grid items-start gap-group sm:grid-cols-2">
     <figure>
       <div class="rounded-container border border-border bg-surface p-container">
@@ -171,7 +171,7 @@ $rules = [
           <?php component('button', ['label' => 'Cancel', 'variant' => 'secondary']); ?>
         </div>
       </div>
-      <figcaption class="mt-related text-sm text-body">Block in a default card: mt-container pt-container</figcaption>
+      <figcaption class="mt-related text-sm text-muted">Block in a default card: mt-container pt-container</figcaption>
     </figure>
     <figure>
       <ul class="divide-y divide-border rounded-container border border-border bg-surface px-container">
@@ -179,7 +179,7 @@ $rules = [
         <li class="py-row-y-md">Second item</li>
         <li class="py-row-y-md">Third item</li>
       </ul>
-      <figcaption class="mt-related text-sm text-body">Rows: the card border closes the list</figcaption>
+      <figcaption class="mt-related text-sm text-muted">Rows: the card border closes the list</figcaption>
     </figure>
     <figure>
       <ol class="divide-y divide-dashed divide-border rounded-container border border-border bg-surface px-container">
@@ -190,18 +190,18 @@ $rules = [
           </li>
         <?php endforeach; ?>
       </ol>
-      <figcaption class="mt-related text-sm text-body">Items: a dashed line inside one group</figcaption>
+      <figcaption class="mt-related text-sm text-muted">Items: a dashed line inside one group</figcaption>
     </figure>
     <figure>
       <dl class="grid grid-cols-3 divide-x divide-border rounded-container border border-border bg-surface py-row-y-lg tabular-nums">
         <?php foreach (['Day' => '8', 'Week' => '42', 'Month' => '128'] as $period => $total): ?>
           <div class="px-container">
-            <dt class="text-sm text-body"><?= e($period); ?></dt>
+            <dt class="text-sm text-muted"><?= e($period); ?></dt>
             <dd class="text-xl font-semibold text-strong"><?= e($total); ?></dd>
           </div>
         <?php endforeach; ?>
       </dl>
-      <figcaption class="mt-related text-sm text-body">Columns: px-container on each one. Sample numbers.</figcaption>
+      <figcaption class="mt-related text-sm text-muted">Columns: px-container on each one. Sample numbers.</figcaption>
     </figure>
     <figure>
       <div class="flex items-center gap-3 rounded-container border border-border bg-surface p-container text-sm">
@@ -211,23 +211,23 @@ $rules = [
         <span class="h-4 w-px bg-border" aria-hidden="true"></span>
         <span>30 minutes</span>
       </div>
-      <figcaption class="mt-related text-sm text-body">Inline: gap-3 on both sides</figcaption>
+      <figcaption class="mt-related text-sm text-muted">Inline: gap-3 on both sides</figcaption>
     </figure>
     <figure>
       <div class="flex items-center gap-3 rounded-container border border-border bg-surface p-container">
         <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
-        <span class="text-sm text-body">or</span>
+        <span class="text-sm text-muted">or</span>
         <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
       </div>
-      <figcaption class="mt-related text-sm text-body">With a label: between two alternatives</figcaption>
+      <figcaption class="mt-related text-sm text-muted">With a label: between two alternatives</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
-  <p class="docs-section-description mt-tight text-body">Every divider uses --color-border.</p>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <p class="docs-section-description mt-tight leading-content text-body">Every divider uses --color-border.</p>
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <?php foreach ($rules as $rule): ?>
       <li><?= e($rule); ?></li>
     <?php endforeach; ?>
@@ -236,8 +236,8 @@ $rules = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-xl font-semibold text-strong">Meaning</h2>
-  <p class="docs-section-description mt-tight text-body">Most dividers are decoration, so CSS is enough.</p>
-  <ul class="mt-item grid list-square gap-related pl-indent-list">
+  <p class="docs-section-description mt-tight leading-content text-body">Most dividers are decoration, so CSS is enough.</p>
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Use border or divide utilities when a heading or list already shows the structure.</li>
     <li>Use &lt;hr class="border-border"&gt; when the topic changes and no heading says so. Screen readers announce it.</li>
     <li>Add aria-hidden="true" to lines drawn with an empty span.</li>
