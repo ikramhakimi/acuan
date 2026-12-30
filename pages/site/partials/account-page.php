@@ -267,9 +267,10 @@ function account_assessment_picks(array $assessment, array $ordered_ids, ?array 
   <?php
 }
 
-/** The answers of an assessment, closed until the client opens them. */
+/** The answers of an assessment, or of its latest round, closed until the client opens them. */
 function account_assessment_answers(array $assessment): void
 {
+  $round = $assessment['round'] ?? null;
   ?>
   <div class="<?= e(ACCOUNT_TILE); ?>">
     <?php component('accordion', [
@@ -277,7 +278,7 @@ function account_assessment_answers(array $assessment): void
       'items' => [[
         'title'   => 'Your answers',
         'content' => component_html('data-list', [
-          'items'   => answer_items($assessment['answers']),
+          'items'   => $round === null ? answer_items($assessment['answers']) : round_items($round),
           'columns' => 'split',
           'divided' => true,
         ]),

@@ -19,10 +19,9 @@ $outcome       = assessment_outcome();
 $assessments   = account_assessments();
 $questions     = array_filter($assessments, fn (array $item): bool => $item['outcome'] === 'question');
 $question      = reset($questions) ?: null;
-// The session's own assessment comes first. A question about it has its own card.
-$rx_assessment = in_array($outcome, ['plan', 'advice'], true) && $assessments[0]['rx']['state'] !== ''
-  ? $assessments[0]
-  : null;
+// Found by number, because a renewal can come before the session's own assessment. A question about it has its own card.
+$own           = array_column($assessments, null, 'number')[own_assessment_number()] ?? null;
+$rx_assessment = in_array($outcome, ['plan', 'advice'], true) && ($own['rx']['state'] ?? '') !== '' ? $own : null;
 $consultation  = consultation();
 $consult_state = consultation_state($consultation);
 $shop          = require __DIR__ . '/data/shop.php';
@@ -30,7 +29,9 @@ $doctor        = (require __DIR__ . '/data/doctors.php')['rujhan'];
 $whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question about my order.');
 
 // The product to refill: the one with the fewest days left, when that is 10 or less and no new pack is on its way.
+// Not one the client stopped, or has a problem with that the doctor is reviewing.
 $due_items = array_filter($items, fn (array $item): bool => $item['state'] === 'delivered'
+  && !in_array($item['follow_up']['key'], ['doctor', 'stopped'], true)
   && ($item['days_left'] ?? 99) <= 10
   && can_order($item['product']));
 usort($due_items, fn (array $a, array $b): int => $a['days_left'] <=> $b['days_left']);
@@ -60,16 +61,60 @@ $render_events = function () use ($events): void {
   <?php
 };
 
-$render_products = function () use ($items): void {
+// The sentence and the next step of a follow-up. Check-ins go to WhatsApp until there is a check-in page.
+$render_follow_up = function (array $item) use ($shop): void {
+  $name       = $item['product']['name'];
+  $text       = $item['follow_up']['text'];
+  $action     = $item['follow_up']['action'];
+  $can_refill = $action === 'refill' && can_order($item['product']);
+  $ended      = in_array($action, ['renew', 'advice'], true) ? ended_prescription($item['product']['id']) : null;
+  $links      = [
+    'check_in' => ['Check In on WhatsApp', whatsapp_url($shop['whatsapp'], 'Hi, I’d like to check in about ' . $name . '.')],
+    'whatsapp' => ['Message Us', whatsapp_url($shop['whatsapp'], 'Hi, I’d like to start ' . $name . ' again.')],
+    'renew'    => ['Renew Prescription', $ended === null ? url('account/prescriptions') : renewal_url($ended['number'])],
+    'advice'   => [
+      'See Doctor’s Advice',
+      preview_account_url($ended === null ? url('account/assessments') : assessment_url($ended['assessment'])),
+    ],
+  ];
+
+  if ($action === 'refill' && !$can_refill) {
+    $text = 'This product is sold out right now.';
+  }
+  ?>
+  <div class="account-follow-up grid justify-items-start gap-item">
+    <p class="text-pretty"><?= e($text); ?></p>
+    <?php if ($can_refill): ?>
+      <?php account_cart_form(['action' => 'add', 'id' => $item['product']['id']], [
+        'label'      => 'Order Refill',
+        'variant'    => 'secondary',
+        'attributes' => ['aria-label' => 'Order Refill: ' . $name],
+      ]); ?>
+    <?php elseif (isset($links[$action])): ?>
+      <?php
+      [$label, $href] = $links[$action];
+      $attributes     = ['aria-label' => $label . ': ' . $name];
+      if (in_array($action, ['check_in', 'whatsapp'], true)) {
+        $attributes = [
+          'target'     => '_blank',
+          'rel'        => 'noopener',
+          'aria-label' => $label . ': ' . $name . ' (opens WhatsApp in a new tab)',
+        ];
+      }
+      component('button', ['label' => $label, 'href' => $href, 'variant' => 'secondary', 'attributes' => $attributes]);
+      ?>
+    <?php endif; ?>
+  </div>
+  <?php
+};
+
+$render_products = function () use ($items, $render_follow_up): void {
   ?>
   <ul class="<?= e(ACCOUNT_TILE . ' ' . ACCOUNT_ROWS); ?>" role="list">
     <?php foreach ($items as $item): ?>
       <?php
-      $is_coming = $item['state'] !== 'delivered';
-      $supply    = '';
-
+      ob_start();
       if ($item['days_left'] !== null) {
-        ob_start();
         ?>
         <div class="flex items-center gap-item">
           <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-border" aria-hidden="true">
@@ -78,14 +123,17 @@ $render_products = function () use ($items): void {
           <p class="w-24 shrink-0 text-right tabular-nums"><?= e($item['days_left']); ?> days left</p>
         </div>
         <?php
-        $supply = ob_get_clean();
       }
+      if ($item['state'] === 'delivered') {
+        $render_follow_up($item);
+      }
+      $below = ob_get_clean();
 
-      $status = $is_coming ? component_html('status', [
+      $status = component_html('status', [
         'label'   => $item['follow_up']['label'],
         'variant' => $item['follow_up']['variant'],
-      ]) : '';
-      account_product_row($item['product'], ($item['product']['size'] ?? '') ?: 'Set', $status, $supply);
+      ]);
+      account_product_row($item['product'], ($item['product']['size'] ?? '') ?: 'Set', $status, $below);
       ?>
     <?php endforeach; ?>
   </ul>

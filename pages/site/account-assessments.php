@@ -13,7 +13,7 @@ $page_has_band = true;
 
 $review      = assessment_status();
 $assessments = account_assessments();
-$has_own     = account_sample() !== null || $review !== 'none';
+$has_own     = account_sample() !== null || $review !== 'none' || all_rounds() !== [];
 $ordered_ids = array_map(fn (array $item): string => $item['product']['id'], account_products());
 
 $render_assessment = function (array $item) use ($ordered_ids): void {

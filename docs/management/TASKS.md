@@ -696,38 +696,38 @@ all three.
 
 ### TASK-036 · Reopen the assessment as a new round
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: M
-- Assignee: Developer
-- Model: gpt-6.3-astra
+- Assignee: Claude
+- Model: claude-opus-5-6
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-036 + 033, proceed"
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016
-- Description: Concern and renewal reopen the one assessment as a new round
+- Description: Concern and renewal reopen the one assessment as a new round. Built for renewal. The concern comes with TASK-032
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
-- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `pages/site/data/renewal.php`, `pages/site/data/account.php`. Flow: `flows/follow-ups.md`. Spec: `docs/management/specs/TASK-033.md`, for TASK-036 and 033
+- Verification: Checked on 30 December 2026: all 16 criteria of the spec met, on PHP 7.4 and 8.2 and in Chrome at 1440px and 390px. A renewal from Prescriptions to the new prescription and its order, doctor's advice, wrong and large photos, double send, a check-in at 13 and 14 days, Log Out, no JavaScript, and previews that leave the live session unchanged. Code review passed after one correction. Not tested: Safari, Firefox and a screen reader. The owner accepted the UI: "UI renewal OK"
 
 ### TASK-031 · Follow-up states on the product card
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: M
-- Assignee: Developer
+- Assignee: Claude
 - Model: claude-opus-5-6
 - Effort: high
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-031, proceed"
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016
 - Description: Follow-up states on the product card: soon, today, waiting for your reply, with your doctor, done, closed, stopped
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
   - The demo controls from TASK-009 open each of these states
-- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `pages/site/account.php`, `pages/site/data/preview-states.php`. Flow: `flows/follow-ups.md`. Spec: `docs/management/specs/TASK-031.md`
+- Verification: Checked on 30 December 2026, all 11 criteria of the spec met: the seven states and Prescription Expired in two clicks at 1440px and 390px, buttons and WhatsApp messages, Live with each outcome set by a script, sold out, Order Refill, Log Out, and the live session unchanged by previews. No PHP warning on 7.4 and 8.2, no JavaScript error, no overflow. Tested again after TASK-017 was merged in. Code review passed without findings. The owner accepted the UI: "UI TASK-031 OK"
 
 ### TASK-032 · Check-in page
 
@@ -748,20 +748,20 @@ all three.
 
 ### TASK-033 · Renewal page
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: M
-- Assignee: Developer
+- Assignee: Claude
 - Model: claude-opus-5-6
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-036 + 033, proceed"
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-036
 - Description: Renewal at `/account/renewal`, asking only the health questions after a recent check-in
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
-- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `pages/site/account-renewal.php`, `pages/site/partials/assessment-step.php`, `components/file-upload/`. Flow: `flows/follow-ups.md`. Spec: `docs/management/specs/TASK-033.md`, for TASK-036 and 033
+- Verification: Checked on 30 December 2026: all 16 criteria of the spec met, on PHP 7.4 and 8.2 and in Chrome at 1440px and 390px. A renewal from Prescriptions to the new prescription and its order, doctor's advice, wrong and large photos, double send, a check-in at 13 and 14 days, Log Out, no JavaScript, and previews that leave the live session unchanged. Code review passed after one correction. Not tested: Safari, Firefox and a screen reader. The owner accepted the UI: "UI renewal OK"
 
 ### TASK-034 · Next supply choices
 

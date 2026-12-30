@@ -60,8 +60,8 @@ The pill must not cover the fixed bars: `product-bar` on the product page, and `
 | `closed` | Assessment Closed | No reply within 14 days |
 | `ordered` | Order Placed | Paid, not shipped yet |
 | `shipped` | On Its Way | Shipped, with tracking |
-| `using` | On Treatment | Delivered, enough left |
-| `refill` | Refill Due | 7 days left |
+| `using` | On Treatment | Delivered, follow-up soon |
+| `refill` | Refill Due | 7 days left, follow-up today |
 | `expired` | Prescription Expired | A new review is needed to order |
 
 On the page of one assessment, New Client is left out, and each state opens the assessment that belongs to it.
@@ -186,10 +186,44 @@ Right after Rx Recommended in **Client journey**, **Shop** and **Product**, wher
 | --- | --- | --- |
 | `rx-ordered` | Rx Ordered | The recommended pack is paid |
 
+### TASK-031: follow-ups
+
+**Client journey** and **Profile**, after Refill Due. Follow-up soon is On Treatment, and Follow-up today is Refill Due.
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `follow-retry` | Follow-up, No Reply Yet | We messaged, and will try again |
+| `follow-doctor` | Follow-up with Doctor | A problem from the check-in |
+| `follow-done` | Follow-up Done | Going well, can order again |
+| `follow-closed` | Follow-up Closed | No reply after three messages |
+| `follow-stopped` | Treatment Stopped | The client chose to stop |
+
+### TASK-036 and 033: renewal
+
+**Client journey** and **Profile**, after Prescription Expired:
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `renew-sent` | Renewal Sent | With our doctor |
+| `renew-done` | Prescription Renewed | Can order again |
+| `renew-advice` | Renewal, Doctor’s Advice | Not renewed, talk to us instead |
+
+**Renewal**: `/account/renewal` has its own steps.
+
+| Key | Name | Description |
+| --- | --- | --- |
+| `new` | Nothing to Renew | No prescription that ended |
+| `renew-photos` | Photos | Step 1 of 6 |
+| `renew-questions` | Questions | Step 2 of 6 |
+| `renew-last` | Last Step | Step 6 of 6 |
+| `renew-check-in` | After a Check-in | Only the health question |
+| `renew-errors` | With Errors | A wrong photo and a missing answer |
+| `renew-sent` | Renewal Sent | With our doctor |
+
 ### Later tasks
 
-A task that adds a state to a page also adds it to `preview-states.php`: TASK-031 to TASK-035 for follow-ups, check-in and
-renewal.
+A task that adds a state to a page also adds it to `preview-states.php`: TASK-032, TASK-034 and TASK-035 for the check-in, next supply
+and refill.
 
 ## Left out
 

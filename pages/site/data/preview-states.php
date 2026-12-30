@@ -144,6 +144,35 @@ function preview_states(string $page): array
     return ['title' => 'Consultation', 'result' => false, 'states' => $states];
   }
 
+  if ($page === 'site/account-renewal') {
+    $step   = fn (string $name, string $text): array => compact('name', 'text') + ['account' => 'expired'];
+    $states += [
+      'new'             => $state('Nothing to Renew', 'No prescription that ended'),
+      'renew-photos'    => $step('Photos', 'Step 1 of 6'),
+      'renew-questions' => $step('Questions', 'Step 2 of 6'),
+      'renew-last'      => $step('Last Step', 'Step 6 of 6'),
+      'renew-check-in'  => $step('After a Check-in', 'Only the health question'),
+      'renew-errors'    => $step('With Errors', 'A wrong photo and a missing answer'),
+      'renew-sent'      => $state('Renewal Sent', 'With our doctor'),
+    ];
+
+    return ['title' => 'Renewal', 'result' => false, 'states' => $states];
+  }
+
+  $renewals = [
+    'renew-sent'   => $state('Renewal Sent', 'With our doctor', 'A-1042'),
+    'renew-done'   => $state('Prescription Renewed', 'Can order again', 'A-1042'),
+    'renew-advice' => $state('Renewal, Doctor’s Advice', 'Not renewed, talk to us instead', 'A-1042'),
+  ];
+
+  $follow_ups = [
+    'follow-retry'   => $state('Follow-up, No Reply Yet', 'We messaged, and will try again', 'A-1042'),
+    'follow-doctor'  => $state('Follow-up with Doctor', 'A problem from the check-in', 'A-1042'),
+    'follow-done'    => $state('Follow-up Done', 'Going well, can order again', 'A-1042'),
+    'follow-closed'  => $state('Follow-up Closed', 'No reply after three messages', 'A-1042'),
+    'follow-stopped' => $state('Treatment Stopped', 'The client chose to stop', 'A-1042'),
+  ];
+
   $result  = $page === 'site/account-assessment';
   $profile = $page === 'site/account-profile';
   if (!$result) {
@@ -162,10 +191,11 @@ function preview_states(string $page): array
     'closed'         => $state('Assessment Closed', 'No reply within 14 days', 'A-0562'),
     'ordered'        => $state('Order Placed', 'Paid, not shipped yet', 'A-1042'),
     'shipped'        => $state('On Its Way', 'Shipped, with tracking', 'A-1042'),
-    'using'          => $state('On Treatment', 'Delivered, enough left', 'A-1042'),
-    'refill'         => $state('Refill Due', '7 days left', 'A-1042'),
+    'using'          => $state('On Treatment', 'Delivered, follow-up soon', 'A-1042'),
+    'refill'         => $state('Refill Due', '7 days left, follow-up today', 'A-1042'),
+  ] + $follow_ups + [
     'expired'        => $state('Prescription Expired', 'A new review is needed to order', 'A-1042'),
-  ] + $consultations;
+  ] + $renewals + $consultations;
 
   if ($profile) {
     $states['saved']  = $state('Saved', 'Personal Details saved');
@@ -218,8 +248,10 @@ function preview_session(string $key, array $state): array
   $rx          = array_column($sample['prescriptions'], null, 'number')['RX-2318'];
 
   $has_consultation = strpos($key, 'consult-') === 0;
+  $has_follow_up    = strpos($key, 'follow-') === 0;
+  $has_ended        = $key === 'expired' || strpos($key, 'renew-') === 0;
   $treatment_keys   = ['ordered', 'shipped', 'using', 'refill', 'expired', 'saved', 'errors', 'logged-in'];
-  if ($has_consultation || in_array($key, $treatment_keys, true)) {
+  if ($has_consultation || $has_follow_up || $has_ended || in_array($key, $treatment_keys, true)) {
     $session = [
       'account'         => $sample['profile'] + [
         'id'            => SAMPLE_EMAIL,
@@ -233,6 +265,17 @@ function preview_session(string $key, array $state): array
       $session['profile_saved'] = 'details';
     } elseif ($has_consultation) {
       $session['preview_records']['consultation'] = preview_consultation($key, $sample['consultation']);
+    } elseif ($has_follow_up || $has_ended) {
+      $order    = $session['preview_records']['orders'][0];
+      $outcomes = $has_ended
+        ? ['RR-001' => 'closed', 'RR-006' => 'renew']
+        : array_fill_keys(array_keys($order['lines']), substr($key, strlen('follow-')));
+
+      $session['follow_ups'][$order['number']] = array_map(
+        fn (string $outcome): array => ['outcome' => $outcome],
+        $outcomes
+      );
+      $session += $has_ended ? preview_renewal($key, $rx) : [];
     }
 
     return $session;
@@ -308,6 +351,39 @@ function preview_session(string $key, array $state): array
   }
 
   return $session;
+}
+
+/** The renewal of the expired prescription in one state, or the check-in before it. */
+function preview_renewal(string $key, array $rx): array
+{
+  if ($key === 'renew-check-in') {
+    return ['check_ins' => [$rx['assessment'] => ['sent_at' => time() - 5 * 86400]]];
+  }
+
+  if (!in_array($key, ['renew-sent', 'renew-done', 'renew-advice'], true)) {
+    return [];
+  }
+
+  $round = [
+    'reason'       => 'renewal',
+    'sent_at'      => $key === 'renew-sent' ? time() : time() - 86400,
+    'answers'      => [
+      'usage'        => ['directed'],
+      'change'       => ['better'],
+      'shedding'     => ['less'],
+      'side_effects' => [$key === 'renew-advice' ? 'mood' : 'none'],
+      'health'       => ['none'],
+    ],
+    'photos'       => count(RENEWAL_PHOTOS),
+    'check_in_at'  => null,
+    'prescription' => $rx['number'],
+    'product'      => $rx['product'],
+    'doctor'       => $rx['doctor'],
+    'directions'   => $rx['directions'],
+    'new_number'   => 'RX-4176',
+  ];
+
+  return ['rounds' => [$rx['assessment'] => [$round]]];
 }
 
 /** The sample offer in one state. The check-in and the offer are always earlier than a consultation in the past. */
@@ -418,7 +494,23 @@ function preview_confirmation_order(array $order, string $account_id): array
 /** The order, its care plan and prescription share a timeline. Profile notices and Logged In default to On Treatment. */
 function preview_order_records(string $key, array $sample, array $plan, array $rx): array
 {
-  $age       = ['ordered' => 0, 'shipped' => 1, 'refill' => 25, 'expired' => 200][$key] ?? 12;
+  // Every state of a renewal starts from the expired prescription. Once it is sent, there is no reminder to renew.
+  $is_sent = in_array($key, ['renew-sent', 'renew-done', 'renew-advice'], true);
+  $key     = strpos($key, 'renew-') === 0 ? 'expired' : $key;
+
+  // Days since the order, which arrives on day 2. The first follow-up is due 23 days after that.
+  $ages      = [
+    'ordered'        => 0,
+    'shipped'        => 1,
+    'refill'         => 25,
+    'follow-doctor'  => 26,
+    'follow-done'    => 26,
+    'follow-retry'   => 27,
+    'follow-closed'  => 32,
+    'follow-stopped' => 32,
+    'expired'        => 200,
+  ];
+  $age       = $ages[$key] ?? 12;
   $ordered   = time() - $age * 86400;
   $delivered = $ordered + 2 * 86400;
   $expired   = $key === 'expired';
@@ -459,7 +551,8 @@ function preview_order_records(string $key, array $sample, array $plan, array $r
 
   $records['orders'][0]['arrival']      = 'Delivered ' . clinic_date('j F', $delivered);
   $records['orders'][0]['delivered_at'] = $delivered;
-  if (!$expired) {
+  // Someone who stopped has no month of treatment, supply or advice to keep going.
+  if (!$expired && $key !== 'follow-stopped') {
     $left              = 30 - ($age - 2);
     $records['month']  = 1;
     $records['note']   = 'This is your first month, so give it time. Use everything each day, '
@@ -468,7 +561,7 @@ function preview_order_records(string $key, array $sample, array $plan, array $r
   }
   if ($key === 'refill') {
     $records['events'][] = $sample['events'][2];
-  } elseif ($expired) {
+  } elseif ($expired && !$is_sent) {
     $records['events'][] = [
       'at'    => time(),
       'label' => 'Now',

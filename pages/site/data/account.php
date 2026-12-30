@@ -5,6 +5,7 @@
 require_once __DIR__ . '/cart.php';
 require_once __DIR__ . '/product-state.php';
 require_once __DIR__ . '/consultation.php';
+require_once __DIR__ . '/renewal.php';
 
 // How long the pretend doctor takes, so both states can be shown in a demo.
 const REVIEW_SECONDS = 60;
@@ -134,6 +135,9 @@ function log_out(): void
     $_SESSION['reply_sent'],
     $_SESSION['consultation'],
     $_SESSION['consultation_notice'],
+    $_SESSION['rounds'],
+    $_SESSION['check_ins'],
+    $_SESSION['renewal_sent'],
     $_SESSION['order'],
     $_SESSION['orders'],
     $_SESSION['follow_ups'],
@@ -241,6 +245,16 @@ function account_events(bool $with_demo = false): array
     $events[] = $consultation;
   }
 
+  $renewal = open_renewal();
+  if ($renewal !== null) {
+    $events[] = [
+      'at'    => $renewal['sent_at'],
+      'label' => 'Within 24 hours',
+      'title' => 'Our doctor reviews your renewal',
+      'text'  => 'We’ll message you when your prescription is ready to order.',
+    ];
+  }
+
   usort($events, fn (array $a, array $b): int => $a['at'] <=> $b['at']);
 
   return $events;
@@ -248,6 +262,7 @@ function account_events(bool $with_demo = false): array
 
 /**
  * Prescriptions of the person, newest first. is_active means it is valid and has a pack left to order.
+ * renewal is that of renewal_of(). can_renew means it ended, and nothing took its place yet.
  * $with_demo adds the sample prescriptions for every client.
  */
 function account_prescriptions(bool $with_demo = false): array
@@ -260,24 +275,40 @@ function account_prescriptions(bool $with_demo = false): array
   $records       = $with_demo ? demo_records() : account_sample();
   $prescriptions = [];
 
-  foreach ($records['prescriptions'] ?? [] as $item) {
+  // An order counts against the prescription that was the latest for its product at that time.
+  $items      = array_merge(renewed_prescriptions(), $records['prescriptions'] ?? []);
+  $order_used = [];
+  foreach (session_orders() as $order) {
+    foreach ($order['lines'] as $line) {
+      foreach ($items as $item) {
+        if ($item['product'] === $line['product']['id'] && ($item['issued_at'] ?? 0) <= $order['at']) {
+          $order_used[$item['number']] = ($order_used[$item['number']] ?? 0) + $line['quantity'];
+          break;
+        }
+      }
+    }
+  }
+
+  foreach ($items as $item) {
     $id = $item['product'];
     if (!isset($products[$id])) {
       continue;
     }
 
-    foreach (session_orders() as $order) {
-      foreach ($order['lines'] as $line) {
-        $item['refills'] -= $line['product']['id'] === $id ? $line['quantity'] : 0;
-      }
-    }
-
-    $item['refills']   = max(0, $item['refills']);
+    $item['refills']   = max(0, $item['refills'] - ($order_used[$item['number']] ?? 0));
     $item['is_active'] = $item['is_valid'] && $item['refills'] > 0;
+    $item['renewal']   = renewal_of($item['number']);
     $prescriptions[]   = ['product' => $products[$id]] + $item;
   }
 
-  return $prescriptions;
+  $active_ids = array_map(
+    fn (array $item): string => $item['product']['id'],
+    array_filter($prescriptions, fn (array $item): bool => $item['is_active'])
+  );
+
+  return array_map(fn (array $item): array => $item + [
+    'can_renew' => $item['renewal']['state'] === '' && !in_array($item['product']['id'], $active_ids, true),
+  ], $prescriptions);
 }
 
 /** Whether this client ordered the product since sending the current assessment. */
@@ -303,7 +334,7 @@ function rx_ordered(array $product): bool
   return false;
 }
 
-/** An active prescription covers its remaining packs. A recommendation covers one order. */
+/** An active prescription covers its remaining packs. A recommendation covers one order, until a renewal takes its place. */
 function can_order(array $product): bool
 {
   if (!$product['prescription']) {
@@ -320,7 +351,9 @@ function can_order(array $product): bool
     }
   }
 
-  return (rx_decision()['product']['id'] ?? '') === $product['id'] && !rx_ordered($product);
+  return (rx_decision()['product']['id'] ?? '') === $product['id']
+    && !rx_ordered($product)
+    && !in_array(newer_renewal($product['id']), ['pending', 'advice'], true);
 }
 
 /** Puts everything from an earlier order in the cart again. Returns the same as cart_change(). */
@@ -583,13 +616,24 @@ function rx_state(array $product): string
     return 'sold_out';
   }
 
-  $decision = rx_decision();
-  if (($decision['product']['id'] ?? '') === $product['id']) {
+  $decision     = rx_decision();
+  $chosen_id    = $decision['product']['id'] ?? '';
+  $is_requested = ($_SESSION['assessment']['product'] ?? '') === $product['id'];
+
+  // A newer renewal of the chosen product, open or ended in advice, takes the place of the decision.
+  if ($chosen_id !== '' && ($chosen_id === $product['id'] || $is_requested)) {
+    $renewal_state = ['pending' => 'review', 'advice' => 'talk'][newer_renewal($chosen_id)] ?? '';
+    if ($renewal_state !== '') {
+      return $renewal_state;
+    }
+  }
+
+  if ($chosen_id === $product['id']) {
     return 'recommended';
   }
 
   $status = assessment_status();
-  if ($status === 'reviewed' && ($_SESSION['assessment']['product'] ?? '') === $product['id']
+  if ($status === 'reviewed' && $is_requested && newer_renewal($product['id']) !== 'plan'
     && in_array($decision['state'], ['alternative', 'talk'], true)) {
     return $decision['state'];
   }
@@ -673,6 +717,7 @@ function assessment_note(string $outcome, array $rx, ?array $requested): string
  * Assessments of the person, newest first, then the demo ones that every client sees:
  * [number, outcome, sent, doctor, reviewed, note, prescription, answers, picks, rx, requested, asked, reply_by, question,
  * reply].
+ * With a round in this session, these are those of the round, and round and earlier are set: see with_round().
  * picks are everyday products, without those inside a kit in rx. rx is that of rx_decision(), and requested the Rx product
  * the client asked about, or null. question is '' when the doctor asked nothing. reply is that of assessment_reply().
  */
@@ -696,6 +741,11 @@ function account_assessments(): array
     ];
   }, demo_records()['assessments']);
 
+  // What the client sent in this session comes first, newest first.
+  $assessments = array_map('with_round', $assessments);
+  $recent      = array_filter($assessments, fn (array $item): bool => $item['round'] !== null);
+  $others      = array_filter($assessments, fn (array $item): bool => $item['round'] === null);
+
   // The review of the one sent in this session is pretend: see REVIEW_SECONDS.
   if (assessment_status() !== 'none') {
     $sent      = $_SESSION['assessment'];
@@ -706,7 +756,9 @@ function account_assessments(): array
     $rx        = rx_decision();
     $requested = assessment_product($sent['product'] ?? null);
     $in_kit    = $rx['product']['items'] ?? [];
-    array_unshift($assessments, [
+    $recent[]  = [
+      'round'        => null,
+      'earlier'      => null,
       'number'       => $number,
       'outcome'      => $outcome,
       'sent'         => clinic_date('j F Y', $sent['sent_at']),
@@ -725,10 +777,13 @@ function account_assessments(): array
       'asked'        => clinic_date('j F Y', $asked),
       'reply_by'     => clinic_date('j F Y', $asked + REPLY_DAYS * 86400),
       'reply'        => $reply,
-    ]);
+    ];
   }
 
-  return $assessments;
+  $sent_at = fn (array $item): int => $item['round']['sent_at'] ?? $_SESSION['assessment']['sent_at'] ?? 0;
+  usort($recent, fn (array $a, array $b): int => $sent_at($b) <=> $sent_at($a));
+
+  return array_merge($recent, array_values($others));
 }
 
 /** Products the doctor picked, once the review is done. Sample rule: scalp concerns get no styling powder. */

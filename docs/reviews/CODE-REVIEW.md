@@ -2,6 +2,16 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## Merge of `rr-task-033` into `sites-RRClinic` · 30 December 2026 · Checked by the master
+
+The Rx decision and the renewal were built on separate branches. A read of the merged code found two faults that neither branch had alone. Both are fixed
+and tested. No other agent reviewed these fixes.
+
+- Major, fixed: a client could still order the recommended product after a newer renewal of that same product ended in doctor's advice, or was open.
+  `can_order()` and `rx_state()` now follow the newest answer, through `newer_renewal()` in `pages/site/data/renewal.php`.
+- Major, fixed: the doctor's decision disappeared from `/account` when a renewal was newer than the assessment. `pages/site/account.php`.
+- Minor, open for the owner, as on `rr-task-033`: without an own assessment, the shop says Start Assessment for a product whose renewal is with the doctor.
+
 ## TASK-027, walk through the Rx flow · 30 December 2026 · Passed
 
 A check by the master on the local site. No code changed, so there was no diff to review. No path failed. Minor, open for the owner:
@@ -43,6 +53,33 @@ Reviewed: `.agents/runs/TASK-021/attempt-1/task.diff`, by the `code-reviewer` ag
 cannot prove.
 
 - No findings. Only the allowed file changed.
+
+## TASK-036 and 033, attempt 2 · 30 December 2026 · Passed
+
+Reviewed: the branch `rr-task-033` at 4e7db91, with the `file-upload` component from `main`, and the fixes at 270a651, by the `code-reviewer` agent.
+Claude built it. The master ran the checks that reading cannot prove.
+
+- Major, fixed: without JavaScript a photo row still said "No photo chosen" after a choice. The browser's own file field shows now.
+- 12 minor, fixed, and read again by the reviewer. Most are in `components/file-upload/file-upload.js`: files that came back after a reset, a drop that
+  did not say it was busy, lost focus, and a drop beside the field that opened the photo and lost the form. A post from another site to
+  `/account/renewal` now gets 403 before the log in check. `public/.htaccess` hides a PHP 8 warning for a form over 8 MB.
+- 2 minor from the second read, fixed: the state of a saved file after a reload in Firefox, and the docs of `form`. The reviewer did not read these.
+- Minor, accepted by the master: without the `DataTransfer` constructor every choice is refused. Those browsers are older than Tailwind 4 supports.
+- Minor, accepted, older than this task: the summary of a `form` keeps its count until the next send.
+- Note: `pages/site/account-assessment.php` still checks the log in before the origin, so a post from another site goes to `/login`. Nothing is saved.
+
+## TASK-036 and 033, attempt 1 · 30 December 2026 · Changes required
+
+Reviewed: the first version of the renewal, by the `code-reviewer` agent. Claude built it.
+
+- Major, fixed: a refused photo was not announced to screen readers.
+- 3 minor, fixed: unknown answers were dropped without a message, older browsers did not know an option for turned photos, and one class was not used.
+
+## TASK-031, attempt 1 · 30 December 2026 · Passed
+
+Reviewed: the diff of commit ab4787d, by the `code-reviewer` agent. Claude built it. The master ran the checks that reading cannot prove.
+
+- No findings. Only the two allowed files changed.
 
 ## TASK-017, 018 and 019, attempt 1 · 30 December 2026 · Passed
 

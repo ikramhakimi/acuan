@@ -1,10 +1,9 @@
 # Handoff
 
-30 December 2026, branch `sites-RRClinic`. TASK-026 is closed as already covered, with no code change. The documents are not committed.
-TASK-027, the walk through the Rx flow, is completed: all 42 paths pass. `NEXT-TASK.md` still holds its spec.
-M4 is done: the owner accepted the screenshots of TASK-029. Next: M5, the time after delivery.
+30 December 2026, branch `sites-RRClinic`. `rr-task-033`, with TASK-031, 033 and 036, is merged in. M4 is done, and M5, the time after delivery, has
+TASK-032, 034 and 035 left. No next task is chosen yet. `NEXT-TASK.md` still holds the spec of TASK-027, which is completed.
 
-- **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 037, 038, 039, 070, 071, 072, 073 and 074. The account pages show
+- **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 033, 036, 037, 038, 039, 070, 071, 072, 073 and 074. The account pages show
   demo records to every client, at the owner's request. Keep them.
 - **Open points of TASK-027, for the owner:** Start Free Assessment on an Rx product page loses the product, the decision comes after the refill panel at
   390px, and a long email breaks on the confirmation page. See `docs/reviews/CODE-REVIEW.md`.
@@ -20,6 +19,15 @@ M4 is done: the owner accepted the screenshots of TASK-029. Next: M5, the time a
   tab, an open checkout goes on without the Rx product and does not say so.
 - **Open points of TASK-023, for the owner:** at 390px, Continue Assessment is wider than the photo of a card, as before the task. And the
   Free Hair Assessment card on the product page says Start Free Assessment also after an assessment was sent.
+- **Follow-ups:** each delivered product on `/account` shows its state from `product_state()`. In Live only the date moves it, because nobody plays
+  the clinic team. Check In on WhatsApp is replaced by TASK-032, and TASK-034 adds to Order Refill.
+- **Renewal:** `/account/renewal` opens a new round of the same assessment, in `$_SESSION['rounds']` by assessment number. The rules are in
+  `pages/site/data/renewal.php`. After 60 seconds it becomes a new prescription, or doctor's advice after a side effect or health condition.
+  TASK-032 can add its rounds with the reason `concern`, and must save each check-in in `$_SESSION['check_ins']`.
+- **A renewal and a decision about the same product:** the newest answer of the doctor counts. `newer_renewal()` in `renewal.php` closes a
+  recommendation when a later renewal of that product is open or ended in advice. The shop then says In Review or Talk to Our Doctor.
+- **File upload:** use the `file-upload` component for photos and documents. The reply to the doctor still uses `input` with type file.
+- **Not tested for the renewal:** Safari, Firefox and a screen reader.
 - **Consultation:** every client in Live gets the sample offer in `account-sample.php`. A change is approved after 60 seconds. A missed one shows
   only in the preview. TASK-032 (check-in) should create the offer later.
 - **Doctor has a question:** `question` is an outcome and a value of `assessment_status()` in `pages/site/data/account.php`. Replies are in

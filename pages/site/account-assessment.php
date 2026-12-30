@@ -2,6 +2,7 @@
 /**
  * One assessment: /account/assessments/a-1042. What the doctor decided, what to do next, and the answers.
  * Outcomes: none yet, a question, a care plan, advice, or closed. See account_assessments() in data/account.php.
+ * After a renewal it shows that round, with the earlier message and answers below. See data/renewal.php.
  * A reply to a question posts here. Mockup: the photo is checked and never stored.
  */
 require_once __DIR__ . '/partials/account-page.php';
@@ -93,6 +94,15 @@ $render_buttons = function (array $buttons): void {
   <?php
 };
 
+$round           = $assessment['round'];
+$earlier         = $assessment['earlier'];
+$is_renewal_sent = ($_SESSION['renewal_sent'] ?? '') === $assessment['number'];
+unset($_SESSION['renewal_sent']);
+
+if ($round !== null && $outcome === 'plan') {
+  $titles['plan'] = 'Your Prescription Is Renewed';
+}
+
 $has_message = in_array($outcome, ['question', 'plan', 'advice'], true);
 
 ob_start();
@@ -100,7 +110,10 @@ page_section_card(
   'result',
   $has_message ? 'From Your Doctor' : 'What Happens Now',
   $has_message ? 'What they said about your answers.' : 'Where your assessment is now.',
-  function () use ($assessment, $outcome, $restart_button, $render_buttons, $is_reply_sent): void {
+  function () use ($assessment, $outcome, $restart_button, $render_buttons, $is_reply_sent, $is_renewal_sent): void {
+    if ($is_renewal_sent) {
+      component('alert', ['message' => 'Your renewal is sent.', 'variant' => 'success', 'announce' => true]);
+    }
     if ($is_reply_sent) {
       component('alert', ['message' => 'Your reply is sent.', 'variant' => 'success', 'announce' => true]);
     }
@@ -179,10 +192,17 @@ if ($assessment['reply'] !== null) {
 
 page_section_card('answers', 'What You Told Us', 'Sent ' . $assessment['sent'], fn () => account_assessment_answers($assessment));
 
+if ($earlier !== null) {
+  page_section_card('earlier', 'Earlier', 'Your first answers, sent ' . $earlier['sent'] . '.', function () use ($earlier): void {
+    account_assessment_message($earlier);
+    account_assessment_answers(['number' => $earlier['number'] . '-earlier'] + $earlier);
+  });
+}
+
 account_page([
   'current' => 'account/assessments',
   'title'   => $titles[$outcome],
-  'text'    => 'Hair Assessment ' . $assessment['number'] . ', sent ' . $assessment['sent'] . '.',
+  'text'    => 'Hair Assessment ' . $assessment['number'] . ($round === null ? ', sent ' : ', renewal sent ') . $assessment['sent'] . '.',
   'actions' => component_html('link', [
     'label'   => 'Back to Assessments',
     'href'    => preview_account_url(url('account/assessments')),

@@ -43,10 +43,44 @@ const FOLLOW_UP_OUTCOMES = [
   'renew'   => [
     'label'   => 'Renew your prescription',
     'variant' => 'warning',
-    'text'    => 'Send a new assessment so your doctor can review your prescription.',
+    'text'    => 'Your prescription ended. Send photos and a few answers, so your doctor can renew it.',
     'action'  => 'renew',
   ],
 ];
+
+// Once the client sent a renewal, it takes the place of Renew your prescription. The keys are those of renewal_of().
+const RENEWAL_STATES = [
+  'pending' => [
+    'label'   => 'With your doctor',
+    'variant' => 'info',
+    'text'    => 'Your doctor is reviewing your renewal.',
+    'action'  => 'none',
+  ],
+  'plan'    => [
+    'label'   => 'Prescription renewed',
+    'variant' => 'success',
+    'text'    => 'You can order your next pack now.',
+    'action'  => 'refill',
+  ],
+  'advice'  => [
+    'label'   => 'Doctor’s advice',
+    'variant' => 'info',
+    'text'    => 'Your doctor would like to talk before you order again.',
+    'action'  => 'advice',
+  ],
+];
+
+/** The latest prescription of a product that has a renewal or can get one, or null. */
+function ended_prescription(string $product_id): ?array
+{
+  foreach (account_prescriptions(true) as $item) {
+    if ($item['product']['id'] === $product_id && ($item['can_renew'] || $item['renewal']['state'] !== '')) {
+      return $item;
+    }
+  }
+
+  return null;
+}
 
 /** The status and next step for one product in one order, as of the given time at the clinic. */
 function product_state(array $order, string $product_id, ?int $now = null): array
@@ -68,6 +102,8 @@ function product_state(array $order, string $product_id, ?int $now = null): arra
     if ($outcome === 'done' && shop_products()[$product_id]['prescription']) {
       $result['text']   = 'Check in with your doctor before ordering a refill.';
       $result['action'] = 'check_in';
+    } elseif ($outcome === 'renew') {
+      $result = RENEWAL_STATES[ended_prescription($product_id)['renewal']['state'] ?? ''] ?? $result;
     }
 
     return ['key' => $outcome] + $result;
