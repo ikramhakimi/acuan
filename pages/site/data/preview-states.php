@@ -121,6 +121,14 @@ function preview_states(string $page): array
     return ['title' => 'Consultation', 'result' => false, 'states' => $states];
   }
 
+  $follow_ups = [
+    'follow-retry'   => $state('Follow-up, No Reply Yet', 'We messaged, and will try again', 'A-1042'),
+    'follow-doctor'  => $state('Follow-up with Doctor', 'A problem from the check-in', 'A-1042'),
+    'follow-done'    => $state('Follow-up Done', 'Going well, can order again', 'A-1042'),
+    'follow-closed'  => $state('Follow-up Closed', 'No reply after three messages', 'A-1042'),
+    'follow-stopped' => $state('Treatment Stopped', 'The client chose to stop', 'A-1042'),
+  ];
+
   $result  = $page === 'site/account-assessment';
   $profile = $page === 'site/account-profile';
   if (!$result) {
@@ -135,8 +143,9 @@ function preview_states(string $page): array
     'closed'   => $state('Assessment Closed', 'No reply within 14 days', 'A-0562'),
     'ordered'  => $state('Order Placed', 'Paid, not shipped yet', 'A-1042'),
     'shipped'  => $state('On Its Way', 'Shipped, with tracking', 'A-1042'),
-    'using'    => $state('On Treatment', 'Delivered, enough left', 'A-1042'),
-    'refill'   => $state('Refill Due', '7 days left', 'A-1042'),
+    'using'    => $state('On Treatment', 'Delivered, follow-up soon', 'A-1042'),
+    'refill'   => $state('Refill Due', '7 days left, follow-up today', 'A-1042'),
+  ] + $follow_ups + [
     'expired'  => $state('Prescription Expired', 'A new review is needed to order', 'A-1042'),
   ] + $consultations;
 
@@ -191,8 +200,9 @@ function preview_session(string $key, array $state): array
   $rx          = array_column($sample['prescriptions'], null, 'number')['RX-2318'];
 
   $has_consultation = strpos($key, 'consult-') === 0;
+  $has_follow_up    = strpos($key, 'follow-') === 0;
   $treatment_keys   = ['ordered', 'shipped', 'using', 'refill', 'expired', 'saved', 'errors', 'logged-in'];
-  if ($has_consultation || in_array($key, $treatment_keys, true)) {
+  if ($has_consultation || $has_follow_up || in_array($key, $treatment_keys, true)) {
     $session = [
       'account'         => $sample['profile'] + [
         'id'            => SAMPLE_EMAIL,
@@ -206,6 +216,16 @@ function preview_session(string $key, array $state): array
       $session['profile_saved'] = 'details';
     } elseif ($has_consultation) {
       $session['preview_records']['consultation'] = preview_consultation($key, $sample['consultation']);
+    } elseif ($has_follow_up || $key === 'expired') {
+      $order    = $session['preview_records']['orders'][0];
+      $outcomes = $key === 'expired'
+        ? ['RR-001' => 'closed', 'RR-006' => 'renew']
+        : array_fill_keys(array_keys($order['lines']), substr($key, strlen('follow-')));
+
+      $session['follow_ups'][$order['number']] = array_map(
+        fn (string $outcome): array => ['outcome' => $outcome],
+        $outcomes
+      );
     }
 
     return $session;
@@ -364,7 +384,19 @@ function preview_confirmation_order(array $order, string $account_id): array
 /** The order, its care plan and prescription share a timeline. Profile notices and Logged In default to On Treatment. */
 function preview_order_records(string $key, array $sample, array $plan, array $rx): array
 {
-  $age       = ['ordered' => 0, 'shipped' => 1, 'refill' => 25, 'expired' => 200][$key] ?? 12;
+  // Days since the order, which arrives on day 2. The first follow-up is due 23 days after that.
+  $ages      = [
+    'ordered'        => 0,
+    'shipped'        => 1,
+    'refill'         => 25,
+    'follow-doctor'  => 26,
+    'follow-done'    => 26,
+    'follow-retry'   => 27,
+    'follow-closed'  => 32,
+    'follow-stopped' => 32,
+    'expired'        => 200,
+  ];
+  $age       = $ages[$key] ?? 12;
   $ordered   = time() - $age * 86400;
   $delivered = $ordered + 2 * 86400;
   $expired   = $key === 'expired';
@@ -405,7 +437,8 @@ function preview_order_records(string $key, array $sample, array $plan, array $r
 
   $records['orders'][0]['arrival']      = 'Delivered ' . clinic_date('j F', $delivered);
   $records['orders'][0]['delivered_at'] = $delivered;
-  if (!$expired) {
+  // Someone who stopped has no month of treatment, supply or advice to keep going.
+  if (!$expired && $key !== 'follow-stopped') {
     $left              = 30 - ($age - 2);
     $records['month']  = 1;
     $records['note']   = 'This is your first month, so give it time. Use everything each day, '
