@@ -88,7 +88,7 @@ $render_form = function (array $form) use ($cart_view): void {
           </p>
           <?php component('button', [
             'label'         => "See If I'm Eligible",
-            'href'          => url('assessment-quiz'),
+            'href'          => url(assessment_quiz_path($viewing['id'])),
             'variant'       => 'dark',
             'size'          => 'lg',
             'icon'          => 'arrow-right',

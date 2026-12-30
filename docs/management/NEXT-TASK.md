@@ -1,146 +1,187 @@
 # Next task
 
-- Task: TASK-022
-- Title: Show the decision in the account
-- Prepared: 30 December 2026, checked against the code at commit 8ec9785
+- Task: TASK-023
+- Title: Show the decision in the shop
+- Prepared: 30 December 2026, checked against the code at commit 5858e4c
 
 ## Goal
 
-A client who asked about a prescription (Rx) product sees the doctor's answer about that product in their account: it is recommended,
-another product fits better, or the doctor wants to talk first. Each answer comes with the next step.
+A client who sent an assessment sees where they stand on every prescription (Rx) product in the shop: with the doctor, recommended, or
+talk to the doctor first. The shop stops asking them to start an assessment that they have already sent.
 
 ## Current behavior
 
-- `rx_decision()` gives `['state' => ..., 'product' => ...]` for the assessment of this session (`pages/site/data/account.php:511-538`). No page
-  calls it. `$_SESSION['assessment']['product']` holds the ID of the product asked about.
-- `account_assessments()` builds the record of the session's own assessment, then adds the demo ones (`pages/site/data/account.php:545-583`).
-  The doctor's message comes from `SAMPLE_NOTES` and never names a product (`:19-24`, `:572`).
-- `/account` shows Your Assessment as the last card, with one line of text and See Assessment, which opens the list
-  (`pages/site/account.php:34-40`, `:169-186`). A question has its own card at the top (`:91-111`).
-- The result page shows From Your Doctor, then Products for You with the everyday picks (`pages/site/account-assessment.php:156-163`). Doctor's
-  advice also has Talk to Us, with Message Us and Visit the Clinic (`:165-176`).
-- The list at `/account/assessments` shows the picks too (`pages/site/account-assessments.php:22-24`).
-- `account_assessment_picks()` prints the picks, and a prescription product last (`pages/site/partials/account-page.php:169-220`). It reads
-  `$product['size']`. The four Rx kits, `RR-014` to `RR-017`, have no `size` key.
-- All four kits contain `RR-001` and `RR-002`, which are also everyday picks.
-- `can_order()` allows an Rx product only with an active prescription. In Live every client has the demo one for `RR-006`, so `RR-006` can be
-  ordered now, and the other 11 cannot until TASK-024.
-- The previews set an `outcome` and no `product`, so no preview shows a decision (`pages/site/data/preview-states.php:239-247`).
+- Every Rx card shows Start Assessment, also when sold out or after a decision (`pages/site/partials/product-card.php:30-43`). Photo, name and
+  button open the dialog through `js-rx-open`.
+- The product page shows See If I'm Eligible for every Rx product (`pages/site/partials/product-buy.php:126-136`), because `$can_buy` is
+  `can_add_to_cart()`, which is false for all of them (`pages/site/product.php:30`). `RR-006` can be ordered from the account with the demo
+  prescription, but not from its own page.
+- "Two Ways to Start" on the page of a single Rx product also says See If I'm Eligible, in every state except when `can_order()` is true
+  (`pages/site/data/sets.php:57-59`, `pages/site/partials/set-steps.php:89-97`). Its link leaves out the product.
+- One dialog serves every Rx product of a page (`layouts/partials/site/rx-dialog.php`). `rx-dialog.js` fills it from the `data-rx-*` attributes
+  of `rx_attributes()` (`pages/site/data/data.php:88-102`). It has one version: steps, gains, reasons, products without Rx, See If I'm Eligible.
+- `refresh_assessment_links()` changes the text of every `.js-assessment-start` to Continue Assessment when the browser has saved answers
+  (`pages/site/partials/assessment.js:46-54`).
+- `rx_decision()`, `assessment_status()`, `can_order()` and `assessment_product()` are in `pages/site/data/account.php`. `rx_decision()` also
+  returns `talk` while the doctor's question is open. While an assessment is pending or has a question, no new one can be sent.
+- `shop.php` loads only `data/data.php` and does not call `cart_start()`, so it has no session while the cards print. `product.php` has both.
+- `product-card.php` is also used on the home pages, which load only `data/data.php`. They show no Rx product today.
+- `/shop` has the General previews, and `/product` also has `in-stock`, `sold-out` and `rx` (`pages/site/data/preview-states.php:82-112`). A state
+  key that starts with `rx-` already builds the session of `RR-012` (`:241-272`).
 
 ## Required change
 
-Flow: `flows/rx-product.md`, "The doctor's decision" and "States".
+Flow: `flows/rx-product.md`, "States".
 
-### 1. The record
+### 1. One function for the state
 
-In `account_assessments()`, every record gets two more keys:
+`rx_state(array $product): string` in `account.php`, for an Rx product. The first match wins:
 
-- `rx`: the result of `rx_decision()` for the session's own assessment. For a demo record: `['state' => '', 'product' => null]`.
-- `requested`: the product asked about, from `assessment_product()`, or null. For a demo record: null.
+| Order | State | When |
+| --- | --- | --- |
+| 1 | `sold_out` | No stock |
+| 2 | `recommended` | It is the product of `rx_decision()` |
+| 3 | `alternative` or `talk` | It is the product asked about, the assessment is `reviewed`, and that is the state of `rx_decision()` |
+| 4 | `recommended` | `can_order()` is true, from an active prescription |
+| 5 | `review` | The assessment is `pending`, whichever product it is about |
+| 6 | `question` | The doctor waits for a reply, whichever product it is about |
+| 7 | `start` | Everything else: no assessment, a closed one, or a product the decision is not about |
 
-When `rx` has the state `recommended` or `alternative` and its product is a kit, leave the products inside the kit (`items`) out of
-`picks` in this record. Do this in `account_assessments()`, not in `doctor_picks()`.
+The card, the product page, the dialog and `set_steps()` all use this function. None repeats its rules.
 
-### 2. The doctor's message
+### 2. The card
 
-With an Rx decision and the outcome `plan` or `advice`, `note` is one of these. Otherwise it stays as today. Keep the texts in one constant
-next to `SAMPLE_NOTES`. Names come from `product_base_name()`: `{asked}` is the product asked about and `{product}` the one the doctor chose.
-
-| State | Message |
-| --- | --- |
-| `recommended` | I read your answers, and {product} suits what you told me. Read about the side effects before you start, and message us if anything feels wrong. |
-| `alternative` | You asked about {asked}. You haven’t tried finasteride before, so I’d start with {product} instead. Read about the side effects before you start, and message us if anything feels wrong. |
-| `talk`, outcome `advice` | Thank you for your answers. I’d like to ask you more before I can say if {asked} is right for you. Message us, or come and see us at the clinic. |
-
-### 3. The product row
-
-One function in `account-page.php` prints the Rx product of a record as a row, with `account_product_row()`. The two pages and the list below use it.
-
-- Text: size, price and the word prescription, as the prescription row does now: "30 capsules, RM 150.00, prescription". A kit has "Set"
-  in place of the size.
-- Below: "The product you asked about." for `recommended`, or "Our doctor chose this instead of {asked}." for `alternative`.
-- On the right, when `can_order()` is true: Add to Cart, with `account_cart_form()` as on the other rows. Otherwise a secondary button
-  View Product to the product page. Both have an `aria-label` that starts with the visible label and names the product.
-- No dosage: there is no prescription record for it yet.
-
-### 4. Account home, `/account`
-
-With the state `recommended` or `alternative`, or with `talk` and the outcome `advice`, a card replaces Your Assessment. It is the
-first card of the page, above the question card. Its ID stays `assessment`, and it has the status of `ASSESSMENT_STATUSES` beside the title.
-
-| State | Title | Text | Content |
+| State | Badge beside Rx | Button | Photo and name |
 | --- | --- | --- | --- |
-| `recommended` | Your Doctor Recommends {product} | You asked about it, and it suits what you told us. | The product row, then See Care Plan |
-| `alternative` | Your Doctor Chose {product} | You asked about {asked}. Our doctor thinks this fits you better. | The product row, then See Care Plan |
-| `talk` | Your Doctor Wants to Talk First | You asked about {asked}. Our doctor would like to ask you more. | Message Us, and See Advice as a secondary button |
+| `start` | None | Start Assessment, as today | Open the dialog, as today |
+| `review` | None | In Review | Open the dialog |
+| `question` | None | Reply to Doctor | Open the dialog |
+| `alternative`, `talk` | None | Talk to Our Doctor | Open the dialog |
+| `recommended` | Recommended for You, variant `success` | Add to Cart when `can_order()` is true, with the form of an everyday card. Otherwise View Product | Open the product page |
+| `sold_out` | None | None, as on an everyday card | Open the product page |
 
-- See Care Plan is a primary button. It and See Advice open the result page of this assessment, through `preview_account_url()`.
-- Message Us opens WhatsApp in a new tab, with the same `aria-label` as the other Message Us buttons. The message:
-  "Hi, I have a question about my assessment {number} and {asked}."
-- In every other case the page stays as it is: no product asked about, with the doctor, a question, closed, or no assessment.
+- Each `aria-label` starts with the visible label and names the product, as today: "In Review: Finox Pro, 30 Capsules".
+- The button of `review`, `question`, `alternative` and `talk` links to the result page of the assessment, through `preview_account_url()`,
+  for a new tab or without JavaScript. It opens the dialog on a normal click.
+- Only `start` keeps `js-assessment-start`. `aria-haspopup` and the `data-rx-*` attributes are only on a card that opens the dialog.
+- The badges wrap inside the photo at 390px.
 
-### 5. Result page and list
+### 3. The product page, buy column
 
-- Products for You shows the picks, then the Rx product row last. It also shows when the picks are empty and there is an Rx product.
-- The list at `/account/assessments` shows the same rows for the same record.
-- On Doctor's advice, the WhatsApp message of Message Us also names the product asked about, as in 4. Without a product it stays as today.
+| State | Text | Action |
+| --- | --- | --- |
+| `start` | As today | See If I'm Eligible, as today |
+| `review` | Our doctor has your answers. You will hear within 24 hours. | In Review, secondary, opens the dialog |
+| `question` | Our doctor has a question before they can say if this product suits you. | Reply to Doctor, opens the dialog |
+| `alternative` | Our doctor thinks {chosen} fits you better. | Talk to Our Doctor, opens the dialog |
+| `talk` | Our doctor would like to ask you more before they can say if this product suits you. | Talk to Our Doctor, opens the dialog |
+| `recommended`, `can_order()` true | Status Recommended for You, `success`. You can order one pack at a time. | The form with Add to Cart, without Quantity. The sticky bar shows too |
+| `recommended`, `can_order()` false | The same status. Our doctor says this product suits you. | See Care Plan, to the result page |
+| `sold_out` | The Sold out block of everyday products | Ask on WhatsApp |
+
+- `$can_buy` in `product.php` is `can_add_to_cart()` for an everyday product. For an Rx product it is true when the state is `recommended` and
+  `can_order()` is true.
+- "Two Ways to Start" shows only in the state `start`. Its See If I'm Eligible gets the product: `assessment_quiz_path($viewing['id'])`.
+
+### 4. The dialog
+
+A page has the version `start` and at most one other, because there is one assessment. Print both in the same dialog. `data-rx-state` on the
+card or buy column tells `rx-dialog.js` which one to show.
+
+- `start` is the dialog of today, unchanged.
+- The other version hides the steps, gains, reasons and See If I'm Eligible. It keeps the product, the products without Rx and View Full
+  Details, with the same rules as today. It has its own title, description and main button:
+
+| State | Title | Description | Main button |
+| --- | --- | --- | --- |
+| `review` | Your Answers Are with Our Doctor | You will hear within 24 hours. | View Account, to `/account` |
+| `question` | Our Doctor Has a Question | Reply in your account, and our doctor will finish the review. | Reply to Doctor, to the result page |
+| `alternative` | Your Doctor Chose {chosen} | You asked about {asked}. Our doctor thinks this fits you better. | View {chosen}, to its product page |
+| `talk` | Your Doctor Wants to Talk First | You asked about {asked}. Our doctor would like to ask you more. | Message Us, from `account_message_button()` |
+
+- {asked} and {chosen} come from `product_base_name()`. Account links go through `preview_account_url()`.
+- The title and description come from the server, in `data-rx-title` and a new `data-rx-description`, so the script holds no copy.
+- The main button of the other version has no `js-assessment-start`, or saved answers would change its text.
+- `refresh_rx_others()` and `close_rx_dialog()` keep working in both versions. Update the comment on hooks at the top of `rx-dialog.js`.
+
+### 5. Shop page
+
+`shop.php` loads `data/account.php` and calls `cart_start()` before any output. `product-card.php` loads `data/account.php` itself with
+`require_once`, so it works on every page.
 
 ### 6. Previews
 
-Add three states to Client journey, right after Doctor's Advice. They show on every page of that group, also Profile.
+`/shop` gets its own group, Shop: the General states, then the first five below. `/product` gets all seven after `rx`.
 
-| Key | Name | Description | Asked about | Answers |
-| --- | --- | --- | --- | --- |
-| `rx-recommended` | Rx Recommended | The product they asked about | `RR-012` | Those of A-1042 |
-| `rx-alternative` | Another Rx Fits Better | Finox Red instead of Finox Pro | `RR-012` | Those of A-1042, with `tried` as `['shampoo']` |
-| `rx-talk` | Rx Needs a Talk | Doctor's advice, no products | `RR-012` | Those of A-1042, with `health` as `['pressure']` |
+| Key | Name | Description | Product page opens |
+| --- | --- | --- | --- |
+| `pending` | With Our Doctor | Answers sent, no decision yet | `RR-012` |
+| `question` | Doctor Has a Question | Waiting for the client's reply | `RR-012` |
+| `rx-recommended` | Rx Recommended | The product they asked about | `RR-012` |
+| `rx-alternative` | Another Rx Fits Better | Finox Red instead of Finox Pro | `RR-012` |
+| `rx-talk` | Rx Needs a Talk | The doctor asks more first | `RR-012` |
+| `using` | Active Prescription | One pack at a time | `RR-006` |
+| `rx-sold-out` | Rx Sold Out | None left | `RR-012` |
 
-Number A-1042, sent one day ago, with a `product` and without an `outcome`, so `rx_decision()` decides as in Live. No prescriptions or orders.
+The first six use the client and the key of the account preview with the same name, so account links keep the state. `pending`,
+`rx-recommended`, `rx-alternative` and `rx-talk` have the number A-1042, and `question` has A-1126. `rx-sold-out` is a guest.
+On `/shop`, Logged In already shows the active prescription.
 
 ## Allowed files
 
-- `pages/site/data/account.php` the record and the messages
-- `pages/site/partials/account-page.php` the product row, and the picks
-- `pages/site/account.php` the card
-- `pages/site/account-assessment.php` the result page
-- `pages/site/account-assessments.php` the list
-- `pages/site/data/preview-states.php` the three states
+- `pages/site/data/account.php` the state, and the copy of the dialog
+- `pages/site/data/data.php` the attributes of `rx_attributes()`
+- `pages/site/data/sets.php` when Two Ways to Start shows
+- `pages/site/data/preview-states.php` the new states
+- `pages/site/shop.php` the session
+- `pages/site/product.php` `$can_buy`
+- `pages/site/partials/product-card.php` the card
+- `pages/site/partials/product-buy.php` the buy column
+- `pages/site/partials/set-steps.php` the product in the link
+- `pages/site/partials/rx-dialog.js` the version of the dialog
+- `layouts/partials/site/rx-dialog.php` the second version
 
 ## Do not change
 
-- `rx_decision()`, `approved_rx_id()`, `assessment_decision()`, `doctor_picks()`, `can_order()` and the cart. Buying is TASK-024.
-- The shop, product page and modal. They are TASK-023.
-- The prescriptions page and the demo records. A decision creates no prescription record.
-- The rows of a care plan with a prescription, such as A-1042: same order, dosage and buttons.
-- No new CSS or JavaScript, and no CSS build. Use only classes that the account pages already use.
+- `can_order()`, `rx_decision()`, `assessment_status()` and the cart. Letting a recommended product into the cart is TASK-024. The card and the
+  product page must then show Add to Cart without another change.
+- Everyday products and sets, on every page. The account pages. The core components and shared tokens.
+- `assessment.js` and `cart.js`.
+- No new CSS. Prefer classes that the site already uses.
+- PHP 7.4: no `match`, `str_starts_with()` or other PHP 8 syntax.
 
 ## Acceptance criteria
 
-1. `/account?state=rx-recommended`: the first card says Your Doctor Recommends Finox Pro, with the Finox Pro row, View Product and See Care Plan.
-   Your Assessment does not show a second time.
-2. `/account?state=rx-alternative`: the first card says Your Doctor Chose Finox Red, names Finox Pro in the text, and has the Finox Red row.
-3. `/account?state=rx-talk`: the first card says Your Doctor Wants to Talk First and names Finox Pro. Message Us opens WhatsApp with the
-   assessment number and the product, and See Advice opens the result page. No product row.
-4. See Care Plan opens the result page in the same state. The message is the one from the table in 2, and Products for You ends with the Rx
-   product. The list at `/account/assessments` shows the same message and rows.
-5. In Live, the same three answers sent through the assessment give the same three results 60 seconds after sending. Before that, the
-   account says that the doctor is reading the answers, without a decision.
-6. In Live, a client who asks about `RR-006` and gets it sees Add to Cart on the card, and it puts Finas Blue in the cart. For `RR-012` they see
-   View Product, which opens `/product?id=RR-012`.
-7. With a kit, such as `RR-014`, the row says "Set", there is no PHP warning, and `RR-001` and `RR-002` are not listed as separate picks.
-   The empty cart still suggests them.
-8. With a product and a recent illness, the question card shows as today. After the reply and 60 seconds, the card of criterion 3 shows.
-9. Without a product, the care plan, advice, question and closed states look as before. So do all the older preview states and the demo records.
-10. Product names, messages and links are escaped. The accessible names of Add to Cart and View Product include the product.
-11. Nothing overflows or overlaps at 1440px and 390px, also with the longest name, Root Activator Pro Starter Kit. All controls work with the
-    keyboard and show focus.
-12. No PHP warning on 7.4 and 8.x, also for an assessment without a `product` key.
+1. As a guest, `/shop` and `/product?id=RR-012` look and work as before: Start Assessment, See If I'm Eligible and the full dialog. With saved
+   answers in the browser they say Continue Assessment.
+2. `?state=pending` on both pages: every Rx product says In Review. Its dialog is Your Answers Are with Our Doctor, with View Account, View Full
+   Details on a card, and the products without Rx. No steps and no See If I'm Eligible.
+3. `?state=question`: every Rx product says Reply to Doctor, and the dialog leads to the result page with the question.
+4. `?state=rx-recommended`: Finox Pro, 30 Capsules has Recommended for You on its card, which opens the product page without a dialog. The page
+   says Recommended for You with See Care Plan. The other Rx products still say Start Assessment, with the full dialog.
+5. `?state=rx-alternative`: Finox Pro, 30 Capsules says Talk to Our Doctor, and its dialog is Your Doctor Chose Finox Red, with View Finox Red. The
+   card of Finox Red, 30 Capsules and `/product?id=RR-008&state=rx-alternative` say Recommended for You.
+6. `?state=rx-talk`: Finox Pro, 30 Capsules says Talk to Our Doctor. Message Us in its dialog opens WhatsApp in a new tab, with the assessment
+   number and the product.
+7. `/product?id=RR-006&state=using`: Recommended for You and Add to Cart without Quantity, and the sticky bar. In Live, a logged-in client adds
+   Finas Blue from the card and from the page. A second pack is refused with the message of today.
+8. `/product?id=RR-012&state=rx-sold-out`: Sold out with Ask on WhatsApp, and no way to start an assessment in the buy column.
+9. In Live, the states follow a real assessment about `RR-012`: In Review right after sending, then the decision 60 seconds later. After Log Out
+   the shop is back to Start Assessment. `RR-012` sent to the cart by hand is still refused.
+10. Two Ways to Start shows only in the state `start`, and its button opens `/assessment-quiz?product=<ID>`.
+11. With saved answers in the browser, only the buttons of the state `start` say Continue Assessment. The other labels stay.
+12. On one page, opening a card in `start`, then the one in `talk`, then `start` again shows the right version each time. After Add in either version,
+    the dialog closes and the cart opens. Focus returns to the clicked product when the dialog closes. Escape works.
+13. The everyday cards, the home page, the cart and the older preview states are as before.
+14. Nothing overflows or overlaps at 1440px and 390px, also with Root Activator Pro Starter Kit. All controls work with the keyboard and show
+    focus. Names, messages and links are escaped. No PHP warning on 7.4 and 8.x.
 
 ## Checks
 
-- Developer: `php -l` on each changed file.
-- Master: 1 to 8, 10 and 11 on the local site, with screenshots at 1440px and 390px. For 9, compare the HTML of every older preview state before
-  and after, leaving out the preview menu, which gets three more items. For 12, load the pages on PHP 7.4 and 8.x.
+- Developer: `php -l` on each changed PHP file, and `node --check` on a copy of `rx-dialog.js` with the extension `.mjs`, outside the repository.
+- Master: 1 to 14 on the local site, with screenshots at 1440px and 390px. For 13, compare the HTML of the older pages and states before and
+  after, leaving out the preview menu. For 14, load the pages on PHP 7.4 and 8.x.
+- Build: none to approve. `npm run dev` was already running on 30 December 2026 and updates `public/build/` by itself. If it has stopped, ask the owner.
 - Code reviewer: the diff against this spec. An agent that did not write the code.
 - Owner: judges the UI, from links in the chat.
 - Master, after approval: update `flows/rx-product.md`, `docs/design/PREVIEW-STATES.md` and the records in `docs/management/` and `docs/reviews/`.
@@ -149,7 +190,11 @@ Number A-1042, sent one day ago, with a `product` and without an `outcome`, so `
 
 None. The flow does not spell out these points, so approving the spec approves them:
 
-- The decision is the first card on `/account`, above the demo question that every client sees.
-- Until TASK-024, 11 of the 12 Rx products show View Product in place of Add to Cart. Until TASK-023, that page still says See If I'm Eligible.
-- When the doctor chooses a kit, the products inside it are not also listed one by one.
-- The doctor's messages above are sample copy.
+- While the doctor reads the answers or waits for a reply, all Rx products show it, not only the one asked about, because no new assessment can
+  be sent. After the decision, the products it is not about go back to Start Assessment.
+- An open question from the doctor gets its own label, Reply to Doctor, as on the account.
+- An active prescription also counts as Recommended for You. In Live, every logged-in client has the demo one, so Finas Blue, 30 Capsules shows
+  Add to Cart for them, also while an assessment is with the doctor.
+- Until TASK-024, a recommended product without a prescription shows View Product on the card and See Care Plan on its page.
+- The dialog offers the products without Rx in every version, also when the doctor chose another Rx product.
+- See If I'm Eligible in Two Ways to Start now sends the product along, as the flow already says for every link from an Rx product.

@@ -73,7 +73,7 @@ On the page of one assessment, New Client is left out, and each state opens the 
 
 ### TASK-073: shop, cart and checkout
 
-**Shop**: `/shop` keeps its general states.
+**Shop**: `/shop` keeps its general states. TASK-023 added more, below.
 
 **Product**: `/product`: the general states, and three that open a product that fits.
 
@@ -162,10 +162,26 @@ Errors, "Nothing chosen".
 | `rx-alternative` | Another Rx Fits Better | Finox Red instead of Finox Pro |
 | `rx-talk` | Rx Needs a Talk | Doctor's advice, no products |
 
+### TASK-023: the decision in the shop
+
+**Shop** has the first five, after its general states. **Product** has all seven, after Needs a Prescription.
+
+| Key | Name | Description | Product page opens |
+| --- | --- | --- | --- |
+| `pending` | With Our Doctor | Answers sent, no decision yet | RR-012 |
+| `question` | Doctor Has a Question | Waiting for the client's reply | RR-012 |
+| `rx-recommended` | Rx Recommended | The product they asked about | RR-012 |
+| `rx-alternative` | Another Rx Fits Better | Finox Red instead of Finox Pro | RR-012 |
+| `rx-talk` | Rx Needs a Talk | The doctor asks more first | RR-012 |
+| `using` | Active Prescription | One pack at a time | RR-006 |
+| `rx-sold-out` | Rx Sold Out | None left | RR-012 |
+
+On `/shop`, Logged In shows the active prescription.
+
 ### Later tasks
 
-A task that adds a state to a page also adds it to `preview-states.php`: TASK-023 and TASK-024 for the shop and product with an active
-prescription, which look the same as without one until then, and TASK-031 to TASK-035 for follow-ups, check-in and renewal.
+A task that adds a state to a page also adds it to `preview-states.php`: TASK-031 to TASK-035 for follow-ups, check-in and
+renewal.
 
 ## Left out
 

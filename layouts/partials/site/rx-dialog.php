@@ -3,6 +3,8 @@
  * Dialog of the prescription products: the product, the steps, what people get, why a doctor comes first, and products
  * that need no prescription. From md, the product fills the left side. On small screens it is a row on top.
  * One dialog for every Rx product on the page. rx-dialog.js opens it and fills in the product that was clicked.
+ * After an assessment is sent, the same dialog has a second version with its own main button, and rx-dialog.js
+ * hides the parts marked with js-rx-start.
  * The flow is in flows/rx-product.md. The clinic must approve the reasons and the 24-hour reply before launch.
  */
 $rx_steps = [
@@ -31,13 +33,63 @@ $rx_reasons_html = '<ul class="grid list-square gap-related pl-indent-list marke
 $rx_others = array_filter(array_map(fn (string $id): array => shop_products()[$id] ?? [], RX_ALTERNATIVES));
 $rx_open   = rx_alternatives();
 
+$rx_actions = [
+  [
+    'label' => "See If I'm Eligible",
+    'href'  => url('assessment-quiz'),
+    'size'  => 'lg',
+    'class' => 'grow js-assessment-start js-rx-assessment',
+  ],
+];
+
+// One assessment means all products with a decision dialog share the same action.
+$rx_candidates = isset($_SESSION['assessment']) ? shop_products() : [];
+foreach ($rx_candidates as $rx_item) {
+  if (!$rx_item['prescription']) {
+    continue;
+  }
+
+  $dialog_state = rx_state($rx_item);
+  if ($dialog_state === 'review') {
+    $rx_action = ['label' => 'View Account', 'href' => preview_account_url(url('account'))];
+  } elseif ($dialog_state === 'question') {
+    $rx_action = [
+      'label' => 'Reply to Doctor',
+      'href'  => preview_account_url(assessment_url(own_assessment_number())),
+    ];
+  } elseif ($dialog_state === 'alternative') {
+    $chosen    = rx_decision()['product'];
+    $rx_action = ['label' => 'View ' . product_base_name($chosen), 'href' => product_url($chosen['id'])];
+  } elseif ($dialog_state === 'talk') {
+    require_once APP_ROOT . '/pages/site/partials/account-page.php';
+    $rx_action = account_message_button(['number' => own_assessment_number(), 'requested' => $rx_item]);
+  } else {
+    continue;
+  }
+
+  $rx_action['attributes']['hidden'] = true;
+  $rx_actions[] = $rx_action + [
+    'size'  => 'lg',
+    'class' => 'grow h-fit min-h-control-lg max-w-full text-center whitespace-normal! js-rx-decision',
+  ];
+  break;
+}
+
+$rx_actions[] = [
+  'label'   => 'View Full Details',
+  'href'    => url('shop'),
+  'variant' => 'secondary',
+  'size'    => 'lg',
+  'class'   => 'grow js-rx-details',
+];
+
 ob_start();
 ?>
 <div class="rx-dialog-body grid gap-group">
   <?php // From md it is placed against the dialog itself, in the space that the dialog's left padding keeps free. ?>
   <div class="rx-product flex items-center gap-item overflow-hidden rounded-container bg-photo p-inset overlay-border md:absolute md:inset-y-related md:left-related md:w-80 md:flex-col md:items-stretch md:gap-0 md:p-0">
     <div class="w-20 shrink-0 md:flex md:min-h-0 md:w-full md:flex-1 md:items-center">
-      <img class="js-rx-photo aspect-square w-full object-cover" alt="" width="320" height="320">
+      <img class="aspect-square w-full object-cover js-rx-photo" alt="" width="320" height="320">
     </div>
     <div class="flex min-w-0 flex-1 items-center justify-between gap-item md:flex-none md:items-end md:p-container-lg">
       <div class="grid min-w-0 gap-tight">
@@ -48,7 +100,7 @@ ob_start();
     </div>
   </div>
 
-  <section class="rx-steps" aria-labelledby="rx-steps-title">
+  <section class="rx-steps js-rx-start" aria-labelledby="rx-steps-title">
     <h3 class="sr-only" id="rx-steps-title">How it works</h3>
     <ol class="grid gap-item sm:grid-cols-3" role="list">
       <?php foreach ($rx_steps as $index => $rx_step): ?>
@@ -66,7 +118,7 @@ ob_start();
     </ol>
   </section>
 
-  <section class="rx-gains grid gap-inset rounded-container bg-muted p-container" aria-labelledby="rx-gains-title">
+  <section class="rx-gains grid gap-inset rounded-container bg-muted p-container js-rx-start" aria-labelledby="rx-gains-title">
     <h3 class="font-semibold text-strong" id="rx-gains-title">What you get from the doctor</h3>
     <ul class="grid gap-related" role="list">
       <?php foreach ($rx_gains as $rx_gain): ?>
@@ -81,7 +133,7 @@ ob_start();
   <?php component('accordion', [
     'id'    => 'rx-reasons',
     'items' => [['title' => 'Why do I need a doctor first?', 'content' => $rx_reasons_html]],
-    'class' => 'rounded-container bg-muted [&_.accordion-panel]:px-container [&_.accordion-trigger]:px-container',
+    'class' => 'rounded-container bg-muted [&_.accordion-panel]:px-container [&_.accordion-trigger]:px-container js-rx-start',
   ]); ?>
 
   <section
@@ -141,19 +193,5 @@ component('dialog', [
   'class'             => 'md:min-h-140 md:pl-82',
   'trigger'           => ['label' => 'About prescription products', 'attributes' => ['hidden' => true]],
   'content'           => ob_get_clean(),
-  'actions'           => [
-    [
-      'label' => "See If I'm Eligible",
-      'href'  => url('assessment-quiz'),
-      'size'  => 'lg',
-      'class' => 'grow js-assessment-start js-rx-assessment',
-    ],
-    [
-      'label'   => 'View Full Details',
-      'href'    => url('shop'),
-      'variant' => 'secondary',
-      'size'    => 'lg',
-      'class'   => 'grow js-rx-details',
-    ],
-  ],
+  'actions'           => $rx_actions,
 ]);

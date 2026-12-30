@@ -3,8 +3,27 @@
  * Product card of the public site.
  * Data: $product (record from data/products.php), $product_label (small text above the name) and
  *       $product_level (3 or 4, one below the heading around the card).
- * Prescription products show an Rx label. Their links open the dialog of rx-dialog.js where the page has one.
+ * Prescription products show an Rx label. Recommended and sold-out products link straight to the product page.
  */
+require_once __DIR__ . '/../data/account.php';
+
+$card_state   = $product['prescription'] ? rx_state($product) : '';
+$card_rx      = rx_attributes($product, true, $card_state);
+$opens_dialog = $card_rx !== [];
+$can_add      = $product['prescription']
+  ? $card_state === 'recommended' && can_order($product)
+  : can_add_to_cart($product);
+
+$card_label = '';
+if ($opens_dialog) {
+  $card_label = rx_dialog_copy($product, $card_state)['label'];
+  $card_href  = $card_state === 'start'
+    ? $card_rx['data-rx-assessment']
+    : preview_account_url(assessment_url(own_assessment_number()));
+} elseif ($card_state === 'recommended' && !$can_add) {
+  $card_label = 'View Product';
+  $card_href  = product_url($product['id']);
+}
 
 // The button shows on hover where there is a mouse, and always on touch screens.
 $cart_classes = class_names(
@@ -17,31 +36,44 @@ $name_link = component_html('link', [
   'label'      => $product['name'],
   'href'       => product_url($product['id']),
   'variant'    => 'standalone',
-  'class'      => $product['prescription'] ? 'js-rx-open js-rx-main' : '',
-  'attributes' => ['aria-haspopup' => $product['prescription'] ? 'dialog' : ''],
+  'class'      => $opens_dialog ? 'js-rx-open js-rx-main' : '',
+  'attributes' => ['aria-haspopup' => $opens_dialog ? 'dialog' : ''],
 ]);
 ?>
-<article class="product-card group/product grid gap-inset"<?= attributes(rx_attributes($product)); ?>>
+<article class="product-card group/product grid gap-inset"<?= attributes($card_rx); ?>>
   <div class="product-card-media relative rounded-container overlay-border">
     <?php // The name below links to the same page, so keyboards and screen readers skip this one. ?>
-    <a<?= attributes(['class' => $product['prescription'] ? 'js-rx-open' : '']); ?> href="<?= e(product_url($product['id'])); ?>" tabindex="-1" aria-hidden="true">
+    <a<?= attributes(['class' => $opens_dialog ? 'js-rx-open' : '']); ?> href="<?= e(product_url($product['id'])); ?>" tabindex="-1" aria-hidden="true">
       <?php component('image', ['src' => asset(product_photo($product['id'])), 'ratio' => 'square']); ?>
     </a>
     <?php if ($product['prescription']): ?>
-      <div class="product-card-prescription pointer-events-none absolute top-inset left-inset flex">
+      <div class="product-card-prescription pointer-events-none absolute inset-x-inset top-inset flex flex-wrap gap-tight">
         <?php include __DIR__ . '/prescription-label.php'; ?>
+        <?php if ($card_state === 'recommended'): ?>
+          <?php component('badge', ['label' => 'Recommended for You', 'variant' => 'success', 'class' => 'text-center']); ?>
+        <?php endif; ?>
       </div>
+    <?php endif; ?>
+    <?php if ($card_label !== ''): ?>
       <div class="<?= e($cart_classes); ?>">
         <?php component('button', [
-          'label'      => 'Start Assessment',
-          'href'       => url(assessment_quiz_path($product['id'])),
+          'label'      => $card_label,
+          'href'       => $card_href,
           'variant'    => 'dark',
           'shape'      => 'pill',
-          'class'      => 'js-assessment-start js-rx-open',
-          'attributes' => ['aria-label' => 'Start Assessment for ' . $product['name'], 'aria-haspopup' => 'dialog'],
+          'class'      => class_names(
+            $card_state === 'start'
+              ? 'js-assessment-start'
+              : 'h-fit min-h-control-md max-w-full px-related text-center whitespace-normal!',
+            $opens_dialog ? 'js-rx-open' : ''
+          ),
+          'attributes' => [
+            'aria-label'    => $card_label . ': ' . $product['name'],
+            'aria-haspopup' => $opens_dialog ? 'dialog' : '',
+          ],
         ]); ?>
       </div>
-    <?php elseif (can_add_to_cart($product)): ?>
+    <?php elseif ($can_add): ?>
       <form class="<?= e($cart_classes); ?> js-cart-form" method="post" action="<?= e(url('cart')); ?>">
         <input type="hidden" name="action" value="add">
         <input type="hidden" name="id" value="<?= e($product['id']); ?>">

@@ -548,6 +548,82 @@ function rx_decision(): array
   ];
 }
 
+/** The shop state for one prescription product. A question is still open even though rx_decision() returns talk. */
+function rx_state(array $product): string
+{
+  if ($product['stock'] <= 0) {
+    return 'sold_out';
+  }
+
+  $decision = rx_decision();
+  if (($decision['product']['id'] ?? '') === $product['id']) {
+    return 'recommended';
+  }
+
+  $status = assessment_status();
+  if ($status === 'reviewed' && ($_SESSION['assessment']['product'] ?? '') === $product['id']
+    && in_array($decision['state'], ['alternative', 'talk'], true)) {
+    return $decision['state'];
+  }
+
+  if (can_order($product)) {
+    return 'recommended';
+  }
+
+  return ['pending' => 'review', 'question' => 'question'][$status] ?? 'start';
+}
+
+/** Copy for the card, buy column and dialog, only for states that open the dialog. */
+function rx_dialog_copy(array $product, string $state): array
+{
+  if ($state === 'review') {
+    return [
+      'label'       => 'In Review',
+      'text'        => 'Our doctor has your answers. You will hear within 24 hours.',
+      'title'       => 'Your Answers Are with Our Doctor',
+      'description' => 'You will hear within 24 hours.',
+    ];
+  }
+
+  if ($state === 'question') {
+    return [
+      'label'       => 'Reply to Doctor',
+      'text'        => 'Our doctor has a question before they can say if this product suits you.',
+      'title'       => 'Our Doctor Has a Question',
+      'description' => 'Reply in your account, and our doctor will finish the review.',
+    ];
+  }
+
+  $name = product_base_name($product);
+  if ($state === 'alternative') {
+    $chosen = product_base_name(rx_decision()['product']);
+
+    return [
+      'label'       => 'Talk to Our Doctor',
+      'text'        => 'Our doctor thinks ' . $chosen . ' fits you better.',
+      'title'       => 'Your Doctor Chose ' . $chosen,
+      'description' => 'You asked about ' . $name . '. Our doctor thinks this fits you better.',
+    ];
+  }
+
+  if ($state === 'talk') {
+    return [
+      'label'       => 'Talk to Our Doctor',
+      'text'        => 'Our doctor would like to ask you more before they can say if this product suits you.',
+      'title'       => 'Your Doctor Wants to Talk First',
+      'description' => 'You asked about ' . $name . '. Our doctor would like to ask you more.',
+    ];
+  }
+
+  return [
+    'label'       => 'Start Assessment',
+    'text'        => 'This product needs a prescription. Answer 10 short questions for free, '
+      . 'and a doctor will tell you if it suits you.',
+    'title'       => 'Is ' . $name . ' right for you?',
+    'description' => 'It needs a prescription, so a doctor checks first.',
+  ];
+}
+
 /** The doctor's message for an outcome. It names the products when the client asked about an Rx product. */
 function assessment_note(string $outcome, array $rx, ?array $requested): string
 {

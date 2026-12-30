@@ -55,7 +55,7 @@ function set_steps(string $viewing = ''): array
   }
 
   if ($product !== null && $product['prescription']) {
-    return ['kind' => can_order($product) ? 'none' : 'prescription'] + $steps;
+    return ['kind' => rx_state($product) === 'start' ? 'prescription' : 'none'] + $steps;
   }
 
   $sets    = sets_on_offer();

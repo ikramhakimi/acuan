@@ -85,19 +85,28 @@ function assessment_quiz_path(string $id = ''): string
 }
 
 /** Attributes that give rx-dialog.js the product to show. Leave out the link on the page of the product itself. */
-function rx_attributes(array $product, bool $has_link = true): array
+function rx_attributes(array $product, bool $has_link = true, ?string $state = null): array
 {
   if (!$product['prescription']) {
     return [];
   }
 
+  $state = $state ?? rx_state($product);
+  if (in_array($state, ['recommended', 'sold_out'], true)) {
+    return [];
+  }
+
+  $copy = rx_dialog_copy($product, $state);
+
   return [
-    'data-rx-name'       => $product['name'],
-    'data-rx-title'      => 'Is ' . product_base_name($product) . ' right for you?',
-    'data-rx-price'      => site_price($product['price']),
-    'data-rx-photo'      => asset(product_photo($product['id'])),
-    'data-rx-href'       => $has_link ? product_url($product['id']) : '',
-    'data-rx-assessment' => url(assessment_quiz_path($product['id'])),
+    'data-rx-state'       => $state,
+    'data-rx-name'        => $product['name'],
+    'data-rx-title'       => $copy['title'],
+    'data-rx-description' => $copy['description'],
+    'data-rx-price'       => site_price($product['price']),
+    'data-rx-photo'       => asset(product_photo($product['id'])),
+    'data-rx-href'        => $has_link ? product_url($product['id']) : '',
+    'data-rx-assessment'  => $state === 'start' ? url(assessment_quiz_path($product['id'])) : '',
   ];
 }
 

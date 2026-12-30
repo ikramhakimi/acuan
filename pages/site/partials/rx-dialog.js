@@ -1,19 +1,31 @@
 // Opens the dialog of the prescription products in place of the link that was clicked, and fills in the product.
 // Without JavaScript, or on a page without the dialog, the links work as normal.
 // Required hooks: #rx-dialog with its trigger, .js-rx-photo, .js-rx-name, .js-rx-price and .js-rx-details inside, and
-// .js-rx-open on each link, inside an element with data-rx-name, data-rx-title, data-rx-price and data-rx-photo.
-// .js-rx-assessment takes its address from data-rx-assessment on that same element.
+// .js-rx-open on each link, inside an element with data-rx-name, data-rx-title, data-rx-price, data-rx-photo,
+// data-rx-state and data-rx-description. #rx-dialog-title and #rx-dialog-description receive the server copy.
+// .js-rx-start and .js-rx-assessment (with data-rx-assessment on the product) show only for start.
+// .js-rx-decision is the optional action for an assessment already sent.
 // Optional: data-rx-href, the product page. Without it the details button is hidden. .js-rx-main on the link that gets
 // focus back when the clicked one is hidden from screen readers.
 // .js-rx-others around the products without a prescription, and .js-rx-other with data-id on each.
-function fill_dialog(dialog, { rxName, rxTitle, rxPrice, rxPhoto, rxHref, rxAssessment }) {
-  const details = dialog.querySelector(".js-rx-details");
+function fill_dialog(dialog, product) {
+  const { rxName, rxTitle, rxDescription, rxPrice, rxPhoto, rxHref, rxAssessment, rxState } = product;
+  const is_start   = rxState === "start";
+  const assessment = dialog.querySelector(".js-rx-assessment");
+  const decision   = dialog.querySelector(".js-rx-decision");
+  const details    = dialog.querySelector(".js-rx-details");
 
   dialog.querySelector("#rx-dialog-title").textContent = rxTitle;
+  dialog.querySelector("#rx-dialog-description").textContent = rxDescription;
   dialog.querySelector(".js-rx-photo").src = rxPhoto;
   dialog.querySelector(".js-rx-name").textContent = rxName;
   dialog.querySelector(".js-rx-price").textContent = rxPrice;
-  dialog.querySelector(".js-rx-assessment").href = rxAssessment;
+  dialog.querySelectorAll(".js-rx-start").forEach((section) => {
+    section.hidden = !is_start;
+  });
+  assessment.hidden = !is_start;
+  if (is_start) assessment.href = rxAssessment;
+  if (decision) decision.hidden = is_start;
   details.hidden = !rxHref;
   if (rxHref) details.href = rxHref;
 }

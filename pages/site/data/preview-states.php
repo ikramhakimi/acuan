@@ -96,16 +96,32 @@ function preview_states(string $page): array
       return ['title' => 'Contact', 'result' => false, 'states' => $states];
     }
 
-    if ($page === 'site/product') {
-      $product = fn (string $id, string $name, string $text): array =>
-        compact('id', 'name', 'text') + ['account' => 'guest'];
-      $states += [
-        'in-stock' => $product('RR-001', 'In Stock', 'Ready to buy'),
-        'sold-out' => $product('RR-001', 'Sold Out', 'None left'),
-        'rx'       => $product('RR-006', 'Needs a Prescription', 'A doctor must review first'),
-      ];
+    if ($page === 'site/shop' || $page === 'site/product') {
+      $is_product = $page === 'site/product';
+      if ($is_product) {
+        $product = fn (string $id, string $name, string $text): array =>
+          compact('id', 'name', 'text') + ['account' => 'guest'];
+        $states += [
+          'in-stock' => $product('RR-001', 'In Stock', 'Ready to buy'),
+          'sold-out' => $product('RR-001', 'Sold Out', 'None left'),
+          'rx'       => $product('RR-006', 'Needs a Prescription', 'A doctor must review first'),
+        ];
+      }
 
-      return ['title' => 'Product', 'result' => false, 'states' => $states];
+      $target = $is_product ? ['id' => 'RR-012'] : [];
+      $states += [
+        'pending'        => $state('With Our Doctor', 'Answers sent, no decision yet', 'A-1042') + $target,
+        'question'       => $state('Doctor Has a Question', "Waiting for the client's reply", 'A-1126') + $target,
+        'rx-recommended' => $state('Rx Recommended', 'The product they asked about', 'A-1042') + $target,
+        'rx-alternative' => $state('Another Rx Fits Better', 'Finox Red instead of Finox Pro', 'A-1042') + $target,
+        'rx-talk'        => $state('Rx Needs a Talk', 'The doctor asks more first', 'A-1042') + $target,
+      ];
+      if ($is_product) {
+        $states['using']       = $state('Active Prescription', 'One pack at a time', 'A-1042') + ['id' => 'RR-006'];
+        $states['rx-sold-out'] = $product('RR-012', 'Rx Sold Out', 'None left');
+      }
+
+      return ['title' => $is_product ? 'Product' : 'Shop', 'result' => false, 'states' => $states];
     }
 
     return ['title' => 'General', 'result' => false, 'states' => $states];
@@ -184,7 +200,7 @@ function preview_session(string $key, array $state): array
   if ($key === 'guest' || $key === 'cart' || ($state['account'] ?? '') === 'guest') {
     $cart    = $key === 'cart' ? ['RR-001' => 1, 'RR-002' => 1] : [];
     $session = ['cart' => $cart, 'preview_records' => $records];
-    if ($key === 'sold-out') {
+    if ($key === 'sold-out' || $key === 'rx-sold-out') {
       $session['preview_stock'] = [$state['id'] => 0];
     } elseif ($key === 'email-sent') {
       $session['password_reset_email'] = SAMPLE_EMAIL;

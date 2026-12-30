@@ -3,8 +3,10 @@
  * Shop: every published product by category, then the sets, then the assessment for people who are not sure.
  * Sample products and prices: confirm them with the clinic before launch.
  */
-require_once __DIR__ . '/data/data.php';
+require_once __DIR__ . '/data/account.php';
 require_once __DIR__ . '/partials/page-shell.php';
+
+cart_start();
 
 $page_title       = 'Shop | RR HairClinic';
 $page_description = 'Hair care and scalp care, on their own or as a set.';

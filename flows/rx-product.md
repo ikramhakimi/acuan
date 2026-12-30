@@ -1,7 +1,7 @@
 # Rx product
 
 Last checked against the code: 30 December 2026. The modal, the product in the assessment and the sample decision are built.
-The account shows the decision with its product. The rest is planned, except the parts marked **Exists**.
+The account and the shop show the decision. The rest is planned, except the parts marked **Exists**.
 The task list and effort are in [rx-product-tasks.md](rx-product-tasks.md).
 
 ## Goal
@@ -34,7 +34,7 @@ flowchart TD
   status -->|Recommended| page[Product page with Add to Cart]
   status -->|Not recommended| talk[Talk to our doctor]
   classDef planned stroke-dasharray:5 4
-  class status,wait,page,talk planned
+  class page planned
 ```
 
 ### Starting or continuing an assessment
@@ -80,7 +80,7 @@ flowchart TD
   talk -->|WhatsApp| chat[Clinic team]
   cart --> checkout[Checkout · Log in for Rx]
   classDef planned stroke-dasharray:5 4
-  class wait,page,talk,chat,checkout planned
+  class page,checkout planned
 ```
 
 ## The modal
@@ -142,13 +142,20 @@ Do not add a law, a poison group or a penalty to the copy until the clinic has c
 | --- | --- | --- |
 | Not started | Start Assessment | The full modal |
 | Unfinished | Continue Assessment | The full modal, with Continue Assessment |
-| With the doctor | In Review | "Our doctor has your answers. You will hear within 24 hours." View Account, and products without Rx |
+| With the doctor | In Review | "Your Answers Are with Our Doctor". View Account, and products without Rx |
+| Doctor has a question | Reply to Doctor | "Our Doctor Has a Question". Reply to Doctor, and products without Rx |
 | Recommended | Recommended for You, and Add to Cart | None. The card opens the product page |
-| Another product fits better | Talk to Our Doctor | Names the product the doctor chose, with a link to it |
+| Another product fits better | Talk to Our Doctor | Names the product the doctor chose, with a link to it, and products without Rx |
 | Needs a talk first | Talk to Our Doctor | "Our doctor would like to ask you more first." WhatsApp, and products without Rx |
 | Sold out | Sold out | None. The product page offers WhatsApp |
 
-A recommendation covers the named product only. The other Rx products stay closed.
+All of these exist (**Exists**, `rx_state()` in `pages/site/data/account.php`).
+
+- With the doctor and Doctor has a question show on every Rx product, because no new assessment can be sent. The other states show only on
+  the product they are about. The rest say Start Assessment.
+- A recommendation covers the named product only. The other Rx products stay closed.
+- An active prescription also counts as Recommended for You, except when the last decision about that product says otherwise.
+- Until Add to Cart opens for a recommended product, its card says View Product and its page says See Care Plan.
 
 ## Buying after a recommendation
 
@@ -184,12 +191,12 @@ A recommendation covers the named product only. The other Rx products stay close
 | `layouts/partials/site/rx-dialog.php` | **Built.** The modal, on the shop and product pages |
 | `pages/site/partials/rx-dialog.js` | **Built.** Opens the modal and fills in the product |
 | `layouts/site.php`, `scripts/app.js` | **Built.** Load the two files above |
-| `pages/site/partials/product-card.php`, `product-buy.php` | **Built:** open the modal. Planned: show the state |
+| `pages/site/partials/product-card.php`, `product-buy.php` | **Built.** Open the modal and show the state |
 | `pages/site/partials/assessment.js` | **Built.** Keeps the product with the saved answers |
 | `pages/site/partials/cart.js` | **Built.** Closes the modal before the cart opens |
 | `pages/site/assessment-quiz.php`, `assessment-quiz-register.php`, `assessment-quiz-complete.php`, `login.php`, `register.php` | **Built.** Show and send the product |
 | `pages/site/data/assessment.php` | **Built.** More answers in the health question |
-| `pages/site/data/account.php` | **Built:** keep the product with the sent answers, clear it on Log Out, and the sample decision |
+| `pages/site/data/account.php` | **Built.** Keep the product with the sent answers, clear it on Log Out, the sample decision and the state in the shop |
 | `pages/site/data/cart.php` | **Built:** which products without Rx to offer. Planned: allow only the recommended Rx product |
 | `pages/site/account.php`, `account-assessment.php`, `account-assessments.php`, `partials/account-page.php` | **Built.** Show the decision |
 | `pages/site/checkout.php` | Planned: ask for a log in |

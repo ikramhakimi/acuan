@@ -27,7 +27,10 @@ $shop         = require __DIR__ . '/data/shop.php';
 $details      = $product;
 $reviews      = (require __DIR__ . '/data/product-reviews.php')[$product_id] ?? [];
 $rating       = $reviews === [] ? 0 : array_sum(array_column($reviews, 'rating')) / count($reviews);
-$can_buy      = can_add_to_cart($product);
+$rx_state     = $product['prescription'] ? rx_state($product) : '';
+$can_buy      = $product['prescription']
+  ? $rx_state === 'recommended' && can_order($product)
+  : can_add_to_cart($product);
 $is_accessory = ($details['format'] ?? '') === 'Accessory';
 $pills        = array_filter([$details['format'] ?? '', $product['size'] ?? '']);
 

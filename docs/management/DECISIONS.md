@@ -4,6 +4,7 @@ Newest first. Only decisions the owner made or approved.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 30 December 2026 | While the doctor reads the answers or waits for a reply, every Rx product in the shop shows it. After the decision, the products it is not about go back to Start Assessment. An active prescription also counts as Recommended for You. Every version of the dialog offers products without Rx | The flow did not say. Approved with the spec of TASK-023 |
 | 30 December 2026 | The decision about an Rx product is the first card on `/account`, above the demo question. Until TASK-024, an Rx product that cannot be ordered yet shows View Product. When the doctor chooses a kit, its products are not also listed one by one | The flow did not say. Approved with the spec of TASK-022 |
 | 30 December 2026 | In the sample Rx rule, every health answer except None of these is a health condition. Patchy bald spots do not matter when the hairline, crown or overall thinning is also chosen. After a reply about an illness, a client who asked about an Rx product gets advice, not a care plan | The flow did not say. Approved with the spec of TASK-021 |
 | 30 December 2026 | Only a client whose doctor offers a free consultation books online, after an assessment and a check-in. A walk-in is paid. At the clinic or by video call, and still free after a missed one | The owner gave the rule. Approved with the spec of TASK-015 |

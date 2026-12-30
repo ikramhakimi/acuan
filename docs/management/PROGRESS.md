@@ -2,14 +2,14 @@
 
 Copy of the last run of `php .agents/skills/flow-pm/progress.php`. When they differ, the script is right.
 
-Updated: 30 December 2026. **Client side: 83 of 112 points, 74%.**
+Updated: 30 December 2026. **Client side: 85 of 112 points, 76%.**
 
 | Milestone | Points done | Progress |
 | --- | --- | --- |
 | M1. Account pages | 25 of 25 | 100% |
 | M2. Demo controls | 8 of 8 | 100% |
 | M3. Fix what gets in the way of a demo | 5 of 5 | 100% |
-| M4. Rx product, not counting the finished modal | 9 of 18 | 50% |
+| M4. Rx product, not counting the finished modal | 11 of 18 | 61% |
 | M5. After delivery | 0 of 14 | 0% |
 | M6. Supporting pages | 4 of 4 | 100% |
 | M7. Final check | 0 of 4 | 0% |
@@ -20,6 +20,7 @@ Updated: 30 December 2026. **Client side: 83 of 112 points, 74%.**
 
 Newest first: date, task, result, and where the proof is.
 
+- 30 December 2026: TASK-023, the doctor's decision in the shop, completed after one correction, so M4b is done. Built by Codex. All 14 criteria are met and the code review passed. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-022, the doctor's decision in the account, completed on the first attempt. Built by Claude. All 12 criteria are met and the code review passed without findings. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-021, the sample decision rule, completed on the first attempt. Built by Codex. All 11 criteria are met and the code review passed without findings. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-017, 018 and 019, the Rx product in the assessment, completed on the first attempt, so M4a is done. Built by Codex. All 12 criteria are met and the code review passed without findings. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.

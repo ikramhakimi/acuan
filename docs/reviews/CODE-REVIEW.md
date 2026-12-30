@@ -2,6 +2,15 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-023, attempt 2 · 30 December 2026 · Passed after one correction
+
+Reviewed: `.agents/runs/TASK-023/attempt-1/task.diff` and `attempt-2/task.diff`, by the `code-reviewer` agent.
+
+- Major, fixed: Start Assessment on every Rx card got less side padding, 136px wide in place of 152px.
+- Minor, fixed: the comment at the top of `rx-dialog.php` did not mention the second version of the dialog.
+- Older fault, open for the owner: at 390px, Continue Assessment is 180px wide on a photo of 165px. It was the same before this task.
+- Note: the Free Hair Assessment card on the product page says Start Free Assessment in every state. The file was outside the spec.
+
 ## TASK-022, attempt 1 · 30 December 2026 · Passed
 
 Reviewed: `.agents/runs/TASK-022/attempt-1/task.diff`, by the `code-reviewer` agent. Claude built it. The master ran the checks that reading

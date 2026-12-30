@@ -522,20 +522,32 @@ all three.
 
 ### TASK-023 · Show the decision in the shop
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: M
 - Assignee: Developer
 - Model: gpt-6.3-astra
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-023"
 - Depends on: TASK-017, TASK-018, TASK-019, TASK-020, TASK-013
 - Description: Show the state on cards, on the product page and in the modal
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: each state in the flow can be reached by answering the questions.
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - As a guest, `/shop` and `/product?id=RR-012` look and work as before: Start Assessment, See If I'm Eligible and the full dialog. With saved answers in the browser they say Continue Assessment.
+  - `?state=pending` on both pages: every Rx product says In Review. Its dialog is Your Answers Are with Our Doctor, with View Account, View Full Details on a card, and the products without Rx. No steps and no See If I'm Eligible.
+  - `?state=question`: every Rx product says Reply to Doctor, and the dialog leads to the result page with the question.
+  - `?state=rx-recommended`: Finox Pro, 30 Capsules has Recommended for You on its card, which opens the product page without a dialog. The page says Recommended for You with See Care Plan. The other Rx products still say Start Assessment, with the full dialog.
+  - `?state=rx-alternative`: Finox Pro, 30 Capsules says Talk to Our Doctor, and its dialog is Your Doctor Chose Finox Red, with View Finox Red. The card of Finox Red, 30 Capsules and `/product?id=RR-008&state=rx-alternative` say Recommended for You.
+  - `?state=rx-talk`: Finox Pro, 30 Capsules says Talk to Our Doctor. Message Us in its dialog opens WhatsApp in a new tab, with the assessment number and the product.
+  - `/product?id=RR-006&state=using`: Recommended for You and Add to Cart without Quantity, and the sticky bar. In Live, a logged-in client adds Finas Blue from the card and from the page. A second pack is refused with the message of today.
+  - `/product?id=RR-012&state=rx-sold-out`: Sold out with Ask on WhatsApp, and no way to start an assessment in the buy column.
+  - In Live, the states follow a real assessment about `RR-012`: In Review right after sending, then the decision 60 seconds later. After Log Out the shop is back to Start Assessment. `RR-012` sent to the cart by hand is still refused.
+  - Two Ways to Start shows only in the state `start`, and its button opens `/assessment-quiz?product=<ID>`.
+  - With saved answers in the browser, only the buttons of the state `start` say Continue Assessment. The other labels stay.
+  - On one page, opening a card in `start`, then the one in `talk`, then `start` again shows the right version each time. After Add in either version, the dialog closes and the cart opens. Focus returns to the clicked product when the dialog closes. Escape works.
+  - The everyday cards, the home page, the cart and the older preview states are as before.
+  - Nothing overflows or overlaps at 1440px and 390px, also with Root Activator Pro Starter Kit. All controls work with the keyboard and show focus. Names, messages and links are escaped. No PHP warning on 7.4 and 8.x.
+- Relevant files: `pages/site/data/account.php`, `pages/site/data/data.php`, `pages/site/data/sets.php`, `pages/site/data/preview-states.php`, `pages/site/shop.php`, `pages/site/product.php`, `pages/site/partials/product-card.php`, `pages/site/partials/product-buy.php`, `pages/site/partials/set-steps.php`, `pages/site/partials/rx-dialog.js`, `layouts/partials/site/rx-dialog.php`. Spec in `docs/management/NEXT-TASK.md`
+- Verification: Checked on 30 December 2026, all 14 criteria met. On the local site, six assessments sent with `curl` showed In Review or the active prescription at once, and after 60 seconds the expected state: recommended, another product, a talk, a question and a kit. After Log Out the shop says Start Assessment again. `RR-006` went into the cart from the card and the page, a second pack was refused, and `RR-012` sent by hand was refused. In Chrome at 1440px and 390px nothing overflows in the new states, both versions of the dialog switch correctly, and Escape, focus, Add and saved answers work. The HTML of the home, cart, checkout and account pages is the same as before, and so are the everyday cards. No PHP warning on 7.4, 8.2 and 8.3. Built by Codex. Code review passed after one correction. The owner accepted the UI: "UI OK". Review in `docs/reviews/CODE-REVIEW.md`
 
 ## M4c. Rx: buying
 

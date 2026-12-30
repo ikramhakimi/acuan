@@ -2,11 +2,18 @@
 /**
  * Buy column of the product page: name, rating, price, pack size, quantity, Add to Cart with short assurances, and benefits.
  * product.js shows the sticky bar while .js-product-buy is out of view, and handles Share.
- * Data: $product, $details, $reviews, $rating (average), $shop, $can_buy, $whatsapp_href and $mark_classes.
+ * Data: $product, $details, $reviews, $rating (average), $shop, $rx_state, $can_buy, $whatsapp_href and $mark_classes.
  */
 $review_count  = count($reviews);
 $sizes         = product_sizes($product);
 $has_low_stock = $can_buy && $product['stock'] <= $shop['low_stock'];
+
+$buy_rx = rx_attributes($product, false, $rx_state);
+if ($buy_rx !== []) {
+  $buy_copy = rx_dialog_copy($product, $rx_state);
+  $is_start = $rx_state === 'start';
+  $buy_href = $is_start ? $buy_rx['data-rx-assessment'] : preview_account_url(assessment_url(own_assessment_number()));
+}
 
 // Short promises below the button. The full terms are in Delivery and returns: keep both in step.
 $assurances = [
@@ -84,6 +91,23 @@ $assurances = [
     </nav>
   <?php endif; ?>
 
+  <?php if ($rx_state === 'recommended'): ?>
+    <div class="product-prescription grid gap-item">
+      <?php component('status', ['label' => 'Recommended for You', 'variant' => 'success']); ?>
+      <?php if ($can_buy): ?>
+        <p>You can order one pack at a time.</p>
+      <?php else: ?>
+        <p>Our doctor says this product suits you.</p>
+        <?php component('button', [
+          'label' => 'See Care Plan',
+          'href'  => preview_account_url(assessment_url(own_assessment_number())),
+          'size'  => 'lg',
+          'class' => 'w-full',
+        ]); ?>
+      <?php endif; ?>
+    </div>
+  <?php endif; ?>
+
   <?php if ($can_buy): ?>
     <form class="product-form grid gap-item js-cart-form" id="product-form" method="post" action="<?= e(url('cart')); ?>">
       <input type="hidden" name="action" value="add">
@@ -92,20 +116,22 @@ $assurances = [
         <?php component('status', ['label' => 'Only ' . $product['stock'] . ' left', 'variant' => 'warning']); ?>
       <?php endif; ?>
       <div class="product-actions flex items-end gap-inset js-product-buy">
-        <?php component('input-number', [
-          'label' => 'Quantity',
-          'name'  => 'quantity',
-          'id'    => 'product-quantity',
-          'value' => '1',
-          'min'   => 1,
-          'max'   => $product['stock'],
-          // The side space of the (-) and (+) buttons matches the 7px above and below them inside the 44px box.
-          'class' => class_names(
-            'max-w-36 [&_.input-group-box]:h-control-lg',
-            'pointer-fine:[&_.input-group-start]:pl-[calc((var(--spacing-control-lg)-var(--spacing-control-sm)-2px)/2)]',
-            'pointer-fine:[&_.input-group-end]:pr-[calc((var(--spacing-control-lg)-var(--spacing-control-sm)-2px)/2)]'
-          ),
-        ]); ?>
+        <?php if (!$product['prescription']): ?>
+          <?php component('input-number', [
+            'label' => 'Quantity',
+            'name'  => 'quantity',
+            'id'    => 'product-quantity',
+            'value' => '1',
+            'min'   => 1,
+            'max'   => $product['stock'],
+            // The side space of the (-) and (+) buttons matches the 7px above and below them inside the 44px box.
+            'class' => class_names(
+              'max-w-36 [&_.input-group-box]:h-control-lg',
+              'pointer-fine:[&_.input-group-start]:pl-[calc((var(--spacing-control-lg)-var(--spacing-control-sm)-2px)/2)]',
+              'pointer-fine:[&_.input-group-end]:pr-[calc((var(--spacing-control-lg)-var(--spacing-control-sm)-2px)/2)]'
+            ),
+          ]); ?>
+        <?php endif; ?>
         <?php component('button', [
           'label' => 'Add to Cart',
           'type'  => 'submit',
@@ -123,18 +149,19 @@ $assurances = [
         <?php endforeach; ?>
       </ul>
     </form>
-  <?php elseif ($product['prescription']): ?>
-    <div class="product-prescription grid gap-item"<?= attributes(rx_attributes($product, false)); ?>>
-      <p>This product needs a prescription. Answer 10 short questions for free, and a doctor will tell you if it suits you.</p>
+  <?php elseif ($buy_rx !== []): ?>
+    <div class="product-prescription grid gap-item"<?= attributes($buy_rx); ?>>
+      <p><?= e($buy_copy['text']); ?></p>
       <?php component('button', [
-        'label'      => "See If I'm Eligible",
-        'href'       => url(assessment_quiz_path($product['id'])),
+        'label'      => $is_start ? "See If I'm Eligible" : $buy_copy['label'],
+        'href'       => $buy_href,
         'size'       => 'lg',
-        'class'      => 'w-full js-assessment-start js-rx-open',
+        'variant'    => $rx_state === 'review' ? 'secondary' : 'primary',
+        'class'      => class_names('w-full', $is_start ? 'js-assessment-start' : '', 'js-rx-open'),
         'attributes' => ['aria-haspopup' => 'dialog'],
       ]); ?>
     </div>
-  <?php else: ?>
+  <?php elseif ($rx_state !== 'recommended'): ?>
     <div class="product-sold-out grid gap-item">
       <?php component('status', ['label' => 'Sold out', 'variant' => 'neutral']); ?>
       <p>This product is not available right now. Message us and we will tell you when it is back.</p>
