@@ -41,13 +41,13 @@ $item_classes = class_names(
 >
   <?php foreach (ACCOUNT_PAGES as $path => $page): ?>
     <a class="<?= e($item_classes); ?>" href="<?= e(preview_account_url(url($path))); ?>" role="menuitem" tabindex="-1">
-      <?php component('icon', ['name' => $page['icon']]); ?>
+      <?php component('icon', ['name' => $page['icon'], 'size' => 'sm', 'class' => 'opacity-60']); ?>
       <?= e($page['label']); ?>
     </a>
   <?php endforeach; ?>
   <form class="border-t border-border pt-tight" method="post" action="<?= e(url('logout')); ?>" role="none">
     <button class="<?= e($item_classes); ?>" type="submit" role="menuitem" tabindex="-1">
-      <?php component('icon', ['name' => 'arrow-right']); ?>
+      <?php component('icon', ['name' => 'arrow-right', 'size' => 'sm', 'class' => 'opacity-60']); ?>
       Log Out
     </button>
   </form>
