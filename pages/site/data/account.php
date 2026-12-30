@@ -86,6 +86,33 @@ function clinic_date(string $format, int $time): string
   return (new DateTimeImmutable('@' . $time))->setTimezone(new DateTimeZone($clinic['timezone']))->format($format);
 }
 
+// An order takes up to this many working days to arrive.
+const DELIVERY_DAYS = 2;
+
+/**
+ * Last day to order a pack that must arrive before $days_left days have passed, or '' when that is today or earlier.
+ * Counts back over working days, Monday to Friday. Public holidays are not taken into account.
+ */
+function order_by_date(int $days_left): string
+{
+  $clinic     = require __DIR__ . '/clinic.php';
+  $today      = new DateTimeImmutable('today', new DateTimeZone($clinic['timezone']));
+  $is_weekend = fn (DateTimeImmutable $day): bool => $day->format('N') > 5;
+  $date       = $today->modify('+' . $days_left . ' days');
+
+  while ($is_weekend($date)) {
+    $date = $date->modify('-1 day');
+  }
+
+  for ($step = 0; $step < DELIVERY_DAYS; $step++) {
+    do {
+      $date = $date->modify('-1 day');
+    } while ($is_weekend($date));
+  }
+
+  return $date > $today ? $date->format('j F') : '';
+}
+
 /** Starts the account of a person. What a guest did moves to them. What another client did is removed first. */
 function save_account(string $name, string $email, string $phone = ''): void
 {

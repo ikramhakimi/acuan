@@ -26,6 +26,9 @@ const ASSESSMENT_STATUSES = [
   'closed'   => ['label' => 'Closed', 'variant' => 'neutral'],
 ];
 
+// A pack with this many days left, or fewer, is due for a refill.
+const REFILL_DAYS = 10;
+
 const ACCOUNT_TILE = 'account-tile rounded-container bg-muted px-container py-row-y-xs';
 const ACCOUNT_ROWS = 'divide-y divide-dashed divide-border';
 
@@ -76,7 +79,7 @@ function account_cart_form(array $fields, array $button): void
 function account_product_row(array $product, string $text, string $end = '', string $below = ''): void
 {
   ?>
-  <li class="account-product flex items-center gap-item py-row-y-md">
+  <li class="account-product flex items-start gap-item py-row-y-md">
     <div class="w-16 shrink-0 sm:w-20">
       <?php component('image', ['src' => asset(product_photo($product['id'])), 'ratio' => 'square']); ?>
     </div>
@@ -98,6 +101,19 @@ function account_product_row(array $product, string $text, string $end = '', str
     </div>
   </li>
   <?php
+}
+
+/** How much of a pack is left. $item is an item of account_products() with days_left. */
+function account_supply(array $item): void
+{
+  component('progress', [
+    'label'      => 'Supply',
+    'value'      => $item['days_left'],
+    'max'        => $item['days_total'],
+    'value_text' => $item['days_left'] . ' of ' . $item['days_total'] . ' days left',
+    'variant'    => $item['days_left'] <= REFILL_DAYS ? 'warning' : 'primary',
+    'size'       => 'sm',
+  ]);
 }
 
 /** One tile with text. */

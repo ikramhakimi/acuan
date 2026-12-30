@@ -90,7 +90,7 @@ return [
       'at'      => $time('+7 days'),
       'label'   => $short('+7 days'),
       'title'   => 'Volumizing Shampoo runs out',
-      'text'    => 'Order by ' . $short('+5 days') . ' so the next bottle arrives in time.',
+      'text'    => 'Order by ' . order_by_date(7) . ' so the next bottle arrives in time.',
       // Left out once this product is in an order that is on its way.
       'product' => 'RR-001',
     ],

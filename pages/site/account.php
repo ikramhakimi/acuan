@@ -28,11 +28,11 @@ $shop          = require __DIR__ . '/data/shop.php';
 $doctor        = (require __DIR__ . '/data/doctors.php')['rujhan'];
 $whatsapp_href = whatsapp_url($shop['whatsapp'], 'Hi, I have a question about my order.');
 
-// The product to refill: the one with the fewest days left, when that is 10 or less and no new pack is on its way.
+// The product to refill: the one with the fewest days left, when that is REFILL_DAYS or less and no new pack is on its way.
 // Not one the client stopped, or has a problem with that the doctor is reviewing.
 $due_items = array_filter($items, fn (array $item): bool => $item['state'] === 'delivered'
   && !in_array($item['follow_up']['key'], ['doctor', 'answered', 'stopped'], true)
-  && ($item['days_left'] ?? 99) <= 10
+  && ($item['days_left'] ?? 99) <= REFILL_DAYS
   && can_order($item['product']));
 usort($due_items, fn (array $a, array $b): int => $a['days_left'] <=> $b['days_left']);
 $due_item = $due_items[0] ?? null;
@@ -121,19 +121,12 @@ $render_follow_up = function (array $item) use ($shop): void {
 
 $render_products = function () use ($items, $render_follow_up): void {
   ?>
-  <ul class="<?= e(ACCOUNT_TILE . ' ' . ACCOUNT_ROWS); ?>" role="list">
+  <ul class="grid grid-cols-1 gap-related" role="list">
     <?php foreach ($items as $item): ?>
       <?php
       ob_start();
       if ($item['days_left'] !== null) {
-        ?>
-        <div class="flex items-center gap-item">
-          <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-border" aria-hidden="true">
-            <div class="h-full rounded-full bg-primary" style="width: <?= e(round($item['days_left'] / $item['days_total'] * 100)); ?>%"></div>
-          </div>
-          <p class="w-24 shrink-0 text-right tabular-nums"><?= e($item['days_left']); ?> days left</p>
-        </div>
-        <?php
+        account_supply($item);
       }
       if ($item['delivered']) {
         $render_follow_up($item);
@@ -144,7 +137,7 @@ $render_products = function () use ($items, $render_follow_up): void {
         'label'   => $item['follow_up']['label'],
         'variant' => $item['follow_up']['variant'],
       ]);
-      account_product_row($item['product'], ($item['product']['size'] ?? '') ?: 'Set', $status, $below);
+      account_product_row($item['product'], ($item['product']['size'] ?? '') ?: 'Set', $status, $below, true);
       ?>
     <?php endforeach; ?>
   </ul>
@@ -297,23 +290,51 @@ $content = ob_get_clean();
 ob_start();
 ?>
 <?php if ($due_item !== null): ?>
-  <?php $due_label = 'Order Refill, ' . site_price($due_item['product']['price']); ?>
-  <div class="account-refill grid gap-group">
-    <h2 class="grid">
-      <span class="text-4xl font-semibold tracking-tight text-strong"><?= e($due_item['days_left']); ?> days left</span>
-      <span class="text-base font-normal"><?= e($due_item['product']['name']); ?></span>
-    </h2>
-    <?php component('image', ['src' => asset(product_photo($due_item['product']['id'])), 'ratio' => 'square', 'class' => 'max-lg:hidden']); ?>
-    <?php account_cart_form(['action' => 'add', 'id' => $due_item['product']['id']], [
+  <?php
+  $due_product = $due_item['product'];
+  $due_label   = 'Order Refill, ' . site_price($due_product['price']);
+  $order_by    = order_by_date($due_item['days_left']);
+  // The negative margins leave 8px around the card, the same as the tiles in the cards beside it.
+  $due_classes = class_names(
+    'account-refill -mx-container -mt-container grid gap-item rounded-container p-container',
+    'border border-border-overlay bg-surface bg-clip-padding shadow-raised',
+    $records['note'] === '' ? '-mb-container' : ''
+  );
+  ?>
+  <div class="<?= e($due_classes); ?>">
+    <div class="flex items-start gap-item">
+      <div class="w-20 shrink-0">
+        <?php component('image', ['src' => asset(product_photo($due_product['id'])), 'ratio' => 'square']); ?>
+      </div>
+      <div class="min-w-0 flex-1">
+        <h2 class="font-semibold text-strong">
+          <?php component('link', [
+            'label'   => $due_product['name'],
+            'href'    => product_url($due_product['id']),
+            'variant' => 'standalone',
+          ]); ?>
+        </h2>
+        <p><?= e(($due_product['size'] ?? '') ?: 'Set'); ?></p>
+      </div>
+    </div>
+    <?php account_supply($due_item); ?>
+    <p class="text-pretty">
+      <?php if ($order_by !== ''): ?>
+        Order by <?= e($order_by); ?> so the next pack arrives in time.
+      <?php else: ?>
+        Order today. Delivery takes 1–2 working days.
+      <?php endif; ?>
+    </p>
+    <?php account_cart_form(['action' => 'add', 'id' => $due_product['id']], [
       'label'      => $due_label,
       'size'       => 'lg',
       'class'      => 'w-full',
-      'attributes' => ['aria-label' => $due_label . ': ' . $due_item['product']['name']],
+      'attributes' => ['aria-label' => $due_label . ': ' . $due_product['name']],
     ]); ?>
   </div>
 <?php endif; ?>
 <?php if ($records['note'] !== ''): ?>
-  <div class="<?= e(class_names('account-doctor grid gap-inset', $due_item === null ? '' : 'border-t border-border pt-group')); ?>">
+  <div class="account-doctor grid gap-inset">
     <div class="flex items-center gap-inset">
       <?php component('avatar', [
         'name'       => str_replace('Dr ', '', $doctor['name']),
