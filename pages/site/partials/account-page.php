@@ -75,11 +75,24 @@ function account_cart_form(array $fields, array $button): void
   <?php
 }
 
-/** Photo and name of a product, with a line of text under the name. $end is HTML on the right, $below under both. */
-function account_product_row(array $product, string $text, string $end = '', string $below = ''): void
+/**
+ * Photo and name of a product, with a line of text under the name. $end is HTML on the right, $below under both.
+ * With $is_tile the row is a tile of its own. Without it, the row sits in a tile with other rows.
+ */
+function account_product_row(
+  array $product,
+  string $text,
+  string $end = '',
+  string $below = '',
+  bool $is_tile = false
+): void
 {
+  $row_classes = class_names(
+    'account-product flex items-start gap-item',
+    $is_tile ? 'rounded-container bg-muted p-container' : 'py-row-y-md'
+  );
   ?>
-  <li class="account-product flex items-start gap-item py-row-y-md">
+  <li class="<?= e($row_classes); ?>">
     <div class="w-16 shrink-0 sm:w-20">
       <?php component('image', ['src' => asset(product_photo($product['id'])), 'ratio' => 'square']); ?>
     </div>
