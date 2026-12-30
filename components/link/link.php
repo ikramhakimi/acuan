@@ -24,7 +24,7 @@ $variants = [
   ),
   'nav-subtle' => class_names(
     'flex items-center gap-related rounded-container px-row-x py-1.5 pointer-coarse:py-row-y-md',
-    $props['current'] ? 'bg-muted font-medium text-strong' : 'text-muted hover:bg-muted/60 hover:text-strong active:bg-muted'
+    $props['current'] ? 'bg-muted font-medium text-primary' : 'text-muted hover:bg-muted/60 hover:text-strong active:bg-muted'
   ),
 ];
 

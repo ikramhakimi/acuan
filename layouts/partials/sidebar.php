@@ -7,8 +7,8 @@
  * Data:      The layout sets $sidebar: id (connects the Menu button to the navigation), label (name of the
  *            navigation for screen readers), brand, href (brand link) and groups.
  *            A group has links (link props), or sections that each have a title and links.
- *            A group with a title folds, as do sections. Only one per level is open at a time, because
- *            <details> elements with the same name close each other. Those with the current page start open.
+ *            A group with a title folds and starts open. Sections start closed, except the one
+ *            with the current page. Each opens and closes on its own.
  *            Optional finder is the label of a field that filters the links by name. It needs sidebar.js.
  */
 $sidebar_classes = class_names(
@@ -85,7 +85,7 @@ $has_current = fn (array $links): bool => in_array(true, array_column($links, 'c
           'count_class'   => 'group-open/nav:hidden',
         ];
         ?>
-        <details class="sidebar-group group/nav" name="<?= e($sidebar['id']); ?>-groups"<?= attributes(['open' => $has_current($group_links)]); ?>>
+        <details class="sidebar-group group/nav" open>
           <?php include __DIR__ . '/sidebar-summary.php'; ?>
           <?php if (!empty($group['links'])): ?>
             <ul class="sidebar-list grid">
@@ -106,7 +106,7 @@ $has_current = fn (array $links): bool => in_array(true, array_column($links, 'c
                   'count_class'   => 'group-open/section:hidden',
                 ];
                 ?>
-                <details class="sidebar-section group/section" name="<?= e($sidebar['id']); ?>-sections"<?= attributes(['open' => $has_current($section['links'])]); ?>>
+                <details class="sidebar-section group/section"<?= attributes(['open' => $has_current($section['links'])]); ?>>
                   <?php include __DIR__ . '/sidebar-summary.php'; ?>
                   <ul class="sidebar-list grid">
                     <?php foreach ($section['links'] as $link): ?>
