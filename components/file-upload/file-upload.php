@@ -4,6 +4,7 @@
  * Purpose:   Lets people choose, check and remove files before they send a form.
  * Structure: field > native file input and its parts. One file is a row: thumbnail, name, buttons.
  *            More files (max_files above 1) are a drop panel, then a grid of cards made from the template.
+ *            Without JavaScript the native input shows instead, because only the browser then knows the chosen file.
  *            The native input keeps the focus, the validation and the chosen files. Behaviour is in file-upload.js.
  * Data:      See file-upload.docs.php.
  */
@@ -53,6 +54,14 @@ $root_attributes = [
   'data-required'  => $props['required'],
 ];
 
+// The button inside the native input only shows without JavaScript. It looks like the one of input with type file.
+$input_classes = class_names(
+  'file-upload-input sr-only noscript:not-sr-only',
+  'file:mr-field-x file:h-control-md file:cursor-pointer file:rounded-control file:border file:border-solid file:border-field',
+  'file:bg-muted file:px-control-x-sm file:font-medium file:text-strong pointer-coarse:file:h-control-lg',
+  'disabled:file:cursor-not-allowed disabled:file:text-body js-file-upload-input'
+);
+
 // A label opens the file picker without JavaScript, which a button cannot. It copies the compact secondary button.
 $choose_classes = class_names(
   'file-upload-choose relative inline-flex h-control-compact shrink-0 items-center justify-center rounded-control',
@@ -72,6 +81,7 @@ $choose_classes = class_names(
 
 $panel_classes = class_names(
   'file-upload-panel grid justify-items-center gap-item rounded-container border border-dashed p-container py-section',
+  'noscript:hidden',
   'text-center group-has-[input[aria-invalid=true]]/upload:border-danger',
   'group-data-over/upload:border-primary group-data-over/upload:bg-selected',
   $props['disabled'] ? 'border-border bg-muted' : 'border-control bg-surface',
@@ -81,6 +91,12 @@ $panel_classes = class_names(
 $card_classes = class_names(
   'file-upload-item grid min-w-0 cursor-grab content-start overflow-hidden rounded-container border border-border',
   'bg-surface data-over:border-primary data-over:bg-selected js-file-upload-item'
+);
+
+// Without JavaScript the row still shows a current file, but it cannot show a new one.
+$row_classes = class_names(
+  'file-upload-row flex flex-wrap items-center gap-item rounded-container group-data-over/upload:bg-selected',
+  $has_value ? '' : 'noscript:hidden'
 );
 
 $tile_classes = class_names(
@@ -122,7 +138,7 @@ $card_buttons = [
   class="file-upload-control group/upload relative grid min-w-0 gap-related js-file-upload"
   <?= attributes($root_attributes); ?>
 >
-  <input class="sr-only js-file-upload-input"<?= attributes($control_attributes); ?>>
+  <input class="<?= e($input_classes); ?>"<?= attributes($control_attributes); ?>>
   <?php if ($is_multiple): ?>
     <div class="<?= e($panel_classes); ?>">
       <p class="file-upload-empty text-base text-body"><?= e($empty_label); ?></p>
@@ -157,9 +173,7 @@ $card_buttons = [
       </li>
     </template>
   <?php else: ?>
-    <div
-      class="file-upload-row flex flex-wrap items-center gap-item rounded-container group-data-over/upload:bg-selected"
-    >
+    <div class="<?= e($row_classes); ?>">
       <span class="<?= e($tile_classes); ?>">
         <?php component('icon', ['name' => $props['icon']]); ?>
         <img
@@ -175,7 +189,7 @@ $card_buttons = [
         ><?= e($has_value ? $value['name'] : $empty_label); ?></p>
         <p class="text-sm text-body js-file-upload-meta"><?= $has_value ? 'Current file' : ''; ?></p>
       </div>
-      <div class="flex gap-related">
+      <div class="flex gap-related noscript:hidden">
         <?= $choose_label; ?>
         <?php component('button', $remove_button); ?>
       </div>
@@ -184,7 +198,12 @@ $card_buttons = [
       <input class="js-file-upload-removed" type="hidden" name="<?= e($props['name']); ?>_remove" value="1" disabled>
     <?php endif; ?>
   <?php endif; ?>
-  <p class="file-upload-problem text-sm text-danger js-file-upload-problem" role="alert" hidden></p>
+  <p
+    class="file-upload-problem text-sm text-danger js-file-upload-problem"
+    id="<?= e($id); ?>-problem"
+    role="alert"
+    hidden
+  ></p>
   <p class="sr-only js-file-upload-status" role="status"></p>
 </div>
 <?php $content = ob_get_clean(); ?>
