@@ -59,7 +59,8 @@ $pictures = [
     Every picture with its own corners gets a thin edge, so a pale photo does not fade into a pale page. Image and Avatar
     have it already. For a picture without them, put overlay-border on the element that has the rounded corners. It is
     drawn on top of the picture and takes no space. Leave it out when the picture fills a card or frame that has its own
-    border, and never put two edges on the same picture.
+    border, and never put two edges on the same picture. Cut-out pictures without a background, Comparison and Lightbox do
+    not have one.
   </p>
   <div class="docs-sample mt-item grid grid-cols-2 gap-item rounded-container border border-border bg-surface p-container sm:grid-cols-4">
     <?php foreach ($pictures as $picture): ?>
