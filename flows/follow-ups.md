@@ -181,6 +181,7 @@ The client side of these states is a mockup on `/account`, in `pages/site/data/p
 | `pages/site/data/follow-ups.php` | Records, rules and sample clients | Planned |
 | `pages/dashboard/follow-ups.php` | The queue and the form that records an outcome | Planned |
 | `pages/site/account-checkin.php` | Progress and Concern check-ins | Mockup. The rules are in `pages/site/data/check-in.php` |
+| `pages/site/data/refill.php` | Who can order a prescription product, and what comes first | Mockup. The sample doctor answers after 60 seconds |
 | `pages/site/account-renewal.php` | Renewal check-in | Mockup. The rules are in `pages/site/data/renewal.php` |
 
 ## Rules
@@ -189,10 +190,12 @@ The client side of these states is a mockup on `/account`, in `pages/site/data/p
 - Three attempts per team, 3 days apart.
 - One record is one contact attempt. Records of the same order and product form one chain.
 - A doctor's summary is shown to the client. An internal note never is.
+- One approval covers one order of one pack. The first pack of a new or renewed prescription needs none (**Exists**).
+- A problem after an approval puts it on hold, also when the pack is in the cart. The client asks again in a new check-in (**Exists**).
 - Check the prescription again when the refill order is placed, not only when it is approved.
 - A refill of an Rx product goes through the same cart rule as the first order. See [Rx product](rx-product.md).
 
 ## Open questions
 
 - Confirm the follow-up interval for each product. Kits, serums and shampoo do not all last 30 days.
-- Decide how long an approval stays open before it is cancelled.
+- Decide how long an approval stays open before it is cancelled. In the mockup it has no end date.

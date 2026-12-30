@@ -145,6 +145,7 @@ Do not add a law, a poison group or a penalty to the copy until the clinic has c
 | Doctor has a question | Reply to Doctor | "Our Doctor Has a Question". Reply to Doctor, and products without Rx |
 | Recommended | Recommended for You, and Add to Cart | None. The card opens the product page |
 | Recommended, and ordered | Recommended for You. View Product on the card, and See Care Plan on the page | None. The card opens the product page |
+| Active prescription, next pack not approved | View Product on the card. The page says what comes first, with Check In or See Check-in | None. The card opens the product page |
 | Another product fits better | Talk to Our Doctor | Names the product the doctor chose, with a link to it, and products without Rx |
 | Needs a talk first | Talk to Our Doctor | "Our doctor would like to ask you more first." WhatsApp, and products without Rx |
 | Sold out | Sold out | None. The product page offers WhatsApp |
@@ -154,7 +155,7 @@ All of these exist (**Exists**, `rx_state()` in `pages/site/data/account.php`).
 - With the doctor and Doctor has a question show on every Rx product without an active prescription, because no new assessment can be sent. The other states show only on
   the product they are about. The rest say Start Assessment.
 - A recommendation covers the named product only. The other Rx products stay closed.
-- An active prescription also counts as Recommended for You, except when the last decision about that product says otherwise.
+- An active prescription also counts as Recommended for You while a pack can be ordered, except when the last decision about that product says otherwise.
 
 ## Buying after a recommendation
 
@@ -162,7 +163,8 @@ All of these exist (**Exists**, `rx_state()` in `pages/site/data/account.php`).
 - One recommendation covers one order. After it, the account says Already ordered, and the product page says "You have ordered your pack. Your
   doctor checks in with you before the next one." (**Exists**)
 - The next pack waits for a check-in and the doctor's approval, or a new assessment. See [client-journey.md](client-journey.md).
-- An active prescription is separate: its product can be ordered while it has packs left (**Exists**).
+- An active prescription is separate. Its first pack can be ordered at once, and every later pack after a check-in and the doctor's approval. See
+  [follow-ups.md](follow-ups.md) (**Exists**, `pages/site/data/refill.php`).
 - The server decides, with `can_order()` in `pages/site/data/account.php`. A form sent by hand for any other Rx product is refused (**Exists**).
 - A new assessment replaces the last one, so the product of the old decision leaves the cart (**Exists**).
 - Only a logged-in client can put an Rx product in the cart, so checkout has no log in step of its own for it (**Exists**).
@@ -185,7 +187,7 @@ All of these exist (**Exists**, `rx_state()` in `pages/site/data/account.php`).
 - After a recent illness or surgery the doctor asks a question first. Once the client replies, they still need a talk.
 - The decision is the first card on `/account`, with the product or Message Us. The result page and the list show the doctor's message, and the
   product after the everyday picks. The products inside a recommended kit are not also listed one by one (**Exists**).
-- `RR-006` can always be ordered by a logged-in client through the demo prescription, while it has packs left.
+- Every client has the demo prescription of `RR-006`. Its first pack is ordered already, so the next one needs an approval.
 - Someone who starts the assessment without a product gets the everyday picks, or a question first after an illness.
 
 ## Files

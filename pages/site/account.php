@@ -82,7 +82,7 @@ $render_follow_up = function (array $item) use ($shop): void {
     ],
   ];
 
-  if ($action === 'refill' && !$can_refill) {
+  if ($action === 'refill' && $item['product']['stock'] < 1) {
     $text = 'This product is sold out right now.';
   }
   ?>

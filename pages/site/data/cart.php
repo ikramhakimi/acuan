@@ -95,6 +95,44 @@ function cart_lines(): array
   return $lines;
 }
 
+/**
+ * Takes out prescription products that the doctor no longer allows, and says why, or returns ''. One that is sold out only stays
+ * out of cart_lines().
+ */
+function cart_refuse(): string
+{
+  $products = shop_products();
+  $messages = [];
+
+  foreach (array_keys($_SESSION['cart'] ?? []) as $id) {
+    $product = $products[$id] ?? null;
+    if ($product === null || !$product['prescription'] || $product['stock'] < 1 || can_order($product)) {
+      continue;
+    }
+
+    unset($_SESSION['cart'][$id]);
+    $messages[] = $product['name'] . ' was taken out of your cart. ' . rx_refusal($product);
+  }
+
+  return implode(' ', $messages);
+}
+
+/**
+ * Sends the client back to the cart with the reason, when a product had to leave it. Nothing is ordered. $draft are fields of the
+ * checkout form that were not checked yet, so the form can show them again.
+ */
+function require_cart_approval(array $draft = []): void
+{
+  $message = cart_refuse();
+  if ($message !== '') {
+    if ($draft !== []) {
+      $_SESSION['checkout_draft'] = $draft;
+    }
+    $_SESSION['cart_message'] = ['ok' => false, 'message' => $message];
+    redirect_to('cart');
+  }
+}
+
 /** How many of one product are in the cart. */
 function cart_quantity(string $id): int
 {
@@ -295,14 +333,7 @@ function cart_change(string $action, string $id, int $quantity): array
   }
 
   if (!can_order($product)) {
-    if ((rx_decision()['product']['id'] ?? '') === $id && rx_ordered($product)) {
-      return [
-        'ok'      => false,
-        'message' => 'You have already ordered this product. Your doctor checks in with you before the next pack.',
-      ];
-    }
-
-    return ['ok' => false, 'message' => 'This product needs a prescription. Start with the free assessment.'];
+    return ['ok' => false, 'message' => rx_refusal($product)];
   }
 
   if ($action === 'swap') {

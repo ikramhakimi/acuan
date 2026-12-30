@@ -64,6 +64,13 @@ const CHECK_IN_STATES = [
     'text'    => 'Your refill request is with your doctor.',
     'action'  => 'result',
   ],
+  'approved' => [
+    'key'     => 'approved',
+    'label'   => 'Refill approved',
+    'variant' => 'success',
+    'text'    => 'Your doctor approved your next pack. You can order one now.',
+    'action'  => 'refill',
+  ],
   'answered' => [
     'key'     => 'answered',
     'label'   => 'Doctor’s advice',
@@ -123,8 +130,8 @@ function check_in_state(string $order_key, string $product_id, string $outcome):
   $result   = $check_in === null ? '' : check_in_result($check_in);
   $state    = CHECK_IN_STATES[$result] ?? null;
 
-  if ($state !== null && $result !== 'refill' && has_refill_request($order_key, $product_id)) {
-    $state['text'] .= ' Your refill request is kept.';
+  if (in_array($result, ['doctor', 'answered'], true) && refill_state($product_id) === 'held') {
+    $state['text'] .= $result === 'doctor' ? ' Your refill request is kept.' : ' Your refill request is on hold.';
   }
 
   return $state;
@@ -162,9 +169,21 @@ function product_state(array $order, string $product_id, ?int $now = null): arra
       return $checked;
     }
 
+    // Nothing waits for the doctor any more: the refill they approved is ordered.
+    $has_check_in = last_check_in(follow_up_key($order), $product_id) !== null;
+    if ($outcome === 'doctor' && $has_check_in) {
+      $outcome = 'done';
+    }
+
     // A check-in without a problem does not take away the renewal that a client still needs.
-    if ($outcome === 'done' && last_check_in(follow_up_key($order), $product_id) !== null && ended_prescription($product_id) !== null) {
+    $ended = ended_prescription($product_id);
+    if ($outcome === 'done' && $has_check_in && $ended !== null) {
       $outcome = 'renew';
+    }
+
+    // Prescription renewed shows only until its first pack is ordered.
+    if ($outcome === 'renew' && ($ended['renewal']['state'] ?? '') === 'plan' && rx_refill_status($product_id) !== 'open') {
+      $outcome = 'done';
     }
 
     $result = FOLLOW_UP_OUTCOMES[$outcome];
@@ -172,7 +191,7 @@ function product_state(array $order, string $product_id, ?int $now = null): arra
       $result['text']   = 'Check in with your doctor before ordering a refill.';
       $result['action'] = 'check_in';
     } elseif ($outcome === 'renew') {
-      $result = RENEWAL_STATES[ended_prescription($product_id)['renewal']['state'] ?? ''] ?? $result;
+      $result = RENEWAL_STATES[$ended['renewal']['state'] ?? ''] ?? $result;
     }
 
     return ['key' => $outcome] + $result;

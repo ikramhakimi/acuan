@@ -24,12 +24,15 @@ function preview_states(string $page): array
       'cart-picks'       => $order('cart', "Empty Cart, Doctor's Picks", 'Care plan ready, nothing added yet', 'plan'),
       'cart-products'    => $order('cart', 'Cart with Products', 'Two products, as a guest'),
       'cart-rx'          => $order(
-        'cart', 'Cart with a Prescription', 'A prescription product, one pack at most', 'using'
+        'cart', 'Cart with a Prescription', 'A prescription product, one pack at most', 'checkin-approved'
+      ),
+      'cart-rx-refused'  => $order(
+        'cart', 'Prescription Not Approved', 'Taken out of the cart, with the reason', 'checkin-held'
       ),
       'cart-removed'     => $order('cart', 'Product Removed', 'With the option to undo'),
       'cart-error'       => $order('cart', 'Cart with an Error', 'More than we have in stock'),
       'checkout-guest'   => $order('checkout', 'Checkout, Guest', 'Empty form'),
-      'checkout-account' => $order('checkout', 'Checkout, Logged In', 'Details filled in', 'using'),
+      'checkout-account' => $order('checkout', 'Checkout, Logged In', 'Details filled in', 'checkin-approved'),
       'checkout-errors'  => $order('checkout', 'Checkout with Errors', 'Every field is wrong'),
       'payment-atome'    => $order('checkout/payment', 'Pay with Atome', 'Payment schedule'),
       'payment-card'     => $order('checkout/payment', 'Pay by Card or Bank', 'Full amount today'),
@@ -38,7 +41,7 @@ function preview_states(string $page): array
     ];
 
     $groups = [
-      'Cart'                 => ['cart-empty', 'cart-picks', 'cart-products', 'cart-rx', 'cart-removed', 'cart-error'],
+      'Cart'                 => ['cart-empty', 'cart-picks', 'cart-products', 'cart-rx', 'cart-rx-refused', 'cart-removed', 'cart-error'],
       'Checkout and Payment' => ['checkout-guest', 'checkout-account', 'checkout-errors', 'payment-atome', 'payment-card'],
       'Order Placed'         => ['complete-guest', 'complete-account'],
     ];
@@ -127,7 +130,13 @@ function preview_states(string $page): array
         'rx-talk'        => $state('Rx Needs a Talk', 'The doctor asks more first', 'A-1042') + $target,
       ];
       if ($is_product) {
-        $states['using']       = $state('Active Prescription', 'One pack at a time', 'A-1042') + ['id' => 'RR-006'];
+        $refill  = ['id' => 'RR-006'];
+        $states += [
+          'using'            => $state('Active Prescription', 'Check in before the next pack', 'A-1042') + $refill,
+          'checkin-refill'   => $state('Refill Requested', 'No problems, waiting for approval', 'A-1042') + $refill,
+          'checkin-approved' => $state('Refill Approved', 'Can order one pack now', 'A-1042') + $refill,
+          'checkin-held'     => $state('Refill on Hold', 'A side effect after the request', 'A-1042') + $refill,
+        ];
         $states['rx-sold-out'] = $product('RR-012', 'Rx Sold Out', 'None left');
       }
 
@@ -136,6 +145,7 @@ function preview_states(string $page): array
         'Availability'      => ['in-stock', 'sold-out', 'rx', 'rx-sold-out'],
         'Assessment and Rx' => [
           'pending', 'question', 'rx-recommended', 'rx-ordered', 'rx-alternative', 'rx-talk', 'using',
+          'checkin-refill', 'checkin-approved', 'checkin-held',
         ],
       ] : [];
 
@@ -164,6 +174,9 @@ function preview_states(string $page): array
     'checkin-answer'         => $state('Doctor Answered', 'Stop for now, free consultation offered', 'A-1042'),
     'checkin-stopped'        => $state('Doctor Answered, No Offer', 'The client stopped using it', 'A-1042'),
     'checkin-refill'         => $state('Refill Requested', 'No problems, waiting for approval', 'A-1042'),
+    'checkin-approved'       => $state('Refill Approved', 'Can order one pack now', 'A-1042'),
+    'checkin-ordered'        => $state('Refill Ordered', 'The approval is used, a new check-in comes next', 'A-1042'),
+    'checkin-held'           => $state('Refill on Hold', 'A side effect after the request', 'A-1042'),
     'checkin-done'           => $state('Check-in Done', 'Shampoo, going well', 'A-1042'),
     'checkin-little'         => $state('Little Progress', 'Shampoo, free assessment offered', 'A-1042'),
     'checkin-concern-sent'   => $state('Problem Sent', 'A new round, with our doctor', 'A-1042'),
@@ -172,6 +185,7 @@ function preview_states(string $page): array
   if ($page === 'site/account-consultation') {
     $states += ['new' => $state('New Client', 'No consultation offered yet')] + $consultations + [
       'checkin-answer'         => $check_ins['checkin-answer'],
+      'checkin-held'           => $check_ins['checkin-held'],
       'checkin-concern-answer' => $check_ins['checkin-concern-answer'],
       'consult-errors'         => $state('With Errors', 'Nothing chosen') + ['account' => 'consult-offer'],
     ];
@@ -400,6 +414,7 @@ function preview_session(string $key, array $state): array
   } elseif ($key === 'closed') {
     $assessment['reviewed'] = clinic_date('j F Y', $now - 86400);
   } elseif ($key === 'plan') {
+    $rx['issued_at']             = $now;
     $rx['issued']                = clinic_date('j F Y', $now);
     $rx['until']                 = clinic_date('j F Y', $now + 180 * 86400);
     $records['prescriptions'][]  = $rx;
@@ -490,6 +505,9 @@ function preview_check_in(string $key, array $records): array
     'checkin-answer'         => ['RR-006', ['refill' => ['no'], 'side_effects' => ['mood']] + $good],
     'checkin-stopped'        => ['RR-006', ['usage' => ['stopped'], 'refill' => ['no']] + $good],
     'checkin-refill'         => ['RR-006', ['refill' => ['yes']] + $good],
+    'checkin-approved'       => ['RR-006', ['refill' => ['yes']] + $good],
+    'checkin-ordered'        => ['RR-006', ['refill' => ['yes']] + $good],
+    'checkin-held'           => ['RR-006', ['refill' => ['yes']] + $good],
     'checkin-done'           => ['RR-001', $good],
     'checkin-little'         => ['RR-001', ['change' => ['same']] + $good],
     'checkin-concern-sent'   => ['RR-006', ['problem' => ['scalp'], 'started' => ['week']]],
@@ -503,7 +521,7 @@ function preview_check_in(string $key, array $records): array
 
   $order      = follow_up_key($records['orders'][0]);
   $assessment = $records['assessments'][0];
-  $is_new     = in_array($key, ['checkin-doctor', 'checkin-concern-sent'], true);
+  $is_new     = in_array($key, ['checkin-doctor', 'checkin-refill', 'checkin-concern-sent'], true);
   $message    = strpos($key, 'checkin-concern-') === 0 ? 'My scalp has been red and itchy for three days, mostly at the crown.' : '';
   $check_in   = preview_check_in_record($product_id, $order, $answers, $is_new ? 0 : 3600, $message);
   $follow_up  = ['outcome' => in_array($key, ['checkin-done', 'checkin-little'], true) ? 'done' : 'doctor'];
@@ -515,8 +533,37 @@ function preview_check_in(string $key, array $records): array
     $follow_up['refill_requested_at'] = $check_in['sent_at'];
   }
 
+  $check_ins = [$check_in];
+  if ($key === 'checkin-held') {
+    // The client asked first, and reported a side effect later.
+    $check_ins[0]['sent_at']         -= 86400;
+    $follow_up['refill_requested_at'] = $check_ins[0]['sent_at'];
+    $check_ins[]                      = preview_check_in_record(
+      $product_id,
+      $order,
+      ['refill' => ['no'], 'side_effects' => ['mood']] + $good,
+      3600
+    );
+    $check_ins[1]['id']               = 'preview-problem';
+    $check_ins[1]['offer']            = 'C-0318';
+  }
+
+  $orders = [];
+  if ($key === 'checkin-ordered') {
+    $orders[] = preview_confirmation_order([
+      'number'   => 'RR-' . clinic_date('ymd', time()) . '-6142',
+      'date'     => clinic_date('j F Y', time()),
+      'state'    => 'ordered',
+      'arrival'  => 'Arrives in 1–2 working days',
+      'tracking' => '',
+      'lines'    => [$product_id => 1],
+      'details'  => $records['orders'][0]['details'],
+    ], SAMPLE_EMAIL);
+  }
+
   return [
-    'check_ins'  => [$assessment['number'] => [$check_in]],
+    'orders'     => $orders,
+    'check_ins'  => [$assessment['number'] => $check_ins],
     'follow_ups' => [$order => [$product_id => $follow_up]],
     'rounds'     => $message === '' ? [] : [$assessment['number'] => [[
       'reason'       => 'concern',
@@ -563,7 +610,7 @@ function preview_order_session(string $key, string $account): array
     $session         = preview_session($account, preview_states('site/account')['states'][$account]);
     $session['cart'] = [];
 
-    if ($account === 'using') {
+    if (in_array($account, ['checkin-approved', 'checkin-held'], true)) {
       $session['cart'] = ['RR-001' => 1, 'RR-006' => 1];
     } elseif ($account === 'ordered') {
       $order = $session['preview_records']['orders'][0];
@@ -666,6 +713,7 @@ function preview_order_records(string $key, array $sample, array $plan, array $r
   $plan['sent']     = clinic_date('j F Y', $ordered - 2 * 86400);
   $plan['reviewed'] = clinic_date('j F Y', $ordered - 86400);
   $rx['issued']     = $plan['reviewed'];
+  $rx['issued_at']  = $ordered - 86400;
   $rx['until']      = clinic_date('j F Y', $ordered + 179 * 86400);
   $rx['is_valid']   = !$expired;
   $rx['refills']    = $expired ? 0 : $rx['refills'];
@@ -673,6 +721,7 @@ function preview_order_records(string $key, array $sample, array $plan, array $r
   $order = [
     'number'   => 'RR-' . clinic_date('ymd', $ordered) . '-3816',
     'date'     => clinic_date('j F Y', $ordered),
+    'at'       => $ordered,
     'state'    => $age < 2 ? $key : 'delivered',
     'arrival'  => 'Arrives ' . clinic_date('j F', $delivered),
     'tracking' => $key === 'ordered' ? '' : $sample['orders'][0]['tracking'],

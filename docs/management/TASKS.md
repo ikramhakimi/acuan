@@ -818,7 +818,7 @@ all three.
 - Acceptance criteria:
   - The 18 criteria in the spec
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
-- Relevant files: `pages/site/account-checkin.php`, `pages/site/data/check-in.php`, `pages/site/data/renewal.php`, `pages/site/data/product-state.php`, `pages/site/data/consultation.php`, `pages/site/account.php`. Flow: `flows/follow-ups.md`. Spec: `docs/management/NEXT-TASK.md`
+- Relevant files: `pages/site/account-checkin.php`, `pages/site/data/check-in.php`, `pages/site/data/renewal.php`, `pages/site/data/product-state.php`, `pages/site/data/consultation.php`, `pages/site/account.php`. Flow: `flows/follow-ups.md`. Spec: `docs/management/specs/TASK-032.md`
 - Verification: Checked on 30 December 2026: all 18 criteria of the spec met, on PHP 7.4 and 8.2 and in Chrome at 1440px and 390px. Both check-ins to each result, the doctor's answer and its booking, joined rounds, a renewal after a check-in at 13 and 14 days, wrong and large photos, double send, no JavaScript, keyboard, Log Out, and previews that leave the live session unchanged. Code review passed after one correction. Not tested: Safari, Firefox and a screen reader. The owner accepted the UI: "UI TASK-032 OK"
 
 ### TASK-033 · Renewal page
@@ -857,20 +857,20 @@ all three.
 
 ### TASK-035 · Rx refill approval
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: M
-- Assignee: Developer
-- Model: gpt-6.3-astra
+- Assignee: Claude
+- Model: claude-opus-5-6
 - Effort: high
-- Approved: No
+- Approved: 2026-12-31, owner: "approve, bagi codex build". Then "ok commit file cart tu, lepas ko build lah. biarkan codex"
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016, TASK-024, TASK-025, TASK-026
-- Description: Rx refill: the account, cart and checkout all check the same approval. Needs phase 4 of the Rx tasks
+- Description: A client asks for the next pack of a prescription product, and can order it once the doctor approves. The account, cart and checkout all follow the same approval
 - Acceptance criteria:
-  - The description is true on the local site
+  - The 15 criteria in the spec
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
-- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: `pages/site/data/refill.php` (new), `pages/site/data/account.php`, `pages/site/data/check-in.php`, `pages/site/data/cart.php`, `pages/site/checkout-payment.php`, `pages/site/data/preview-states.php`. The full list is in the spec. Flow: `flows/follow-ups.md`. Spec: `docs/management/NEXT-TASK.md`
+- Verification: Checked on 31 December 2026, on PHP 7.4 and 8.2 and in Chrome at 1440px and 390px: all 15 criteria of the spec, and 618 links to preview states. The code review found two major and five minor points, all corrected. Not tested: Safari, Firefox and a screen reader. The owner accepted the UI: "UI TASK-035 OK, commit"
 
 ## M6. Supporting pages
 

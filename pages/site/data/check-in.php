@@ -5,7 +5,7 @@
 //   id, type ('progress' or 'concern'), order (its follow_up_key()), product, sent_at, answers, photos (how many),
 //   message, and offer (the number of the free consultation that the doctor offers in the answer, or '').
 // A concern also opens or joins a round of the assessment: see renewal.php. $_SESSION['follow_ups'] gets the outcome, for
-// product_state(). A refill request is kept there too, so no later answer removes it. TASK-035 approves it.
+// product_state(). A refill request is kept there too, so no later answer removes it. The answer to it is in refill.php.
 // The questions, the messages and the decisions are samples: a doctor must confirm them before launch.
 
 const CHECK_IN_MESSAGE_LENGTH = 1000;
@@ -34,6 +34,14 @@ const CHECK_IN_NOTES = [
   'stopped'     => 'Thank you for telling me that you stopped using {product}. Don’t start again yet. Message us and tell us why you '
     . 'stopped, so we can find what suits you.',
   'other'       => 'I read what you wrote about {product}. We’ll message you on WhatsApp to ask a little more.',
+];
+
+// Status of the check-in that asked for the next pack, by refill_request_state().
+const REFILL_STATUSES = [
+  'pending'  => ['label' => 'With your doctor', 'variant' => 'info'],
+  'approved' => ['label' => 'Refill approved', 'variant' => 'success'],
+  'used'     => ['label' => 'Refill ordered', 'variant' => 'success'],
+  'held'     => ['label' => 'Refill on hold', 'variant' => 'warning'],
 ];
 
 // The problems that the doctor wants to talk about in a free consultation.
@@ -126,20 +134,10 @@ function check_in_assessment(string $product_id): ?array
   return null;
 }
 
-/** Whether a check-in can ask for the next pack: the prescription is active, and there is no request yet. */
-function can_request_refill(array $product, string $order_key): bool
+/** Whether a check-in can ask for the next pack: the prescription is active, and no request waits or is approved. */
+function can_request_refill(array $product): bool
 {
-  $active = array_filter(
-    $product['prescription'] ? account_prescriptions(true) : [],
-    fn (array $item): bool => $item['is_active'] && $item['product']['id'] === $product['id']
-  );
-
-  return $active !== [] && !has_refill_request($order_key, $product['id']);
-}
-
-function has_refill_request(string $order_key, string $product_id): bool
-{
-  return isset($_SESSION['follow_ups'][$order_key][$product_id]['refill_requested_at']);
+  return $product['prescription'] && in_array(rx_refill_status($product['id']), ['check_in', 'held'], true);
 }
 
 /** Every check-in, oldest first, each with the number of its assessment. */
@@ -219,7 +217,7 @@ function is_check_in_read(array $check_in): bool
 
 /**
  * Where a check-in stands: 'doctor' (a problem, not read yet), 'answered', 'refill' (no problem, but the next pack waits for the
- * doctor), 'little' (little progress with an everyday product) or 'done'.
+ * doctor), 'approved' (the next pack can be ordered), 'little' (little progress with an everyday product) or 'done'.
  */
 function check_in_result(array $check_in): string
 {
@@ -227,8 +225,9 @@ function check_in_result(array $check_in): string
     return is_check_in_read($check_in) ? 'answered' : 'doctor';
   }
 
-  if (has_refill_request($check_in['order'], $check_in['product'])) {
-    return 'refill';
+  $request = ['pending' => 'refill', 'approved' => 'approved'][refill_state($check_in['product'])] ?? '';
+  if ($request !== '') {
+    return $request;
   }
 
   $is_little = in_array($check_in['answers']['change'], [['same'], ['unsure']], true);
@@ -239,9 +238,10 @@ function check_in_result(array $check_in): string
 /** Status of one check-in in a list. A refill request belongs to the check-in that asked for it. */
 function check_in_status(array $check_in): array
 {
-  $result  = check_in_result($check_in);
-  $is_open = $result !== 'refill' || ($check_in['answers']['refill'] ?? []) === ['yes'];
-  $state   = $is_open ? CHECK_IN_STATES[$result] ?? null : null;
+  $state = check_in_problem($check_in) === '' ? null : CHECK_IN_STATES[check_in_result($check_in)];
+  if ($state === null && ($check_in['answers']['refill'] ?? []) === ['yes']) {
+    $state = REFILL_STATUSES[refill_request_state($check_in['product'], $check_in['sent_at'])];
+  }
 
   return $state === null
     ? ['label' => 'No problems found', 'variant' => 'success']
@@ -352,7 +352,7 @@ function save_check_in(array $order, array $product, array $assessment, array $c
   if ($wants_refill) {
     $follow_up['refill_requested_at'] = $check_in['sent_at'];
   }
-  $follow_up['outcome'] = $problem !== '' || isset($follow_up['refill_requested_at']) ? 'doctor' : 'done';
+  $follow_up['outcome'] = $problem !== '' || $wants_refill ? 'doctor' : 'done';
 
   $_SESSION['follow_ups'][follow_up_key($order)][$product['id']] = $follow_up;
 }

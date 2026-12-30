@@ -2,6 +2,17 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-035, Rx refill approval · 31 December 2026 · Passed after one correction
+
+Reviewed: the changed files, by the `code-reviewer` agent, twice. Claude built it.
+
+- Major, fixed: after two days the newest demo order counted as the client's own order and used up an approval, because demo dates move with today.
+  `product_order_times()` in `pages/site/data/refill.php`.
+- Major, fixed: a hold after the doctor asked to talk ended when the client replied or sent a new assessment. `product_problem_times()`.
+- Minor, all fixed: two points in the preview Refill on Hold, checkout details lost when a product is refused, a wrong next step for a pack that was never
+  ordered, and old texts.
+- To know: while the doctor reads a reply about an assessment, a new check-in without a problem can still get a refill approved, because it is newer.
+
 ## TASK-075, 076, 077 and 078, pictures, product rows, refill card and preview groups · 31 December 2026 · Passed after fixes
 
 Reviewed: the changed files, by the `code-reviewer` agent, once. Claude built them, and checked the fixes by script. No agent reviewed the fixes.
@@ -20,7 +31,7 @@ Reviewed: the changed files, by the `code-reviewer` agent, twice. Claude built i
 - Major, fixed: Pick a Time in a preview opened Live. Two states were added to the Consultation group.
 - Minor, all fixed: Pick a Time was missing after a second problem, a Problem form over 8 MB opened at the wrong step, a finished consultation was still
   offered, and three points of formatting.
-- Open for TASK-035: Finas Blue can still be ordered with its active prescription after the doctor says to stop.
+- Closed by TASK-035: Finas Blue could still be ordered with its active prescription after the doctor said to stop.
 - Note: a page load stopped for 30 seconds in some test runs. 36 later loads were normal. The cause is not known.
 
 ## Merge of `rr-task-033` into `sites-RRClinic` · 30 December 2026 · Checked by the master

@@ -234,7 +234,7 @@ function account_message_button(array $assessment): array
 /**
  * Products of a care plan: the picks of $assessment, then the Rx product the doctor chose. $ordered_ids are the ones the
  * client already has. $prescription is a record of account_prescriptions(), or null. Its product comes last. While the
- * prescription is active, it shows the dosage and can be ordered again.
+ * prescription is active, it shows the dosage, and can be ordered or says what comes first.
  */
 function account_assessment_picks(array $assessment, array $ordered_ids, ?array $prescription = null): void
 {
@@ -264,11 +264,18 @@ function account_assessment_picks(array $assessment, array $ordered_ids, ?array 
       <?php
       $product = $prescription['product'];
       $note    = '<span class="font-medium text-strong">Dosage:</span> ' . e($prescription['directions']);
-      $end     = $cart_button($product);
+      $status  = $prescription['is_active'] ? rx_refill_status($product['id']) : '';
+      $end     = '';
+
+      if ($status === 'open') {
+        $end = $cart_button($product);
+      } elseif ($status !== '') {
+        $end   = component_html('button', ['variant' => 'secondary'] + rx_refill_button($product, $status));
+        $note .= '<br>' . e(REFILL_TEXTS[$status]);
+      }
 
       if (!$prescription['is_active']) {
         $note = e($prescription['is_valid'] ? 'No packs left to order.' : 'Expired on ' . $prescription['until'] . '.');
-        $end  = '';
       }
 
       $link = component_html('link', [

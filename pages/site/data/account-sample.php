@@ -5,11 +5,12 @@
 // He is a man because every prescription product in the catalogue contains finasteride or dutasteride.
 // Fake personal data. A doctor must approve the notes, directions and refill rules before any real use.
 //
-// orders:        newest first. lines are product ID => quantity. Prices come from the catalogue.
+// orders:        newest first. at is the time of date. lines are product ID => quantity. Prices come from the catalogue.
 // supply:        product ID => [days left, days in one pack], for products in use.
 // assessments:   outcome is a key of SAMPLE_NOTES in account.php. picks are product IDs. reviewed is the closing date of a closed one.
 //                question, asked and reply_by are only for one that waits for a reply. reply_by is 14 days after asked.
-// prescriptions: valid for 6 months. refills is how many packs are left before any order made in this session.
+// prescriptions: valid for 6 months. issued_at is the time of issued. An order after it uses the first pack: see refill.php.
+//                refills is how many packs are left before any order made in this session.
 // consultation:  a sample for the previews, and the result text of a real one. In Live a check-in creates the offer: see check-in.php.
 //                place, at, result and change are for a booking.
 //                result is '', 'done' or 'missed'. See consultation.php.
@@ -34,6 +35,7 @@ return [
     [
       'number'   => $number('-1 day', '3816'),
       'date'     => $date('-1 day'),
+      'at'       => $time('-1 day'),
       'state'    => 'shipped',
       'arrival'  => 'Arrives ' . $short('+1 day'),
       'tracking' => 'J&T Express, MY48231907',
@@ -43,6 +45,7 @@ return [
     [
       'number'         => $number('-25 days', '6142'),
       'date'           => $date('-25 days'),
+      'at'             => $time('-25 days'),
       'state'          => 'delivered',
       'arrival'        => 'Delivered ' . $short('-23 days'),
       'delivered_at'   => $time('-23 days'),
@@ -54,6 +57,7 @@ return [
     [
       'number'       => $number('-52 days', '2075'),
       'date'         => $date('-52 days'),
+      'at'           => $time('-52 days'),
       'state'        => 'delivered',
       'arrival'      => 'Delivered ' . $short('-51 days'),
       'delivered_at' => $time('-51 days'),
@@ -64,6 +68,7 @@ return [
     [
       'number'       => $number('-81 days', '9254'),
       'date'         => $date('-81 days'),
+      'at'           => $time('-81 days'),
       'state'        => 'delivered',
       'arrival'      => 'Delivered ' . $short('-80 days'),
       'delivered_at' => $time('-80 days'),
@@ -101,6 +106,7 @@ return [
       'product'    => 'RR-006',
       'doctor'     => 'rujhan',
       'issued'     => $date('-82 days'),
+      'issued_at'  => $time('-82 days'),
       'until'      => $date('+98 days'),
       'is_valid'   => true,
       'refills'    => 2,
@@ -112,6 +118,7 @@ return [
       'product'    => 'RR-008',
       'doctor'     => 'safwan',
       'issued'     => $date('-300 days'),
+      'issued_at'  => $time('-300 days'),
       'until'      => $date('-118 days'),
       'is_valid'   => false,
       'refills'    => 0,

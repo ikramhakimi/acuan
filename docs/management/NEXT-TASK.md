@@ -1,248 +1,214 @@
 # Next task
 
-- Task: TASK-032
-- Title: Check-in page
-- Prepared: 30 December 2026, checked against the code at commit ad47616
+- Task: TASK-035
+- Title: Rx refill approval
+- Prepared: 31 December 2026, checked against the code at commit 510b444 and the uncommitted cart changes on top of it
 
-Built by Claude in this chat, on `sites-RRClinic`. No core change is needed, so nothing goes to `main` first.
+No core change is needed, so nothing goes to `main` first. Flow: `flows/follow-ups.md`, "Rx refill and renewal".
 
 ## Goal
 
-After delivery, a client opens Check In on `/account`, says how it is going or what is wrong, adds photos, and gets a clear result. A problem
-reaches a doctor the same day.
+A client asks for the next pack of a prescription product, gets the doctor's answer, and can then order one pack. Without that answer, or after
+the doctor says to stop, no page, cart or checkout lets them order it.
 
 ## Current behavior
 
-- Check In opens WhatsApp (`pages/site/account.php`, `$render_follow_up`). There is no check-in page.
-- `product_state()` in `pages/site/data/product-state.php` reads `$_SESSION['follow_ups'][order][product]['outcome']`. Only previews write it.
-- **In Live, nobody can check in today.** The shampoo and Root Activator show Follow-up soon, which has no button, until 3 days from now. Finas Blue
-  shows On its way, because a new pack was sent yesterday, although the client already uses an older one.
-- Rounds only know a renewal. `open_renewal()` counts every round as one, and `with_round()` always writes a renewal message. It shows the latest
-  round and the first answers, so a second round would hide the message of the first.
-- `recent_check_in()` in `pages/site/data/renewal.php` reads only `sent_at`, for the whole assessment. Two faults would follow from real check-ins:
-  - A check-in about the shampoo would let a renewal of Finas Blue skip its side effect question.
-  - A side effect told in the check-in would be lost, and the renewal would be approved.
-- `photo_step()` makes every photo required, and `can_leave()` in `assessment.js` waits for all of them. It does not know a text field.
-- The free consultation is a demo record. In Live every client has it from the start, without a check-in.
-- PHP accepts 8 MB per form. The browser makes each photo at most 2 MB, so three fit.
+- `can_order()` (`pages/site/data/account.php:358`) says yes for any active prescription. A script confirmed it: a logged-in client can order Finas
+  Blue without asking, and still can after a side effect and the answer "Please stop taking Finas Blue".
+- A refill request is `refill_requested_at` in `$_SESSION['follow_ups'][order][product]` (`pages/site/data/check-in.php:353`). Nothing answers it:
+  `check_in_result()` returns `refill` for good, and `can_request_refill()` never allows a second request.
+- `save_check_in()` keeps the outcome `doctor` while a request exists, so the card says With your doctor for good.
+- `cart_lines()` silently drops a product that `can_order()` refuses. `checkout-payment.php:23` then places a smaller order, with another total than the client saw.
+- The demo prescription has no `issued_at` and demo orders have no `at`, so the code cannot tell a first order from a refill.
+- `rx_state()` returns `start` for a product that cannot be ordered. A client with an active prescription would be told to start an assessment.
+- `checkin-refill` in `preview-states.php` is one hour old, so it would show as approved once requests get an answer.
+- `cart-rx` and `checkout-account` put Finas Blue in the cart of the `using` client, who has no approval.
 
 ## Required change
 
-### 1. The way in, on `/account`
+- A refill request gets the doctor's answer after 60 seconds, like a renewal. Without a problem it is approved.
+- One approval lets the client order one pack, once. The next pack needs a new check-in.
+- The first pack of a new or renewed prescription needs no extra approval, because the doctor has just prescribed it.
+- A problem reported after an approval stops it at once, also when the pack is already in the cart.
+- A request sent with a problem, or before one, is put on hold. The client asks again in a new check-in once their doctor says they can continue.
+- The account, prescriptions, care plan, shop, product page, cart and checkout all follow the same rule, and say what to do next.
+- The approval is checked again when the order is placed. If it is gone, nothing is ordered, and the cart says why.
+- Buy Again adds the other products, and says why the prescription product was left out.
+- New preview states show the refill as requested, approved, ordered and on hold, and a cart that refuses the product.
 
-A check-in is about one product. It belongs to the latest delivered order with that product.
+## Build details
 
-| Product row | Buttons |
-| --- | --- |
-| Follow-up soon, today, waiting for your reply, closed. Done, for an Rx product | **Check In** |
-| On its way, when an earlier pack was delivered | **Check In**, with "Already using it? Tell us how it's going." The status stays On its way |
-| Done, for an everyday product | Order Refill, and the link **Report a Problem** |
-| With your doctor, after a check-in, and Doctor's advice | **See Check-in**, and the link **Report a Problem** |
-| Stopped, renew, and With your doctor without a saved check-in | As today, and the link **Report a Problem** |
-| On its way, first pack | None, as today |
+### 1. The rule, in a new `pages/site/data/refill.php`
 
-- Follow-up soon says "We'll message you on {date}, or you can check in now."
-- Every button and link has the product name in its accessible name. No check-in opens WhatsApp. Message Us stays WhatsApp.
+Loaded by `account.php`. An approval is worked out from the records each time. Do not store an `approved` value: Log Out and the previews then need no extra work.
 
-### 2. The page, `/account/checkin?product=rr-001`
+Three things give permission for **one order of one pack**:
 
-Uses the `assessment` layout, with "Check-in progress" and Exit Check-in. Each address works without JavaScript.
-
-| Address | Shows |
-| --- | --- |
-| `?product=` | The result, when this delivery has a check-in. Otherwise the choice: **How It's Going** or **Something Is Wrong**, as two links |
-| `&type=progress` | The Progress form. While the latest check-in of this product is with a doctor, the result instead |
-| `&type=concern` | The Concern form. Always open for a delivered product |
-| No product, a wrong one, or one never delivered | "Nothing to Check In Yet", with Back to Account. Never a form |
-
-A guest goes to `/login`. A post from another site gets 403.
-
-### 3. Progress
-
-| Step | Question | Answers |
+| Permission | Counts from | Also needs |
 | --- | --- | --- |
-| 1 | Photos | Top of your head, Front hairline, and Crown (optional) |
-| 2 to 4 | Usage, change and shedding | The same three questions as a renewal |
-| 5, only an Rx product with an active prescription | Would you like your next pack? | Yes, ask my doctor. Not now |
-| Last | Have you noticed any of these? | Rx product: the list of the renewal. Everyday product: Itchy or irritated scalp, Redness, Dry or flaky scalp, Oilier hair, None of these. Button: Send Check-in |
+| First pack of a prescription | `issued_at` of the active prescription | An active prescription |
+| Approved refill | `refill_requested_at`, once `REVIEW_SECONDS` have passed | An active prescription |
+| Recommended product | `sent_at` of the assessment | As today: `rx_decision()` names it, and `newer_renewal()` is not `pending` or `advice` |
 
-The first matching row decides:
+Look at what happened to the product at or after that time. **The first event decides:**
 
-| Answers | Result |
-| --- | --- |
-| Stopped, worse, or any side effect | With your doctor, today. A refill request is kept, and shown |
-| Wants the next pack | With your doctor: "Your refill request is with your doctor." It stays there until TASK-035 adds the approval |
-| About the same, or not sure, for an everyday product | Follow-up done, with a free assessment offered. Order Refill stays |
-| Anything else | Follow-up done |
+- an order with the product: the permission is used
+- a check-in about the product with a problem (`check_in_problem()` is not `''`), read or not: it is on hold
+- `rx_decision()` is `talk` and the assessment asked about this product: on hold, from the `sent_at` of the assessment
+- none of these: it is open
 
-More shedding alone is not a problem, because it can be normal in the first weeks.
+`can_order()` for an Rx product: in stock, logged in, and at least one permission open. For products without a prescription nothing changes.
 
-### 4. Concern
+- Compare orders by `at`. Demo orders count only for the first pack of a demo prescription, because their dates move with today. For everything else, count the orders
+  of the session. Corrected after the code review.
+- A talk still counts while the doctor reads the client's reply, and after a new assessment replaces that one. Corrected after the code review.
+- The request is the newest `refill_requested_at` of the product over all orders in `follow_ups`. A newer delivery must not lose it.
+- A problem with another product does not count, even when it joined the same round.
+- An approval has no end date. It ends when it is ordered, put on hold, or when the prescription ends. A prescription that ended leads to the renewal, as today.
 
-| Step | Question | Answers |
-| --- | --- | --- |
-| 1 | What is wrong? Select all that apply | I feel unwell or have a side effect. My scalp is itchy, sore or red. I'm losing more hair. I have a bald patch. Something else |
-| 2 | When did it start? | Today or yesterday. In the last week. In the last month. Longer ago |
-| 3 | Photos | The problem, close up. The same area, from further away. Another angle (optional) |
-| 4 | Tell your doctor what happened | Text, required, up to 1,000 characters. The field stops at the limit, because an error would lose the photos. Button: Send to My Doctor |
+### 2. Data
 
-- Step 1 also says: "If you have chest pain, trouble breathing or a swollen face or throat, call 999 now."
-- It always goes to a doctor today, and opens a round with the reason `concern` in `$_SESSION['rounds']`, on the assessment of the product: the
-  one of its prescription, or else the one with it in its picks.
-- **When that assessment has an open round, the concern joins it.** The round keeps its answers, gets the concern beside them, and its 60 seconds start
-  again. A renewal with a concern always ends in doctor's advice, never in a new prescription.
-- While a concern is open, a renewal on the same assessment waits. `/account/renewal` says "Your Doctor Is Looking at a Problem First", with See
-  Check-in. So one assessment never has two open rounds.
+- `account-sample.php`: add `issued_at` to both prescriptions and `at` to every order, from the same day as their texts. Update the comment at the top.
+- `preview-states.php`: the same for its own orders and prescriptions. `plan` gets a prescription issued now.
+- `preview-states.php` lists long pages in `$groups` since TASK-078. Add each new state key to a group too, or it shows above the groups.
+- `account_prescriptions()` keeps counting packs as it does.
 
-### 5. What is saved
+### 3. Status of a product with an active prescription
 
-- `$_SESSION['check_ins'][assessment]` is a list, oldest first: type, order, product, sent_at, answers, number of photos, message and offer.
-- `$_SESSION['follow_ups'][order][product]` gets the outcome: `doctor` or `done`. A refill request is a separate value beside it, so no later answer
-  removes it.
-- The renewal uses only a **Progress** check-in, about **the same product**, under 14 days old. It takes over those answers, so a side effect
-  still ends in doctor's advice.
-- Photos are checked and never stored. Log Out removes everything above.
+One function, for every page. It returns `''` without an active prescription, and otherwise the first row that fits. Stock is not part of it.
 
-### 6. After sending
-
-A 303 to `?product=`, the result page. The card on `/account` shows the same state, and What's Next gets "Today, your doctor reads your check-in"
-while one is open. A concern also shows on its assessment page, with every earlier round and the first answers under Earlier.
-
-| Result | What the client can do |
-| --- | --- |
-| Your Check-in Is with Your Doctor | Nothing now. "Your doctor reads it today." Back to Account |
-| Your Refill Request Is with Your Doctor | Back to Account |
-| Your Doctor Answered | Read the message. Pick a Time when a consultation is offered, or else Message Us |
-| Thank You, No Problems Found, everyday product | Order Refill |
-| The same, with little progress | "Most people see changes after 3 to 6 months", Start Free Assessment, Order Refill. See Assessment while one is open |
-| The same, Rx product | Back to Account |
-
-An answered or done result also has the link Check In Again.
-
-**Your Check-ins**, added on 30 December 2026 at the owner's request ("ya, tambah section Your Check-ins dalam page Assessments"): the first section of
-`/account/assessments`, when there is a check-in. It lists every one, newest first, with the product, type, date, status, the doctor's message and the client's
-own answers.
-
-### 7. The sample doctor, 60 seconds after sending a problem
-
-Status on the card: Doctor's advice, with See Check-in. The side panel offers no refill of that product. The first matching row decides the message:
-
-| Problem | Message | Free consultation |
-| --- | --- | --- |
-| Side effect, Rx product | Stop taking it until we have spoken | Offered |
-| Worse, more hair loss or a bald patch | Your doctor wants to look at it with you | Offered |
-| Side effect or sore scalp, everyday product | Stop using it for a week, then check in again | No |
-| Stopped | Don't start again yet. Tell us why you stopped | No |
-| Something else | Your doctor read it, and will message you on WhatsApp | No |
-
-- For a Concern, "I feel unwell" counts as a side effect. So does a sore scalp, with an Rx product.
-- **The offer now comes from the check-in.** In Live, the consultation card shows only after such an answer. A client with an offer or a booking gets no
-  second one. After a consultation is done, a new check-in can bring a new offer. A walk-in stays paid, and no text here says otherwise.
-- The demo consultation in `account-sample.php` stays as the sample for previews and as the source of the texts.
-
-### 8. Errors
-
-- Everything is sent in one form. The server checks each photo, each answer and the text. With an error nothing is saved: the page opens at the first
-  step with a fault, keeps the answers and the text, and says that the photos must be chosen again.
-- Missing, wrong type and over 5 MB use the messages of `reply_photo_error()`. Over 8 MB in total gets the message of the renewal.
-- **Double send:** the form holds the time of the previous check-in of this product. A second send, or Back and send again, no longer matches it. It saves
-  nothing and shows the result.
-
-### 9. Preview states
-
-**Check-in**, on `/account/checkin`, for Finas Blue unless the text says otherwise. Every result is also in **Client journey** and **Profile**, after the
-follow-ups, so the links between the account pages keep it.
-
-| Key | Name | Description | Also in Client journey |
+| Status | When | Text | Button |
 | --- | --- | --- | --- |
-| `new` | Nothing to Check In | No delivered products yet | It exists |
-| `checkin-choose` | Choose a Check-in | Progress or a problem | No |
-| `checkin-progress` | Progress, Photos | Step 1 of 6 | No |
-| `checkin-last` | Progress, Last Step | Step 6 of 6 | No |
-| `checkin-concern` | Problem, First Step | Step 1 of 4 | No |
-| `checkin-concern-last` | Problem, Last Step | Step 4 of 4 | No |
-| `checkin-errors` | With Errors | A wrong photo and a missing answer | No |
-| `checkin-doctor` | Check-in with Doctor | A side effect, refill request kept | Yes |
-| `checkin-answer` | Doctor Answered | Stop for now, free consultation offered | Yes |
-| `checkin-stopped` | Doctor Answered, No Offer | The client stopped using it | Yes |
-| `checkin-refill` | Refill Requested | No problems, waiting for approval | Yes |
-| `checkin-done` | Check-in Done | Shampoo, going well | Yes |
-| `checkin-little` | Little Progress | Shampoo, free assessment offered | Yes |
-| `checkin-concern-sent` | Problem Sent | A new round, with our doctor | Yes |
-| `checkin-concern-answer` | Problem Answered | Shown on the assessment too | Yes |
+| `open` | A permission is open | One pack at a time. | Add to Cart, or Order Refill |
+| `review` | The last check-in about it has a problem the doctor has not read | Your doctor is reading your check-in. You can order again after they approve it. | See Check-in |
+| `held` | The last check-in about it has a problem, answered | Your doctor answered your check-in. Read their advice before you order again. | See Check-in |
+| `pending` | A request waits for its answer | Your refill request is with your doctor. We’ll message you when it’s approved. | See Check-in |
+| `talk` | It was never ordered, and the doctor wants to talk first | Your doctor would like to talk before you order this. | Message Us |
+| `ordered` | It was ordered, and never delivered | Check in after your pack arrives to ask for the next one. | See Orders |
+| `check_in` | Anything else | Check in with your doctor to ask for your next pack. | Check In |
 
-In a preview, Check In opens Choose a Check-in, Report a Problem opens the first step of a problem, and the last step opens a sent state without sending.
-`renew-check-in` gets the new shape of a check-in.
+Keep these texts in one place. Check In opens `check_in_url($id, 'choose')`, See Check-in opens `check_in_url($id)`. Each button has the product name in its
+accessible name.
+
+### 4. Check-in
+
+- `can_request_refill()`: only with the status `check_in` or `held`. So a client on hold can ask again, and nobody asks while one request waits or is approved.
+- `check_in_result()`, when there is no problem: `refill` while the request waits, new `approved` while it is approved and open, and otherwise `little` or `done`.
+- `save_check_in()`: the outcome is `doctor` with a problem or an open request, otherwise `done`.
+- `product_state()`: when the result of the last check-in is `little` or `done`, treat the outcome `doctor` as `done`. Otherwise the card goes back to With your doctor after the refill is ordered.
+- Card of an approved request: key `approved`, label Refill approved, variant `success`, text "Your doctor approved your next pack. You can order one now.", action
+  `refill`. With a new pack on its way, the status stays On its way and only the text and button change, as today.
+- Result page: "Your Doctor Approved Your Next Pack", "You can order one pack of {product}." The main button is Order Refill with the price, then Back to Account.
+- With a problem, while the doctor reads it: the request "is kept", as today. After the answer, on the card: "Your refill request is on hold." On the result page: "Your
+  refill request for {product} is on hold. Check in again when your doctor says you can continue." An ordered request is not mentioned.
+- Your Check-ins on `/account/assessments`, only for the check-in that asked: With your doctor, Refill approved, Refill ordered, or Refill on hold.
+- Prescription renewed on the card shows only while its first pack is open. After that the card asks for a check-in.
+- On `/account`, "This product is sold out right now" shows only when it is sold out.
+
+### 5. Prescriptions, care plan, shop and product page
+
+- `account-prescriptions.php` and the prescription row of `account_assessment_picks()`: the cart button only with the status `open`. Otherwise the text and button of part 3. The dosage stays.
+- `rx_state()` gets the state `refill`, for an active prescription whose status is not `open`. It comes before `recommended`, and after `sold_out`, a newer renewal, and a
+  question, talk or other product decided about this product. Talk no longer shows once a newer approval is open.
+- `rx_attributes()` returns nothing for `refill`, so it opens no dialog. The card shows View Product and no Recommended for You badge.
+- The buy column shows the text and one button of part 3, in place of Add to Cart. It has no sticky bar, and does not say Sold out or Start Assessment.
+- A recommended product without a prescription keeps its texts: Already ordered, and "You have ordered your pack."
+
+### 6. Cart and checkout
+
+- `cart_change()` refuses with the text of part 3. Without an active prescription the two messages of today stay.
+- `order_again()` adds the reason after "Not added", for a prescription product that is in stock.
+- One new function in `cart.php` finds Rx products in `$_SESSION['cart']` that are in stock but cannot be ordered, takes them out, and returns "{name} was taken out of your
+  cart. {reason}", or `''`.
+- `cart.php` on GET shows that message in its alert. `checkout.php` and `checkout-payment.php` call it first, on GET and POST: with a message, save it in
+  `cart_message` and go to the cart. Nothing is ordered, the other products stay, and the details of the checkout form stay.
+- Paying uses the approval, because the order now exists. A second Confirm Payment, or Back and send again, orders nothing.
+
+### 7. Preview states
+
+| Key | Name | Description | Where |
+| --- | --- | --- | --- |
+| `checkin-refill` | Refill Requested | No problems, waiting for approval | It exists. Sent now, not an hour ago. New on Product, with RR-006 |
+| `checkin-approved` | Refill Approved | Can order one pack now | Client journey, Check-in, Profile, Product with RR-006 |
+| `checkin-ordered` | Refill Ordered | The approval is used, a new check-in comes next | Client journey, Check-in, Profile |
+| `checkin-held` | Refill on Hold | A side effect after the request | Client journey, Check-in, Profile, Product with RR-006 |
+| `using` | Active Prescription | Check in before the next pack | Product. New description |
+| `cart-rx-refused` | Prescription Not Approved | Taken out of the cart, with the reason | Cart. The client of `checkin-held`, with RR-001 and RR-006 in the cart |
+
+- The new check-in states follow `checkin-refill` in the list. `cart-rx-refused` follows `cart-rx`.
+- `cart-rx` and `checkout-account` now use the client of `checkin-approved`, with the same two products.
+- Every link in a preview keeps its state, as today.
 
 ## Allowed files
 
-- `pages/site/account-checkin.php` new: the page and its form
-- `pages/site/data/check-in.php` new: questions, rules, saving, results and messages
-- `src/routes.php` the route
-- `pages/site/account.php` the buttons, the refill rule, the consultation card
-- `pages/site/account-assessment.php` texts of a concern, and all earlier rounds
-- `pages/site/account-assessments.php` the section Your Check-ins
-- `pages/site/account-prescriptions.php` a renewal that waits for a concern
-- `pages/site/account-renewal.php` the same, and the new shape of a check-in
-- `pages/site/partials/account-page.php` answers of a concern
-- `pages/site/partials/assessment-step.php` an optional photo, and a text step
-- `pages/site/partials/assessment.js` Continue with an optional photo, and with a required text
-- `pages/site/data/account.php` load the new file, the delivered order of a product, What's Next, Log Out
-- `pages/site/data/product-state.php` texts, actions and the answered state
-- `pages/site/data/renewal.php` rounds with a reason, joining, and which check-in counts
-- `pages/site/data/consultation.php` the offer from a check-in
-- `pages/site/data/account-sample.php` comments and texts of the offer only
-- `pages/site/data/preview-states.php` the states above
-- `pages/site/data/preview.php` the address of the new page
+- `pages/site/data/refill.php` new: who can order a prescription product, and what to say when they cannot
+- `pages/site/data/account.php` the order rule, the state in the shop, and Buy Again
+- `pages/site/data/account-sample.php` the times of the demo orders and prescriptions
+- `pages/site/data/check-in.php` the answer to a refill request
+- `pages/site/data/product-state.php` the approved and on hold texts on the product card
+- `pages/site/data/cart.php` the reason for a refusal, and taking a refused product out
+- `pages/site/data/data.php` no dialog for a product that only needs a refill
+- `pages/site/data/preview-states.php` the preview states
+- `pages/site/account.php` the sold out text
+- `pages/site/account-checkin.php` the approved and on hold results
+- `pages/site/account-prescriptions.php` the button of an active prescription
+- `pages/site/partials/account-page.php` the prescription in a care plan
+- `pages/site/partials/product-buy.php` the buy column of the product page
+- `pages/site/partials/product-card.php` the product card in the shop
+- `pages/site/cart.php` the message in the cart
+- `pages/site/checkout.php` the check before the details
+- `pages/site/checkout-payment.php` the check before the order is placed
 
 ## Do not change
 
-- `components/`, `styles/`, `scripts/`, `layouts/`, the dashboard. No new CSS file or package.
-- Not Yet and Stopping (TASK-034). Approving a refill, and any change to `can_order()`, the cart or checkout (TASK-035).
-- The 10 question assessment, its storage, and the renewal except for what is named above.
-- The demo orders, prescriptions, assessments and dates.
+- `components/`, `styles/`, `scripts/`, `layouts/`, `src/`, the dashboard. No new CSS, script or package.
+- Not Yet and Stopping (TASK-034).
+- The questions of a check-in, the renewal and its 60 seconds, the free consultation, and the messages of the doctor.
+- Everyday products, sets, swaps, Undo and the cart drawer.
+- How long a recommendation lasts: one order.
+- Texts, products, quantities and packs of the demo records.
 
 ## Acceptance criteria
 
-1. In Live, Check In on the shampoo and on Finas Blue opens this page. No check-in link on the site opens WhatsApp.
-2. Progress without a problem closes as Follow-up done, on the result and the card. For the shampoo, Order Refill adds one pack to the cart.
-3. Stopped, worse and a side effect, each alone, go to the doctor. With a refill request for Finas Blue, the request still shows before and after the
-   doctor's answer. Without a problem it waits with the doctor.
-4. Little progress offers a free assessment for the shampoo, and not for Finas Blue.
-5. A Concern opens one round with the reason `concern` on A-1042. A second one within 60 seconds, about any product of A-1042, joins it. Set by a script: a
-   concern joins an open renewal, that renewal then ends in advice, and a renewal cannot start while a concern is open.
-6. After 60 seconds the message fits the table in part 7. After two concerns, both messages and the first answers can still be read.
-7. A new Live session has no consultation card. It appears only after an answer that offers one, and can be booked. A second offer never replaces a booking.
-8. A renewal skips its questions only after a Progress check-in about the same product, at 13 days and not at 14. A side effect in it ends in advice.
-9. Continue and Send need 2 photos, not 3. A missing, wrong or 6 MB photo sent without JavaScript, a value not in the list, an empty or too long text and
-   a form over 8 MB save nothing, and show the message at the right step.
-10. Three phone photos of 6 MB each are sent with success with JavaScript. Without it, both forms work from the first link to the result.
-11. Two sends at once, Back and send again, and Reload give one check-in. A Concern can still be sent while another is with the doctor.
-12. A guest goes to `/login`. A post from another site gets 403. An unknown product, a list, or one never delivered never opens a form.
-13. Log Out removes check-ins, rounds, follow-ups, refill requests, the offer and its booking.
-14. Each preview state opens in two clicks and keeps the menu. None sends a form, sets a cookie or changes the live session. All older states still open.
-15. By keyboard: the choice, steps, photos, text, errors and Send all work with visible focus. Focus moves to the title of each step, and errors are announced.
-16. At 1440px and 390px: no sideways scroll, overlap or missing image. No JavaScript error, and no PHP warning on 7.4 and 8.x.
-17. The 10 question assessment and a full renewal of RX-1187 work as before.
-18. Your Check-ins lists every check-in, newest first, with its status, answers and the doctor's message. Without one, and after Log Out, it is not there.
+1. In a new Live session, a logged-in client cannot order Finas Blue from the account, the prescriptions, the care plan, the shop, its page or a form sent by hand. Each place
+   says to check in, and none says to start an assessment.
+2. A Progress check-in without a problem, with "Yes, ask my doctor", says the request is with the doctor. After 60 seconds the card, the result page, the prescription and
+   the product page let the client order one pack.
+3. After that order, every place asks for a new check-in, and Left to order goes from 2 packs to 1. A second request, approval and order bring it to none, and then the
+   prescription can be renewed.
+4. A side effect, "worse", "stopped", and a problem from Report a Problem each block the order at once, before and after the doctor's answer, and also when the
+   refill was approved. The answer says the request is on hold.
+5. After such an answer, a new check-in without a problem can ask again, and is approved after 60 seconds. One that says "Not now" approves nothing.
+6. A problem with the shampoo does not block an approved Finas Blue.
+7. The first pack can be ordered without a refill request in the previews Care Plan Ready and Prescription Renewed, and in Live after renewing RX-1187. A second pack cannot.
+8. A recommended product can still be ordered once, and then shows Already ordered. An assessment about Finas Blue that ends in a talk blocks its open approval.
+9. With Finas Blue and the shampoo in the cart, a problem sent from another tab before Confirm Payment places no order. The cart opens with the shampoo and the reason. The
+   same happens when the checkout or the cart is opened.
+10. Confirm Payment sent twice makes one order. A cart with only everyday products checks out as before.
+11. Buy Again on the delivered order with Finas Blue adds the other two products, and says why Finas Blue was left out.
+12. Each state in part 7 opens in two clicks, or from its link, and shows what its description says. All older states still open. None changes the live session.
+13. A sold out Finas Blue says Sold out in the shop. A guest still sees the assessment on every prescription product.
+14. Log Out removes requests and approvals. The next client starts without an approval.
+15. By keyboard, each new button and link works with visible focus. At 1440px and 390px there is no sideways scroll, overlap or missing image. No JavaScript error, and no
+    PHP warning on 7.4 and 8.x.
 
 ## Checks
 
-- The master runs `php -l` on 7.4 and 8.2, then a script in a browser on `http://localhost/acuan/public/account` for every criterion. A separate script outside the
-  project sets times and sessions. No build: `npm run dev` is running and writes the new classes and script.
+- The Developer runs `php -l` on each changed file, and a script outside the project that loads `pages/site/data/account.php` with a made-up session and prints the result
+  of every row in part 1 and part 3. No network, no build.
+- The master runs the 15 criteria on `http://localhost/acuan/public/`, on PHP 7.4 and 8.2. A script outside the project sets times and sessions, so nobody waits 60 seconds.
 - Results are printed as text first. Then at most one half-size contact sheet per width, and full-size shots only of what failed or changed.
 - The `code-reviewer` agent checks the diff against this spec.
-- The owner judges the look, from links in the chat. The task stays In Review until then.
-- Not tested: Safari, Firefox and a screen reader.
+- The owner judges the look from links in the chat. The task stays In Review until then.
+- After the review, the master updates `flows/follow-ups.md`, `flows/rx-product.md`, `docs/design/PREVIEW-STATES.md`, `DECISIONS.md` and `HANDOFF.md`.
 
 ## Questions
 
 None that block. Approving the spec also confirms these choices:
 
-1. The free consultation no longer shows from the start in Live. It appears after a check-in.
-2. Check In also shows before the follow-up date, and for a product with a new pack on its way. Otherwise Live has nothing to test.
-3. A check-in is about one product. A client with two products checks in twice, each with photos.
-4. "Never two open rounds" counts per assessment. A renewal on another assessment is separate.
-5. A refill request waits with the doctor, without an answer, until TASK-035. Finas Blue can still be ordered with its active prescription, also after the doctor
-   says to stop. TASK-035 should close that.
-6. Which problems get a free consultation, in part 7. All medical texts are samples.
+1. The first pack of a new or renewed prescription needs no refill approval. Every later pack does.
+2. After the doctor says to stop, a new check-in without a problem is enough for the sample doctor to approve again. The mockup does not wait for the consultation to be done.
+3. An approval has no end date. `flows/follow-ups.md` leaves this open for the clinic.
+4. A client can ask for another pack while one is still on its way. In Live the newest demo order is always on its way, so blocking this would leave nothing to test.
+5. A recommended product without a prescription still stops at one order. Its next pack needs a delivery and a prescription record, and Live has neither. That is a separate task.
+6. For the same reason, the second pack of the renewed Finox Red waits for a delivery that never comes in Live.

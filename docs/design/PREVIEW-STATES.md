@@ -251,7 +251,19 @@ Right after Rx Recommended in **Client journey**, **Shop** and **Product**, wher
 
 ### Later tasks
 
-A task that adds a state to a page also adds it to `preview-states.php`: TASK-034 and TASK-035 for the next supply and refill.
+### TASK-035: Rx refill approval
+
+| Key | Name | Description | Where |
+| --- | --- | --- | --- |
+| `checkin-refill` | Refill Requested | No problems, waiting for approval | It existed. New on Product, with RR-006 |
+| `checkin-approved` | Refill Approved | Can order one pack now | Client journey, Check-in, Profile, Product with RR-006 |
+| `checkin-ordered` | Refill Ordered | The approval is used, a new check-in comes next | Client journey, Check-in, Profile |
+| `checkin-held` | Refill on Hold | A side effect after the request | Client journey, Check-in, Profile, Consultation, Product with RR-006 |
+| `cart-rx-refused` | Prescription Not Approved | Taken out of the cart, with the reason | Cart |
+
+`using` on Product now says "Check in before the next pack". `cart-rx` and `checkout-account` use the client of `checkin-approved`.
+
+A task that adds a state to a page also adds it to `preview-states.php`: TASK-034 for the next supply.
 
 ## Left out
 

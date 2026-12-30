@@ -92,7 +92,7 @@ function rx_attributes(array $product, bool $has_link = true, ?string $state = n
   }
 
   $state = $state ?? rx_state($product);
-  if (in_array($state, ['recommended', 'sold_out'], true)) {
+  if (in_array($state, ['recommended', 'refill', 'sold_out'], true)) {
     return [];
   }
 

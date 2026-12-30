@@ -49,6 +49,11 @@ if ($message !== null) {
   unset($_SESSION['cart_message']);
 }
 
+$refusal = cart_refuse();
+if ($refusal !== '') {
+  $message = ['ok' => false, 'message' => trim(($message['message'] ?? '') . ' ' . $refusal)];
+}
+
 $cart_error = preview_state() === 'cart-error'
   ? 'Only ' . shop_products()['RR-001']['stock'] . ' left. Choose a lower quantity.'
   : '';

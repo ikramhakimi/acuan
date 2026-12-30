@@ -3,7 +3,7 @@
  * Product card of the public site.
  * Data: $product (record from data/products.php), $product_label (small text above the name) and
  *       $product_level (3 or 4, one below the heading around the card).
- * Prescription products show an Rx label. Recommended and sold-out products link straight to the product page.
+ * Prescription products show an Rx label. Recommended, refill and sold-out products link straight to the product page.
  */
 require_once __DIR__ . '/../data/account.php';
 
@@ -20,7 +20,7 @@ if ($opens_dialog) {
   $card_href  = $card_state === 'start'
     ? $card_rx['data-rx-assessment']
     : preview_account_url(assessment_url(own_assessment_number()));
-} elseif ($card_state === 'recommended' && !$can_add) {
+} elseif ($card_state === 'refill' || ($card_state === 'recommended' && !$can_add)) {
   $card_label = 'View Product';
   $card_href  = product_url($product['id']);
 }

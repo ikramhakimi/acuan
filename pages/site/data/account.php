@@ -7,6 +7,7 @@ require_once __DIR__ . '/product-state.php';
 require_once __DIR__ . '/consultation.php';
 require_once __DIR__ . '/renewal.php';
 require_once __DIR__ . '/check-in.php';
+require_once __DIR__ . '/refill.php';
 
 // How long the pretend doctor takes, so both states can be shown in a demo.
 const REVIEW_SECONDS = 60;
@@ -160,6 +161,7 @@ function log_out(): void
     $_SESSION['account'],
     $_SESSION['assessment'],
     $_SESSION['assessment_replies'],
+    $_SESSION['rx_talks'],
     $_SESSION['reply_sent'],
     $_SESSION['consultation'],
     $_SESSION['consultation_notice'],
@@ -170,6 +172,7 @@ function log_out(): void
     $_SESSION['orders'],
     $_SESSION['follow_ups'],
     $_SESSION['checkout'],
+    $_SESSION['checkout_draft'],
     $_SESSION['cart_removed'],
     $_SESSION['cart_swapped'],
     $_SESSION['profile_saved']
@@ -381,7 +384,7 @@ function rx_ordered(array $product): bool
   return false;
 }
 
-/** An active prescription covers its remaining packs. A recommendation covers one order, until a renewal takes its place. */
+/** Every pack of a prescription product needs a doctor's permission: see refill.php. */
 function can_order(array $product): bool
 {
   if (!$product['prescription']) {
@@ -392,15 +395,7 @@ function can_order(array $product): bool
     return false;
   }
 
-  foreach (account_prescriptions(true) as $item) {
-    if ($item['is_active'] && $item['product']['id'] === $product['id']) {
-      return true;
-    }
-  }
-
-  return (rx_decision()['product']['id'] ?? '') === $product['id']
-    && !rx_ordered($product)
-    && !in_array(newer_renewal($product['id']), ['pending', 'advice'], true);
+  return rx_refill_status($product['id']) === 'open' || is_recommendation_open($product['id']);
 }
 
 /** Puts everything from an earlier order in the cart again. Returns the same as cart_change(). */
@@ -412,20 +407,27 @@ function order_again(string $number): array
     return ['ok' => false, 'message' => 'This order was not found. Add the products from the shop instead.'];
   }
 
-  $added = 0;
-  $left  = [];
+  $added   = 0;
+  $left    = [];
+  $reasons = [];
 
   foreach ($order['lines'] as $line) {
-    if (cart_change('add', $line['product']['id'], $line['quantity'])['ok']) {
+    $product = $line['product'];
+    if (cart_change('add', $product['id'], $line['quantity'])['ok']) {
       $added++;
-    } else {
-      $left[] = $line['product']['name'];
+      continue;
+    }
+
+    $left[] = $product['name'];
+    if ($product['prescription'] && $product['stock'] > 0 && !can_order($product)) {
+      $reasons[] = ' ' . rx_refusal($product);
     }
   }
 
-  $note = $left === [] ? '' : ' Not added: ' . implode('; ', $left) . '.';
+  $reason = implode('', array_unique($reasons));
+  $note   = $left === [] ? '' : ' Not added: ' . implode('; ', $left) . '.' . $reason;
   if ($added === 0) {
-    return ['ok' => false, 'message' => 'These products can’t be added again right now.'];
+    return ['ok' => false, 'message' => 'These products can’t be added again right now.' . $reason];
   }
 
   return ['ok' => true, 'message' => $added . ($added === 1 ? ' product' : ' products') . ' added to your cart.' . $note];
@@ -488,6 +490,11 @@ function save_assessment(string $json): void
   $payload = json_decode($json, true);
   $answers = clean_answers(is_array($payload) ? $payload : []);
   $product = $answers === [] ? null : assessment_product($payload['product'] ?? null);
+
+  // What the doctor said about the last product still counts: see product_problem_times().
+  if (rx_decision()['state'] === 'talk') {
+    $_SESSION['rx_talks'][$_SESSION['assessment']['product']] = $_SESSION['assessment']['sent_at'];
+  }
 
   $_SESSION['assessment'] = [
     'number'  => 'A-' . random_int(2000, 9999),
@@ -675,17 +682,22 @@ function rx_state(array $product): string
     }
   }
 
-  if ($chosen_id === $product['id']) {
-    return 'recommended';
+  // A permission that is newer than the decision takes its place.
+  $status    = assessment_status();
+  $can_order = can_order($product);
+  if ($is_requested && !$can_order && $status === 'question') {
+    return 'question';
   }
-
-  $status = assessment_status();
-  if ($status === 'reviewed' && $is_requested && newer_renewal($product['id']) !== 'plan'
+  if ($is_requested && !$can_order && $status === 'reviewed' && newer_renewal($product['id']) !== 'plan'
     && in_array($decision['state'], ['alternative', 'talk'], true)) {
     return $decision['state'];
   }
 
-  if (can_order($product)) {
+  if (isset(REFILL_TEXTS[rx_refill_status($product['id'])])) {
+    return 'refill';
+  }
+
+  if ($can_order || $chosen_id === $product['id']) {
     return 'recommended';
   }
 
@@ -920,5 +932,11 @@ function place_order(array $details): void
   // The account lists every order. The confirmation page shows only the last one.
   $_SESSION['orders'] = array_merge([$_SESSION['order']], $_SESSION['orders'] ?? []);
 
-  unset($_SESSION['cart'], $_SESSION['checkout'], $_SESSION['cart_removed'], $_SESSION['cart_swapped']);
+  unset(
+    $_SESSION['cart'],
+    $_SESSION['checkout'],
+    $_SESSION['checkout_draft'],
+    $_SESSION['cart_removed'],
+    $_SESSION['cart_swapped']
+  );
 }

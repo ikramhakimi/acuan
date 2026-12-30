@@ -12,6 +12,15 @@ $page_title    = 'Checkout | RR HairClinic';
 $page_current  = 'checkout';
 $page_has_band = true;
 
+$sections   = require __DIR__ . '/data/checkout.php';
+$all_fields = $sections['contact'] + $sections['delivery'];
+$draft      = [];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  require_same_origin();
+  $draft = array_intersect_key(posted_fields(), $all_fields + ['payment' => '']);
+}
+require_cart_approval($draft);
+
 $order_lines = cart_lines();
 $order_total = array_sum(array_column($order_lines, 'amount'));
 
@@ -19,15 +28,13 @@ if ($order_lines === []) {
   redirect_to('cart');
 }
 
-$sections     = require __DIR__ . '/data/checkout.php';
 $shop         = require __DIR__ . '/data/shop.php';
-$all_fields   = $sections['contact'] + $sections['delivery'];
 $installment  = site_price($order_total / max(1, $shop['installments']));
 $pay_options  = [
   'atome' => ['label' => 'Atome', 'description' => $shop['installments'] . ' payments of ' . $installment],
   'card'  => ['label' => 'Card or online banking', 'description' => 'Pay ' . site_price($order_total) . ' now'],
 ];
-$values       = ($_SESSION['checkout'] ?? []) + (site_account() ?? []) + ['payment' => 'atome'];
+$values       = ($_SESSION['checkout_draft'] ?? []) + ($_SESSION['checkout'] ?? []) + (site_account() ?? []) + ['payment' => 'atome'];
 $errors       = [];
 
 if (preview_state() === 'checkout-errors') {
@@ -37,7 +44,6 @@ if (preview_state() === 'checkout-errors') {
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  require_same_origin();
   $values = posted_fields();
 
   foreach ($all_fields as $name => $field) {
@@ -58,6 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   if ($errors === []) {
     $_SESSION['checkout'] = array_intersect_key($values, $all_fields + ['payment' => '']);
+    unset($_SESSION['checkout_draft']);
     redirect_to('checkout/payment');
   }
 }

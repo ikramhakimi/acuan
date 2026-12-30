@@ -48,7 +48,7 @@ if (!in_array($type, ['choose', 'progress', 'concern'], true)) {
 
 $is_concern   = $type === 'concern';
 $has_form     = $can_check && in_array($type, ['progress', 'concern'], true);
-$asks_refill  = $has_form && can_request_refill($product, follow_up_key($order));
+$asks_refill  = $has_form && can_request_refill($product);
 $questions    = $has_form ? check_in_questions($type, $product, $asks_refill) : [];
 $photos       = CHECK_IN_PHOTOS[$type] ?? [];
 $result_path  = $can_check ? 'account/checkin?product=' . strtolower($product['id']) : 'account/checkin';
@@ -209,16 +209,17 @@ if ($type === 'choose') {
 
 if ($type === '') {
   $is_rx           = (bool) $product['prescription'];
-  $is_kept         = $result !== 'refill' && has_refill_request(follow_up_key($order), $product['id']);
+  $is_held         = in_array($result, ['doctor', 'answered'], true) && refill_state($product['id']) === 'held';
   $consult_button  = $result === 'answered' ? consultation_button([$previous]) : null;
   $is_assessing    = in_array(assessment_status(), ['pending', 'question'], true);
-  $can_refill      = in_array($result, ['little', 'done'], true) && !$is_rx && can_order($product);
+  $can_refill      = ($result === 'approved' || (in_array($result, ['little', 'done'], true) && !$is_rx)) && can_order($product);
   $back_button     = ['label' => 'Back to Account', 'href' => $account_href];
   $buttons         = [];
 
   $titles = [
     'doctor'   => ['Your Check-in Is with Your Doctor', 'Your doctor reads it today, and we’ll message you when there is an answer.'],
     'refill'   => ['Your Refill Request Is with Your Doctor', 'No problems found. We’ll message you when your next pack is approved.'],
+    'approved' => ['Your Doctor Approved Your Next Pack', 'You can order one pack of ' . $name . '.'],
     'answered' => ['Your Doctor Answered', 'About your check-in for ' . $name . '.'],
     'little'   => [
       'Thank You, No Problems Found',
@@ -252,8 +253,12 @@ if ($type === '') {
     <div class="grid gap-related">
       <h1 class="text-3xl font-semibold tracking-tight text-pretty text-strong" id="checkin-title"><?= e($title); ?></h1>
       <p class="text-pretty"><?= e($text); ?></p>
-      <?php if ($is_kept): ?>
+      <?php if ($is_held && $result === 'doctor'): ?>
         <p class="text-pretty">Your refill request for <?= e($name); ?> is kept. Your doctor decides about it after this.</p>
+      <?php elseif ($is_held): ?>
+        <p class="text-pretty">
+          Your refill request for <?= e($name); ?> is on hold. Check in again when your doctor says you can continue.
+        </p>
       <?php endif; ?>
     </div>
     <?php

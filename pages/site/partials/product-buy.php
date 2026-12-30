@@ -113,7 +113,17 @@ $assurances = [
     </div>
   <?php endif; ?>
 
-  <?php if ($can_buy): ?>
+  <?php if ($rx_state === 'refill'): ?>
+    <?php $refill_status = rx_refill_status($product['id']); ?>
+    <div class="product-prescription grid gap-item">
+      <p><?= e(REFILL_TEXTS[$refill_status]); ?></p>
+      <?php component('button', [
+        'size'    => 'lg',
+        'variant' => $refill_status === 'check_in' ? 'primary' : 'secondary',
+        'class'   => 'w-full',
+      ] + rx_refill_button($product, $refill_status)); ?>
+    </div>
+  <?php elseif ($can_buy): ?>
     <form class="product-form grid gap-item js-cart-form" id="product-form" method="post" action="<?= e(url('cart')); ?>">
       <input type="hidden" name="action" value="add">
       <input type="hidden" name="id" value="<?= e($product['id']); ?>">

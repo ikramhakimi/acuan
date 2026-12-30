@@ -1,7 +1,7 @@
 <?php
 /**
- * Prescriptions of the client. An active one can be ordered, one pack at a time. One that ended needs a renewal: see
- * data/renewal.php.
+ * Prescriptions of the client. An active one can be ordered, one pack at a time, once the doctor approved it: see
+ * data/refill.php. One that ended needs a renewal: see data/renewal.php.
  * A client without prescriptions sees the demo ones, with the empty message below them.
  */
 require_once __DIR__ . '/partials/account-page.php';
@@ -18,6 +18,7 @@ $review        = assessment_status();
 
 $render_prescription = function (array $item) use ($doctors): void {
   $renewal = $item['renewal'];
+  $status  = $item['is_active'] ? rx_refill_status($item['product']['id']) : '';
   $refills = $item['refills'] === 0 ? 'None' : $item['refills'] . ($item['refills'] === 1 ? ' pack' : ' packs');
   ?>
   <ul class="<?= e(ACCOUNT_TILE); ?>" role="list">
@@ -35,12 +36,15 @@ $render_prescription = function (array $item) use ($doctors): void {
   ]); ?>
   <div class="<?= e(ACCOUNT_TILE); ?>">
     <div class="flex flex-wrap items-center gap-item py-row-y-md">
-      <?php if ($item['is_active']): ?>
+      <?php if ($status === 'open'): ?>
         <?php account_cart_form(['action' => 'add', 'id' => $item['product']['id']], [
           'label'      => 'Add to Cart',
           'attributes' => ['aria-label' => 'Add to Cart: ' . $item['product']['name']],
         ]); ?>
         <p>One pack at a time.</p>
+      <?php elseif ($item['is_active']): ?>
+        <?php component('button', ['variant' => 'secondary'] + rx_refill_button($item['product'], $status)); ?>
+        <p class="min-w-0"><?= e(REFILL_TEXTS[$status]); ?></p>
       <?php elseif ($renewal['state'] === 'plan'): ?>
         <p>
           Renewed as
@@ -129,6 +133,6 @@ if (!$has_prescriptions) {
 account_page([
   'current' => 'account/prescriptions',
   'title'   => 'Your Prescriptions',
-  'text'    => 'Treatment our doctors prescribed for you. You can order it while the prescription is valid.',
+  'text'    => 'Treatment our doctors prescribed for you. Your doctor approves each pack before you order it.',
   'content' => ob_get_clean(),
 ]);

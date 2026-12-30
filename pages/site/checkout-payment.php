@@ -12,6 +12,8 @@ $page_title    = 'Payment | RR HairClinic';
 $page_current  = 'checkout';
 $page_has_band = true;
 
+// Also when the order is placed: the doctor may have stopped the treatment since this page was opened.
+require_cart_approval();
 $details     = $_SESSION['checkout'] ?? null;
 $order_lines = cart_lines();
 $total       = array_sum(array_column($order_lines, 'amount'));

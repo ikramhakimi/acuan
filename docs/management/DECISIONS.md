@@ -4,6 +4,7 @@ Newest first. Only decisions the owner made or approved.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 31 December 2026 | The first pack of a new or renewed prescription needs no refill approval. Every later pack needs a check-in and an approval, which covers one order and has no end date. After the doctor says to stop, a new check-in without a problem can be approved again. A client can ask while a pack is on its way. A recommended product without a prescription stays at one order | The flow did not say. Approved with the spec of TASK-035 |
 | 30 December 2026 | Your Check-ins is the first section of the Assessments page, not a page of its own | The owner asked for a place to read check-ins again |
 | 30 December 2026 | In Live, the free consultation appears only after a check-in. In the mockup the doctor offers it when hair gets worse, or for a side effect of an Rx product | A consultation is free only when the doctor offers it. Approved with the spec of TASK-032 |
 | 30 December 2026 | A check-in is about one product, and is possible before the follow-up date. One assessment never has two open rounds: a problem joins the open one, and a renewal waits for it | The flow did not say. Approved with the spec of TASK-032 |
