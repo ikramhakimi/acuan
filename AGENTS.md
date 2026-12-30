@@ -61,6 +61,7 @@ the relevant Foundations page. Read `DESIGN.md` when present and apply it to the
 | Headings and text roles | `fonts.php` |
 | Form fields, validation, errors | `forms.php` |
 | Buttons, controls, hover, focus, disabled | `sizing.php`, `states.php` |
+| An icon beside a label, or an icon-only action | `icons.php` |
 | Colors, borders, radius, shadows, icons, motion | the page with that name |
 
 Depart from a visual default only for a design reason, and name it in the report.

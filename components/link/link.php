@@ -28,7 +28,10 @@ $variants = [
   ),
 ];
 
-$icon_sizes = ['nav-subtle' => 'sm'];
+$is_nav = in_array($props['variant'], ['nav', 'nav-subtle'], true);
+
+// The icon is quieter than the label, except on the current page. Subtle links are gray already.
+$icon_class = $props['variant'] === 'nav' && !$props['current'] ? 'opacity-60' : '';
 
 $classes = class_names(
   'link outline-ring focus-visible:outline-2 focus-visible:outline-offset-2',
@@ -40,6 +43,6 @@ $link_attributes = ['aria-current' => $props['current'] ? 'page' : ''] + $props[
 ?>
 <a class="<?= e($classes); ?>" href="<?= e($props['href']); ?>"<?= attributes($link_attributes); ?>>
 <?php if ($props['icon'] !== ''): ?>
-<?php component('icon', ['name' => $props['icon'], 'size' => $icon_sizes[$props['variant']] ?? 'md']); ?>
+<?php component('icon', ['name' => $props['icon'], 'size' => $is_nav ? 'sm' : 'md', 'class' => $icon_class]); ?>
 <?php endif; ?>
 <?= e($props['label']); ?></a><?php // This tag removes the last line break, so a full stop can follow the link. ?>

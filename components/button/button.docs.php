@@ -59,7 +59,7 @@ CODE,
     ],
     [
       'title'       => 'Sizes',
-      'description' => '28, 32, 36 and 44px high. Compact keeps the text and icon size of medium.',
+      'description' => '28, 32, 36 and 44px high. Compact, medium and large share the same text size.',
       'items'       => [
         ['label' => 'Small', 'size' => 'sm'],
         ['label' => 'Compact', 'size' => 'compact'],
@@ -86,7 +86,7 @@ CODE,
     ],
     [
       'title'       => 'Icon',
-      'description' => 'With icon_only, the label is read by screen readers but not shown.',
+      'description' => 'Beside a label, the icon is 16px. With icon_only it is larger, except in a small button, and the label is read by screen readers but not shown.',
       'items'       => [
         ['label' => 'Add', 'icon' => 'plus'],
         ['label' => 'Next', 'icon' => 'arrow-right', 'icon_position' => 'end', 'variant' => 'secondary'],

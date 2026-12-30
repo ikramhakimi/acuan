@@ -1,12 +1,12 @@
 <?php
 $size_values = token_values();
 
-// Size => [height class, padding, icon, text, usage].
+// Size => [height class, padding, icon beside a label, icon on its own, text, usage].
 $sizes = [
-  'sm'      => ['h-control-sm', 'px-control-x-sm', '16px', 'text-sm', 'Tight places such as table rows.'],
-  'compact' => ['h-control-compact', 'px-control-x-sm', '20px', 'text-base', 'Buttons only, in bars such as a navbar.'],
-  'md'      => ['h-control-md', 'px-control-x-md', '20px', 'text-base', 'Default. Fields use this height too.'],
-  'lg'      => ['h-control-lg', 'px-control-x-lg', '24px', 'text-lg', 'Main action on a public page.'],
+  'sm'      => ['h-control-sm', 'px-control-x-sm', '16px', '16px', 'text-sm', 'Tight places such as table rows.'],
+  'compact' => ['h-control-compact', 'px-control-x-sm', '16px', '20px', 'text-base', 'Buttons only, in bars such as a navbar.'],
+  'md'      => ['h-control-md', 'px-control-x-md', '16px', '20px', 'text-base', 'Default. Fields use this height too.'],
+  'lg'      => ['h-control-lg', 'px-control-x-lg', '16px', '24px', 'text-base', 'Main action on a public page.'],
 ];
 
 // Padding inside controls: token name => [class, usage].
@@ -29,10 +29,10 @@ $paddings = [
   <h2 class="docs-section-title text-xl font-semibold text-strong">Heights</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Four sizes for buttons. Other controls use small, medium and large. The gap between icon and label is always
-    gap-related (8px). Beside a label, the icon sits 2 to 4px closer to the edge, so both sides look equally padded.
+    gap-related (8px). Beside a label, the icon sits 2px closer to the edge, so both sides look equally padded.
   </p>
   <ul class="docs-sizes mt-item divide-y divide-border">
-    <?php foreach ($sizes as $size => [$height_class, $padding, $icon_size, $text_class, $usage]): ?>
+    <?php foreach ($sizes as $size => [$height_class, $padding, $icon_size, $only_icon_size, $text_class, $usage]): ?>
       <li class="grid items-center gap-x-item gap-y-related py-row-y-lg sm:grid-cols-4">
         <div><?php component('button', ['label' => 'Button', 'icon' => 'calendar', 'size' => $size]); ?></div>
         <div class="sm:col-span-3">
@@ -40,7 +40,7 @@ $paddings = [
             <?= e($height_class); ?>
             <span class="font-normal text-body"><?= e($size_values['--spacing-control-' . $size] ?? ''); ?></span>
           </p>
-          <p class="font-mono text-sm"><?= e($padding); ?>, <?= e($icon_size); ?> icon, <?= e($text_class); ?></p>
+          <p class="font-mono text-sm"><?= e($padding); ?>, <?= e($icon_size); ?> icon, <?= e($only_icon_size); ?> with icon_only, <?= e($text_class); ?></p>
           <p class="text-body"><?= e($usage); ?></p>
         </div>
       </li>

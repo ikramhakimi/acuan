@@ -122,7 +122,11 @@ $option_classes = class_names(
     <template class="js-combobox-template">
       <div class="<?= e($option_classes); ?>" role="option" aria-selected="false">
         <span class="combobox-option-label min-w-0"></span>
-        <?php component('icon', ['name' => 'check', 'class' => 'invisible group-aria-selected/option:visible']); ?>
+        <?php component('icon', [
+          'name'  => 'check',
+          'size'  => 'sm',
+          'class' => 'invisible mt-0.5 group-aria-selected/option:visible',
+        ]); ?>
       </div>
     </template>
   </div>

@@ -50,6 +50,7 @@ component('button', array_merge(['variant' => 'secondary'], $props['trigger'], [
     <?php
     $is_option    = isset($item['checked']);
     $is_danger    = ($item['variant'] ?? '') === 'danger';
+    $icon_class   = $is_danger ? '' : 'opacity-60';
     $classes      = class_names(
       $item_classes,
       $is_danger ? 'text-danger hover:bg-danger-subtle active:bg-danger-subtle' : 'hover:bg-hover active:bg-pressed',
@@ -66,16 +67,16 @@ component('button', array_merge(['variant' => 'secondary'], $props['trigger'], [
     <?php if (!empty($item['href'])): ?>
       <a class="<?= e($classes); ?>" href="<?= e($item['href']); ?>"<?= attributes($attributes); ?>>
         <?php if (!empty($item['icon'])): ?>
-          <?php component('icon', ['name' => $item['icon']]); ?>
+          <?php component('icon', ['name' => $item['icon'], 'size' => 'sm', 'class' => $icon_class]); ?>
         <?php endif; ?>
         <?= e($item['label']); ?>
       </a>
     <?php else: ?>
       <button class="<?= e($classes); ?>" type="button"<?= attributes($attributes); ?>>
         <?php if ($is_option): ?>
-          <?php component('icon', ['name' => 'check', 'class' => 'invisible group-aria-checked/item:visible']); ?>
+          <?php component('icon', ['name' => 'check', 'size' => 'sm', 'class' => 'invisible group-aria-checked/item:visible']); ?>
         <?php elseif (!empty($item['icon'])): ?>
-          <?php component('icon', ['name' => $item['icon']]); ?>
+          <?php component('icon', ['name' => $item['icon'], 'size' => 'sm', 'class' => $icon_class]); ?>
         <?php endif; ?>
         <?= e($item['label']); ?>
       </button>

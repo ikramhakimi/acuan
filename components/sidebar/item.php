@@ -37,6 +37,11 @@ $row_classes = class_names(
   $has_sub_items ? 'js-sidebar-item js-sidebar-parent' : 'js-sidebar-item'
 );
 
+// The icon is quieter than the label, except on the current page and when only the icon shows.
+$icon_class = $item['current']
+  ? ''
+  : class_names('opacity-60', $is_icon ? 'lg:group-data-collapsed/sidebar:opacity-100' : '');
+
 $row_attributes = [
   'data-label'   => $item['label'],
   'aria-current' => $item['current'] ? 'page' : '',
@@ -44,7 +49,7 @@ $row_attributes = [
 ?>
 <?php ob_start(); ?>
 <?php if ($item['icon'] !== ''): ?>
-  <?php component('icon', ['name' => $item['icon'], 'size' => 'sm']); ?>
+  <?php component('icon', ['name' => $item['icon'], 'size' => 'sm', 'class' => $icon_class]); ?>
 <?php endif; ?>
 <span class="<?= e(class_names('sidebar-item-label min-w-0 truncate', $icon_sr_only)); ?>"><?= e($item['label']); ?></span>
 <?php if ((string) $item['badge'] !== ''): ?>

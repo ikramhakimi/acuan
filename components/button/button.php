@@ -48,7 +48,7 @@ $sizes = [
   'sm'      => 'h-control-sm text-sm pointer-coarse:after:-inset-y-2.25',
   'compact' => 'h-control-compact text-base pointer-coarse:after:-inset-y-1.75',
   'md'      => 'h-control-md text-base pointer-coarse:after:-inset-y-1.25',
-  'lg'      => 'h-control-lg text-lg',
+  'lg'      => 'h-control-lg text-base',
 ];
 
 $shapes = [
@@ -70,21 +70,12 @@ $squares = [
   'lg'      => 'w-control-lg',
 ];
 
-// Icons have empty space inside their box. Beside a label, a negative margin moves them out by about that much,
-// so both sides of the button look equally padded.
-$icon_nudges = [
-  'start' => [
-    'sm'      => '-ml-0.5',
-    'compact' => '-ml-tight',
-    'md'      => '-ml-tight',
-    'lg'      => '-ml-tight',
-  ],
-  'end'   => [
-    'sm'      => '-mr-0.5',
-    'compact' => '-mr-tight',
-    'md'      => '-mr-tight',
-    'lg'      => '-mr-tight',
-  ],
+// Icon sizes without a label. Beside a label the icon is always sm, close to the size of the text.
+$only_icon_sizes = [
+  'sm'      => 'sm',
+  'compact' => 'md',
+  'md'      => 'md',
+  'lg'      => 'lg',
 ];
 
 $is_link     = $props['href'] !== '' && !$props['disabled'];
@@ -123,10 +114,12 @@ $button_attributes = [
 
 $link_attributes = ['aria-label' => $aria_label] + $props['attributes'];
 
-// Compact has the same text size as medium, so it has the same icon size too.
-$icon_size   = $props['size'] === 'compact' ? 'md' : $props['size'];
-$start_nudge = $props['icon_only'] ? '' : variant($icon_nudges['start'], $props['size']);
-$end_nudge   = $props['icon_only'] ? '' : variant($icon_nudges['end'], $props['size']);
+$icon_size   = $props['icon_only'] ? variant($only_icon_sizes, $props['size']) : 'sm';
+
+// Icons have empty space inside their box. Beside a label, a negative margin moves them out by about that much,
+// so both sides of the button look equally padded.
+$start_nudge = $props['icon_only'] ? '' : '-ml-0.5';
+$end_nudge   = $props['icon_only'] ? '' : '-mr-0.5';
 $is_icon_end = !$props['icon_only'] && $props['icon_position'] === 'end';
 
 $icon_props = [

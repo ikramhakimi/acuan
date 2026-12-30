@@ -144,11 +144,11 @@ foreach ($steps as $name => $step) {
       <?= attributes(['aria-label' => $step['name']] + $step_attributes); ?>
     >
       <?php if ($name === 'previous'): ?>
-        <?php component('icon', ['name' => $step['icon'], 'class' => '@xl:-ml-tight']); ?>
+        <?php component('icon', ['name' => $step['icon'], 'class' => '@xl:-ml-0.5 @xl:size-4']); ?>
       <?php endif; ?>
       <span class="hidden @xl:inline"><?= e($step['label']); ?></span>
       <?php if ($name === 'next'): ?>
-        <?php component('icon', ['name' => $step['icon'], 'class' => '@xl:-mr-tight']); ?>
+        <?php component('icon', ['name' => $step['icon'], 'class' => '@xl:-mr-0.5 @xl:size-4']); ?>
       <?php endif; ?>
     </a>
   </li>
