@@ -54,8 +54,8 @@ return [
     [
       'code'   => 'COMP-004',
       'title'  => 'Build the Progress component',
-      'status' => 'planned',
-      'detail' => 'Show completion for uploads and quizzes.',
+      'status' => 'done',
+      'detail' => 'Shows completion for uploads and quizzes. Quiz keeps its own question bar.',
       'work'   => [
         'Build a labeled bar with sizes and the value as text',
         'Add a state for unknown duration',
