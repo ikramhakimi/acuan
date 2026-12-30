@@ -2,9 +2,14 @@
 
 return [
   'sprint'     => 'Sprint 01',
-  'goal'       => 'UI quality review',
+  'goal'       => 'Components first, then UI review',
   'reviewed'   => '2026-12-30',
   'tasks'      => [
+    [
+      'title'  => 'Build the Pagination component',
+      'status' => 'active',
+      'detail' => 'Page links, current page and narrow screens, for tables and product listings.',
+    ],
     [
       'title'  => 'Review the docs at desktop and mobile widths',
       'status' => 'done',
@@ -12,8 +17,8 @@ return [
     ],
     [
       'title'  => 'Audit foundations',
-      'status' => 'active',
-      'detail' => 'Check mobile color labels and compare the font guide with the Google Sans token.',
+      'status' => 'planned',
+      'detail' => 'Check mobile color labels and compare the font guide with the font-sans token.',
     ],
     [
       'title'  => 'Check form controls',
@@ -42,7 +47,7 @@ return [
     ],
   ],
   'components' => [
-    'Pagination' => ['P1', 'planned', 'Navigate long tables and search results.'],
+    'Pagination' => ['P1', 'active', 'Navigate long tables and search results.'],
     'Combobox'   => ['P1', 'planned', 'Search long option lists with keyboard support.'],
     'Toast'      => ['P2', 'planned', 'Confirm actions without moving focus.'],
     'Progress'   => ['P2', 'planned', 'Show completion for uploads and quizzes.'],
