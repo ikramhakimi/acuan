@@ -23,6 +23,14 @@ const SAMPLE_NOTES = [
   'closed'   => '',
 ];
 
+// Requested Pro product => alternative for a client who has not tried finasteride.
+const SAMPLE_RX_ALTERNATIVES = [
+  'RR-012' => 'RR-008',
+  'RR-013' => 'RR-009',
+  'RR-016' => 'RR-014',
+  'RR-017' => 'RR-015',
+];
+
 // The person who logs in with Google or Apple. Everything they have is in account-sample.php.
 const SAMPLE_NAME  = 'Amir Rahman';
 const SAMPLE_EMAIL = 'amir.rahman@example.com';
@@ -433,20 +441,43 @@ function reply_photo_error(?array $file): string
   return in_array($type, [IMAGETYPE_JPEG, IMAGETYPE_PNG], true) ? '' : 'Choose a JPG or PNG photo.';
 }
 
+/** The approved Rx product ID, or '' if the answers do not fit. This sample rule is not medical advice. */
+function approved_rx_id(array $answers, string $requested_id): string
+{
+  if (($answers['sex'] ?? []) !== ['male']
+    || array_intersect($answers['changes'] ?? [], ['hairline', 'crown', 'overall']) === []
+    || ($answers['health'] ?? []) !== ['none']) {
+    return '';
+  }
+
+  if (in_array('finasteride', $answers['tried'] ?? [], true)) {
+    return $requested_id;
+  }
+
+  return SAMPLE_RX_ALTERNATIVES[$requested_id] ?? $requested_id;
+}
+
 /**
- * What the pretend doctor decides about the assessment sent in this session: a key of SAMPLE_NOTES. Sample rule: a recent
- * illness or surgery gets a question first. One question per round, so after the reply it is a care plan.
+ * A saved outcome takes priority. Otherwise the pretend doctor asks about illness or surgery once, then gives
+ * advice if no Rx product fits the request. Assessments without a product still lead to a care plan.
  */
 function assessment_decision(): string
 {
-  $outcome = $_SESSION['assessment']['outcome'] ?? '';
+  $assessment = $_SESSION['assessment'] ?? [];
+  $outcome    = $assessment['outcome'] ?? '';
 
-  if (!is_string($outcome) || !isset(SAMPLE_NOTES[$outcome])) {
-    $health  = $_SESSION['assessment']['answers']['health'] ?? [];
-    $outcome = in_array('illness', $health, true) ? 'question' : 'plan';
+  if (is_string($outcome) && isset(SAMPLE_NOTES[$outcome])) {
+    return $outcome === 'question' && assessment_reply(own_assessment_number()) !== null ? 'plan' : $outcome;
   }
 
-  return $outcome === 'question' && assessment_reply(own_assessment_number()) !== null ? 'plan' : $outcome;
+  $answers = $assessment['answers'] ?? [];
+  if (in_array('illness', $answers['health'] ?? [], true) && assessment_reply(own_assessment_number()) === null) {
+    return 'question';
+  }
+
+  $requested = assessment_product($assessment['product'] ?? null);
+
+  return $requested !== null && approved_rx_id($answers, $requested['id']) === '' ? 'advice' : 'plan';
 }
 
 /**
@@ -471,6 +502,39 @@ function assessment_status(): string
 function assessment_outcome(): string
 {
   return in_array(assessment_status(), ['question', 'reviewed'], true) ? assessment_decision() : '';
+}
+
+/**
+ * The sample Rx decision for this session. Only 'recommended' and 'alternative' include a shop product.
+ * A question or advice means 'talk'. An empty state means there is no Rx decision to show.
+ */
+function rx_decision(): array
+{
+  $none       = ['state' => '', 'product' => null];
+  $assessment = $_SESSION['assessment'] ?? [];
+  $requested  = assessment_product($assessment['product'] ?? null);
+  if ($requested === null) {
+    return $none;
+  }
+
+  $outcome = assessment_outcome();
+  if ($outcome === 'question' || $outcome === 'advice') {
+    return ['state' => 'talk', 'product' => null];
+  }
+
+  if ($outcome !== 'plan') {
+    return $none;
+  }
+
+  $approved = assessment_product(approved_rx_id($assessment['answers'] ?? [], $requested['id']));
+  if ($approved === null) {
+    return $none;
+  }
+
+  return [
+    'state'   => $approved['id'] === $requested['id'] ? 'recommended' : 'alternative',
+    'product' => $approved,
+  ];
 }
 
 /**

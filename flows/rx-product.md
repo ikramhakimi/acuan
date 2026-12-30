@@ -1,7 +1,7 @@
 # Rx product
 
-Last checked against the code: 30 December 2026. The modal and the product in the assessment are built. The rest is planned,
-except the parts marked **Exists**.
+Last checked against the code: 30 December 2026. The modal, the product in the assessment and the sample decision are built.
+No page shows the decision with its product yet. The rest is planned, except the parts marked **Exists**.
 The task list and effort are in [rx-product-tasks.md](rx-product-tasks.md).
 
 ## Goal
@@ -160,7 +160,7 @@ A recommendation covers the named product only. The other Rx products stay close
 ## Mockup
 
 - No doctor sees the answers. The review ends after 60 seconds, as in the cart flow.
-- The decision follows a sample rule, not medical advice:
+- The decision follows a sample rule, not medical advice (**Exists**, `rx_decision()` in `pages/site/data/account.php`):
 
   | Answers | Decision |
   | --- | --- |
@@ -169,7 +169,11 @@ A recommendation covers the named product only. The other Rx products stay close
   | As above, asks for a Pro kit and has never tried finasteride | The Root Activator kit with the same number of capsules |
   | Anything else | Needs a talk first |
 
-- Someone who starts the assessment without a product gets the everyday picks, as today.
+- Every answer in the health question except None of these counts as a health condition, also high stress and allergies.
+- Other changes, such as patchy bald spots, do not matter when the hairline, crown or overall thinning is also chosen.
+- After a recent illness or surgery the doctor asks a question first. Once the client replies, they still need a talk.
+- Needs a talk first shows as Doctor's advice on the account. The other two show as a care plan with the everyday picks, until TASK-022.
+- Someone who starts the assessment without a product gets the everyday picks, or a question first after an illness.
 
 ## Files
 
@@ -183,7 +187,7 @@ A recommendation covers the named product only. The other Rx products stay close
 | `pages/site/partials/cart.js` | **Built.** Closes the modal before the cart opens |
 | `pages/site/assessment-quiz.php`, `assessment-quiz-register.php`, `assessment-quiz-complete.php`, `login.php`, `register.php` | **Built.** Show and send the product |
 | `pages/site/data/assessment.php` | **Built.** More answers in the health question |
-| `pages/site/data/account.php` | **Built:** keep the product with the sent answers, and clear it on Log Out. Planned: the decision |
+| `pages/site/data/account.php` | **Built:** keep the product with the sent answers, clear it on Log Out, and the sample decision |
 | `pages/site/data/cart.php` | **Built:** which products without Rx to offer. Planned: allow only the recommended Rx product |
 | `pages/site/account.php`, `checkout.php` | Show the decision, and ask for a log in |
 

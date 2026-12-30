@@ -156,7 +156,7 @@ Wireland agreed most of these, but its demo does not have them yet. Here they ar
 ## Mockup
 
 - No doctor reads the answers. The review ends after 60 seconds: `REVIEW_SECONDS` in `pages/site/data/account.php`.
-- The decision follows a sample rule. The queue, claiming and the doctor's side of a consultation are not built here.
+- The decision follows a sample rule. With an Rx product it depends on the answers, see [Rx product](rx-product.md). The queue, claiming and the doctor's side of a consultation are not built here.
 - Every client sees one sample consultation offer. A change is approved after 60 seconds, and a booking is done 30 minutes after it starts.
   A missed one shows only in the preview.
 - Try the doctor side in the Wireland demo until the dashboard pages exist in this project.

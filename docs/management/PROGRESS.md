@@ -2,14 +2,14 @@
 
 Copy of the last run of `php .agents/skills/flow-pm/progress.php`. When they differ, the script is right.
 
-Updated: 30 December 2026. **Client side: 79 of 112 points, 71%.**
+Updated: 30 December 2026. **Client side: 81 of 112 points, 72%.**
 
 | Milestone | Points done | Progress |
 | --- | --- | --- |
 | M1. Account pages | 25 of 25 | 100% |
 | M2. Demo controls | 8 of 8 | 100% |
 | M3. Fix what gets in the way of a demo | 5 of 5 | 100% |
-| M4. Rx product, not counting the finished modal | 5 of 18 | 28% |
+| M4. Rx product, not counting the finished modal | 7 of 18 | 39% |
 | M5. After delivery | 0 of 14 | 0% |
 | M6. Supporting pages | 4 of 4 | 100% |
 | M7. Final check | 0 of 4 | 0% |
@@ -20,6 +20,7 @@ Updated: 30 December 2026. **Client side: 79 of 112 points, 71%.**
 
 Newest first: date, task, result, and where the proof is.
 
+- 30 December 2026: TASK-021, the sample decision rule, completed on the first attempt. Built by Codex. All 11 criteria are met and the code review passed without findings. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-017, 018 and 019, the Rx product in the assessment, completed on the first attempt, so M4a is done. Built by Codex. All 12 criteria are met and the code review passed without findings. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-020, 037, 038 and 039 completed, so M6 is done. The privacy link on `/register` was added, the code review passed, and the owner accepted the UI. Proof in TASKS and `docs/reviews/`.
 - 30 December 2026: TASK-015, consultation booking, completed. Built by Claude. All 12 criteria are met and the code review passed, with one minor finding fixed. The owner accepted the UI. Proof in TASKS and `docs/reviews/`.

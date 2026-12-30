@@ -469,20 +469,29 @@ all three.
 
 ### TASK-021 · Sample decision rule
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: M
 - Assignee: Developer
 - Model: gpt-6.3-astra
 - Effort: high
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-021"
 - Depends on: TASK-017, TASK-018, TASK-019, TASK-020, TASK-013
 - Description: Sample rule for recommended, another product and needs a talk
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: each state in the flow can be reached by answering the questions.
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - A man with a receding hairline and None of these, who asks about `RR-006`, gets a care plan 60 seconds after sending. `rx_decision()` is `recommended` with `RR-006`. The same with only `crown`, and with only `overall`.
+  - The same man without finasteride under tried gets `alternative`: `RR-012` gives `RR-008`, `RR-013` gives `RR-009`, `RR-016` gives `RR-014` and `RR-017` gives `RR-015`. With finasteride each of the four is `recommended` as itself.
+  - The other 8 Rx products are `recommended` as themselves, with and without finasteride under tried.
+  - With a product, each of these gives Doctor's advice on `/account`, on the result page and in the empty cart, no picks, and `talk` without a product: female; none of the three changes; any one of the 13 health conditions except `illness`; no answer to one of the three questions.
+  - With a product and `illness`, the doctor asks a question and `rx_decision()` is `talk`. After the reply it is `''` for 60 seconds, then Doctor's advice and `talk`.
+  - Without a product, every case of 4 gives a care plan with the same picks as before, `illness` gives a question and then a care plan, and `rx_decision()` is `''` and null.
+  - In the first 60 seconds, without an assessment, and after Log Out, `rx_decision()` is `''` and null.
+  - With `recommended` or `alternative`, the picks in the account and the empty cart are everyday products only, as before. `RR-012` sent to the cart by hand is still refused.
+  - After Doctor's advice, Start New Assessment works, and the new answers and product give a new decision.
+  - All preview states of the account, cart and assessment look as before.
+  - No PHP warning on 7.4 and 8.x, also for an assessment saved before this change without a `product` key.
+- Relevant files: `pages/site/data/account.php`. Spec in `docs/management/NEXT-TASK.md`
+- Verification: Checked on 30 December 2026, all 11 criteria met. A script outside the project ran 237 checks of the decision on PHP 7.4, 8.2 and 8.3, none failed and no warning. On the local site, answers sent with `curl` gave a care plan, Doctor's advice and a question as expected, also after a reply and after Start New Assessment, and the cart refused `RR-012`. The HTML of 134 preview pages is the same as before. No browser was used, because no page or style changed. Built by Codex with effort high. Code review passed without findings. The owner accepted the UI: "UI OK". Review in `docs/reviews/CODE-REVIEW.md`
 
 ### TASK-022 · Show the decision in the account
 

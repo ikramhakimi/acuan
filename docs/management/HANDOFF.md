@@ -1,19 +1,22 @@
 # Handoff
 
-30 December 2026, branch `sites-RRClinic`. TASK-017, 018 and 019 are completed, built in one spec that `NEXT-TASK.md` still holds.
-No next task is chosen yet.
+30 December 2026, branch `sites-RRClinic`. TASK-021 is completed. `NEXT-TASK.md` holds its spec.
+TASK-022 is the recommended next task, not planned yet.
 
-- **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 037, 038, 039, 071, 072, 073 and 074. The account pages show
+- **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 037, 038, 039, 071, 072, 073 and 074. The account pages show
   demo records to every client, at the owner's request. Keep them.
 - **Open points of TASK-001 and 005, for the owner:** a log in from the assessment without any answers still sends an empty assessment, and
   the last step of the assessment accepts any text as a phone number. See `docs/reviews/CODE-REVIEW.md`.
 - **TASK-009, preview states:** completed. A task that adds a state to a page also adds it to `pages/site/data/preview-states.php`. The plan for all pages is in
   [PREVIEW-STATES](../design/PREVIEW-STATES.md). TASK-073 and TASK-074 follow it.
-- **Rx product in the assessment:** the ID is in `$_SESSION['assessment']['product']`, or `''`. TASK-021 can use it for the sample decision.
+- **Rx product in the assessment:** the ID is in `$_SESSION['assessment']['product']`, or `''`. `rx_decision()` in `pages/site/data/account.php` gives
+  the sample decision: `recommended` or `alternative` with a product, `talk`, or `''`. No page uses it yet: TASK-022, 023 and 024 do. Do not add
+  the product to `doctor_picks()` before TASK-024, because the cart would refuse it.
 - **Consultation:** every client in Live gets the sample offer in `account-sample.php`. A change is approved after 60 seconds. A missed one shows
   only in the preview. TASK-032 (check-in) should create the offer later.
 - **Doctor has a question:** `question` is an outcome and a value of `assessment_status()` in `pages/site/data/account.php`. Replies are in
   `$_SESSION['assessment_replies']`, by assessment number. An own assessment gets a question after "Major illness or surgery".
+  After the reply it gets advice when it is about an Rx product, or else a care plan.
 - **Open points of TASK-014, for the owner:** a shorter status label at 390px, a note that the photo must be chosen again after an error,
   and a form over 8 MB, which loses the typed reply.
 - **Message from the doctor:** one for the whole plan, in From Your Doctor. A prescription product shows only its dosage.
