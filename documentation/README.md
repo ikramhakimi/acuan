@@ -1,0 +1,68 @@
+# Acuan development
+
+[Open the local dashboard](http://localhost/acuan-main/development) · [Edit the roadmap](roadmap.php)
+
+Track work on the design system in `main`. With a different local setup, open `/development` under the
+app's base URL. The route is available to loopback requests only. Keep sensitive information out of the roadmap.
+
+## Update progress
+
+1. Edit the sprint name, review date and tasks in `roadmap.php`. Put the most important work first.
+2. Set each task to `planned`, `active`, `blocked` or `done`. Include the reason for a block in the detail.
+3. Record the result of a completed task in its detail. Refresh the dashboard to check the totals.
+4. Keep future work under `later`. Move it into `tasks` when it enters the sprint.
+
+Each sprint task has equal weight. Only completed tasks count toward the percentage.
+The dashboard reads the saved file on every request. Git commits do not change task status automatically.
+
+## New components
+
+Track proposals under `components` in priority order. Each name maps to a priority, status and use case.
+Use the same statuses as sprint tasks. Mark a component done after its implementation, docs and checks
+are complete. The component count is independent of the current sprint and its status filters.
+
+## UI review
+
+Check the documented variants, keyboard focus, reduced motion and responsive layout.
+Record the affected page, observed behavior and expected result. Track implementation separately from review.
+Keep project-specific requests on their own branches.
+
+## Future UI showcase
+
+Let people browse and try component variants on one page. Group demos by component and choose
+the desktop column count per group. Keep the current Components and Foundations docs intact.
+The existing Showcase continues to demonstrate complete screens. This gallery is separate from
+the blocks library and does not delay work on blocks.
+
+| Reference | Desktop columns | Reason |
+| --- | ---: | --- |
+| [Input](https://shadcnspace.com/components/input) | 3 | Compare compact controls side by side. |
+| [Accordion](https://shadcnspace.com/components/accordion) | 1 | Leave room for expanded answers. |
+| [Alert](https://shadcnspace.com/components/alert) | 2 | Keep messages and actions readable. |
+
+On small screens, stack demos on small screens, reuse live examples from component docs and
+link each group to its existing documentation for code and props. Give repeated controls unique IDs
+and isolate form groups so interacting with one demo cannot change another.
+
+## Phase 2 · Blocks library
+
+Start after the UI review is complete, confirmed issues are resolved and the components in scope
+have passed their documentation, accessibility and responsive checks. Sprint completion alone only
+measures the review. Keep the block plan separate under `blocks` in [the roadmap](roadmap.php).
+
+A block is a reusable page section composed of Acuan components and tokens. Use
+[Shadcn Space](https://shadcnspace.com/blocks) as a reference for browsing by use case.
+Keep layouts original, brand-neutral and compatible with PHP 7.4 and Tailwind.
+
+1. Start with Marketing. Assemble the six proposed sections into one landing page to check spacing,
+   heading order and navigation across sections.
+2. Organize the library by category. Give each block a responsive preview, copyable PHP,
+   sample data and a list of required components. Use the existing docs and showcase as starting points.
+3. Expand into Dashboard UI, Ecommerce and Applications. Add variants when a different layout solves
+   a distinct use case.
+
+Use the sprint status names for each block. Mark it done once its preview and copied example work
+with keyboard navigation, visible focus, reduced motion and layouts checked at 390px and 1440px.
+
+See the [component review](component-review.md) for the catalog comparison and scope decisions.
+Entries in `consider` are proposals. Move one into `components` when it joins the plan.

@@ -37,3 +37,4 @@ Make core changes in `main`, and never merge a project branch into `main`. The f
 ## More
 
 - `AGENTS.md`: structure and rules
+- [Development dashboard and roadmap](documentation/README.md)
