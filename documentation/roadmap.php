@@ -101,8 +101,8 @@ return [
     [
       'code'   => 'COMP-007',
       'title'  => 'Add Stepper variations',
-      'status' => 'planned',
-      'detail' => 'Fill the gaps against shadcnspace.com/components/stepper. The multi-step form and step checks are done.',
+      'status' => 'done',
+      'detail' => 'Square markers, segmented, setup guide, phone onboarding, optional steps and a pipeline with retry. Current calls are unchanged.',
       'work'   => [
         'Compare the nine reference examples with the current docs, and set which need an option or only a demo',
         'Add square markers next to the round ones',
