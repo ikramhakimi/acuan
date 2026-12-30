@@ -146,7 +146,7 @@ component('dialog', [
       'label' => "See If I'm Eligible",
       'href'  => url('assessment-quiz'),
       'size'  => 'lg',
-      'class' => 'grow js-assessment-start',
+      'class' => 'grow js-assessment-start js-rx-assessment',
     ],
     [
       'label'   => 'View Full Details',

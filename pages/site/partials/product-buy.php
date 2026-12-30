@@ -128,7 +128,7 @@ $assurances = [
       <p>This product needs a prescription. Answer 10 short questions for free, and a doctor will tell you if it suits you.</p>
       <?php component('button', [
         'label'      => "See If I'm Eligible",
-        'href'       => url('assessment-quiz'),
+        'href'       => url(assessment_quiz_path($product['id'])),
         'size'       => 'lg',
         'class'      => 'w-full js-assessment-start js-rx-open',
         'attributes' => ['aria-haspopup' => 'dialog'],

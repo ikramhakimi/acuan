@@ -6,6 +6,8 @@
 // which also clears them so the next assessment starts at the first question. On other pages: .js-assessment-answers on
 // a hidden field that sends the answers, .js-assessment-start on a button that says Continue when there are any, and
 // .js-assessment-prefill with data-name and data-value on a link that ticks one answer before the visitor gets there.
+// .js-assessment-product holds the server's data-id and .js-assessment-product-name on both assessment pages.
+// On the account step it replaces .js-assessment-intro when there is a product.
 // In a preview, data-preview-quiz supplies the question, earlier answers and next URL. Progress stays on the page.
 const STORAGE_KEY = "rr-assessment";
 const ADVANCE_DELAY = 180; // Long enough to see the chosen answer before the next question.
@@ -18,7 +20,7 @@ function is_preview() {
 function read_saved() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return { index: Number(saved?.index) || 0, answers: saved?.answers ?? {} };
+    return { index: Number(saved?.index) || 0, answers: saved?.answers ?? {}, product: saved?.product };
   } catch {
     return { index: 0, answers: {} };
   }
@@ -53,10 +55,33 @@ export function refresh_assessment_links() {
 
 // The visitor's progress and other answers stay.
 function prefill_answer(link) {
-  const { index, answers } = read_saved();
+  const saved = read_saved();
   const { name, value } = link.dataset;
-  const values = new Set([...(answers[name] ?? []), value]);
-  save({ index, answers: { ...answers, [name]: [...values] } });
+  const values = new Set([...(saved.answers[name] ?? []), value]);
+  saved.answers[name] = [...values];
+  save(saved);
+}
+
+function has_answers(answers) {
+  return Object.values(answers).some((values) => Array.isArray(values) && values.length > 0);
+}
+
+function init_product(saved) {
+  const message = document.querySelector(".js-assessment-product");
+  if (!message) return;
+
+  const name = message.querySelector(".js-assessment-product-name");
+  if (message.dataset.id) {
+    saved.product = { id: message.dataset.id, name: name.textContent };
+    if (has_answers(saved.answers)) save(saved);
+    return;
+  }
+
+  if (!saved.product) return;
+  name.textContent = saved.product.name;
+  message.hidden = false;
+  const intro = document.querySelector(".js-assessment-intro");
+  if (intro) intro.hidden = true;
 }
 
 function get_inputs(step) {
@@ -80,17 +105,17 @@ function clear_conflicts(input) {
   });
 }
 
-function init_assessment(form, preview) {
+function init_assessment(form, preview, saved) {
   const steps = [...form.querySelectorAll(".js-assessment-step")];
   const back = document.querySelector(".js-assessment-back");
   const progress = document.querySelector(".js-assessment-progress");
-  const saved = preview ? JSON.parse(form.dataset.previewQuiz) : read_saved();
   let index = preview ? saved.question - 1 : Math.min(Math.max(Math.trunc(saved.index), 0), steps.length - 1);
   let is_arrow_down = false;
 
   function save_answers() {
     if (preview) return;
-    save({ index, answers: Object.fromEntries(steps.map((step) => [step.dataset.name, get_values(step)])) });
+    const answers = Object.fromEntries(steps.map((step) => [step.dataset.name, get_values(step)]));
+    save({ index, answers, product: saved.product });
   }
 
   function refresh_buttons(step) {
@@ -177,15 +202,24 @@ function init_assessment(form, preview) {
 
 export function init_assessments() {
   const preview = is_preview();
-  document.querySelectorAll(".js-assessment").forEach((form) => init_assessment(form, preview));
-  if (preview) return;
+  const form = document.querySelector(".js-assessment");
+  if (preview) {
+    if (form) init_assessment(form, true, JSON.parse(form.dataset.previewQuiz));
+    return;
+  }
 
   document.querySelectorAll(".js-assessment-exit").forEach((link) => link.addEventListener("click", clear_saved));
   if (document.querySelector(".js-assessment-complete")) clear_saved();
-  document.querySelectorAll(".js-assessment-answers").forEach((input) => {
-    const { answers } = read_saved();
-    if (Object.keys(answers).length > 0) input.value = JSON.stringify(answers);
-  });
+  const fields = document.querySelectorAll(".js-assessment-answers");
+  if (form || fields.length) {
+    const saved = read_saved();
+    init_product(saved);
+    if (form) init_assessment(form, false, saved);
+    if (fields.length && has_answers(saved.answers)) {
+      const payload = JSON.stringify({ ...saved.answers, product: saved.product?.id });
+      fields.forEach((input) => { input.value = payload; });
+    }
+  }
   document.querySelectorAll(".js-assessment-prefill").forEach((link) => {
     link.addEventListener("click", () => prefill_answer(link));
   });

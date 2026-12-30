@@ -1,7 +1,7 @@
 # Rx product
 
-Last checked against the code: 28 December 2026. The modal is built. The rest is planned, except the parts marked
-**Exists**.
+Last checked against the code: 30 December 2026. The modal and the product in the assessment are built. The rest is planned,
+except the parts marked **Exists**.
 The task list and effort are in [rx-product-tasks.md](rx-product-tasks.md).
 
 ## Goal
@@ -126,7 +126,10 @@ Do not add a law, a poison group or a penalty to the copy until the clinic has c
 - The questions come first and the account second, as today (**Exists**). People commit after they have put in the effort,
   and the modal has already told them that an account is needed.
 - The product travels with the answers. The assessment shows "For Finox Pro, 30 Capsules", and the last step says "Create
-  a free account to get the doctor's answer about Finox Pro, 30 Capsules."
+  a free account to get the doctor's answer about Finox Pro, 30 Capsules." (**Exists**)
+- Links from an Rx product open `/assessment-quiz?product=<ID>`. The last product wins, and the answers stay. A link without
+  a product keeps the saved one (**Exists**).
+- The server accepts only an Rx product. It is kept as `product` with the sent assessment, and no page shows it there yet (**Exists**).
 - Saved answers stay in the browser until they are sent, so people can stop and come back (**Exists**).
 - An account holder skips the form and only confirms (**Exists**).
 - The health question asks what a doctor needs to decide on these medicines: heart disease, low or high blood pressure,
@@ -176,11 +179,11 @@ A recommendation covers the named product only. The other Rx products stay close
 | `pages/site/partials/rx-dialog.js` | **Built.** Opens the modal and fills in the product |
 | `layouts/site.php`, `scripts/app.js` | **Built.** Load the two files above |
 | `pages/site/partials/product-card.php`, `product-buy.php` | **Built:** open the modal. Planned: show the state |
-| `pages/site/partials/assessment.js` | Keep the product with the saved answers |
+| `pages/site/partials/assessment.js` | **Built.** Keeps the product with the saved answers |
 | `pages/site/partials/cart.js` | **Built.** Closes the modal before the cart opens |
-| `pages/site/assessment-quiz.php`, `assessment-quiz-register.php`, `assessment-quiz-complete.php`, `login.php` | Show and send the product |
+| `pages/site/assessment-quiz.php`, `assessment-quiz-register.php`, `assessment-quiz-complete.php`, `login.php`, `register.php` | **Built.** Show and send the product |
 | `pages/site/data/assessment.php` | **Built.** More answers in the health question |
-| `pages/site/data/account.php` | The decision, and clear it on Log Out |
+| `pages/site/data/account.php` | **Built:** keep the product with the sent answers, and clear it on Log Out. Planned: the decision |
 | `pages/site/data/cart.php` | **Built:** which products without Rx to offer. Planned: allow only the recommended Rx product |
 | `pages/site/account.php`, `checkout.php` | Show the decision, and ask for a log in |
 

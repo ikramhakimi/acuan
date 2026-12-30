@@ -78,6 +78,12 @@ function whatsapp_url(string $number, string $message): string
   return 'https://wa.me/' . $number . '?text=' . rawurlencode($message);
 }
 
+/** Relative path for both assessment links and the redirect after Start New Assessment. */
+function assessment_quiz_path(string $id = ''): string
+{
+  return 'assessment-quiz' . ($id === '' ? '' : '?product=' . rawurlencode($id));
+}
+
 /** Attributes that give rx-dialog.js the product to show. Leave out the link on the page of the product itself. */
 function rx_attributes(array $product, bool $has_link = true): array
 {
@@ -86,11 +92,12 @@ function rx_attributes(array $product, bool $has_link = true): array
   }
 
   return [
-    'data-rx-name'  => $product['name'],
-    'data-rx-title' => 'Is ' . product_base_name($product) . ' right for you?',
-    'data-rx-price' => site_price($product['price']),
-    'data-rx-photo' => asset(product_photo($product['id'])),
-    'data-rx-href'  => $has_link ? product_url($product['id']) : '',
+    'data-rx-name'       => $product['name'],
+    'data-rx-title'      => 'Is ' . product_base_name($product) . ' right for you?',
+    'data-rx-price'      => site_price($product['price']),
+    'data-rx-photo'      => asset(product_photo($product['id'])),
+    'data-rx-href'       => $has_link ? product_url($product['id']) : '',
+    'data-rx-assessment' => url(assessment_quiz_path($product['id'])),
   ];
 }
 

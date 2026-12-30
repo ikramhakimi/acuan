@@ -389,54 +389,64 @@ all three.
 
 ### TASK-017 · Keep the product with the answers
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Developer
 - Model: gpt-6.3-astra
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, owner: "approve TASK-017, proceed build"
 - Depends on: None
 - Description: Pass the product to the assessment and keep it with the saved answers
 - Acceptance criteria:
-  - The description is true on the local site
-  - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+  - On `/shop`, open the dialog of one Rx product, close it, and open another. See If I'm Eligible opens `/assessment-quiz?product=` with the ID of the second one. The same button on an Rx product page and its dialog has the ID of that product. A Ctrl or Cmd click on Start Assessment on a card also has it.
+  - "For" and the full product name show above the question on all 10 questions, also after a reload on question 5, and after opening `/assessment-quiz` without a product, with the answers and position kept.
+  - With answers for one product saved, a link of another product shows the new name, on the question where the client was, with the answers kept.
+  - The account step names the product, for a guest and for a logged in client, also after a reload. Back returns to the last question with the product.
+  - The product ID is in the saved assessment after each way to send: sign up with email, Google, log in through `/login?from=assessment`, and confirm when logged in. Also through `/register?from=assessment`, and after a form error on `/login` and `/register`.
+  - Without a product, the questions, the account step and all ways to send look and work as before, and `product` in the saved assessment is empty. An entry saved in the browser before this change still opens at its question.
+  - An unknown ID, a product without a prescription (`RR-001`), a list (`?product[]=RR-012`) and an ID changed by hand in the post give no product, no error and no PHP warning. A name with HTML in the browser storage shows as plain text.
+  - After sending, and after Exit Assessment, `rr-assessment` is gone from the browser, and `/assessment-quiz` shows no product. Log Out removes the product with the assessment.
+  - After a review, `/assessment-quiz?product=RR-012` asks first, and Start New Assessment opens question 1 with the product. While the answers are with the doctor, the same address shows "Your Answers Are with Our Doctor" and changes nothing in the sent assessment.
+  - Without JavaScript, the product shows above the questions and on the account step, and is saved after sending from there.
+  - The two new preview states open in two clicks, lead to each other as in part 5, send no form and leave the browser storage and the live session as they were. The 8 existing states show no product, also with `product` in the address.
+  - No PHP warning on 7.4 and 8.x, no JavaScript error, and nothing overflows at 1440px and 390px with the longest product name.
+- Relevant files: `pages/site/data/data.php`, `layouts/partials/site/rx-dialog.php`, `pages/site/partials/rx-dialog.js`, `pages/site/partials/product-card.php`, `pages/site/partials/product-buy.php`, `pages/site/partials/assessment.js`, `pages/site/assessment-quiz.php`, `pages/site/assessment-quiz-register.php`, `pages/site/data/account.php`, `pages/site/data/preview-states.php`. Flow: `flows/rx-product.md`. Spec: `docs/management/NEXT-TASK.md`
+- Verification: Checked on 30 December 2026, all 12 criteria met: links and dialog, the product on 10 questions and the account step, reload, change of product, every way to send with the saved product read from the test session, form errors, old browser storage, invalid input, Exit, Log Out, a new assessment after a review, no JavaScript, and all 10 preview states. No JavaScript error or overflow at 1440px and 390px, no PHP warning on 7.4.33 and 8.3.12. Not used: a real screen reader. Code review passed without findings, in `docs/reviews/CODE-REVIEW.md`. The owner accepted the UI: "UI OK"
 
 ### TASK-018 · Show the product in the assessment
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Developer
 - Model: gpt-6.3-astra
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, with TASK-017, in one spec
 - Depends on: None
 - Description: Show the product during the questions and on the account step
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: see TASK-017
+- Verification: Built and checked with TASK-017 on 30 December 2026. The owner accepted the UI: "UI OK"
 
 ### TASK-019 · Send the product with every sign up path
 
-- Status: Backlog
+- Status: Completed
 - Priority: Medium
 - Size: S
 - Assignee: Developer
 - Model: gpt-6.3-astra
 - Effort: medium
-- Approved: No
+- Approved: 2026-12-30, with TASK-017, in one spec
 - Depends on: None
 - Description: Send it with sign up, Google, log in and confirm
 - Acceptance criteria:
   - The description is true on the local site
   - Part of the milestone check: the product survives a page reload and all four ways to send the answers.
-- Relevant files: `flows/rx-product.md`. The planner adds the code files before Ready
-- Verification: Not started
+- Relevant files: see TASK-017
+- Verification: Built and checked with TASK-017 on 30 December 2026. The owner accepted the UI: "UI OK"
 
 ### TASK-020 · Add the missing health answers
 

@@ -2,6 +2,14 @@
 
 Newest first. Added by the master agent from the report of the `code-reviewer` agent.
 
+## TASK-017, 018 and 019, attempt 1 · 30 December 2026 · Passed
+
+Reviewed: `.agents/runs/TASK-017/attempt-1/task.diff`, by the `code-reviewer` agent. Codex built it. The master ran the checks that reading
+cannot prove.
+
+- No findings. Only the 10 allowed files changed.
+- Changed after the review, at the owner's request: the product line on the questions uses `text-xs text-muted`. `pages/site/assessment-quiz.php`.
+
 ## TASK-020, 037, 038 and 039 · 30 December 2026 · Passed
 
 Reviewed: commits 6f20a50 and ea9c5ad, by the master agent, in another chat than the one that built them.

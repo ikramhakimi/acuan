@@ -111,13 +111,15 @@ confirmation from the checkout. Each state opens its own page.
 | `quiz-first` | First Question | Nothing answered yet | `/assessment-quiz` |
 | `quiz-half` | Halfway | Question 6 of 10 | `/assessment-quiz` |
 | `quiz-last` | Last Question | Question 10 of 10 | `/assessment-quiz` |
+| `quiz-product` | Last Question, for a Product | Asked about Finox Pro | `/assessment-quiz` |
 | `quiz-sent` | Already Sent | Answers are with our doctor | `/assessment-quiz` |
 | `quiz-reviewed` | Already Reviewed | Asks before starting again | `/assessment-quiz` |
 | `send-guest` | Send Answers, Guest | Creates an account first | `/assessment-quiz-register` |
 | `send-account` | Send Answers, Logged In | Only confirms | `/assessment-quiz-register` |
+| `send-product` | Send Answers, for a Product | Asked about Finox Pro, as a guest | `/assessment-quiz-register` |
 | `sent` | Assessment Sent | What happens next | `/assessment-quiz-complete` |
 
-The answers saved in the browser stay as they are in every preview.
+The answers saved in the browser stay as they are in every preview. The two states for a product were added by TASK-017.
 
 **Other forms**: each page has its own states. `/contact` also keeps the general ones, and its empty form is Guest.
 
