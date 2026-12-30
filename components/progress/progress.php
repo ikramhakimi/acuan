@@ -85,7 +85,7 @@ $track_classes = class_names(
 $fill_classes = class_names(
   'progress-fill h-full w-full -translate-x-[calc(100%-var(--progress))] rounded-full bg-primary',
   'group-data-[variant=info]/progress:bg-info group-data-[variant=success]/progress:bg-success',
-  'group-data-[variant=warning]/progress:bg-warning group-data-[variant=danger]/progress:bg-danger',
+  'group-data-[variant=warning]/progress:bg-warning-bright group-data-[variant=danger]/progress:bg-danger',
   'group-data-indeterminate/progress:w-2/5 motion-reduce:group-data-indeterminate/progress:w-full',
   'transition-transform duration-slow ease-move motion-reduce:transition-none forced-colors:bg-[Highlight]!'
 );
