@@ -3,7 +3,12 @@ $head_title   = ($page_title ?? 'Docs') . ' | Acuan design system';
 $head_noindex = true;
 
 $nav_paths = [
-  'Overview'    => ['docs' => 'Getting started', 'docs/overview' => 'Design system', 'docs/showcase' => 'Showcase'],
+  'Overview'    => [
+    'docs'          => 'Getting started',
+    'docs/overview' => 'Design system',
+    'docs/showcase' => 'Showcase',
+    'docs/studio'   => 'Studio',
+  ],
   'Foundations' => ['docs/foundations' => 'Overview'],
   'Components'  => ['docs/components' => 'Overview'],
 ];
@@ -89,7 +94,7 @@ $content_classes = class_names(
 <!doctype html>
 <html class="scrollbar-thin scrollbar-thumb-border pointer-fine:not-hover:scrollbar-thumb-transparent" lang="en">
 <?php include __DIR__ . '/partials/head.php'; ?>
-<body class="docs-body min-h-screen bg-white font-sans text-base text-body has-[dialog:modal]:overflow-hidden has-[dialog:modal]:pr-(--scrollbar-width) lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+<body class="docs-body min-h-screen bg-surface font-sans text-base text-body has-[dialog:modal]:overflow-hidden has-[dialog:modal]:pr-(--scrollbar-width) lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
   <?php include __DIR__ . '/partials/skip-link.php'; ?>
   <?php include __DIR__ . '/partials/sidebar.php'; ?>
   <div class="<?= e($content_classes); ?>">

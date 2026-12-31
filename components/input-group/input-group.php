@@ -52,7 +52,7 @@ $row_classes = class_names(
 // w-0 drops the browser's own width for inputs, which would push the box out of a narrow screen. flex-1 fills the row.
 $control_classes = class_names(
   'input-group-control w-0 min-w-0 flex-1 rounded-control bg-transparent text-strong outline-none placeholder:text-muted',
-  'disabled:cursor-not-allowed disabled:text-body',
+  'disabled:cursor-not-allowed disabled:text-disabled disabled:placeholder:text-disabled',
   $props['multiline'] ? 'block min-h-control-lg resize-y py-field-y' : 'h-full',
   $props['start'] === [] ? 'pl-field-x' : 'pl-related',
   $props['end'] === [] ? 'pr-field-x' : 'pr-related',

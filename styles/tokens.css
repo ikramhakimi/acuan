@@ -35,6 +35,46 @@
   --text-5xl: 2.5rem; /* 40px / 44px */
   --text-5xl--line-height: 2.75rem;
 
+  /* Text roles: size, line height, tracking and weight in one class, such as text-section-title. Add the color yourself.
+     Sizes come from the type scale, so a role follows it. A font-* or leading-* class beside a role still wins. */
+  --text-public-title: var(--text-4xl);
+  --text-public-title--line-height: var(--text-4xl--line-height);
+  --text-public-title--letter-spacing: var(--tracking-tight);
+  --text-public-title--font-weight: var(--font-weight-semibold);
+  --text-page-title: var(--text-3xl);
+  --text-page-title--line-height: var(--text-3xl--line-height);
+  --text-page-title--letter-spacing: var(--tracking-tight);
+  --text-page-title--font-weight: var(--font-weight-semibold);
+  --text-section-title: var(--text-xl);
+  --text-section-title--line-height: var(--text-xl--line-height);
+  --text-section-title--font-weight: var(--font-weight-semibold);
+  --text-card-title: var(--text-lg);
+  --text-card-title--line-height: var(--text-lg--line-height);
+  --text-card-title--font-weight: var(--font-weight-semibold);
+  --text-group-title: var(--text-base);
+  --text-group-title--line-height: var(--text-base--line-height);
+  --text-group-title--font-weight: var(--font-weight-semibold);
+  --text-label: var(--text-base);
+  --text-label--line-height: var(--text-base--line-height);
+  --text-label--font-weight: var(--font-weight-medium);
+  --text-hint: var(--text-sm);
+  --text-hint--line-height: var(--text-sm--line-height);
+  --text-hint--font-weight: var(--font-weight-normal);
+
+  /* Primary palette: the accent. A rebrand changes these lines only. Use the roles below in markup, not these shades.
+     600 is the main color, 700 its hover and 800 its pressed shade. */
+  --color-primary-50: var(--color-indigo-50);
+  --color-primary-100: var(--color-indigo-100);
+  --color-primary-200: var(--color-indigo-200);
+  --color-primary-300: var(--color-indigo-300);
+  --color-primary-400: var(--color-indigo-400);
+  --color-primary-500: var(--color-indigo-500);
+  --color-primary-600: var(--color-indigo-600);
+  --color-primary-700: var(--color-indigo-700);
+  --color-primary-800: var(--color-indigo-800);
+  --color-primary-900: var(--color-indigo-900);
+  --color-primary-950: var(--color-indigo-950);
+
   /* Surfaces */
   --color-background: var(--color-zinc-50);
   --color-surface: var(--color-white);
@@ -52,38 +92,45 @@
   --color-ink: color-mix(in oklab, var(--color-primary) 14%, var(--color-inverse)); /* primary at 14% on inverse */
   --color-ink-accent: color-mix(in oklab, var(--color-primary) 45%, var(--color-white)); /* primary at 45% on white */
   --text-color-on-ink: var(--color-white);
-  --text-color-on-ink-body: var(--color-indigo-100);
-  --text-color-on-ink-muted: var(--color-indigo-300);
+  --text-color-on-ink-body: var(--color-primary-100);
+  --text-color-on-ink-muted: var(--color-primary-300);
 
   /* Interaction: neutral fills that stay visible on both background and surface. */
   --color-hover: var(--color-zinc-200);
   --color-pressed: var(--color-zinc-300);
   --color-selected: var(--color-zinc-100);
-  --color-checked: var(--color-indigo-50);
+  --color-checked: var(--color-primary-50);
+  --color-track: var(--color-zinc-200);
 
   /* Text */
   --text-color-strong: var(--color-zinc-900);
   --text-color-body: var(--color-zinc-700);
   --text-color-muted: var(--color-zinc-600);
+  --text-color-disabled: var(--color-zinc-500);
 
   /* Borders */
   --color-border: var(--color-zinc-200);
   --color-field: var(--color-zinc-300);
   --color-control: var(--color-zinc-400);
-  --color-ring: var(--color-indigo-600);
-  --color-ring-soft: var(--color-indigo-200);
+  --color-ring: var(--color-primary-600);
+  --color-ring-soft: var(--color-primary-200);
   --color-border-overlay: rgb(0 0 0 / 10%); /* black at 10% */
 
   /* Actions */
-  --color-primary: var(--color-indigo-600);
-  --color-primary-hover: var(--color-indigo-700);
-  --color-primary-pressed: var(--color-indigo-800);
+  --color-primary: var(--color-primary-600);
+  --color-primary-hover: var(--color-primary-700);
+  --color-primary-pressed: var(--color-primary-800);
+  --color-primary-subtle: color-mix(in oklab, var(--color-primary) 10%, transparent); /* primary at 10% */
+  --color-primary-subtle-hover: color-mix(in oklab, var(--color-primary) 20%, transparent); /* primary at 20% */
+  --color-primary-subtle-pressed: color-mix(in oklab, var(--color-primary) 30%, transparent); /* primary at 30% */
   --text-color-on-primary: var(--color-white);
-  --text-color-on-primary-body: var(--color-indigo-50);
-  --text-color-on-primary-muted: var(--color-indigo-100);
+  --text-color-on-primary-body: var(--color-primary-50);
+  --text-color-on-primary-muted: var(--color-primary-100);
 
-  /* Status */
+  /* Status. Each state has the same parts: the base for text and solid fills, -strong and -muted text, and -subtle,
+     -soft and -border for light areas. Bright is at least 3:1 on surface, for shapes without text. */
   --color-info: var(--color-blue-800);
+  --color-info-bright: var(--color-blue-600);
   --text-color-on-info: var(--color-white);
   --text-color-on-info-body: var(--color-blue-100);
   --text-color-on-info-muted: var(--color-blue-300);
@@ -92,17 +139,18 @@
   --color-info-subtle: var(--color-blue-50);
   --color-info-soft: var(--color-blue-100);
   --color-info-border: var(--color-blue-200);
-  --color-success: var(--color-green-800);
+  --color-success: var(--color-emerald-800);
+  --color-success-bright: var(--color-emerald-600);
   --text-color-on-success: var(--color-white);
-  --text-color-on-success-body: var(--color-green-100);
-  --text-color-on-success-muted: var(--color-green-300);
-  --text-color-success-strong: var(--color-green-950);
-  --text-color-success-muted: var(--color-green-700);
-  --color-success-subtle: var(--color-green-50);
-  --color-success-soft: var(--color-green-100);
-  --color-success-border: var(--color-green-200);
+  --text-color-on-success-body: var(--color-emerald-100);
+  --text-color-on-success-muted: var(--color-emerald-300);
+  --text-color-success-strong: var(--color-emerald-950);
+  --text-color-success-muted: var(--color-emerald-700);
+  --color-success-subtle: var(--color-emerald-50);
+  --color-success-soft: var(--color-emerald-100);
+  --color-success-border: var(--color-emerald-200);
   --color-warning: var(--color-amber-800);
-  --color-warning-bright: var(--color-amber-600); /* Shapes without text, such as a progress bar. Too light behind or as text. */
+  --color-warning-bright: var(--color-amber-600);
   --text-color-on-warning: var(--color-white);
   --text-color-on-warning-body: var(--color-amber-100);
   --text-color-on-warning-muted: var(--color-amber-300);
@@ -111,18 +159,49 @@
   --color-warning-subtle: var(--color-amber-50);
   --color-warning-soft: var(--color-amber-100);
   --color-warning-border: var(--color-amber-200);
-  --color-danger: var(--color-red-700);
-  --color-danger-hover: var(--color-red-800);
-  --color-danger-pressed: var(--color-red-900);
+  --color-danger: var(--color-rose-700);
+  --color-danger-bright: var(--color-rose-600);
+  --color-danger-hover: var(--color-rose-800);
+  --color-danger-pressed: var(--color-rose-900);
   --text-color-on-danger: var(--color-white);
-  --text-color-on-danger-body: var(--color-red-50);
-  --text-color-on-danger-muted: var(--color-red-100);
-  --text-color-danger-strong: var(--color-red-950);
-  --text-color-danger: var(--color-red-800); /* Text only. bg-danger and border-danger stay red-700. */
-  --text-color-danger-muted: var(--color-red-700);
-  --color-danger-subtle: var(--color-red-50);
-  --color-danger-soft: var(--color-red-100);
-  --color-danger-border: var(--color-red-200);
+  --text-color-on-danger-body: var(--color-rose-50);
+  --text-color-on-danger-muted: var(--color-rose-100);
+  --text-color-danger-strong: var(--color-rose-950);
+  --text-color-danger: var(--color-rose-800); /* Text only. bg-danger and border-danger stay rose-700. */
+  --text-color-danger-muted: var(--color-rose-700);
+  --color-danger-subtle: var(--color-rose-50);
+  --color-danger-soft: var(--color-rose-100);
+  --color-danger-border: var(--color-rose-200);
+  --color-caution: var(--color-orange-800);
+  --color-caution-bright: var(--color-orange-600);
+  --text-color-on-caution: var(--color-white);
+  --text-color-on-caution-body: var(--color-orange-100);
+  --text-color-on-caution-muted: var(--color-orange-200);
+  --text-color-caution-strong: var(--color-orange-950);
+  --text-color-caution-muted: var(--color-orange-700);
+  --color-caution-subtle: var(--color-orange-50);
+  --color-caution-soft: var(--color-orange-100);
+  --color-caution-border: var(--color-orange-200);
+  --color-highlight: var(--color-purple-800);
+  --color-highlight-bright: var(--color-purple-600);
+  --text-color-on-highlight: var(--color-white);
+  --text-color-on-highlight-body: var(--color-purple-100);
+  --text-color-on-highlight-muted: var(--color-purple-300);
+  --text-color-highlight-strong: var(--color-purple-950);
+  --text-color-highlight-muted: var(--color-purple-700);
+  --color-highlight-subtle: var(--color-purple-50);
+  --color-highlight-soft: var(--color-purple-100);
+  --color-highlight-border: var(--color-purple-200);
+  --color-neutral: var(--color-zinc-700);
+  --color-neutral-bright: var(--color-zinc-500);
+  --text-color-on-neutral: var(--color-white);
+  --text-color-on-neutral-body: var(--color-zinc-100);
+  --text-color-on-neutral-muted: var(--color-zinc-300);
+  --text-color-neutral-strong: var(--color-zinc-900);
+  --text-color-neutral-muted: var(--color-zinc-600);
+  --color-neutral-subtle: var(--color-zinc-50);
+  --color-neutral-soft: var(--color-zinc-100);
+  --color-neutral-border: var(--color-zinc-200);
 
   /* Control heights: h-control-md, or size-control-md for a square. */
   --spacing-control-sm: 1.75rem; /* 28px */
@@ -175,13 +254,13 @@
   --container-page: 72rem; /* 1152px */
   --container-wide: 80rem; /* 1280px */
 
-  /* Radius: the larger the element, the larger the radius. */
-  --radius-item: 0.25rem; /* 4px */
+  /* Radius: the larger the element, the larger the radius. All of them follow control, so change only that one. */
+  --radius-item: calc(var(--radius-control) * 2 / 3); /* 4px */
   --radius-control: 0.375rem; /* 6px */
-  --radius-container: 0.5rem; /* 8px */
-  --radius-container-lg: 0.75rem; /* 12px */
-  --radius-tile: 1.5rem; /* 24px */
-  --radius-scene: 2.5rem; /* 40px */
+  --radius-container: calc(var(--radius-control) * 4 / 3); /* 8px */
+  --radius-container-lg: calc(var(--radius-control) * 2); /* 12px */
+  --radius-tile: min(1.5rem, calc(var(--radius-control) * 4)); /* 24px */
+  --radius-scene: min(2.5rem, calc(var(--radius-control) * 20 / 3)); /* 40px */
 
   /* Shadows: for elements that float above the page, and for buttons except ghost. Translucent, so they suit any color.
      Lifted is for public pages only, and takes its tint from ink. */

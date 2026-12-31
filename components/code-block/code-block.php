@@ -58,7 +58,7 @@ $copy_tooltip = [
       <?php component('tooltip', $copy_tooltip); ?>
       <template class="js-code-block-icon"><?php component('icon', ['name' => 'check', 'size' => 'sm']); ?></template>
     <?php else: ?>
-      <span class="code-block-status rounded-item bg-background px-tight text-sm text-muted js-code-block-status" role="status"></span>
+      <span class="code-block-status rounded-item bg-background px-tight text-hint text-muted js-code-block-status" role="status"></span>
       <?php component('button', $copy_button); ?>
     <?php endif; ?>
   </div>

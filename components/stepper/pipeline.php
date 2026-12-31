@@ -16,7 +16,7 @@ $pipeline_steps = [
 ?>
 <div class="grid gap-group js-pipeline">
   <div class="flex items-center justify-between gap-item">
-    <p class="text-lg font-semibold text-strong">Deploy to production</p>
+    <p class="text-card-title text-strong">Deploy to production</p>
     <?php component('button', [
       'label'   => 'Run Again',
       'variant' => 'secondary',

@@ -112,7 +112,7 @@ $nav_classes = class_names(
 );
 
 $group_title_classes = class_names(
-  'sidebar-group-title flex min-h-8 items-center gap-related px-row-x text-sm text-muted',
+  'sidebar-group-title flex min-h-8 items-center gap-related px-row-x text-hint text-muted',
   $icon_hidden
 );
 

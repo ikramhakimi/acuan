@@ -134,7 +134,7 @@ foreach ($steps as $name => $step) {
 
   $step_state_classes = $is_available
     ? class_names('border-border-overlay bg-surface bg-clip-padding shadow-raised', $link_classes)
-    : 'cursor-not-allowed border-border bg-muted font-medium text-body';
+    : 'cursor-not-allowed border-border bg-muted font-medium text-disabled';
 
   ob_start();
   ?>

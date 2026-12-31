@@ -52,11 +52,11 @@ $page_toc = array_values(array_filter([
 $neighbor_labels = ['previous' => 'Previous', 'next' => 'Next'];
 $neighbor_icons  = ['previous' => 'chevron-left', 'next' => 'chevron-right'];
 
-$title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-strong';
+$title_classes = 'docs-section-title scroll-mt-group text-section-title text-strong';
 ?>
 <header class="docs-header flex items-start justify-between gap-item">
   <div class="docs-heading min-w-0">
-    <h1 class="docs-title text-3xl font-semibold tracking-tight text-strong"><?= e($doc['title']); ?></h1>
+    <h1 class="docs-title text-page-title text-strong"><?= e($doc['title']); ?></h1>
     <p class="docs-description mt-related max-w-reading text-lg text-body"><?= e($doc['description']); ?></p>
   </div>
   <div class="docs-header-actions flex shrink-0 gap-related">
@@ -137,7 +137,7 @@ $title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-
   <h2 class="<?= e($title_classes); ?>" id="examples">Examples</h2>
   <?php foreach ($examples as $example_id => $example): ?>
     <section class="docs-example mt-group">
-      <h3 class="docs-example-title scroll-mt-group text-lg font-semibold text-strong" id="<?= e($example_id); ?>"><?= e($example['title']); ?></h3>
+      <h3 class="docs-example-title scroll-mt-group text-card-title text-strong" id="<?= e($example_id); ?>"><?= e($example['title']); ?></h3>
       <?php if (!empty($example['description'])): ?>
         <p class="docs-example-description mt-tight max-w-reading leading-content text-body"><?= e($example['description']); ?></p>
       <?php endif; ?>
@@ -178,7 +178,7 @@ $title_classes = 'docs-section-title scroll-mt-group text-xl font-semibold text-
       class="docs-pager-link grid gap-tight rounded-container border border-border bg-surface p-container outline-ring hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-2 active:bg-pressed <?= $direction === 'next' ? 'sm:col-start-2 sm:text-right' : ''; ?>"
       href="<?= e(url('docs/components/' . $neighbor)); ?>"
     >
-      <span class="docs-pager-label text-sm text-muted"><?= e($neighbor_labels[$direction]); ?></span>
+      <span class="docs-pager-label text-hint text-muted"><?= e($neighbor_labels[$direction]); ?></span>
       <span class="docs-pager-title font-medium text-strong"><?= e($all_docs[$neighbor]['title']); ?></span>
     </a>
   <?php endforeach; ?>

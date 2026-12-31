@@ -131,13 +131,13 @@ $progress_attributes = [
       <div class="quiz-progress-bar flex gap-tight">
         <?php for ($step = 1; $step <= count($questions); $step++): ?>
           <span
-            class="quiz-progress-step h-1.5 flex-1 rounded-full bg-border data-done:bg-primary forced-colors:border forced-colors:data-done:bg-[Highlight] js-quiz-step"
+            class="quiz-progress-step h-1.5 flex-1 rounded-full bg-track data-done:bg-primary forced-colors:border forced-colors:data-done:bg-[Highlight] js-quiz-step"
             <?= attributes(['data-done' => $step <= $current, 'hidden' => $step > $total]); ?>
           ></span>
         <?php endfor; ?>
       </div>
     <?php endif; ?>
-    <p class="quiz-progress-text text-sm text-muted js-quiz-progress-text">Question <?= $current; ?> of <?= $total; ?></p>
+    <p class="quiz-progress-text text-hint text-muted js-quiz-progress-text">Question <?= $current; ?> of <?= $total; ?></p>
   </div>
   <?php foreach ($questions as $name => $question): ?>
     <?php
@@ -182,7 +182,7 @@ $progress_attributes = [
 
     // A legend is outside the grid of its fieldset, so it needs a margin of its own.
     $title_classes = class_names(
-      'quiz-title text-base font-semibold wrap-anywhere text-strong',
+      'quiz-title text-group-title wrap-anywhere text-strong',
       $question['description'] !== '' ? 'mb-tight' : 'mb-item'
     );
 

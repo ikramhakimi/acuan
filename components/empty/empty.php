@@ -46,7 +46,7 @@ $icon_classes = class_names(
 
 $has_media     = $props['media'] !== '' || $props['icon'] !== '';
 $has_header    = $has_media || $props['title'] !== '' || $props['description'] !== '';
-$title_classes = 'empty-title text-lg font-semibold text-strong';
+$title_classes = 'empty-title text-card-title text-strong';
 ?>
 <div class="<?= e($classes); ?>"<?= attributes($props['attributes']); ?>>
   <?php if ($has_header): ?>

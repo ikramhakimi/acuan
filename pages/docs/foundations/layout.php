@@ -39,7 +39,7 @@ $form_actions = [
 ];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Widths</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Widths</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Choose by content. The bars show relative size.</p>
   <ul class="docs-widths mt-item grid gap-item">
     <?php foreach ($widths as $width => [$width_class, $usage]): ?>
@@ -56,7 +56,7 @@ $form_actions = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Breakpoints</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Breakpoints</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Start with the small screen and add changes upward. These are Tailwind’s own values; skip md.
   </p>
@@ -74,7 +74,7 @@ $form_actions = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Public and dashboard pages</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Public and dashboard pages</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Public pages have more space. Dashboard pages fit more on the screen. See the
     <?php component('link', ['label' => 'dashboard example', 'href' => url('dashboard')]); ?>.
@@ -88,13 +88,13 @@ $form_actions = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Forms</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Forms</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Use one column by default. Two columns suit short, related fields, and return to one below sm. Actions wrap instead of shrinking.
   </p>
   <div class="docs-sample mt-item grid gap-group">
     <div class="grid max-w-narrow gap-group rounded-container border border-border bg-surface p-container-lg">
-      <h3 class="text-lg font-semibold text-strong">Narrow: max-w-narrow</h3>
+      <h3 class="text-card-title text-strong">Narrow: max-w-narrow</h3>
       <?php component('input', ['label' => 'Full name', 'name' => 'narrow_name']); ?>
       <?php component('input', ['label' => 'Email', 'name' => 'narrow_email', 'type' => 'email']); ?>
       <div class="flex flex-wrap gap-related">
@@ -104,7 +104,7 @@ $form_actions = [
       </div>
     </div>
     <div class="grid max-w-content gap-group rounded-container border border-border bg-surface p-container-lg">
-      <h3 class="text-lg font-semibold text-strong">Content: max-w-content</h3>
+      <h3 class="text-card-title text-strong">Content: max-w-content</h3>
       <div class="grid gap-group sm:grid-cols-2">
         <?php component('input', ['label' => 'First name', 'name' => 'wide_first']); ?>
         <?php component('input', ['label' => 'Last name', 'name' => 'wide_last']); ?>

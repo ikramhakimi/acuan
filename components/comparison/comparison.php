@@ -118,7 +118,7 @@ if ($props['tabs'] === []) {
 $info = $props['info'] === [] ? [] : $props['info'] + ['title' => '', 'meta' => '', 'avatar' => []];
 
 $tab_classes = class_names(
-  'comparison-tab-label flex h-control-md items-center rounded-control px-control-x-sm text-base font-medium whitespace-nowrap',
+  'comparison-tab-label flex h-control-md items-center rounded-control px-control-x-sm text-label whitespace-nowrap',
   'text-on-inverse outline-surface peer-checked:bg-surface peer-checked:text-strong peer-focus-visible:outline-2',
   'peer-focus-visible:outline-offset-2 pointer-coarse:h-control-lg'
 );
@@ -207,6 +207,6 @@ $tab_classes = class_names(
     <?php endif; ?>
   </div>
   <?php if ($props['caption'] !== ''): ?>
-    <figcaption class="comparison-caption text-sm text-muted"><?= e($props['caption']); ?></figcaption>
+    <figcaption class="comparison-caption text-hint text-muted"><?= e($props['caption']); ?></figcaption>
   <?php endif; ?>
 </figure>

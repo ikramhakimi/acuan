@@ -10,3 +10,4 @@ ini_set('log_errors', '1');
 require_once APP_ROOT . '/src/helpers.php';
 require_once APP_ROOT . '/src/router.php';
 require_once APP_ROOT . '/src/docs.php';
+require_once APP_ROOT . '/src/token-checks.php';

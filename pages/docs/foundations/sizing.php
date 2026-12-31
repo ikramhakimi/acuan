@@ -26,7 +26,7 @@ $paddings = [
 ];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Heights</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Heights</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Four sizes for buttons. Other controls use small, medium and large. The gap between icon and label is always
     gap-related (8px). Beside a label, the icon sits 2px closer to the edge, so both sides look equally padded.
@@ -49,7 +49,7 @@ $paddings = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Padding</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Padding</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Change these in styles/tokens.css and every control follows. Buttons and fields have a fixed height, so most only need left and right.
   </p>
@@ -67,7 +67,7 @@ $paddings = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Fields and buttons in a row</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Fields and buttons in a row</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Use the same size, and line them up at the bottom.</p>
   <div class="docs-sample mt-item flex flex-wrap items-end gap-related rounded-container border border-border bg-surface p-container">
     <?php component('input', ['label' => 'Search', 'name' => 'sizing_search', 'type' => 'search', 'class' => 'max-w-xs']); ?>
@@ -76,7 +76,7 @@ $paddings = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Hit area</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Hit area</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     The hit area is the part that reacts to a tap. It can be larger than what people see.
   </p>
@@ -90,7 +90,7 @@ $paddings = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Flexible heights</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Flexible heights</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Textarea, checkbox and radio grow with their text. Do not give them a fixed height.
   </p>

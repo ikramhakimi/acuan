@@ -20,7 +20,7 @@ HTML;
 
 $sample_layout = <<<'HTML'
 <div class="flex size-full flex-col items-center justify-center gap-item bg-inverse p-container-lg text-on-inverse">
-  <p class="text-lg font-semibold">Sample title</p>
+  <p class="text-card-title">Sample title</p>
   <p>Sample description.</p>
   <span class="flex h-control-md w-32 items-center justify-center rounded-control bg-primary font-medium text-on-primary">Sample Action</span>
 </div>

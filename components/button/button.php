@@ -88,7 +88,7 @@ $classes = class_names(
   'cursor-pointer font-medium whitespace-nowrap transition-colors duration-fast',
   'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0',
   'outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-busy:pointer-events-none',
-  'disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-body disabled:shadow-none',
+  'disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-disabled disabled:shadow-none',
   variant($shapes, $props['shape']),
   variant($sizes, $props['size']),
   variant($props['icon_only'] ? $squares : $paddings, $props['size']),

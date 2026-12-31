@@ -17,13 +17,13 @@ $steps = [
   'If it needs behaviour, add <name>.js and import it in scripts/app.js.',
 ];
 ?>
-<h1 class="docs-title text-3xl font-semibold tracking-tight text-strong">Getting started</h1>
+<h1 class="docs-title text-page-title text-strong">Getting started</h1>
 <p class="docs-description mt-related text-lg text-body">
   Components, tokens and usage rules for building pages.
 </p>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Commands</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Commands</h2>
   <dl class="docs-commands mt-item grid gap-item">
     <?php foreach ($commands as $command => $description): ?>
       <div class="docs-command">
@@ -35,7 +35,7 @@ $steps = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Add a component</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Add a component</h2>
   <ol class="docs-steps mt-item grid list-decimal gap-related pl-indent-list">
     <?php foreach ($steps as $step): ?>
       <li><?= e($step); ?></li>

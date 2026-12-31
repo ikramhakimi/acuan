@@ -30,7 +30,7 @@ $indents = [
 ];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Gaps</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Gaps</h2>
   <p class="docs-section-description mt-tight leading-content text-body">The closer the relationship, the smaller the gap. The same names work as margins, such as mt-section.</p>
   <ul class="docs-gaps mt-item divide-y divide-border">
     <?php foreach ($gaps as $name => [$bar_class, $usage]): ?>
@@ -49,7 +49,7 @@ $indents = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Padding</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Padding</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     A gap separates neighbors. Padding separates content from the edge around it. Padding should be at least as large as the gaps inside.
     Button and field padding is on
@@ -68,7 +68,7 @@ $indents = [
       </li>
     <?php endforeach; ?>
   </ul>
-  <h3 class="mt-group font-semibold text-strong">Indents</h3>
+  <h3 class="mt-group text-group-title text-strong">Indents</h3>
   <p class="mt-tight text-body">These line text up with the text above it.</p>
   <ul class="docs-indents mt-related divide-y divide-border">
     <?php foreach ($indents as $name => [$padding_class, $usage]): ?>
@@ -86,16 +86,16 @@ $indents = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Example</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Example</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Two groups in a large card: gap-item inside a group, gap-group between groups.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-group bg-surface p-container-lg">
     <div class="grid gap-item" role="group" aria-labelledby="group-contact">
-      <h3 class="font-semibold text-strong" id="group-contact">Contact</h3>
+      <h3 class="text-group-title text-strong" id="group-contact">Contact</h3>
       <?php component('input', ['label' => 'Full name', 'name' => 'example_name']); ?>
       <?php component('input', ['label' => 'Email', 'name' => 'example_email', 'type' => 'email']); ?>
     </div>
     <div class="grid gap-item" role="group" aria-labelledby="group-visit">
-      <h3 class="font-semibold text-strong" id="group-visit">Visit</h3>
+      <h3 class="text-group-title text-strong" id="group-visit">Visit</h3>
       <?php component('input', ['label' => 'Preferred date', 'name' => 'example_date', 'type' => 'date']); ?>
     </div>
     <div class="flex gap-related">
@@ -106,7 +106,7 @@ $indents = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Which tool to use</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Which tool to use</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Start at the top and stop when the groups are clear.</p>
   <ol class="mt-item grid list-decimal gap-related pl-indent-list">
     <li>Spacing</li>
@@ -117,7 +117,7 @@ $indents = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Text in a group</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Text in a group</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Give each group one title, and make it smaller than the title of the surface around it. See
     <?php component('link', ['label' => 'Fonts', 'href' => url('docs/foundations/fonts')]); ?>

@@ -208,12 +208,13 @@ function theme_declarations(): array
 }
 
 /**
- * Tokens whose full name starts with one of the prefixes, by group: ['Surfaces' => [[name, value, role], ...]].
+ * Tokens whose full name starts with one of the prefixes, by group: ['Surfaces' => [[name, value, role, utility], ...]].
  * The value is the readable one, or the note when the raw value is a formula.
  */
 function token_groups(string ...$prefixes): array
 {
   $metadata = token_metadata();
+  $values   = token_values();
   $groups   = [];
 
   foreach (theme_declarations() as $token) {
@@ -221,12 +222,13 @@ function token_groups(string ...$prefixes): array
       continue;
     }
 
-    $display = token_display_value($token['value']);
+    $display = $values[$token['name']];
 
     $groups[$token['group']][] = [
-      'name'  => $token['name'],
-      'value' => $display === $token['value'] && $token['note'] !== '' ? $token['note'] : $display,
-      'role'  => $metadata[$token['name']][1] ?? 'No description yet',
+      'name'    => $token['name'],
+      'value'   => $display === $token['value'] && $token['note'] !== '' ? $token['note'] : $display,
+      'role'    => $metadata[$token['name']][1] ?? 'No description yet',
+      'utility' => $metadata[$token['name']][0] ?? $token['name'],
     ];
   }
 
@@ -249,6 +251,9 @@ function text_role_spec(string $classes, array $weights): string
     if (isset($weights[$utility])) {
       $weight = $weights[$utility][0];
     } elseif (isset($values['--' . $utility . '--line-height'])) {
+      // A role such as text-card-title brings its weight: var(--font-weight-semibold) => font-semibold.
+      $role_weight = str_replace(['var(--font-weight-', ')'], ['font-', ''], $values['--' . $utility . '--font-weight'] ?? '');
+      $weight      = $weights[$role_weight][0] ?? $weight;
       $sizes[] = $breakpoint . $values['--' . $utility] . ' / ' . $values['--' . $utility . '--line-height'];
     } elseif (strpos($utility, 'leading-') === 0 && isset($values['--' . $utility])) {
       $leading = $values['--' . $utility];
@@ -297,10 +302,22 @@ function token_display_value(string $value): string
   return (string) preg_replace('/^var\(--color-([a-z0-9-]+)\)$/D', '$1', $value);
 }
 
-/** Display values by full name, e.g. ['--radius-container' => '8px']. */
+/** The value behind a token that points to another token: "var(--text-xl)" => "1.125rem". Other values stay the same. */
+function follow_token(string $value, array $raw_values): string
+{
+  while (preg_match('/^var\((--[a-z0-9-]+)\)$/D', $value, $match) === 1 && isset($raw_values[$match[1]])) {
+    $value = $raw_values[$match[1]];
+  }
+
+  return $value;
+}
+
+/** Display values by full name, e.g. ['--radius-control' => '6px']. A token that points to another shows its value. */
 function token_values(): array
 {
-  return array_map('token_display_value', array_column(theme_declarations(), 'value', 'name'));
+  $raw_values = array_column(theme_declarations(), 'value', 'name');
+
+  return array_map(fn ($value) => token_display_value(follow_token($value, $raw_values)), $raw_values);
 }
 
 /** Current font name: the first one in a font token, without quotes, e.g. '--font-sans' => 'Strichpunkt Sans'. */
@@ -317,7 +334,8 @@ function token_metadata(): array
 
 /**
  * Compares styles/tokens.css with the token index in both directions. Every list is empty when all is well.
- * References to the Tailwind palette are checked only where node_modules is installed.
+ * Also finds palette colors in markup and text colors that are hard to read, see src/token-checks.php.
+ * References to the Tailwind palette and contrast are checked only where node_modules is installed.
  */
 function token_problems(): array
 {
@@ -341,6 +359,8 @@ function token_problems(): array
     'In the index, not in tokens.css'    => array_values(array_diff(array_keys($metadata), $names)),
     'Missing a utility, role or topic'   => array_keys($incomplete),
     'Points to a token that is not there' => array_values($references),
+    'Palette color instead of a role'    => palette_color_uses(),
+    'Text below 4.5:1 contrast'          => text_contrast_problems(),
   ];
 }
 

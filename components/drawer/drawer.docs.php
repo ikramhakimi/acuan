@@ -77,7 +77,7 @@ $profile_form = component_html('form', [
 
 $long_content = '';
 for ($number = 1; $number <= 12; $number++) {
-  $long_content .= '<div class="grid gap-tight"><h3 class="font-semibold text-strong">Section ' . $number . '</h3>'
+  $long_content .= '<div class="grid gap-tight"><h3 class="text-group-title text-strong">Section ' . $number . '</h3>'
     . '<p>Sample text. It is here to make the content taller than the screen, so you can see what scrolls.</p></div>';
 }
 $long_content = '<div class="grid gap-item">' . $long_content . '</div>';

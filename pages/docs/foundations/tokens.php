@@ -36,7 +36,7 @@ foreach ($tokens as $token) {
 $built_in = [
   'gap-3, p-2, mt-4 and similar'       => ['Steps of 4px', 'For layout inside one component, when no token fits.'],
   'font-normal, -medium, -semibold'    => ['400, 500, 600', 'Weights. See Fonts.'],
-  'tracking-tight'                     => ['-0.025em', 'Page titles.'],
+  'tracking-tight'                     => ['-0.025em', 'Large titles without a role of their own. Page titles already have it.'],
   'tabular-nums'                       => ['Even digit widths', 'Times, prices and table columns.'],
   'rounded-full'                       => ['Pill or circle', 'Counts, pill buttons and radio buttons.'],
   'sm, lg, xl'                         => ['640, 1024, 1280px', 'Breakpoints. See Layout.'],
@@ -44,9 +44,10 @@ $built_in = [
 ];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Coverage</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Coverage</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     This page reads styles/tokens.css and compares it with pages/docs/partials/token-metadata.php each time it loads.
+    It also looks for palette colors in markup, and for text below 4.5:1 contrast.
   </p>
   <div class="mt-item">
     <?php if ($problems === []): ?>
@@ -67,12 +68,13 @@ $built_in = [
 
 <?php foreach ($groups as $group_title => $group_tokens): ?>
   <section class="docs-section mt-section">
-    <h2 class="docs-section-title text-xl font-semibold text-strong"><?= e($group_title); ?></h2>
+    <h2 class="docs-section-title text-section-title text-strong"><?= e($group_title); ?></h2>
     <ul class="docs-token-index mt-related divide-y divide-border">
       <?php foreach ($group_tokens as $token): ?>
         <?php
         [$utility, $role, $topic] = $metadata[$token['name']] ?? ['No utility listed', 'No description yet', ''];
-        $display_value            = token_display_value($token['value']);
+        $has_size_note            = preg_match('/^[\d.]+px$/D', $token['note']) === 1;
+        $display_value            = $has_size_note ? $token['note'] : token_display_value($token['value']);
         ?>
         <li class="docs-token grid gap-x-group gap-y-tight py-row-y-md sm:grid-cols-2" id="<?= e(ltrim($token['name'], '-')); ?>">
           <div class="min-w-0">
@@ -100,7 +102,7 @@ $built_in = [
 <?php endforeach; ?>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Built into Tailwind</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Built into Tailwind</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Not tokens of this project, but part of its conventions.</p>
   <dl class="mt-related divide-y divide-border">
     <?php foreach ($built_in as $utility => [$value, $usage]): ?>

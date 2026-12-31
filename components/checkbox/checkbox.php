@@ -58,7 +58,7 @@ $variants = [
 
 $label_classes = class_names(
   'checkbox-label flex cursor-pointer items-start gap-related text-base text-strong',
-  'has-disabled:cursor-not-allowed has-disabled:text-body',
+  'has-disabled:cursor-not-allowed has-disabled:text-disabled',
   variant($variants, $props['variant'])
 );
 ?>
@@ -71,7 +71,7 @@ $label_classes = class_names(
         'size'  => 'sm',
         'class' => class_names(
           'pointer-events-none absolute hidden text-on-primary peer-checked:block',
-          'peer-disabled:text-body forced-colors:hidden'
+          'peer-disabled:text-disabled forced-colors:hidden'
         ),
       ]); ?>
     </span>
@@ -83,12 +83,12 @@ $label_classes = class_names(
         <?php endif; ?>
       </span>
       <?php if ($is_card && $props['hint'] !== ''): ?>
-        <span class="checkbox-hint text-sm text-muted" id="<?= e($id); ?>-hint"><?= e($props['hint']); ?></span>
+        <span class="checkbox-hint text-hint <?= $props['disabled'] ? 'text-disabled' : 'text-muted'; ?>" id="<?= e($id); ?>-hint"><?= e($props['hint']); ?></span>
       <?php endif; ?>
     </span>
   </label>
   <?php if (!$is_card && $props['hint'] !== ''): ?>
-    <p class="checkbox-hint pl-indent-choice text-sm text-muted" id="<?= e($id); ?>-hint"><?= e($props['hint']); ?></p>
+    <p class="checkbox-hint pl-indent-choice text-hint text-muted" id="<?= e($id); ?>-hint"><?= e($props['hint']); ?></p>
   <?php endif; ?>
   <p
     class="<?= e(class_names('checkbox-error text-sm text-danger', $is_card ? '' : 'pl-indent-choice', 'js-field-error')); ?>"

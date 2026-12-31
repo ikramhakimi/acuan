@@ -96,13 +96,13 @@ $drawer_content = component_html('data-list', [
 
   <div class="grid items-start gap-section lg:grid-cols-2">
     <div class="grid min-w-0 gap-group">
-      <h3 class="text-lg font-semibold text-strong">Alerts</h3>
+      <h3 class="text-card-title text-strong">Alerts</h3>
       <?php foreach ($alerts as $alert): ?>
         <?php component('alert', $alert); ?>
       <?php endforeach; ?>
     </div>
     <div class="grid min-w-0 gap-group">
-      <h3 class="text-lg font-semibold text-strong">Conversation</h3>
+      <h3 class="text-card-title text-strong">Conversation</h3>
       <?php foreach ($messages as $message): ?>
         <?php component('message', $message); ?>
       <?php endforeach; ?>
@@ -119,7 +119,7 @@ $drawer_content = component_html('data-list', [
       'actions'     => [['label' => 'Upload File', 'icon' => 'upload'], ['label' => 'Create Document', 'variant' => 'secondary']],
     ]); ?>
     <div class="grid min-w-0 content-start gap-group">
-      <h3 class="text-lg font-semibold text-strong">Button and field states</h3>
+      <h3 class="text-card-title text-strong">Button and field states</h3>
       <div class="flex flex-wrap gap-related">
         <?php component('button', ['label' => 'Saving', 'loading' => true]); ?>
         <?php component('button', ['label' => 'Not Available', 'disabled' => true]); ?>

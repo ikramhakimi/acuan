@@ -3,48 +3,9 @@
  * Local font picker, for /development and /docs/showcase. Previews a font on every page and gives the code to keep it.
  * Needs font-preview.php in <head>. Include it on local requests only, once per page.
  */
-$google_fonts = [
-  'Be Vietnam Pro',
-  'DM Sans',
-  'Figtree',
-  'Geist',
-  'Google Sans Flex',
-  // 'Hanken Grotesk',
-  'IBM Plex Sans',
-  'Instrument Sans',
-  'Inter',
-  // 'Manrope',
-  'Onest',
-  'Outfit',
-  // 'Plus Jakarta Sans',
-  'Poppins',
-  // 'Public Sans',
-  'Rethink Sans',
-  'Rubik',
-  // 'Source Sans 3',
-  // 'Strichpunkt Sans',
-  // 'Work Sans',
-];
-
 $token_font  = font_family_name('--font-sans');
 $token_stack = token_values()['--font-sans'];
-$fallbacks   = array_slice(array_map('trim', explode(',', $token_stack)), 1);
-
-$fonts = [];
-foreach (array_diff($google_fonts, [$token_font]) as $family) {
-  $name           = '"' . $family . '"';
-  $fonts[$family] = [
-    'family' => $family,
-    'stack'  => implode(', ', array_merge([$name], array_diff($fallbacks, [$name]))),
-    'href'   => 'https://fonts.googleapis.com/css2?family=' . str_replace(' ', '+', $family)
-      . ':wght@400;500;600;700&display=swap',
-  ];
-}
-$fonts['System font'] = [
-  'family' => 'System font',
-  'stack'  => 'ui-sans-serif, system-ui, sans-serif',
-  'href'   => '',
-];
+$fonts       = require __DIR__ . '/preview-fonts.php';
 
 $token_option = ['' => $token_font . ' (current token)'];
 $font_options = $token_option + array_column($fonts, 'family', 'family');
@@ -127,12 +88,13 @@ component('card', [
         : `${font.family} did not load. Check your connection, then choose it again.`;
     }
 
-    // A saved font that is now the token, or has left the list, ends the preview.
-    function show_saved() {
+    // On page load, a saved font that is now the token, or has left the list, ends the preview. Later calls never clear
+    // it: a tab opened before a font was added would undo the choice in every tab.
+    function show_saved({ can_clear = false } = {}) {
       const saved = window.font_preview.read();
       const font  = saved ? fonts[saved.family] ?? null : null;
 
-      if (saved && !font) window.font_preview.save(null);
+      if (can_clear && saved && !font) window.font_preview.save(null);
       show(font);
     }
 
@@ -146,10 +108,10 @@ component('card', [
       select.value       = "";
       status.textContent = "The browser blocked storage, so nothing was saved. Allow site data and try again.";
     });
-    addEventListener("storage", show_saved);
+    addEventListener("storage", () => show_saved());
     addEventListener("pageshow", (event) => {
       if (event.persisted) show_saved();
     });
-    show_saved();
+    show_saved({ can_clear: true });
   })();
 </script>

@@ -14,11 +14,13 @@ $props = array_merge([
 ], $props);
 
 $variants = [
-  'neutral' => 'bg-muted text-body',
-  'info'    => 'bg-info-soft text-info',
-  'success' => 'bg-success-soft text-success',
-  'warning' => 'bg-warning-soft text-warning',
-  'danger'  => 'bg-danger-soft text-danger',
+  'neutral'   => 'bg-neutral-soft text-neutral',
+  'info'      => 'bg-info-soft text-info',
+  'success'   => 'bg-success-soft text-success',
+  'warning'   => 'bg-warning-soft text-warning',
+  'caution'   => 'bg-caution-soft text-caution',
+  'danger'    => 'bg-danger-soft text-danger',
+  'highlight' => 'bg-highlight-soft text-highlight',
 ];
 
 // 24px and 26px high. Both stay below the smallest button (28px), so a badge does not look clickable.

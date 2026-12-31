@@ -12,8 +12,8 @@ $radii = [
 ];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Scale</h2>
-  <p class="docs-section-description mt-tight leading-content text-body">The larger the element, the larger the radius, up to 12px. Only pills and circles are rounder.</p>
+  <h2 class="docs-section-title text-section-title text-strong">Scale</h2>
+  <p class="docs-section-description mt-tight leading-content text-body">The larger the element, the larger the radius, up to 12px. Only pills and circles are rounder. Every radius is worked out from --radius-control, so a rebrand changes one value.</p>
   <ul class="docs-radii mt-related divide-y divide-border">
     <?php foreach ($radii as $name => [$radius_class, $usage]): ?>
       <li class="flex items-center gap-group py-row-y-lg">
@@ -29,7 +29,7 @@ $radii = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Nested corners</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Nested corners</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Inner radius = outer radius minus the padding between them. Here, 8px minus 4px gives 4px. When the padding is larger than the outer radius, the corners no longer relate, so use the inner element’s own radius. Do not add the padding to the inner radius to get a corner above 12px: a frame around cards is rounded-container-lg, whatever its padding.</p>
   <div class="docs-sample mt-item grid gap-group sm:grid-cols-2">
     <div class="self-start rounded-container border border-border bg-surface p-popover">

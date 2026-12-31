@@ -38,36 +38,55 @@ $has_action     = $toast['action'] !== [];
 $href           = $toast['action']['href'] ?? '';
 $name           = $toast['title'] !== '' ? $toast['title'] : $toast['message'];
 
-// A toast that stays needs a way to close it.
-$stays          = $toast['duration'] === null ? $has_action : (int) $toast['duration'] === 0;
+// A toast that stays needs a way to close it. Without a duration, danger and toasts with an action stay.
+$stays_default  = $has_action || $toast['variant'] === 'danger';
+$stays          = $toast['duration'] === null ? $stays_default : (int) $toast['duration'] === 0;
 $is_dismissible = $is_template || $toast['dismissible'] || $stays;
 
-// The color tone fills the whole toast, so the icon tile blends in. toast.js changes the tone and variant, so every
+// Lighter than the shared tokens, for the icon tile and the color tone. Only inside a toast.
+// Body text on these fills is plain white, because a tint is too faint. White on success and warning is about 3.2:1.
+$palette_classes = class_names(
+  '[--color-info:var(--color-info-bright)] [--color-success:var(--color-success-bright)]',
+  '[--color-warning:var(--color-warning-bright)] [--color-danger:var(--color-danger-bright)]',
+  '[--text-color-on-info-body:var(--color-white)] [--text-color-on-success-body:var(--color-white)]',
+  '[--text-color-on-warning-body:var(--color-white)] [--text-color-on-danger-body:var(--color-white)]'
+);
+
+// The color tone fills the whole toast, so the icon tile is clear. toast.js changes the tone and variant, so every
 // variant is here.
 $color_classes = class_names(
-  'data-[tone=color]:data-[variant=info]:bg-info',
+  'data-[tone=color]:data-[variant=info]:bg-info/85',
   'data-[tone=color]:data-[variant=info]:[--toast-body:var(--text-color-on-info-body)]',
-  'data-[tone=color]:data-[variant=success]:bg-success',
+  'data-[tone=color]:data-[variant=success]:bg-success/85',
   'data-[tone=color]:data-[variant=success]:[--toast-body:var(--text-color-on-success-body)]',
-  'data-[tone=color]:data-[variant=warning]:bg-warning',
+  'data-[tone=color]:data-[variant=warning]:bg-warning/85',
   'data-[tone=color]:data-[variant=warning]:[--toast-body:var(--text-color-on-warning-body)]',
-  'data-[tone=color]:data-[variant=danger]:bg-danger',
+  'data-[tone=color]:data-[variant=danger]:bg-danger/85',
   'data-[tone=color]:data-[variant=danger]:[--toast-body:var(--text-color-on-danger-body)]'
 );
 
-// The dark button would be a black square on a color.
+// The dark button would be a solid square on the glass. The group variant makes these win over the button's own classes.
 $dismiss_classes = class_names(
-  'my-0.5 noscript:hidden group-data-[tone=color]/toast:bg-transparent group-data-[tone=color]/toast:shadow-none',
-  'group-data-[tone=color]/toast:hover:bg-(--text-color-on-inverse)/15',
-  'group-data-[tone=color]/toast:active:bg-(--text-color-on-inverse)/25',
+  'my-0.5 noscript:hidden group-data-tone/toast:bg-transparent group-data-tone/toast:shadow-none',
+  'group-data-tone/toast:hover:bg-(--text-color-on-inverse)/15',
+  'group-data-tone/toast:active:bg-(--text-color-on-inverse)/25',
   'js-toast-dismiss'
 );
 
-// The border keeps the edge visible on dark pages, and in forced colors.
+// Glass: a see-through fill over a blurred page. The page behind is also darkened, so text stays readable on white.
+// It has no border, except in forced colors, where fills and shadows are gone.
+$glass_classes = class_names(
+  'bg-inverse/75 forced-colors:border',
+  'backdrop-blur-xl backdrop-brightness-60 backdrop-saturate-150',
+  'shadow-[0_4px_12px_rgb(24_24_27/0.14),0_16px_40px_rgb(24_24_27/0.3)]'
+);
+
 $toast_classes = class_names(
   'toast group/toast pointer-events-auto flex w-full items-start gap-inset rounded-container p-inset text-left text-base',
-  'border border-(--text-color-on-inverse)/15 bg-inverse font-normal whitespace-normal text-on-inverse shadow-modal',
+  'font-normal whitespace-normal text-on-inverse',
+  $glass_classes,
   '[--color-ring:var(--text-color-on-inverse)] [--toast-body:var(--text-color-on-inverse-body)]',
+  $palette_classes,
   $color_classes,
   'transition-[opacity,translate] duration-normal ease-enter motion-reduce:transition-none',
   'data-[state=entering]:translate-y-4 data-[state=entering]:opacity-0',
@@ -101,7 +120,7 @@ if (!$is_template) {
 <li class="<?= e($toast_classes); ?>"<?= attributes($toast_attributes); ?>>
   <?php foreach ($shown_variants as $variant => [$icon, $label, $tile_classes]): ?>
     <span
-      class="toast-icon grid size-control-compact shrink-0 place-items-center rounded-control <?= e($tile_classes); ?> js-toast-icon"
+      class="toast-icon grid size-control-compact shrink-0 place-items-center rounded-control group-data-[tone=color]/toast:bg-transparent <?= e($tile_classes); ?> js-toast-icon"
       data-variant="<?= e($variant); ?>"
     ><?php component('icon', ['name' => $icon, 'label' => $label]); ?></span>
   <?php endforeach; ?>

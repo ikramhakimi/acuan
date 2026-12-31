@@ -77,7 +77,7 @@ $track_attributes = [
 ];
 
 $track_classes = class_names(
-  'progress-track min-w-0 flex-1 overflow-hidden rounded-full bg-border forced-colors:border js-progress-track',
+  'progress-track min-w-0 flex-1 overflow-hidden rounded-full bg-track forced-colors:border js-progress-track',
   variant($sizes, $props['size'])
 );
 

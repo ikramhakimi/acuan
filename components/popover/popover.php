@@ -64,7 +64,7 @@ component('button', array_merge(['variant' => 'secondary'], $props['trigger'], [
   <?php if ($has_title || $has_description): ?>
     <div class="popover-heading grid gap-tight">
       <?php if ($has_title): ?>
-        <p class="popover-title font-semibold text-strong" id="<?= e($props['id']); ?>-title"><?= e($props['title']); ?></p>
+        <p class="popover-title text-group-title text-strong" id="<?= e($props['id']); ?>-title"><?= e($props['title']); ?></p>
       <?php endif; ?>
       <?php if ($has_description): ?>
         <p class="popover-description" id="<?= e($props['id']); ?>-description"><?= e($props['description']); ?></p>

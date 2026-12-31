@@ -54,8 +54,8 @@ foreach ($related_products as $product) {
     <div class="grid min-w-0 gap-group">
       <div class="grid justify-items-start gap-related">
         <?php component('badge', ['label' => 'In stock', 'variant' => 'success']); ?>
-        <h3 class="text-3xl font-semibold tracking-tight text-strong">Dome Table Lamp</h3>
-        <p class="text-xl font-semibold text-strong">$89.00</p>
+        <h3 class="text-page-title text-strong">Dome Table Lamp</h3>
+        <p class="text-section-title text-strong">$89.00</p>
         <p class="leading-content">A small lamp with a soft, wide glow, for a desk, a shelf or a bedside.</p>
       </div>
       <?php component('radio', [

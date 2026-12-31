@@ -28,7 +28,7 @@ $file_classes = class_names(
   'cursor-pointer overflow-hidden pr-field-x',
   'file:mr-field-x file:h-full file:cursor-pointer file:border-r file:border-field file:bg-muted file:px-control-x-sm',
   'file:font-medium file:text-strong hover:file:bg-hover active:file:bg-pressed',
-  'disabled:file:cursor-not-allowed disabled:file:border-border disabled:file:bg-muted disabled:file:text-body'
+  'disabled:file:cursor-not-allowed disabled:file:border-border disabled:file:bg-muted disabled:file:text-disabled'
 );
 
 $control_classes = class_names(

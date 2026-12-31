@@ -106,7 +106,7 @@ foreach ($project_tabs as $label => $rows) {
       'rows'    => $page_rows,
       'class'   => 'mt-item',
     ]) . '<div class="mt-item flex flex-col items-end gap-item sm:flex-row sm:items-center">'
-      . '<p class="text-sm text-muted tabular-nums">' . e($range) . '</p>' . $pagination_html . '</div>',
+      . '<p class="text-hint text-muted tabular-nums">' . e($range) . '</p>' . $pagination_html . '</div>',
   ];
 }
 ?>
@@ -137,7 +137,7 @@ foreach ($project_tabs as $label => $rows) {
   ]); ?>
   <div class="flex flex-wrap items-center justify-between gap-item">
     <div class="grid gap-tight">
-      <h3 class="text-lg font-semibold text-strong">Good morning, Alex</h3>
+      <h3 class="text-card-title text-strong">Good morning, Alex</h3>
       <p class="text-muted">Three tasks are due today.</p>
     </div>
     <div class="flex flex-wrap items-center gap-related">

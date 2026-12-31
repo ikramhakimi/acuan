@@ -83,7 +83,7 @@ $orders_table = function () use ($orders, $sample): string {
       'rows'    => $rows,
     ]); ?>
     <div class="flex flex-col items-end gap-item sm:flex-row sm:items-center">
-      <p class="text-sm text-muted tabular-nums">
+      <p class="text-hint text-muted tabular-nums">
         <?= e($first + 1); ?>–<?= e($first + count($rows)); ?> of <?= e(count($matches)); ?> orders
       </p>
       <?php component('pagination', $pagination); ?>
@@ -213,7 +213,7 @@ component('table', [
 ]);
 ?>
 <div class="mt-item flex flex-col items-end gap-item sm:flex-row sm:items-center">
-  <p class="text-sm text-muted tabular-nums">
+  <p class="text-hint text-muted tabular-nums">
     <?= e($first + 1); ?>–<?= e($first + count($rows)); ?> of <?= e(count($orders)); ?> orders
   </p>
   <?php component('pagination', [

@@ -23,7 +23,7 @@ $easings = [
 ];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Duration</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Duration</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Larger elements take longer. Nothing takes more than 300ms.</p>
   <div class="group docs-sample mt-item rounded-container border border-border bg-surface p-container">
     <label class="inline-flex cursor-pointer items-center gap-related font-medium text-strong" for="motion-duration">
@@ -47,7 +47,7 @@ $easings = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Easing</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Easing</h2>
   <p class="docs-section-description mt-tight leading-content text-body">These squares all use duration-slow.</p>
   <div class="group docs-sample mt-item rounded-container border border-border bg-surface p-container">
     <label class="inline-flex cursor-pointer items-center gap-related font-medium text-strong" for="motion-easing">
@@ -71,7 +71,7 @@ $easings = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Appear and leave</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Appear and leave</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Menus fade. Dialogs fade and move 16px. Drawers slide in from their edge. Toasts move 16px in from their edge, then fade out. The others leave the way they came, and all change at once with reduced motion.
   </p>
@@ -99,7 +99,7 @@ $easings = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Rules</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Motion explains a change. It is never decoration.</p>
   <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Animate opacity and transform. Avoid width, height, top and left.</li>

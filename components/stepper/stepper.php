@@ -141,7 +141,7 @@ $label_classes = class_names(
 );
 
 $line_classes = class_names(
-  'stepper-line overflow-hidden rounded-full bg-border forced-colors:bg-[GrayText]',
+  'stepper-line overflow-hidden rounded-full bg-track forced-colors:bg-[GrayText]',
   variant($line_variants, $props['variant'])
 );
 
@@ -155,7 +155,7 @@ $line_fill_classes = class_names(
 
 // Clips the fill, so the focus outline and the hit area of the step can reach past it.
 $segment_classes = class_names(
-  'stepper-segment absolute inset-0 -z-1 overflow-hidden rounded-item bg-border forced-colors:border',
+  'stepper-segment absolute inset-0 -z-1 overflow-hidden rounded-item bg-track forced-colors:border',
   'group-first/item:rounded-l-full group-last/item:rounded-r-full',
   'group-data-[state=current]/item:bg-checked group-data-[state=current]/item:inset-ring-2 group-data-[state=current]/item:inset-ring-primary',
   'group-data-[state=error]/item:bg-danger-subtle group-data-[state=error]/item:inset-ring-2 group-data-[state=error]/item:inset-ring-danger',
@@ -354,7 +354,7 @@ $render_panel = function (int $index) use (
           <?php if (!$is_segmented): ?>
             <span class="stepper-error mt-tight hidden text-sm text-danger group-data-[state=error]/item:block js-stepper-error"><?= e($step['error']); ?></span>
             <?php if ($step['description'] !== ''): ?>
-              <span class="stepper-description mt-tight block text-sm text-muted group-data-[state=error]/item:hidden"><?= e($step['description']); ?></span>
+              <span class="stepper-description mt-tight block text-hint text-muted group-data-[state=error]/item:hidden"><?= e($step['description']); ?></span>
             <?php endif; ?>
           <?php endif; ?>
         </span>
@@ -403,7 +403,7 @@ $render_panel = function (int $index) use (
               <p class="font-medium text-muted tabular-nums"><?= $index + 1; ?>/<?= $step_count; ?></p>
             <?php else: ?>
               <div class="<?= $is_segmented ? 'flex flex-row-reverse items-baseline justify-between gap-item' : ''; ?>">
-                <p class="shrink-0 text-sm text-muted tabular-nums">Step <?= $index + 1; ?> of <?= $step_count; ?></p>
+                <p class="shrink-0 text-hint text-muted tabular-nums">Step <?= $index + 1; ?> of <?= $step_count; ?></p>
                 <p class="<?= e(class_names('font-semibold text-strong', $is_segmented ? 'min-w-0 wrap-anywhere @xl:hidden' : '')); ?>">
                   <?= e($step['label']); ?>
                   <?php if ($step['optional']): ?>
@@ -413,7 +413,7 @@ $render_panel = function (int $index) use (
               </div>
               <p class="<?= e(class_names('peer mt-tight text-sm text-danger empty:hidden', $is_segmented ? '@xl:hidden' : '', 'js-stepper-summary-error')); ?>"><?= e($step['error']); ?></p>
               <?php if ($step['description'] !== ''): ?>
-                <p class="<?= e(class_names('mt-tight hidden text-sm text-muted peer-empty:block', $is_segmented ? '@xl:peer-empty:hidden' : '')); ?>"><?= e($step['description']); ?></p>
+                <p class="<?= e(class_names('mt-tight hidden text-hint text-muted peer-empty:block', $is_segmented ? '@xl:peer-empty:hidden' : '')); ?>"><?= e($step['description']); ?></p>
               <?php endif; ?>
             <?php endif; ?>
           </div>

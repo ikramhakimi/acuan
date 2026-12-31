@@ -19,7 +19,7 @@ $tokens = [
 ];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Levels</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Levels</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Build up from background to surface to muted. See Layering for full examples.</p>
   <div class="docs-sample mt-item rounded-container border border-border bg-background p-container">
     <p class="font-mono text-sm">background</p>
@@ -33,7 +33,7 @@ $tokens = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Muted and hover on each surface</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Muted and hover on each surface</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Muted almost disappears on background, so add a border there. Hover has its own, darker color that shows on both.
   </p>
@@ -52,7 +52,7 @@ $tokens = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Floating surfaces</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Floating surfaces</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Menus and dialogs also use surface. A shadow or an overlay lifts them off the page.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-background p-container sm:grid-cols-2">
     <div class="grid place-items-center rounded-control bg-overlay p-container">
@@ -65,7 +65,7 @@ $tokens = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Scenes</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Scenes</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Public pages can give a whole section a dark color. Ink is mixed from primary, so it follows a rebrand.
     For a light section, use bg-background or bg-surface.
@@ -74,7 +74,7 @@ $tokens = [
   <div class="docs-sample mt-item">
     <div class="grid gap-tight rounded-container-lg bg-ink p-container-xl">
       <p class="font-medium text-ink-accent">text-ink-accent</p>
-      <p class="text-lg font-semibold text-on-ink">Ink, with text-on-ink</p>
+      <p class="text-card-title text-on-ink">Ink, with text-on-ink</p>
       <p class="text-on-ink-body">Body text uses text-on-ink-body.</p>
       <p class="text-sm text-on-ink-muted">Hints use text-on-ink-muted.</p>
     </div>
@@ -82,7 +82,7 @@ $tokens = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Tokens</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Tokens</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Each name works with bg-, for example bg-surface.</p>
   <?php include APP_ROOT . '/pages/docs/partials/token-list.php'; ?>
 </section>

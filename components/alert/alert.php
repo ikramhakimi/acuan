@@ -16,10 +16,13 @@ $props = array_merge([
 ], $props);
 
 $variants = [
-  'info'    => 'border-info-border bg-info-subtle text-info',
-  'success' => 'border-success-border bg-success-subtle text-success',
-  'warning' => 'border-warning-border bg-warning-subtle text-warning',
-  'danger'  => 'border-danger-border bg-danger-subtle text-danger',
+  'info'      => 'border-info-border bg-info-subtle text-info',
+  'success'   => 'border-success-border bg-success-subtle text-success',
+  'warning'   => 'border-warning-border bg-warning-subtle text-warning',
+  'caution'   => 'border-caution-border bg-caution-subtle text-caution',
+  'danger'    => 'border-danger-border bg-danger-subtle text-danger',
+  'highlight' => 'border-highlight-border bg-highlight-subtle text-highlight',
+  'neutral'   => 'border-neutral-border bg-neutral-subtle text-neutral',
 ];
 
 $classes = class_names(

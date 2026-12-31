@@ -19,7 +19,7 @@ $image_html = '<div class="w-60 max-w-full">'
 
 $file_html = '<div class="flex items-center gap-item">'
   . component_html('icon', ['name' => 'file-text'])
-  . '<div class="min-w-0"><p class="font-medium">sample-report.pdf</p><p class="text-sm text-muted">PDF, 2.4 MB</p></div>'
+  . '<div class="min-w-0"><p class="font-medium">sample-report.pdf</p><p class="text-hint text-muted">PDF, 2.4 MB</p></div>'
   . component_html('button', [
     'label'     => 'Download sample-report.pdf',
     'variant'   => 'ghost',

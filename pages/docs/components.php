@@ -4,13 +4,13 @@ $page_current = 'docs/components';
 
 $docs = component_docs();
 ?>
-<h1 class="docs-title text-3xl font-semibold tracking-tight text-strong">Components</h1>
+<h1 class="docs-title text-page-title text-strong">Components</h1>
 <p class="docs-description mt-related text-lg text-body">
   Reusable parts for building pages. Open a component for its examples, code and props.
 </p>
 
 <?php foreach (grouped_component_docs() as $group => $items): ?>
-  <h2 class="docs-section-title mt-section text-xl font-semibold text-strong"><?= e($group); ?></h2>
+  <h2 class="docs-section-title mt-section text-section-title text-strong"><?= e($group); ?></h2>
   <ul class="docs-topics mt-item grid gap-item sm:grid-cols-2">
     <?php foreach ($items as $name => $item): ?>
       <li>

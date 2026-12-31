@@ -39,14 +39,14 @@ $comparison = [
   'dismissible' => true,
 ]); ?>
 <div class="flex flex-wrap items-center justify-between gap-related px-container-lg py-row-y-md">
-  <p class="text-lg font-semibold text-strong">Example</p>
+  <p class="text-card-title text-strong">Example</p>
   <?php component('nav-menu', ['id' => 'showcase-nav', 'label' => 'Sample site', 'items' => $nav_items]); ?>
   <?php component('button', ['label' => 'Log In', 'variant' => 'dark', 'shape' => 'pill']); ?>
 </div>
 
 <div class="grid items-center gap-section bg-background px-container-lg py-page-y lg:grid-cols-2">
   <div class="grid justify-items-start gap-group">
-    <h3 class="text-4xl font-semibold tracking-tight text-balance text-strong lg:text-5xl">A Calm Room Starts with Less</h3>
+    <h3 class="text-public-title text-balance text-strong lg:text-5xl">A Calm Room Starts with Less</h3>
     <p class="max-w-medium text-lg text-body">
       Simple furniture and lighting that make a room feel finished, not full.
     </p>
@@ -62,7 +62,7 @@ $comparison = [
   <?php foreach ($features as $feature): ?>
     <li class="grid content-start gap-related">
       <?php component('icon', ['name' => $feature['icon'], 'class' => 'text-strong']); ?>
-      <h4 class="text-lg font-semibold text-strong"><?= e($feature['title']); ?></h4>
+      <h4 class="text-card-title text-strong"><?= e($feature['title']); ?></h4>
       <p class="leading-content"><?= e($feature['text']); ?></p>
     </li>
   <?php endforeach; ?>
@@ -78,7 +78,7 @@ $comparison = [
     ],
   ]); ?>
   <div class="grid justify-items-start gap-group">
-    <h4 class="text-3xl font-semibold tracking-tight text-balance">One lamp changes the whole room</h4>
+    <h4 class="text-page-title text-balance">One lamp changes the whole room</h4>
     <p class="text-lg text-on-ink-body">Watch the Dome Table Lamp light up a quiet corner.</p>
     <?php component('button', ['label' => 'View the Lamp', 'size' => 'lg', 'shape' => 'pill', 'variant' => 'secondary']); ?>
   </div>

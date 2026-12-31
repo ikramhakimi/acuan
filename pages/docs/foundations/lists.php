@@ -20,12 +20,12 @@ $details = [
 ];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Types</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Types</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Choose by what the items are, not by how the list looks.</p>
   <ul class="docs-lists mt-item divide-y divide-border">
     <li class="grid gap-item py-group sm:grid-cols-2">
       <div class="min-w-0">
-        <h3 class="font-semibold text-strong">Bullets</h3>
+        <h3 class="text-group-title text-strong">Bullets</h3>
         <p class="text-body">Short points in any order. The default list.</p>
         <p class="mt-tight font-mono text-sm wrap-break-word">&lt;ul class="grid list-square gap-related pl-indent-list"&gt;</p>
       </div>
@@ -39,7 +39,7 @@ $details = [
     </li>
     <li class="grid gap-item py-group sm:grid-cols-2">
       <div class="min-w-0">
-        <h3 class="font-semibold text-strong">Numbers</h3>
+        <h3 class="text-group-title text-strong">Numbers</h3>
         <p class="text-body">Steps to follow in order, or a ranking.</p>
         <p class="mt-tight font-mono text-sm wrap-break-word">&lt;ol class="grid list-decimal gap-related pl-indent-list"&gt;</p>
       </div>
@@ -53,7 +53,7 @@ $details = [
     </li>
     <li class="grid gap-item py-group sm:grid-cols-2">
       <div class="min-w-0">
-        <h3 class="font-semibold text-strong">Rows</h3>
+        <h3 class="text-group-title text-strong">Rows</h3>
         <p class="text-body">
           Records of the same kind, such as files or people. Row sizes are on
           <?php component('link', ['label' => 'Dividers', 'href' => $dividers_url]); ?>.
@@ -68,7 +68,7 @@ $details = [
     </li>
     <li class="grid gap-item py-group sm:grid-cols-2">
       <div class="min-w-0">
-        <h3 class="font-semibold text-strong">Labels and values</h3>
+        <h3 class="text-group-title text-strong">Labels and values</h3>
         <p class="text-body">
           The details of one record. Use
           <?php component('link', ['label' => 'Data list', 'href' => $data_list_url]); ?>.
@@ -87,7 +87,7 @@ $details = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Nested list</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Nested list</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Put the second list inside the item it belongs to, with mt-related above it. The bullet stays square.
     Gaps and indents are on
@@ -108,7 +108,7 @@ $details = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Rules</h2>
   <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <?php foreach ($rules as $rule): ?>
       <li><?= e($rule); ?></li>
@@ -117,7 +117,7 @@ $details = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Accessibility</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Accessibility</h2>
   <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Use real ul, ol and dl elements. Screen readers can then announce the type of list and the number of items.</li>
     <li>Do not type bullets or numbers as text. Let the list draw them.</li>
