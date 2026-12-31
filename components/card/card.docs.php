@@ -124,7 +124,7 @@ CODE,
     ],
     [
       'title'       => 'Plain tone',
-      'description' => 'No outline and 24px corners, for public pages. Needs a color behind it, such as bg-muted: on '
+      'description' => 'No outline and 12px corners, for public pages. Needs a color behind it, such as bg-muted: on '
         . 'bg-surface it disappears. Add shadow-lifted to class only when the card overlaps something.',
       'scene'       => 'muted',
       'items'       => [

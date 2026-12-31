@@ -60,7 +60,7 @@ $frame_classes = $is_vertical
 
 if ($props['inset']) {
   $frame_classes = class_names(
-    'rounded-tile [--drawer-gap:var(--spacing-related)] sm:[--drawer-gap:var(--spacing-item)]',
+    'rounded-container-lg [--drawer-gap:var(--spacing-related)] sm:[--drawer-gap:var(--spacing-item)]',
     'w-[calc(100%-2*var(--drawer-gap))]',
     $is_vertical
       ? 'h-fit max-h-[calc(100dvh-4rem)] max-w-none'

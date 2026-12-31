@@ -28,15 +28,15 @@ $paddings = [
 
 $tones = [
   'outline' => 'rounded-container border border-border bg-surface',
-  'plain'   => 'rounded-tile bg-surface',
-  'scene'   => 'rounded-tile bg-current/8',
+  'plain'   => 'rounded-container-lg bg-surface',
+  'scene'   => 'rounded-container-lg bg-current/8',
 ];
 
 // The inner corner of the outline is 1px smaller than the outer one.
 $media_radii = [
   'outline' => 'rounded-t-[calc(var(--radius-container)-1px)]',
-  'plain'   => 'rounded-t-tile',
-  'scene'   => 'rounded-t-tile',
+  'plain'   => 'rounded-t-container-lg',
+  'scene'   => 'rounded-t-container-lg',
 ];
 
 // A scene card takes the text color of the scene around it.

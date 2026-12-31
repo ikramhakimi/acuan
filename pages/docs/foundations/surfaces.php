@@ -72,7 +72,7 @@ $tokens = [
     The dashboard does not use it.
   </p>
   <div class="docs-sample mt-item">
-    <div class="grid gap-tight rounded-scene bg-ink p-container-xl">
+    <div class="grid gap-tight rounded-container-lg bg-ink p-container-xl">
       <p class="font-medium text-ink-accent">text-ink-accent</p>
       <p class="text-lg font-semibold text-on-ink">Ink, with text-on-ink</p>
       <p class="text-on-ink-body">Body text uses text-on-ink-body.</p>
