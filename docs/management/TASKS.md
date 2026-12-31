@@ -842,7 +842,7 @@ all three.
 
 ### TASK-034 · Next supply choices
 
-- Status: Backlog
+- Status: Ready
 - Priority: Medium
 - Size: M
 - Assignee: Developer
@@ -852,9 +852,9 @@ all three.
 - Depends on: TASK-011, TASK-012, TASK-013, TASK-014, TASK-015, TASK-016
 - Description: When a supply runs low, the client chooses Order Refill, Not Yet with a date, or Stopping
 - Acceptance criteria:
-  - The description is true on the local site
+  - The 16 criteria in the spec
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
-- Relevant files: `flows/follow-ups.md`. The planner adds the code files before Ready
+- Relevant files: `pages/site/data/next-supply.php` (new), `pages/site/account-refill.php` (new), `pages/site/account.php`, `pages/site/data/account.php`, `pages/site/data/product-state.php`, `pages/site/data/refill.php`. The full list is in the spec. Flow: `flows/follow-ups.md`. Spec: `docs/management/NEXT-TASK.md`
 - Verification: Not started
 
 ### TASK-035 · Rx refill approval
@@ -871,7 +871,7 @@ all three.
 - Acceptance criteria:
   - The 15 criteria in the spec
   - Part of the milestone check: a client can go from delivery to a second order, for an everyday and an Rx product.
-- Relevant files: `pages/site/data/refill.php` (new), `pages/site/data/account.php`, `pages/site/data/check-in.php`, `pages/site/data/cart.php`, `pages/site/checkout-payment.php`, `pages/site/data/preview-states.php`. The full list is in the spec. Flow: `flows/follow-ups.md`. Spec: `docs/management/NEXT-TASK.md`
+- Relevant files: `pages/site/data/refill.php` (new), `pages/site/data/account.php`, `pages/site/data/check-in.php`, `pages/site/data/cart.php`, `pages/site/checkout-payment.php`, `pages/site/data/preview-states.php`. The full list is in the spec. Flow: `flows/follow-ups.md`. Spec: `docs/management/specs/TASK-035.md`
 - Verification: Checked on 31 December 2026, on PHP 7.4 and 8.2 and in Chrome at 1440px and 390px: all 15 criteria of the spec, and 618 links to preview states. The code review found two major and five minor points, all corrected. Not tested: Safari, Firefox and a screen reader. The owner accepted the UI: "UI TASK-035 OK, commit"
 
 ## M6. Supporting pages

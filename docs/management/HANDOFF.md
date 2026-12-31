@@ -1,7 +1,8 @@
 # Handoff
 
 31 December 2026, branch `sites-RRClinic`. `rr-task-033`, with TASK-031, 033 and 036, is merged in. M4 is done, and M5, the time after delivery, has
-TASK-034 left. TASK-035 is completed. No next task is chosen yet. `NEXT-TASK.md` still holds the spec of TASK-035.
+TASK-034 left. TASK-035 is completed. TASK-034 is Ready: its spec is in `NEXT-TASK.md` and waits for the owner's approval.
+The profile photo changes must be committed first, because both change `pages/site/data/account.php`.
 
 - **Completed:** TASK-001, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 018, 019, 020, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030, 031, 032, 033, 035, 036, 037, 038, 039, 070, 071, 072, 073, 074, 075, 076, 077 and 078. The account pages show
   demo records to every client, at the owner's request. Keep them.
