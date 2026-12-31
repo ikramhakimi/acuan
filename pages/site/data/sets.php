@@ -102,6 +102,21 @@ function set_steps(string $viewing = ''): array
   return $steps;
 }
 
+/** What the set of the page saves: separate, price and saving. Empty when it saves nothing or a product is not published. */
+function set_deal(array $steps): array
+{
+  $set = shop_products()[$steps['viewing']] ?? [];
+
+  if ($steps['kind'] !== 'inside' || count($steps['base']) !== count($set['items'])) {
+    return [];
+  }
+
+  $separate = set_separate_price($steps['base']);
+  $saving   = $separate - $set['price'];
+
+  return $saving > 0 ? ['separate' => $separate, 'price' => $set['price'], 'saving' => $saving] : [];
+}
+
 /** The section as HTML, or '' when there is nothing to show. $viewing is as in set_steps(). */
 function set_steps_html(string $viewing = ''): string
 {
@@ -204,6 +219,23 @@ function set_steps_text(array $steps): string
 
   return $text . (count($offer['missing']) === 1 ? ' On its own it costs ' : ' On their own they cost ')
     . set_price(set_separate_price($offer['missing'])) . '.';
+}
+
+/** Explains the saving of a set through its cheapest product, so the amount is easy to picture. */
+function set_deal_text(array $steps, array $deal): string
+{
+  $prices = array_map(fn (string $id): float => set_separate_price([$id]), $steps['base']);
+  $lowest = min($prices);
+  $id     = $steps['base'][array_search($lowest, $prices, true)];
+  $name   = set_short_name($id);
+  $text   = 'You get the same ' . count($steps['base']) . ' products, in the same sizes, for ' . set_price($deal['saving']) . ' less. ';
+
+  if ($deal['saving'] >= $lowest) {
+    return $text . 'That covers the full price of the ' . $name . ', ' . set_price($lowest) . ' on its own.';
+  }
+
+  return $text . 'It is like paying ' . set_price($lowest - $deal['saving']) . ' for the ' . $name
+    . ' instead of ' . set_price($lowest) . '.';
 }
 
 /** Exactly what the button of an offer does. */
