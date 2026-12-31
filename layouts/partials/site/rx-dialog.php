@@ -4,7 +4,7 @@
  * that need no prescription. From md, the product fills the left side. On small screens it is a row on top.
  * One dialog for every Rx product on the page. rx-dialog.js opens it and fills in the product that was clicked.
  * After an assessment is sent, the same dialog has a second version with its own main button, and rx-dialog.js
- * hides the parts marked with js-rx-start.
+ * hides the parts marked with js-rx-start. While the doctor waits for a reply, js-rx-question shows what they asked.
  * The flow is in flows/rx-product.md. The clinic must approve the reasons and the 24-hour reply before launch.
  */
 $rx_steps = [
@@ -54,7 +54,7 @@ foreach ($rx_candidates as $rx_item) {
     $rx_action = ['label' => 'View Account', 'href' => preview_account_url(url('account'))];
   } elseif ($dialog_state === 'question') {
     $rx_action = [
-      'label' => 'Reply to Doctor',
+      'label' => 'Answer the Question',
       'href'  => preview_account_url(assessment_url(own_assessment_number())),
     ];
   } elseif ($dialog_state === 'alternative') {
@@ -99,6 +99,16 @@ ob_start();
       <?php include APP_ROOT . '/pages/site/partials/prescription-label.php'; ?>
     </div>
   </div>
+
+  <?php if (assessment_status() === 'question'): ?>
+    <section class="rx-question grid gap-item js-rx-question" aria-labelledby="rx-question-title" hidden>
+      <div class="grid gap-related rounded-container bg-muted p-container">
+        <h3 id="rx-question-title">Our doctor asked:</h3>
+        <p class="text-lg font-medium text-pretty text-strong"><?= e(SAMPLE_NOTES['question']); ?></p>
+      </div>
+      <p>Once you reply, you will hear back within 24 hours.</p>
+    </section>
+  <?php endif; ?>
 
   <section class="rx-steps js-rx-start" aria-labelledby="rx-steps-title">
     <h3 class="sr-only" id="rx-steps-title">How it works</h3>

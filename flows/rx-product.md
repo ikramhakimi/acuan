@@ -142,7 +142,7 @@ Do not add a law, a poison group or a penalty to the copy until the clinic has c
 | Not started | Start Assessment | The full modal |
 | Unfinished | Continue Assessment | The full modal, with Continue Assessment |
 | With the doctor | In Review | "Your Answers Are with Our Doctor". View Account, and products without Rx |
-| Doctor has a question | Reply to Doctor | "Our Doctor Has a Question". Reply to Doctor, and products without Rx |
+| Doctor has a question | Answer the Question | "Our Doctor Has a Question About Your Assessment", with the date it was sent and the doctor's question. Answer the Question, and products without Rx |
 | Recommended | Recommended for You, and Add to Cart | None. The card opens the product page |
 | Recommended, and ordered | Recommended for You. View Product on the card, and See Care Plan on the page | None. The card opens the product page |
 | Active prescription, next pack not approved | View Product on the card. The page says what comes first, with Check In or See Check-in | None. The card opens the product page |

@@ -26,7 +26,7 @@ $cart_empty_states = [
   'question'    => [
     'description' => 'Our doctor has a question about your assessment. Reply so they can finish the review.',
     'actions'     => [
-      ['label' => 'Reply to Doctor', 'href' => assessment_url(own_assessment_number()), 'class' => 'w-full max-w-narrow'],
+      ['label' => 'Answer the Question', 'href' => assessment_url(own_assessment_number()), 'class' => 'w-full max-w-narrow'],
       ['variant' => 'secondary'] + $cart_shop_action,
     ],
   ],

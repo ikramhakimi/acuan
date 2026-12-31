@@ -755,11 +755,16 @@ function rx_dialog_copy(array $product, string $state): array
   }
 
   if ($state === 'question') {
+    $sent         = $_SESSION['assessment'];
+    $is_requested = ($sent['product'] ?? '') === $product['id'];
+
     return [
-      'label'       => 'Reply to Doctor',
+      'label'       => 'Answer the Question',
       'text'        => 'Our doctor has a question before they can say if this product suits you.',
-      'title'       => 'Our Doctor Has a Question',
-      'description' => 'Reply in your account, and our doctor will finish the review.',
+      'title'       => 'Our Doctor Has a Question About Your Assessment',
+      'description' => 'You sent us your answers on ' . clinic_date('j F', $sent['sent_at']) . '. Our doctor needs one '
+        . 'more detail before they can say which treatment is safe for you.'
+        . ($is_requested ? '' : ' Your assessment also covers this product, so you don’t need a new one.'),
     ];
   }
 

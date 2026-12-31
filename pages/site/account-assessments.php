@@ -23,7 +23,7 @@ $render_assessment = function (array $item) use ($ordered_ids): void {
     account_assessment_picks($item, $ordered_ids);
   }
   account_assessment_answers($item);
-  $labels = ['' => 'See Assessment', 'question' => 'Reply to Doctor'];
+  $labels = ['' => 'See Assessment', 'question' => 'Answer the Question'];
   $label  = $labels[$item['outcome']] ?? 'See Result';
   ?>
   <div class="<?= e(ACCOUNT_TILE); ?>">

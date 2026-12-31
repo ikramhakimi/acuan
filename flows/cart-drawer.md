@@ -81,7 +81,7 @@ This is a clickable mockup. Everything a visitor enters stays in their own PHP s
 | Empty | Start Free Assessment, Browse Products and three products to add |
 | Empty, assessment unfinished | The button says Continue Assessment |
 | Empty, with the doctor | A note that the answers are being reviewed, and View Assessment |
-| Empty, doctor has a question | Reply to Doctor, and Browse Products |
+| Empty, doctor has a question | Answer the Question, and Browse Products |
 | Empty, reviewed with a care plan | The doctor's picks, ready to add, and View Assessment |
 | Empty, reviewed without products | A note that there is news about the assessment, and View Assessment |
 | Has products | Lines, quantity and Remove. In the drawer, the total and Checkout stay in view while the rest scrolls |

@@ -4,6 +4,7 @@
 // .js-rx-open on each link, inside an element with data-rx-name, data-rx-title, data-rx-price, data-rx-photo,
 // data-rx-state and data-rx-description. #rx-dialog-title and #rx-dialog-description receive the server copy.
 // .js-rx-start and .js-rx-assessment (with data-rx-assessment on the product) show only for start.
+// .js-rx-question, only in the page while the doctor waits for a reply, shows only for question.
 // .js-rx-decision is the optional action for an assessment already sent.
 // Optional: data-rx-href, the product page. Without it the details button is hidden. .js-rx-main on the link that gets
 // focus back when the clicked one is hidden from screen readers.
@@ -13,6 +14,7 @@ function fill_dialog(dialog, product) {
   const is_start   = rxState === "start";
   const assessment = dialog.querySelector(".js-rx-assessment");
   const decision   = dialog.querySelector(".js-rx-decision");
+  const question   = dialog.querySelector(".js-rx-question");
   const details    = dialog.querySelector(".js-rx-details");
 
   dialog.querySelector("#rx-dialog-title").textContent = rxTitle;
@@ -25,6 +27,7 @@ function fill_dialog(dialog, product) {
   });
   assessment.hidden = !is_start;
   if (is_start) assessment.href = rxAssessment;
+  if (question) question.hidden = rxState !== "question";
   if (decision) decision.hidden = is_start;
   details.hidden = !rxHref;
   if (rxHref) details.href = rxHref;
