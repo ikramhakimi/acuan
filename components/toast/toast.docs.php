@@ -11,6 +11,37 @@ $opener = fn (string $label, array $toast) => [
 $long_message = 'We sent the invoice to accounts@example.com and a copy to everyone who follows the project. '
   . 'Replies go to your inbox, and you can send it again from the Invoices page.';
 
+$variant_toasts = [
+  ['message' => 'Your export has started', 'variant' => 'info'],
+  ['message' => 'Changes saved', 'variant' => 'success'],
+  ['message' => 'You have 2 invites left', 'variant' => 'warning'],
+  ['message' => 'Message not sent', 'variant' => 'danger'],
+];
+
+$content_toasts = [
+  ['title' => 'Invite sent', 'message' => 'Sam Lee can join until Friday.', 'variant' => 'success'],
+  ['message' => 'Project archived', 'variant' => 'success', 'action' => ['label' => 'Undo']],
+  ['message' => 'Report ready', 'variant' => 'info', 'action' => ['label' => 'View Report', 'href' => '#']],
+  ['title' => 'Invoice sent', 'message' => $long_message, 'variant' => 'success', 'action' => ['label' => 'Undo']],
+  ['message' => 'Link copied', 'variant' => 'success', 'dismissible' => false],
+];
+
+$in_color = fn (array $toast) => ['tone' => 'color'] + $toast;
+
+// A function, so the variables of item.php stay out of this file.
+$render_all_toasts = function (array $toast_groups): string {
+  ob_start();
+  include __DIR__ . '/all-toasts.php';
+  return ob_get_clean();
+};
+
+$all_toasts = $render_all_toasts([
+  'Dark'                => $variant_toasts,
+  'Full color'          => array_map($in_color, $variant_toasts),
+  'Dark, content'       => $content_toasts,
+  'Full color, content' => array_map($in_color, $content_toasts),
+]);
+
 ob_start();
 include __DIR__ . '/generator.php';
 $generator = ob_get_clean();
@@ -75,7 +106,7 @@ CODE,
   'anatomy'       => [
     'root'  => ['toaster', 'Invisible layer over the page, with a list for each position. Clicks go through it.'],
     'parts' => [
-      ['toast', 'Dark box, or the color of the variant with tone. The newest one is closest to the edge of the screen.'],
+      ['toast', 'Dark glass, or the color of the variant with tone. The newest one is closest to the edge of the screen.'],
       ['icon', 'One shape and color per variant. Screen readers hear Information, Success, Warning or Error.'],
       ['title', 'Optional. Short summary in bold.'],
       ['message', 'What happened.'],
@@ -97,6 +128,28 @@ CODE,
       . 'The dismiss button and action buttons are hidden, and links still work.',
   ],
   'examples'      => [
+    [
+      'title'       => 'All toasts',
+      'description' => 'Every variant, tone and kind of content at a glance. These stay on the page and their buttons do '
+        . 'nothing. Use the examples below to open real ones.',
+      'component'   => 'card',
+      'items'       => [['content' => $all_toasts, 'tone' => 'plain', 'padding' => 'sm', 'class' => 'w-full']],
+      'code'        => <<<'CODE'
+// Variants: info, success, warning or danger. Add tone: "color" to any of them for full color.
+show_toast({ message: "Changes saved", variant: "success" });
+show_toast({ message: "Changes saved", variant: "success", tone: "color" });
+
+// Title
+show_toast({ title: "Invite sent", message: "Sam Lee can join until Friday.", variant: "success" });
+
+// Action button, or a link with href
+show_toast({ message: "Project archived", variant: "success", action: { label: "Undo" } });
+show_toast({ message: "Report ready", variant: "info", action: { label: "View Report", href: "/report" } });
+
+// Without the dismiss button
+show_toast({ message: "Link copied", variant: "success", dismissible: false });
+CODE,
+    ],
     [
       'title'       => 'Generator',
       'description' => 'Choose the options, try the toast, then copy the code.',
