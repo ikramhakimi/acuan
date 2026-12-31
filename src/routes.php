@@ -5,6 +5,7 @@
 $routes = [
   '/'                        => ['page' => 'home', 'layout' => 'site'],
   '/dashboard'               => ['page' => 'dashboard/index', 'layout' => 'dashboard'],
+  '/dashboard/appointments'  => ['page' => 'dashboard/appointments', 'layout' => 'dashboard'],
   '/dashboard/example-form'  => ['page' => 'dashboard/example-form', 'layout' => 'dashboard'],
   '/docs'                    => ['page' => 'docs/index', 'layout' => 'docs'],
   '/docs/overview'           => ['page' => 'docs/overview', 'layout' => 'docs'],
