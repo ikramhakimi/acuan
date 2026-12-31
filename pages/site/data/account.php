@@ -18,6 +18,10 @@ const REPLY_DAYS = 14;
 // The photo a client can add to a reply.
 const REPLY_PHOTO_BYTES = 5 * 1024 * 1024;
 
+// A profile photo is kept in the session as a small square. A larger source would need too much memory to open.
+const PROFILE_PHOTO_SIDE   = 192;
+const PROFILE_PHOTO_PIXELS = 16 * 1000 * 1000;
+
 // What the pretend doctor writes for each outcome of an assessment. A closed one has no message.
 const SAMPLE_NOTES = [
   'question' => 'You told us about a recent illness or surgery. What was it, when did it happen, and which medicines do you take now?',
@@ -53,7 +57,8 @@ const SAMPLE_EMAIL = 'amir.rahman@example.com';
 const NOTIFICATION_DEFAULTS = ['doctor_whatsapp' => true, 'doctor_email' => true, 'reminders' => true, 'offers' => false];
 
 /**
- * The person who is logged in, or null: id, name, email, phone, birthday, address, postcode, city, state, notifications.
+ * The person who is logged in, or null: id, name, email, phone, birthday, address, postcode, city, state, notifications,
+ * and photo when they added one, as a data URI.
  * The id is the email of the log in. It stays the same when the profile gets another email.
  */
 function site_account(): ?array
@@ -175,7 +180,8 @@ function log_out(): void
     $_SESSION['checkout_draft'],
     $_SESSION['cart_removed'],
     $_SESSION['cart_swapped'],
-    $_SESSION['profile_saved']
+    $_SESSION['profile_saved'],
+    $_SESSION['profile_photo_removed']
   );
 }
 
@@ -603,6 +609,42 @@ function reply_photo_error(?array $file): string
   $type = @getimagesize($file['tmp_name'])[2] ?? 0;
 
   return in_array($type, [IMAGETYPE_JPEG, IMAGETYPE_PNG], true) ? '' : 'Choose a JPG or PNG photo.';
+}
+
+/**
+ * A checked photo as a small square JPEG in a data URI, or '' when it cannot be opened. Cut to the middle.
+ * Writing it again also removes hidden details, such as where a phone took it.
+ */
+function profile_photo(string $path): string
+{
+  [$width, $height] = @getimagesize($path) ?: [0, 0];
+  $source           = $width * $height > PROFILE_PHOTO_PIXELS ? false : @imagecreatefromstring(file_get_contents($path));
+  if ($source === false) {
+    return '';
+  }
+
+  // Phones store a photo on its side with a note about how to turn it. The square makes the order of the steps free.
+  $turn   = [3 => 180, 6 => -90, 8 => 90][@exif_read_data($path)['Orientation'] ?? 1] ?? 0;
+  $side   = min($width, $height);
+  $square = imagecreatetruecolor(PROFILE_PHOTO_SIDE, PROFILE_PHOTO_SIDE);
+  imagefill($square, 0, 0, imagecolorallocate($square, 255, 255, 255));
+  imagecopyresampled(
+    $square,
+    $source,
+    0,
+    0,
+    intdiv($width - $side, 2),
+    intdiv($height - $side, 2),
+    PROFILE_PHOTO_SIDE,
+    PROFILE_PHOTO_SIDE,
+    $side,
+    $side
+  );
+
+  ob_start();
+  imagejpeg($turn === 0 ? $square : imagerotate($square, $turn, 0), null, 85);
+
+  return 'data:image/jpeg;base64,' . base64_encode(ob_get_clean());
 }
 
 /** The approved Rx product ID, or '' if the answers do not fit. This sample rule is not medical advice. */

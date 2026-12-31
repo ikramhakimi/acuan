@@ -1,6 +1,6 @@
 <?php
 /**
- * Profile: personal details, delivery address, notifications, password, and the client's data.
+ * Profile: photo, personal details, delivery address, notifications, password, and the client's data.
  * Every form posts here with its section name. Mockup: changes stay in the session until Log Out, and passwords are only
  * checked for length, never kept. ?download=1 sends the client's records as a file.
  */
@@ -52,6 +52,7 @@ $notifications = [
   'offers'          => ['label' => 'Offers and hair care tips', 'hint' => 'Occasional emails. Unsubscribe any time.'],
 ];
 $saved_texts   = [
+  'photo'         => 'Your photo is saved.',
   'details'       => 'Your details are saved.',
   'address'       => 'Your address is saved. It fills in the checkout.',
   'notifications' => 'Your choices are saved.',
@@ -123,6 +124,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     redirect_to('');
   }
 
+  // Over post_max_size, PHP drops every field. Only the photo can be that large.
+  if ($_POST === [] && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+    $posted          = 'photo';
+    $errors['photo'] = 'Choose a photo smaller than 5 MB.';
+  } elseif ($posted === 'photo') {
+    $file       = $_FILES['photo'] ?? null;
+    $has_file   = $file !== null && $file['error'] !== UPLOAD_ERR_NO_FILE;
+    $is_removed = !$has_file && isset($fields['photo_remove']);
+    $error      = reply_photo_error($file);
+    $photo      = $has_file && $error === '' ? profile_photo($file['tmp_name']) : '';
+
+    if ($has_file && $error === '' && $photo === '') {
+      $error = 'This photo couldn’t be opened. Choose another one.';
+    } elseif (!$has_file && !$is_removed && empty($account['photo'])) {
+      $error = 'Choose a photo.';
+    }
+
+    if ($error !== '') {
+      $errors['photo'] = $error;
+    } elseif ($has_file) {
+      $_SESSION['account']['photo'] = $photo;
+    } elseif ($is_removed) {
+      unset($_SESSION['account']['photo']);
+      $_SESSION['profile_photo_removed'] = true;
+    }
+  }
+
   foreach ($sections[$posted] ?? [] as $name => $field) {
     if (!$is_valid($name, $field, $fields[$name] ?? '')) {
       $errors[$name] = $field['error'];
@@ -135,7 +163,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         array_keys($notifications),
         array_keys($notifications)
       ));
-    } elseif ($posted !== 'password') {
+    } elseif (isset($sections[$posted]) && $posted !== 'password') {
       $_SESSION['account'] = array_intersect_key($fields, $sections[$posted]) + $_SESSION['account'];
       if (isset($_SESSION['checkout'])) {
         // An unfinished checkout takes the new values too.
@@ -150,7 +178,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $saved = $_SESSION['profile_saved'] ?? '';
-unset($_SESSION['profile_saved']);
+if (isset($_SESSION['profile_photo_removed'])) {
+  $saved_texts['photo'] = 'Your photo is removed.';
+}
+unset($_SESSION['profile_saved'], $_SESSION['profile_photo_removed']);
 
 $render_field = function (string $name, array $field) use ($values, $errors): void {
   $is_password = strpos($name, 'password') !== false;
@@ -187,7 +218,7 @@ $render_field = function (string $name, array $field) use ($values, $errors): vo
 };
 
 // One card with one form. $content is the HTML of its fields.
-$render_section = function (string $id, string $title, string $text, string $button, string $content) use ($saved, $saved_texts, $posted, $errors): void {
+$render_section = function (string $id, string $title, string $text, string $button, string $content, array $attributes = []) use ($saved, $saved_texts, $posted, $errors): void {
   $notice = $saved !== $id ? '' : component_html('alert', ['message' => $saved_texts[$id], 'variant' => 'success', 'announce' => true]);
   ?>
   <section class="account-section scroll-mt-group" id="section-<?= e($id); ?>" aria-label="<?= e($title); ?>">
@@ -197,10 +228,11 @@ $render_section = function (string $id, string $title, string $text, string $but
       'description'   => $text,
       'padding'       => 'lg',
       'content'       => component_html('form', [
-        'action'  => url('account/profile') . '#section-' . $id,
-        'content' => $notice . '<input type="hidden" name="section" value="' . e($id) . '">' . $content,
-        'errors'  => $posted === $id ? $errors : [],
-        'actions' => [['label' => $button, 'type' => 'submit']],
+        'action'     => url('account/profile') . '#section-' . $id,
+        'content'    => $notice . '<input type="hidden" name="section" value="' . e($id) . '">' . $content,
+        'errors'     => $posted === $id ? $errors : [],
+        'actions'    => [['label' => $button, 'type' => 'submit']],
+        'attributes' => $attributes,
       ]),
     ]); ?>
   </section>
@@ -254,7 +286,29 @@ ob_start();
 <?php
 $delete_content = ob_get_clean();
 
+$photo_field = component_html('file-upload', [
+  'label'        => 'Your photo',
+  'name'         => 'photo',
+  'value'        => empty($account['photo']) ? [] : ['name' => 'Profile photo', 'src' => $account['photo']],
+  'accept'       => 'image/jpeg,image/png',
+  'max_size'     => REPLY_PHOTO_BYTES,
+  'shrink_to'    => 1024,
+  'icon'         => 'user',
+  'button_label' => 'Choose Photo',
+  'empty_label'  => 'No photo yet',
+  'hint'         => 'JPG or PNG. We use the middle of the photo.',
+  'error'        => $errors['photo'] ?? '',
+]);
+
 ob_start();
+$render_section(
+  'photo',
+  'Profile Photo',
+  'Shows in place of your initials at the top of every page.',
+  'Save Photo',
+  $photo_field,
+  ['enctype' => 'multipart/form-data']
+);
 $render_section('details', 'Personal Details', 'Your doctor sees these when reviewing your assessment.', 'Save Details', $field_grids['details']);
 $render_section('address', 'Delivery Address', 'Where we send your orders. The box is plain and unmarked.', 'Save Address', $field_grids['address']);
 $render_section('notifications', 'Notifications', 'Choose how we contact you. Order and delivery updates are always sent.', 'Save Preferences', $switches);

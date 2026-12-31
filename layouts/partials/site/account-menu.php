@@ -29,7 +29,12 @@ $item_classes = class_names(
   aria-expanded="false"
   aria-label="Your account"
 >
-  <?php component('avatar', ['name' => site_account()['name'], 'decorative' => true, 'class' => 'size-10!']); ?>
+  <?php component('avatar', [
+    'name'       => site_account()['name'],
+    'src'        => site_account()['photo'] ?? '',
+    'decorative' => true,
+    'class'      => 'size-10!',
+  ]); ?>
 </button>
 <div
   class="<?= e($menu_classes); ?>"
