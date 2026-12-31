@@ -74,7 +74,10 @@ Shadows are wide, soft and tinted (`shadow-lifted`). Never use a small, dark, gr
 - Make supporting text much smaller than the headline, not slightly smaller. Body text stays at 14px
   (`text-base`).
 - Mix one large tile with small ones. A row of equal cards is the last choice, not the first.
-- Keep corners small: 12px on section panels, 8px on cards and pictures. Parts inside a card are never rounder than it.
+- Keep corners small: 12px on section panels and frames, 8px on cards and pictures. Parts inside a card are never
+  rounder than it.
+- 12px is the largest corner. Do not add padding to an inner radius to get a larger outer one: a frame around 8px cards
+  is 12px, whatever its padding. Pills and circles are the only exception.
 
 ### 6. Move once, with a reason
 
@@ -131,7 +134,7 @@ Check each one against "Before showing a design", then show me the screenshots.
 | Need | Use |
 | --- | --- |
 | Scene colors | `bg-mist` with `text-strong`, `text-body` and `text-primary`. `bg-ink` with `text-on-ink`, `text-on-ink-body` and `text-ink-accent`. |
-| Corners | `rounded-container-lg` (12px) for section panels, `rounded-container` (8px) for cards and pictures. Do not use `rounded-tile` or `rounded-scene`. |
+| Corners | `rounded-container-lg` (12px) for section panels and frames, `rounded-container` (8px) for cards and pictures. Nothing larger: no `rounded-tile`, `rounded-scene`, or custom value above 12px. |
 | Display title | `text-4xl sm:text-5xl`, for one headline per page. 40px is the largest size in the scale. |
 | Overlapping card | `shadow-lifted`, with no border. |
 | Card without an outline | `card` with `tone` set to `plain` or `scene`. |

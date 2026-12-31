@@ -86,6 +86,9 @@ start the blocks library.
   Adapt when content, density, hierarchy or reading distance calls for it.
 - **Grid**: use standard columns and spans for simple layouts. Use custom tracks, intrinsic sizing or other techniques
   when they express the composition more clearly or respond better.
+- **Radius**: do not use large corners. The largest is `rounded-container-lg` (12px), also for a frame around cards. Do
+  not use `rounded-tile`, `rounded-scene`, or a custom or calculated radius above 12px. `rounded-full` is for pills and
+  circles only.
 - **Depth**: docs and dashboards start with subtle borders. Elsewhere use space, color, imagery, overlap and shadow
   as the composition needs.
 - **Code**: prefer utilities and existing behavior where they express the design clearly. Use scoped CSS or JS when it

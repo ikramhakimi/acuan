@@ -21,7 +21,7 @@ $diagram_keys = [
 <?php // flow-diagram.js sets data-wide when the diagram needs more room than the page column. ?>
 <figure
   class="<?= e(class_names(
-    'flow-diagram grid min-w-0 grid-cols-1 gap-item rounded-tile bg-mist py-container-lg',
+    'flow-diagram grid min-w-0 grid-cols-1 gap-item rounded-container-lg bg-mist py-container-lg',
     'xl:data-wide:relative xl:data-wide:left-1/2 xl:data-wide:w-[calc(100vw-4rem)] xl:data-wide:max-w-[110rem] xl:data-wide:-translate-x-1/2'
   )); ?> js-flow-figure"
 >
