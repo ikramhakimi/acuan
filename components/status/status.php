@@ -27,13 +27,15 @@ $dot_sizes = [
   'lg' => 'size-3',
 ];
 
-// Same colors as the status dot of avatar.
+// The first five are the same as the status dot of avatar.
 $variants = [
-  'neutral' => 'bg-control text-strong',
-  'info'    => 'bg-info text-on-inverse',
-  'success' => 'bg-success text-on-inverse',
-  'warning' => 'bg-warning text-on-inverse',
-  'danger'  => 'bg-danger text-on-danger',
+  'neutral'   => 'bg-control text-strong',
+  'info'      => 'bg-info text-on-inverse',
+  'success'   => 'bg-success text-on-inverse',
+  'warning'   => 'bg-warning text-on-inverse',
+  'danger'    => 'bg-danger text-on-danger',
+  'caution'   => 'bg-caution text-on-caution',
+  'highlight' => 'bg-highlight text-on-highlight',
 ];
 
 $has_icon = $props['icon'] !== '';

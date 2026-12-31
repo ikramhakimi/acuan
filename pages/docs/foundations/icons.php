@@ -5,7 +5,7 @@ $icon_names = array_map(
 );
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Set</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Set</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Lucide outline icons. To add one, save its SVG in components/icon/svg/.</p>
   <ul class="docs-icons mt-item grid grid-cols-2 gap-item sm:grid-cols-4">
     <?php foreach ($icon_names as $icon_name): ?>
@@ -18,7 +18,7 @@ $icon_names = array_map(
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Sizes</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Sizes</h2>
   <p class="docs-section-description mt-tight leading-content text-body">By default, each size matches the line height of the text beside it. In menu and list rows, use sm with text-base too. Buttons set their own icon size.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-surface p-container">
     <p class="flex items-center gap-related text-xs"><?php component('icon', ['name' => 'clock', 'size' => 'sm']); ?> sm, 16px, with text-xs</p>
@@ -29,7 +29,7 @@ $icon_names = array_map(
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Icon and label</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Icon and label</h2>
   <p class="docs-section-description mt-tight leading-content text-body">The label carries the meaning. The icon helps people find it faster, so it should never be the first thing they see.</p>
   <div class="docs-sample mt-item grid gap-item rounded-container border border-border bg-surface p-container">
     <div class="flex flex-wrap gap-item">
@@ -56,7 +56,7 @@ $icon_names = array_map(
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Quieter icons</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Quieter icons</h2>
   <p class="docs-section-description mt-tight leading-content text-body">In a list or menu where every row has an icon, add opacity-60 to the icon so the label reads first. The icon keeps the text color, so it follows the label on hover and when current.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-surface p-container">
     <p class="flex items-center gap-related"><?php component('icon', ['name' => 'calendar', 'size' => 'sm', 'class' => 'opacity-60']); ?> Default, opacity-60</p>
@@ -71,7 +71,7 @@ $icon_names = array_map(
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Rules</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Icons support text. They rarely replace it.</p>
   <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Pair an icon with text unless its meaning is obvious, such as close or search.</li>

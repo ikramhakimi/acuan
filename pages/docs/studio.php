@@ -85,7 +85,7 @@ $exports = [
   ],
 ];
 
-$group_title = 'text-base font-semibold text-strong';
+$group_title = 'text-group-title text-strong';
 $group       = 'studio-group grid gap-item border-t border-border p-container';
 ?>
 <?php ob_start(); ?>
@@ -129,7 +129,7 @@ component('tabs', ['id' => 'studio-export-tabs', 'label' => 'Export', 'tabs' => 
     <div class="grid gap-item p-container">
       <?php component('link', ['label' => 'Back to showcase', 'href' => url('docs/showcase'), 'class' => 'w-fit']); ?>
       <div class="grid gap-tight">
-        <h1 class="text-xl font-semibold text-strong">Studio</h1>
+        <h1 class="text-section-title text-strong">Studio</h1>
         <p>Shape the system, then hand it to an agent. The draft stays in this browser.</p>
       </div>
       <?php component('input', [
@@ -162,7 +162,7 @@ component('tabs', ['id' => 'studio-export-tabs', 'label' => 'Export', 'tabs' => 
       <div class="grid grid-cols-8 gap-related pointer-coarse:grid-cols-4" role="group" aria-label="Primary color examples">
         <?php foreach ($swatches as $label => $color): ?>
           <button
-            class="overlay-border grid h-control-sm cursor-pointer place-items-center rounded-control text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:h-control-lg [&>svg]:invisible aria-pressed:[&>svg]:visible js-studio-swatch"
+            class="overlay-border grid h-control-sm cursor-pointer place-items-center rounded-control text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:h-control-lg [&>svg]:invisible aria-pressed:[&>svg]:visible js-studio-swatch"
             type="button"
             style="background-color: <?= e($color); ?>"
             data-color="<?= e($color); ?>"

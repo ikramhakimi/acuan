@@ -61,6 +61,6 @@ $video_attributes = $props['attributes'] + [
     <?php endforeach; ?>
   </video>
   <?php if ($props['caption'] !== ''): ?>
-    <figcaption class="video-caption text-sm text-muted"><?= e($props['caption']); ?></figcaption>
+    <figcaption class="video-caption text-hint text-muted"><?= e($props['caption']); ?></figcaption>
   <?php endif; ?>
 </figure>

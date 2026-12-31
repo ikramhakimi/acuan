@@ -9,7 +9,7 @@ const code = (text) => `\`${text}\``;
 const without_sizes = (text) => text.split(/(?<=\.) /).filter((sentence) => !/\d+px/.test(sentence)).join(" ");
 
 // Font settings and line heights are part of another row.
-const is_listed = ({ name }) => !/--(line-height|font-feature-settings)$/.test(name);
+const is_listed = ({ name }) => !/--(line-height|letter-spacing|font-weight|font-feature-settings)$/.test(name);
 
 function token_table(tokens, get_value) {
   return table(["Utility", "Token", "Value", "Use"], tokens.filter(is_listed).map((token) => [
@@ -33,13 +33,13 @@ function component_list(components) {
   )).join("\n\n");
 }
 
-export function write_design_md({ data, state, font, values, get_color, checks }) {
+export function write_design_md({ data, state, font, values, get_color, get_size, checks }) {
   const { tokens, roles, weights, components } = data;
   const by_prefix = (...prefixes) => tokens.filter(({ name }) => prefixes.some((prefix) => name.startsWith(prefix)));
-  const show = ({ name }) => code(to_display(values[name]));
+  const show = ({ name }) => code(get_size(name));
   const show_text = ({ name }) => {
-    const line = values[`${name}--line-height`];
-    return code(to_display(values[name]) + (line ? ` / ${to_display(line)}` : ""));
+    const line = `${name}--line-height`;
+    return code(get_size(name) + (line in values ? ` / ${get_size(line)}` : ""));
   };
   const failed = checks.filter(({ is_pass }) => !is_pass);
 

@@ -61,7 +61,7 @@ $has_current = fn (array $links): bool => in_array(true, array_column($links, 'c
         'class'      => 'sidebar-finder mb-item [&>.field-label]:sr-only noscript:hidden js-sidebar-finder',
         'attributes' => ['placeholder' => $sidebar['finder'], 'autocomplete' => 'off', 'spellcheck' => 'false'],
       ]); ?>
-      <p class="sidebar-status text-sm text-muted js-sidebar-status" role="status"></p>
+      <p class="sidebar-status text-hint text-muted js-sidebar-status" role="status"></p>
     <?php endif; ?>
     <?php // Rows reach past the text on both sides, so chevrons line up with the brand. Each level starts at its title's text. ?>
     <div class="sidebar-groups -mx-row-x grid">

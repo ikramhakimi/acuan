@@ -2,7 +2,7 @@
 $page_title   = 'Foundations';
 $page_current = 'docs/foundations';
 ?>
-<h1 class="docs-title text-3xl font-semibold tracking-tight text-strong">Foundations</h1>
+<h1 class="docs-title text-page-title text-strong">Foundations</h1>
 <p class="docs-description mt-related text-lg text-body">
   Shared rules behind every component. Values are set in styles/tokens.css.
   Looking for a name? Open the
@@ -11,7 +11,7 @@ $page_current = 'docs/foundations';
 
 <?php foreach (foundation_groups() as $group => $topics): ?>
   <?php if ($group !== ''): ?>
-    <h2 class="docs-section-title mt-section text-xl font-semibold text-strong"><?= e($group); ?></h2>
+    <h2 class="docs-section-title mt-section text-section-title text-strong"><?= e($group); ?></h2>
   <?php endif; ?>
   <ul class="docs-topics <?= $group === '' ? 'mt-section' : 'mt-item'; ?> grid gap-item sm:grid-cols-2">
     <?php foreach ($topics as $slug => $topic): ?>

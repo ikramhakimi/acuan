@@ -11,7 +11,7 @@ $prop_columns = [
 ];
 ?>
 <section class="docs-props mt-section">
-  <h2 class="docs-props-title scroll-mt-group text-xl font-semibold text-strong" id="props-title">Props</h2>
+  <h2 class="docs-props-title scroll-mt-group text-section-title text-strong" id="props-title">Props</h2>
   <?php component('table', [
     'label'   => $doc['title'] . ' props',
     'columns' => $prop_columns,

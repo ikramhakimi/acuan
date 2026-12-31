@@ -45,7 +45,7 @@ $bubbles = array_map(fn ($bubble) => array_merge([
 $variants = [
   'primary' => 'border-transparent bg-primary text-on-primary [&_a]:outline-current',
   'muted'   => 'border-transparent bg-muted text-strong',
-  'tinted'  => 'border-transparent bg-primary/10 text-strong',
+  'tinted'  => 'border-transparent bg-primary-subtle text-strong',
   'outline' => 'border-border bg-surface text-strong',
   'danger'  => 'border-transparent bg-danger-subtle text-danger',
   'ghost'   => 'border-transparent text-body',
@@ -55,7 +55,7 @@ $variants = [
 $interactive_variants = [
   'primary' => 'hover:bg-primary-hover active:bg-primary-pressed',
   'muted'   => 'hover:bg-hover active:bg-pressed',
-  'tinted'  => 'hover:bg-primary/20 active:bg-primary/30',
+  'tinted'  => 'hover:bg-primary-subtle-hover active:bg-primary-subtle-pressed',
   'outline' => 'hover:bg-hover active:bg-pressed',
   'danger'  => 'hover:border-danger-border active:border-danger',
   'ghost'   => 'underline-offset-4 hover:underline',

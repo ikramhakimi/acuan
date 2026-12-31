@@ -19,7 +19,7 @@ $control_classes = class_names(
 
 $dot_classes = class_names(
   'radio-dot pointer-events-none absolute hidden size-2 rounded-full bg-current text-on-primary peer-checked:block',
-  'peer-disabled:text-body forced-colors:hidden'
+  'peer-disabled:text-disabled forced-colors:hidden'
 );
 
 $variants = [
@@ -37,7 +37,7 @@ $variants = [
 
 $label_classes = class_names(
   'radio-label flex cursor-pointer items-start gap-related text-base text-strong',
-  'has-disabled:cursor-not-allowed has-disabled:text-body',
+  'has-disabled:cursor-not-allowed has-disabled:text-disabled',
   variant($variants, $radio_option['variant'])
 );
 
@@ -62,7 +62,7 @@ $control_attributes = [
   <?php else: ?>
     <span class="radio-text grid min-w-0 gap-tight">
       <span class="radio-title font-medium" id="<?= e($radio_option['id']); ?>-label"><?= e($radio_option['label']); ?></span>
-      <span class="radio-description text-sm text-muted" id="<?= e($radio_option['id']); ?>-description"><?= e($radio_option['description']); ?></span>
+      <span class="radio-description text-hint <?= $radio_option['disabled'] ? 'text-disabled' : 'text-muted'; ?>" id="<?= e($radio_option['id']); ?>-description"><?= e($radio_option['description']); ?></span>
     </span>
   <?php endif; ?>
 </label>

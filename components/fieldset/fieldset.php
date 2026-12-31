@@ -24,7 +24,7 @@ $fieldset_attributes = [
   class="<?= e(class_names('fieldset group/fieldset grid w-full min-w-0 gap-related', $props['class'], 'js-field')); ?>"
   <?= attributes($fieldset_attributes); ?>
 >
-  <legend class="fieldset-legend mb-related text-base font-medium text-strong">
+  <legend class="fieldset-legend mb-related text-label text-strong">
     <?= e($props['legend']); ?>
     <?php if ($props['required']): ?>
       <span class="fieldset-required font-normal text-body">(required)</span>
@@ -32,7 +32,7 @@ $fieldset_attributes = [
   </legend>
   <div class="fieldset-content grid gap-related pointer-coarse:gap-0"><?= $props['content']; ?></div>
   <?php if ($props['hint'] !== ''): ?>
-    <p class="fieldset-hint text-sm text-muted" id="<?= e($props['id']); ?>-hint"><?= e($props['hint']); ?></p>
+    <p class="fieldset-hint text-hint text-muted" id="<?= e($props['id']); ?>-hint"><?= e($props['hint']); ?></p>
   <?php endif; ?>
   <p
     class="fieldset-error text-sm text-danger js-field-error"

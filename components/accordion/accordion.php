@@ -51,7 +51,7 @@ $item_classes = class_names(
 
 $trigger_classes = class_names(
   'accordion-trigger flex w-full items-start justify-between gap-item rounded-control py-row-y-md text-left',
-  'text-base font-medium',
+  'text-label',
   variant($trigger_variants, $props['variant'])
 );
 
@@ -78,7 +78,7 @@ $chevron_classes = 'accordion-chevron mt-0.5 transition-transform duration-norma
   <?php foreach ($items as $item): ?>
     <?php if ($item['disabled']): ?>
       <?php ob_start(); ?>
-      <button class="<?= e(class_names($trigger_classes, 'cursor-not-allowed text-muted')); ?>" type="button" disabled>
+      <button class="<?= e(class_names($trigger_classes, 'cursor-not-allowed text-disabled')); ?>" type="button" disabled>
         <?php if ($item['start'] !== ''): ?>
           <span class="<?= e($start_classes); ?>"><?= $item['start']; ?></span>
         <?php endif; ?>

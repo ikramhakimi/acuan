@@ -21,8 +21,8 @@ $has_heading = $props['title'] !== '' || $props['description'] !== '';
 $has_header  = $has_heading || $props['header_action'] !== '';
 $has_footer  = $props['footer'] !== '' || $props['actions'] !== [];
 
-$title_classes       = 'frame-title text-lg font-semibold text-strong';
-$panel_title_classes = 'frame-panel-title text-base font-semibold text-strong';
+$title_classes       = 'frame-title text-card-title text-strong';
+$panel_title_classes = 'frame-panel-title text-group-title text-strong';
 ?>
 <section class="<?= e(class_names('frame grid w-full content-start gap-tight rounded-container-lg border border-border bg-muted p-tight', $props['class'])); ?>">
   <?php if ($has_header): ?>
@@ -65,7 +65,7 @@ $panel_title_classes = 'frame-panel-title text-base font-semibold text-strong';
   <?php if ($has_footer): ?>
     <div class="frame-footer flex flex-wrap items-center justify-between gap-related px-container py-row-y-sm">
       <?php if ($props['footer'] !== ''): ?>
-        <div class="frame-footer-content text-sm text-muted"><?= $props['footer']; ?></div>
+        <div class="frame-footer-content text-hint text-muted"><?= $props['footer']; ?></div>
       <?php endif; ?>
       <?php if ($props['actions'] !== []): ?>
         <div class="frame-actions flex flex-wrap gap-related">

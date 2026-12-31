@@ -26,6 +26,7 @@ import { init_tabs } from "../components/tabs/tabs.js";
 import { init_toasts } from "../components/toast/toast.js";
 import { init_tooltips } from "../components/tooltip/tooltip.js";
 import { init_sidebar_finders } from "../layouts/partials/sidebar.js";
+import { init_class_copy } from "../pages/docs/partials/copy-class.js";
 import { init_studio } from "../pages/docs/studio/studio.js";
 
 // Order matters: forms before buttons, so an invalid form does not start loading, and menus before dialogs.
@@ -58,3 +59,4 @@ init_collapses();
 init_toasts();
 init_sidebar_finders();
 init_studio();
+init_class_copy();

@@ -82,7 +82,7 @@ $json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_THROW_
     ]]); ?>
     <div class="flex flex-wrap items-start justify-between gap-item">
       <div class="grid gap-tight">
-        <h1 class="appt-title text-3xl font-semibold tracking-tight text-strong">Appointments</h1>
+        <h1 class="appt-title text-page-title text-strong">Appointments</h1>
         <p class="appt-description max-w-reading text-body">Check people in, book visits and handle changes to the day.</p>
       </div>
       <div class="flex gap-related pointer-coarse:gap-item">
@@ -133,7 +133,7 @@ $json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_THROW_
           <dt class="text-body"><?= e($figure_label); ?></dt>
           <dd class="grid gap-tight group-data-[preview=loading]/appt:hidden">
             <span class="text-3xl font-semibold text-strong tabular-nums js-appt-figure" data-figure="<?= e($figure); ?>"></span>
-            <span class="text-sm text-muted js-appt-figure-note" data-figure="<?= e($figure); ?>"></span>
+            <span class="text-hint text-muted js-appt-figure-note" data-figure="<?= e($figure); ?>"></span>
           </dd>
           <dd class="hidden gap-tight group-data-[preview=loading]/appt:grid">
             <span class="sr-only">Loading</span>
@@ -147,8 +147,8 @@ $json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_THROW_
 
   <section class="appt-schedule mt-section" aria-labelledby="appt-schedule-title">
     <div class="flex flex-wrap items-baseline justify-between gap-x-item gap-y-tight">
-      <h2 class="text-xl font-semibold text-strong" id="appt-schedule-title">Schedule</h2>
-      <p class="text-sm text-muted tabular-nums js-appt-updated"></p>
+      <h2 class="text-section-title text-strong" id="appt-schedule-title">Schedule</h2>
+      <p class="text-hint text-muted tabular-nums js-appt-updated"></p>
     </div>
     <?php
     $appointment_tabs = [];

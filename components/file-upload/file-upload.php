@@ -59,19 +59,19 @@ $input_classes = class_names(
   'file-upload-input sr-only noscript:not-sr-only',
   'file:mr-field-x file:h-control-md file:cursor-pointer file:rounded-control file:border file:border-solid file:border-field',
   'file:bg-muted file:px-control-x-sm file:font-medium file:text-strong pointer-coarse:file:h-control-lg',
-  'disabled:file:cursor-not-allowed disabled:file:text-body js-file-upload-input'
+  'disabled:file:cursor-not-allowed disabled:file:text-disabled js-file-upload-input'
 );
 
 // A label opens the file picker without JavaScript, which a button cannot. It copies the compact secondary button.
 $choose_classes = class_names(
   'file-upload-choose relative inline-flex h-control-compact shrink-0 items-center justify-center rounded-control',
-  'border px-control-x-sm text-base font-medium whitespace-nowrap transition-colors duration-fast',
+  'border px-control-x-sm text-label whitespace-nowrap transition-colors duration-fast',
   'motion-reduce:transition-none pointer-coarse:after:absolute pointer-coarse:after:inset-x-0',
   'pointer-coarse:after:-inset-y-1.75',
   'outline-ring group-has-[input:focus-visible]/upload:outline-2',
   'group-has-[input:focus-visible]/upload:outline-offset-2',
   $props['disabled']
-    ? 'cursor-not-allowed border-border bg-muted text-body'
+    ? 'cursor-not-allowed border-border bg-muted text-disabled'
     : class_names(
       'cursor-pointer border-border-overlay bg-surface bg-clip-padding text-strong shadow-raised',
       'hover:bg-hover active:bg-pressed'
@@ -149,7 +149,7 @@ $card_buttons = [
       <ul class="grid grid-cols-2 gap-item @narrow/upload:grid-cols-3 @reading/upload:grid-cols-4 js-file-upload-list"
         aria-label="Chosen files"></ul>
       <div class="file-upload-footer flex flex-wrap items-center gap-related">
-        <p class="mr-auto text-sm text-muted tabular-nums js-file-upload-count"></p>
+        <p class="mr-auto text-hint text-muted tabular-nums js-file-upload-count"></p>
         <div class="flex gap-related">
           <?php component('button', $clear_button); ?>
         </div>
@@ -162,8 +162,8 @@ $card_buttons = [
           <img class="absolute inset-0 size-full object-cover js-file-upload-preview" alt="" draggable="false" hidden>
         </div>
         <div class="grid min-w-0 p-inset pb-0">
-          <p class="truncate text-base font-medium text-strong js-file-upload-name"></p>
-          <p class="text-sm text-muted js-file-upload-meta"></p>
+          <p class="truncate text-label text-strong js-file-upload-name"></p>
+          <p class="text-hint text-muted js-file-upload-meta"></p>
         </div>
         <div class="flex gap-related p-inset pointer-coarse:gap-item">
           <?php foreach ($card_buttons as $card_button): ?>
@@ -187,7 +187,7 @@ $card_buttons = [
           class="truncate text-base text-strong js-file-upload-name"
           <?= attributes(['data-empty' => $empty_label, 'data-value' => $value['name']]); ?>
         ><?= e($has_value ? $value['name'] : $empty_label); ?></p>
-        <p class="text-sm text-muted js-file-upload-meta"><?= $has_value ? 'Current file' : ''; ?></p>
+        <p class="text-hint text-muted js-file-upload-meta"><?= $has_value ? 'Current file' : ''; ?></p>
       </div>
       <div class="flex gap-related noscript:hidden">
         <?= $choose_label; ?>

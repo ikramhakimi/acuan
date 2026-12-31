@@ -131,7 +131,7 @@ $setting_groups = [
   <?php foreach ($setting_groups as $group): ?>
     <div class="grid gap-item lg:grid-cols-3">
       <div class="grid content-start gap-tight">
-        <h4 class="text-lg font-semibold text-strong"><?= e($group['title']); ?></h4>
+        <h4 class="text-card-title text-strong"><?= e($group['title']); ?></h4>
         <p><?= e($group['description']); ?></p>
       </div>
       <div class="grid min-w-0 gap-group lg:col-span-2">
@@ -145,7 +145,7 @@ $setting_groups = [
 <?php $settings_fields = ob_get_clean(); ?>
 
 <div class="mx-auto grid max-w-content gap-group p-container-lg">
-  <h3 class="text-lg font-semibold text-strong">Workspace settings</h3>
+  <h3 class="text-card-title text-strong">Workspace settings</h3>
   <?php component('alert', [
     'title'       => 'Your trial ends in 5 days',
     'message'     => 'Choose a plan to keep your projects.',

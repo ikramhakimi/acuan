@@ -55,7 +55,7 @@ $chevron_classes = class_names(
     <p class="flex items-center gap-related text-muted">
       Acuan <?php component('badge', ['label' => 'main']); ?>
     </p>
-    <h1 class="mt-tight text-3xl font-semibold tracking-tight text-strong">Development dashboard</h1>
+    <h1 class="mt-tight text-page-title text-strong">Development dashboard</h1>
   </div>
   <div class="flex flex-wrap gap-related">
     <?php component('button', [
@@ -92,7 +92,7 @@ $chevron_classes = class_names(
     <span class="h-2 flex-1 rounded-full <?= $index < $done ? 'bg-inverse' : 'bg-hover'; ?>"></span>
   <?php endfor; ?>
 </div>
-<p class="mt-item text-sm text-muted">
+<p class="mt-item text-hint text-muted">
   Last reviewed <time datetime="<?= e($plan['reviewed']); ?>"><?= e(date('j M Y', strtotime($plan['reviewed']))); ?></time>
 </p>
 <?php $sprint_content = ob_get_clean(); ?>
@@ -103,7 +103,7 @@ $chevron_classes = class_names(
     <li>
       <div class="flex flex-wrap items-center gap-related">
         <?php component('badge', ['label' => $priority, 'variant' => $priorities[$priority]]); ?>
-        <h3 class="flex-1 text-base font-medium text-strong"><?= e($name); ?></h3>
+        <h3 class="flex-1 text-label text-strong"><?= e($name); ?></h3>
         <?php component('badge', $status_badge($status)); ?>
       </div>
       <p class="mt-tight"><?= e($purpose); ?></p>
@@ -116,7 +116,7 @@ $chevron_classes = class_names(
 <ul class="grid gap-item">
   <?php foreach ($plan['consider'] as $name => $purpose): ?>
     <li>
-      <h3 class="text-base font-medium text-strong"><?= e($name); ?></h3>
+      <h3 class="text-label text-strong"><?= e($name); ?></h3>
       <p><?= e($purpose); ?></p>
     </li>
   <?php endforeach; ?>
@@ -175,7 +175,7 @@ $chevron_classes = class_names(
               <span class="<?= e($toggle_classes); ?>" aria-hidden="true">
                 <?php component('icon', ['name' => 'chevron-right', 'size' => 'sm', 'class' => $chevron_classes]); ?>
               </span>
-              <h3 class="min-w-0 py-1 text-base font-medium text-strong"><?= e($task['title']); ?></h3>
+              <h3 class="min-w-0 py-1 text-label text-strong"><?= e($task['title']); ?></h3>
               <?php component('badge', $status_badge($task['status']) + ['class' => 'mt-0.5 ml-auto shrink-0']); ?>
             </summary>
             <div class="-mt-inset pb-row-y-lg pl-9"><?= $task_body; ?></div>
@@ -197,7 +197,7 @@ $chevron_classes = class_names(
   <?php foreach ($plan['blocks'] as $category => $blocks): ?>
     <li>
       <div class="flex items-center justify-between gap-related">
-        <h3 class="text-base font-semibold text-strong"><?= e($category); ?></h3>
+        <h3 class="text-group-title text-strong"><?= e($category); ?></h3>
         <?= $count_text(count(array_keys($blocks, 'done', true)), count($blocks)); ?>
       </div>
       <ul class="mt-tight flex flex-wrap gap-related">
@@ -228,7 +228,7 @@ $chevron_classes = class_names(
     </div>
   <?php endforeach; ?>
 </dl>
-<p class="mt-item text-sm text-muted">Stack demos in a single column on mobile.</p>
+<p class="mt-item text-hint text-muted">Stack demos in a single column on mobile.</p>
 <?php $gallery_content = ob_get_clean(); ?>
 
 <?php ob_start(); ?>

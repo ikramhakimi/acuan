@@ -2,7 +2,7 @@
 // Required hooks: the .js-studio-* elements in pages/docs/studio.php, and the JSON in .js-studio-data.
 import { show_toast } from "../../../components/toast/toast.js";
 import { contrast, parse_hex, read_css_color } from "./color.js";
-import { get_overrides, write_css } from "./tokens.js";
+import { follow, get_overrides, to_display, write_css } from "./tokens.js";
 import { write_design_md, write_prompt } from "./design-md.js";
 
 const STORAGE_KEY = "acuan-studio";
@@ -82,6 +82,16 @@ export function init_studio() {
   const get_color = (name) => {
     const { hex, alpha } = resolve(`var(${name})`);
     return alpha > 0.995 ? hex : `${hex} at ${Math.round(alpha * 100)}%`;
+  };
+
+  // A formula, such as calc(var(--radius-control) * 2), is measured. Two decimals are enough.
+  const is_formula = (value) => /^(calc|min|max)\(/.test(value);
+  const get_size = (name) => {
+    const value = follow(values, name);
+    if (!is_formula(value)) return to_display(value);
+
+    probe.style.borderRadius = value;
+    return `${Number(parseFloat(getComputedStyle(probe).borderRadius).toFixed(2))}px`;
   };
 
   function set_probe() {
@@ -217,11 +227,13 @@ export function init_studio() {
 
   function write_exports() {
     const state = update();
-    const source = { data, state, overrides, values, checks, get_color, font: get_font(state) };
+    const source = { data, state, overrides, values, checks, get_color, get_size, font: get_font(state) };
+    const formulas = data.tokens.filter(({ value }) => is_formula(value));
+    const sizes = Object.fromEntries(formulas.map(({ name }) => [name, get_size(name)]));
 
     return {
       design: write_design_md(source),
-      tokens: write_css(data.css, overrides, data.neutral, state.neutral),
+      tokens: write_css(data.css, overrides, sizes, data.neutral, state.neutral),
       prompt: write_prompt(source),
     };
   }

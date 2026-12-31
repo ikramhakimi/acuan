@@ -37,7 +37,7 @@ $scenes = [
 <?php if (!$is_embedded): ?>
   <header class="showcase-header">
     <?php component('link', ['label' => 'Back to design system', 'href' => url('docs/overview')]); ?>
-    <h1 class="showcase-title mt-item text-3xl font-semibold tracking-tight text-strong">Showcase</h1>
+    <h1 class="showcase-title mt-item text-page-title text-strong">Showcase</h1>
     <p class="showcase-description mt-related max-w-reading text-lg text-body">
       The components at work in full sample screens. They use the live tokens, so a token change shows here. Nothing is saved.
     </p>

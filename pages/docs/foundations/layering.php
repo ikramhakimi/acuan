@@ -26,7 +26,7 @@ $surface_rules = [
 ];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">From background to card to inset</h2>
+  <h2 class="docs-section-title text-section-title text-strong">From background to card to inset</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Three levels are enough: the page, a card on it, and an inset inside the card. Each level needs a reason.
   </p>
@@ -42,7 +42,7 @@ $surface_rules = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Inside a card</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Inside a card</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Start with gaps. Add an inset for a detail that stands apart, and a divider between content and actions.
   </p>
@@ -50,11 +50,11 @@ $surface_rules = [
     <div class="rounded-container border border-border bg-surface">
       <div class="grid gap-item p-container">
         <div class="grid gap-tight">
-          <h3 class="text-lg font-semibold text-strong">Follow-up visit</h3>
+          <h3 class="text-card-title text-strong">Follow-up visit</h3>
           <p class="text-body">Title and description: gap-tight</p>
         </div>
         <div class="grid gap-related">
-          <h4 class="font-semibold text-strong">Details</h4>
+          <h4 class="text-group-title text-strong">Details</h4>
           <dl class="divide-y divide-border">
             <?php foreach ($visit_details as $detail => $value): ?>
               <div class="flex justify-between gap-item py-row-y-md">
@@ -65,9 +65,9 @@ $surface_rules = [
           </dl>
         </div>
         <div class="grid gap-tight rounded-control bg-muted p-inset">
-          <h4 class="font-semibold text-strong">Note</h4>
+          <h4 class="text-group-title text-strong">Note</h4>
           <p>Inset: bg-muted, no border.</p>
-          <p class="text-sm text-muted">Hints here use text-muted too.</p>
+          <p class="text-hint text-muted">Hints here use text-muted too.</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-related border-t border-border p-container">
@@ -84,20 +84,20 @@ $surface_rules = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Directly on background</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Directly on background</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Content does not always need a card. Titles, gaps and dividers can do the work on their own.
   </p>
   <div class="docs-sample mt-item grid gap-section rounded-container border border-border bg-background p-container">
     <div class="grid gap-item">
       <div class="grid gap-tight">
-        <h3 class="text-xl font-semibold text-strong">Grouping only</h3>
+        <h3 class="text-section-title text-strong">Grouping only</h3>
         <p class="text-body">gap-item inside the group, gap-section before the next one</p>
       </div>
       <dl class="grid grid-cols-2 gap-item sm:grid-cols-3">
         <?php foreach ($visit_details as $detail => $value): ?>
           <div>
-            <dt class="text-sm text-muted"><?= e($detail); ?></dt>
+            <dt class="text-hint text-muted"><?= e($detail); ?></dt>
             <dd class="tabular-nums"><?= e($value); ?></dd>
           </div>
         <?php endforeach; ?>
@@ -105,21 +105,21 @@ $surface_rules = [
     </div>
     <div class="grid gap-item">
       <div class="grid gap-tight">
-        <h3 class="text-xl font-semibold text-strong">With dividers</h3>
+        <h3 class="text-section-title text-strong">With dividers</h3>
         <p class="text-body">border-y closes the list, because no card edge does it</p>
       </div>
       <ul class="divide-y divide-border border-y border-border">
         <?php foreach ($visits as $visit => $time): ?>
           <li class="flex justify-between gap-item py-row-y-md">
             <span><?= e($visit); ?></span>
-            <span class="text-sm text-muted tabular-nums"><?= e($time); ?></span>
+            <span class="text-hint text-muted tabular-nums"><?= e($time); ?></span>
           </li>
         <?php endforeach; ?>
       </ul>
     </div>
     <div class="grid gap-item">
       <div class="grid gap-tight">
-        <h3 class="text-xl font-semibold text-strong">With a layer</h3>
+        <h3 class="text-section-title text-strong">With a layer</h3>
         <p class="text-body">Add a card when a group needs its own edge or actions</p>
       </div>
       <div class="grid gap-item sm:grid-cols-2">
@@ -131,7 +131,7 @@ $surface_rules = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong" id="surface-rules">Which to use where</h2>
+  <h2 class="docs-section-title text-section-title text-strong" id="surface-rules">Which to use where</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     Try them in this order: gap, title, divider, layer. More on
     <?php component('link', ['label' => 'Grouping', 'href' => url('docs/foundations/grouping')]); ?> and
@@ -160,7 +160,7 @@ $surface_rules = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Order of floating elements</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Order of floating elements</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     These cover the page instead of sitting in it. Each layer covers the one before it. Page content has no z-index.
   </p>
@@ -177,7 +177,7 @@ $surface_rules = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Native dialog and popover</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Native dialog and popover</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     The browser puts these above every z-index, in the order they open. The dialog, menu, popover, toast and tooltip components use them.
   </p>
@@ -208,7 +208,7 @@ $surface_rules = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Rules</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Rules</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Keep every layer in this list.</p>
   <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Do not use numbers such as z-50 or z-[999]. If something is hidden, check its parent first.</li>

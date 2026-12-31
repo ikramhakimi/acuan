@@ -9,7 +9,7 @@ $shadows = [
 ];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Scale</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Scale</h2>
   <p class="docs-section-description mt-tight leading-content text-body">A stronger shadow means the element is closer to the user.</p>
   <ul class="docs-shadows mt-related divide-y divide-border">
     <?php foreach ($shadows as $name => [$shadow_class, $usage]): ?>
@@ -26,7 +26,7 @@ $shadows = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">When to use one</h2>
+  <h2 class="docs-section-title text-section-title text-strong">When to use one</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Use a shadow only when the element covers other content. Cards on the page use a border and no shadow.
     Buttons are the exception: all but ghost use shadow-raised, so they look like one family. It also keeps a white
     button visible on colors and pictures. On public pages, a card that overlaps an object or a panel uses

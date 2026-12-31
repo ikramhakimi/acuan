@@ -13,7 +13,7 @@ return [
 <?php component('shimmer', ['text' => 'Thinking…', 'attributes' => ['role' => 'status']]); ?>
 
 <?php // The size and color come from the text around it. ?>
-<p class="text-sm text-muted">
+<p class="text-hint text-muted">
   <?php component('shimmer', ['text' => 'Reading 4 files']); ?>
 </p>
 CODE,

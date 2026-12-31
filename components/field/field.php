@@ -51,9 +51,9 @@ $orientation = $props['orientation'];
 
 // content-start keeps the parts together when a taller field beside this one stretches it.
 $field_classes   = class_names('field grid w-full content-start gap-related', variant($layouts, $orientation), $props['class'], 'js-field');
-$label_classes   = class_names('field-label text-base font-medium text-strong', variant($label_layouts, $orientation));
+$label_classes   = class_names('field-label text-label text-strong', variant($label_layouts, $orientation));
 $control_classes = class_names('field-control', variant($control_layouts, $orientation));
-$hint_classes    = class_names('field-hint text-sm text-muted', variant($hint_layouts, $orientation));
+$hint_classes    = class_names('field-hint text-hint text-muted', variant($hint_layouts, $orientation));
 ?>
 <div class="<?= e($field_classes); ?>">
   <label class="<?= e($label_classes); ?>" for="<?= e($props['id']); ?>">

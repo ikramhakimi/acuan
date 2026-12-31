@@ -20,7 +20,7 @@ foreach ($detail_labels as $field => $detail_label) {
   ];
 }
 
-$group_title = 'text-base font-semibold text-strong';
+$group_title = 'text-group-title text-strong';
 
 $detail_actions = [];
 foreach (array_unique($appointment_steps) as $step_status => $step_label) {

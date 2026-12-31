@@ -24,6 +24,6 @@ $option_classes = class_names(
     <?php endforeach; ?>
   </div>
   <?php if ($hint !== ''): ?>
-    <p class="text-sm text-muted" id="<?= e($hint_id); ?>"><?= e($hint); ?></p>
+    <p class="text-hint text-muted" id="<?= e($hint_id); ?>"><?= e($hint); ?></p>
   <?php endif; ?>
 </fieldset>

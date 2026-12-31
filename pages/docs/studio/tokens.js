@@ -7,16 +7,6 @@ const SHAPE_CONTRAST = 3;
 const GRID = 4;
 const NO_SHADOW = "0 0 #0000";
 
-// Radius of each token as a multiple of the control radius, with a limit in px.
-const RADII = {
-  "--radius-item": [2 / 3, 8],
-  "--radius-control": [1, 12],
-  "--radius-container": [4 / 3, 16],
-  "--radius-container-lg": [2, 24],
-  "--radius-tile": [4, 24],
-  "--radius-scene": [20 / 3, 40],
-};
-
 // Control sizes, indents and gutters are left out: they line up with icons, touch areas and the page edge.
 const DENSITY_TOKENS = [
   "row-y-md", "row-y-lg", "inset", "container", "container-lg", "container-xl", "page-y", "item", "group", "section",
@@ -65,24 +55,39 @@ function darken_until(color, background, ratio) {
   return oklch_to_hex(shade);
 }
 
-function get_primary_tokens(primary, dark_label, page) {
-  const { c, h } = hex_to_oklch(primary);
-  const tint = (l, max_chroma) => oklch_to_hex({ l, c: Math.min(c, max_chroma), h });
-  const is_white_better = contrast(primary, WHITE) >= Math.min(TEXT_CONTRAST, contrast(primary, dark_label));
-  const label = is_white_better ? WHITE : dark_label;
+// The primary palette: 600 is the chosen color, 700 and 800 its hover and pressed shade. The roles point to it.
+// The light shades have a fixed lightness, so checked fills and text on ink stay readable with any color.
+function get_primary_ramp(primary, label) {
+  const { l, c, h } = hex_to_oklch(primary);
+  const shade = (lightness, max_chroma) => oklch_to_hex({ l: lightness, c: Math.min(c, max_chroma), h });
+  const between = (share) => shade(0.785 + (l - 0.785) * share, 0.115 + Math.max(0, c - 0.115) * share);
 
   return {
-    "--color-primary": primary,
-    "--color-primary-hover": shift_fill(primary, label, 0.055),
-    "--color-primary-pressed": shift_fill(primary, label, 0.11),
+    "--color-primary-50": shade(0.962, 0.018),
+    "--color-primary-100": shade(0.93, 0.034),
+    "--color-primary-200": shade(0.87, 0.065),
+    "--color-primary-300": shade(0.785, 0.115),
+    "--color-primary-400": between(1 / 3),
+    "--color-primary-500": between(2 / 3),
+    "--color-primary-600": primary,
+    "--color-primary-700": shift_fill(primary, label, 0.055),
+    "--color-primary-800": shift_fill(primary, label, 0.11),
+    "--color-primary-900": shade(Math.min(0.359, l * 0.7), 0.144),
+    "--color-primary-950": shade(Math.min(0.257, l * 0.5), 0.09),
+  };
+}
+
+function get_primary_tokens(primary, dark_label, page) {
+  const is_white_better = contrast(primary, WHITE) >= Math.min(TEXT_CONTRAST, contrast(primary, dark_label));
+  const label = is_white_better ? WHITE : dark_label;
+  const is_ring_visible = contrast(primary, page) >= SHAPE_CONTRAST;
+
+  return {
+    ...get_primary_ramp(primary, label),
+    ...(is_ring_visible ? {} : { "--color-ring": darken_until(primary, page, SHAPE_CONTRAST) }),
     "--text-color-on-primary": label,
     "--text-color-on-primary-body": soften(label, primary, 0.08),
     "--text-color-on-primary-muted": soften(label, primary, 0.16),
-    "--color-ring": contrast(primary, page) < SHAPE_CONTRAST ? darken_until(primary, page, SHAPE_CONTRAST) : primary,
-    "--color-ring-soft": tint(0.87, 0.065),
-    "--color-checked": tint(0.962, 0.018),
-    "--text-color-on-ink-body": tint(0.93, 0.034),
-    "--text-color-on-ink-muted": tint(0.785, 0.115),
   };
 }
 
@@ -138,11 +143,8 @@ export function get_overrides({ tokens, fonts, neutral }, state, defaults, ramp)
   if (state.text_size !== defaults.text_size) {
     Object.assign(overrides, get_text_tokens(tokens, state.text_size / defaults.text_size));
   }
-  if (state.radius !== defaults.radius) {
-    for (const [name, [factor, max]] of Object.entries(RADII)) {
-      overrides[name] = to_rem(Math.min(max, Math.round(state.radius * factor)));
-    }
-  }
+  // The other corners are worked out from this one in tokens.css.
+  if (state.radius !== defaults.radius) overrides["--radius-control"] = to_rem(state.radius);
   if (DENSITIES[state.density]) {
     for (const { name, value } of tokens.filter(({ name }) => DENSITY_TOKENS.includes(name))) {
       overrides[name] = to_rem(to_grid(to_px(value) * DENSITIES[state.density]));
@@ -156,13 +158,22 @@ export function get_overrides({ tokens, fonts, neutral }, state, defaults, ramp)
     .filter(([name, value]) => current.has(name) && current.get(name) !== value));
 }
 
+/** The value of a token. One that points to another token, such as a text role, gives the value of that token. */
+export function follow(values, name) {
+  const target = values[name]?.match(/^var\((--[a-z0-9-]+)\)$/)?.[1];
+  return target in values ? follow(values, target) : values[name];
+}
+
 /** "0.5rem" => "8px". Other values stay the same. */
 export function to_display(value) {
   return /^[\d.]+rem$/.test(value) ? `${Number(to_px(value).toFixed(2))}px` : value;
 }
 
-/** tokens.css with the new values. The docs read the comments beside them, so px values and neutral names change too. */
-export function write_css(css, overrides, current_neutral, neutral) {
+/**
+ * tokens.css with the new values. The docs read the comments beside them, so px values and neutral names change too.
+ * `sizes` holds the px value of tokens that are a formula, such as the radii: { "--radius-item": "4px" }.
+ */
+export function write_css(css, overrides, sizes, current_neutral, neutral) {
   const neutral_notes = new RegExp(`(--[a-z0-9-]+)(:[^;\\n]+;[ \\t]*\\/\\*\\s*)${current_neutral}-(\\d+)`, "g");
 
   return css.replace(neutral_notes, (line, name, middle, shade) => (
@@ -170,6 +181,8 @@ export function write_css(css, overrides, current_neutral, neutral) {
   )).replace(
     /(--[a-z0-9-]+)(:\s*)([^;]+);([ \t]*\/\*\s*[\d.]+px(?: \/ [\d.]+px)?\s*\*\/)?/g,
     (line, name, colon, value, comment) => {
+      if (comment && name in sizes) return `${name}${colon}${value}; /* ${sizes[name]} */`;
+
       const line_height = overrides[`${name}--line-height`];
       if (!(name in overrides) && !line_height) return line;
 

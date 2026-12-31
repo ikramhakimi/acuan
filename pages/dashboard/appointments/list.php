@@ -70,7 +70,7 @@ $skeleton_widths = [['w-32', 'w-24'], ['w-40', 'w-20'], ['w-28', 'w-24'], ['w-36
     </div>
 
     <div class="appt-loading overflow-hidden rounded-container border border-border bg-surface js-appt-view" data-view="loading" hidden>
-      <p class="border-b border-border bg-muted px-row-x py-row-y-sm text-sm text-muted">
+      <p class="border-b border-border bg-muted px-row-x py-row-y-sm text-hint text-muted">
         <?php component('shimmer', ['text' => 'Loading appointments…']); ?>
       </p>
       <ul class="divide-y divide-border" aria-hidden="true">
@@ -119,7 +119,7 @@ $skeleton_widths = [['w-32', 'w-24'], ['w-40', 'w-20'], ['w-28', 'w-24'], ['w-36
   </div>
 
   <div class="appt-footer flex flex-col items-end gap-item sm:flex-row sm:items-center">
-    <p class="text-sm text-muted tabular-nums js-appt-count" role="status"></p>
+    <p class="text-hint text-muted tabular-nums js-appt-count" role="status"></p>
     <div class="w-full min-w-0 sm:w-auto sm:flex-1 js-appt-pages"></div>
   </div>
 </div>

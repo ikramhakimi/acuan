@@ -38,12 +38,12 @@ $control_classes = class_names(
 $thumb_classes = class_names(
   'switch-thumb pointer-events-none absolute top-0.5 left-0.5 size-4 rounded-full bg-current text-on-primary',
   'transition-transform duration-fast motion-reduce:transition-none peer-checked:translate-x-4',
-  'peer-disabled:text-body forced-colors:hidden'
+  'peer-disabled:text-disabled forced-colors:hidden'
 );
 
 $label_classes = class_names(
-  'switch-label flex cursor-pointer items-start justify-between gap-item text-base font-medium text-strong',
-  'pointer-coarse:py-row-y-md has-disabled:cursor-not-allowed has-disabled:text-body'
+  'switch-label flex cursor-pointer items-start justify-between gap-item text-label text-strong',
+  'pointer-coarse:py-row-y-md has-disabled:cursor-not-allowed has-disabled:text-disabled'
 );
 ?>
 <div class="<?= e(class_names('switch grid w-full gap-tight', $props['class'], 'js-field')); ?>">
@@ -55,7 +55,7 @@ $label_classes = class_names(
     </span>
   </label>
   <?php if ($props['hint'] !== ''): ?>
-    <p class="switch-hint text-sm text-muted" id="<?= e($id); ?>-hint"><?= e($props['hint']); ?></p>
+    <p class="switch-hint text-hint text-muted" id="<?= e($id); ?>-hint"><?= e($props['hint']); ?></p>
   <?php endif; ?>
   <p
     class="switch-error text-sm text-danger js-field-error"

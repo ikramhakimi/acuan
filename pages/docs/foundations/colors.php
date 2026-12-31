@@ -2,7 +2,7 @@
 // Class names are written in full so Tailwind can find them. Only this page uses palette classes directly.
 $palettes = [
   'zinc' => [
-    'usage'  => 'Surfaces, text and borders',
+    'usage'  => 'Surfaces, text, borders and the neutral state',
     'shades' => [
       50  => 'bg-zinc-50',
       100 => 'bg-zinc-100',
@@ -17,20 +17,20 @@ $palettes = [
       950 => 'bg-zinc-950',
     ],
   ],
-  'indigo' => [
-    'usage'  => 'Accent: primary actions, checked controls and keyboard focus',
+  'primary' => [
+    'usage'  => 'Accent: primary actions, checked controls and keyboard focus. Points to indigo',
     'shades' => [
-      50  => 'bg-indigo-50',
-      100 => 'bg-indigo-100',
-      200 => 'bg-indigo-200',
-      300 => 'bg-indigo-300',
-      400 => 'bg-indigo-400',
-      500 => 'bg-indigo-500',
-      600 => 'bg-indigo-600',
-      700 => 'bg-indigo-700',
-      800 => 'bg-indigo-800',
-      900 => 'bg-indigo-900',
-      950 => 'bg-indigo-950',
+      50  => 'bg-primary-50',
+      100 => 'bg-primary-100',
+      200 => 'bg-primary-200',
+      300 => 'bg-primary-300',
+      400 => 'bg-primary-400',
+      500 => 'bg-primary-500',
+      600 => 'bg-primary-600',
+      700 => 'bg-primary-700',
+      800 => 'bg-primary-800',
+      900 => 'bg-primary-900',
+      950 => 'bg-primary-950',
     ],
   ],
   'blue' => [
@@ -49,20 +49,20 @@ $palettes = [
       950 => 'bg-blue-950',
     ],
   ],
-  'green' => [
+  'emerald' => [
     'usage'  => 'Success',
     'shades' => [
-      50  => 'bg-green-50',
-      100 => 'bg-green-100',
-      200 => 'bg-green-200',
-      300 => 'bg-green-300',
-      400 => 'bg-green-400',
-      500 => 'bg-green-500',
-      600 => 'bg-green-600',
-      700 => 'bg-green-700',
-      800 => 'bg-green-800',
-      900 => 'bg-green-900',
-      950 => 'bg-green-950',
+      50  => 'bg-emerald-50',
+      100 => 'bg-emerald-100',
+      200 => 'bg-emerald-200',
+      300 => 'bg-emerald-300',
+      400 => 'bg-emerald-400',
+      500 => 'bg-emerald-500',
+      600 => 'bg-emerald-600',
+      700 => 'bg-emerald-700',
+      800 => 'bg-emerald-800',
+      900 => 'bg-emerald-900',
+      950 => 'bg-emerald-950',
     ],
   ],
   'amber' => [
@@ -81,20 +81,52 @@ $palettes = [
       950 => 'bg-amber-950',
     ],
   ],
-  'red' => [
+  'rose' => [
     'usage'  => 'Danger',
     'shades' => [
-      50  => 'bg-red-50',
-      100 => 'bg-red-100',
-      200 => 'bg-red-200',
-      300 => 'bg-red-300',
-      400 => 'bg-red-400',
-      500 => 'bg-red-500',
-      600 => 'bg-red-600',
-      700 => 'bg-red-700',
-      800 => 'bg-red-800',
-      900 => 'bg-red-900',
-      950 => 'bg-red-950',
+      50  => 'bg-rose-50',
+      100 => 'bg-rose-100',
+      200 => 'bg-rose-200',
+      300 => 'bg-rose-300',
+      400 => 'bg-rose-400',
+      500 => 'bg-rose-500',
+      600 => 'bg-rose-600',
+      700 => 'bg-rose-700',
+      800 => 'bg-rose-800',
+      900 => 'bg-rose-900',
+      950 => 'bg-rose-950',
+    ],
+  ],
+  'orange' => [
+    'usage'  => 'Caution',
+    'shades' => [
+      50  => 'bg-orange-50',
+      100 => 'bg-orange-100',
+      200 => 'bg-orange-200',
+      300 => 'bg-orange-300',
+      400 => 'bg-orange-400',
+      500 => 'bg-orange-500',
+      600 => 'bg-orange-600',
+      700 => 'bg-orange-700',
+      800 => 'bg-orange-800',
+      900 => 'bg-orange-900',
+      950 => 'bg-orange-950',
+    ],
+  ],
+  'purple' => [
+    'usage'  => 'Highlight',
+    'shades' => [
+      50  => 'bg-purple-50',
+      100 => 'bg-purple-100',
+      200 => 'bg-purple-200',
+      300 => 'bg-purple-300',
+      400 => 'bg-purple-400',
+      500 => 'bg-purple-500',
+      600 => 'bg-purple-600',
+      700 => 'bg-purple-700',
+      800 => 'bg-purple-800',
+      900 => 'bg-purple-900',
+      950 => 'bg-purple-950',
     ],
   ],
 ];
@@ -103,12 +135,16 @@ $text_tokens = [
   '--text-color-strong' => ['bg-(--text-color-strong)', 'Headings, titles, labels, text in inputs, selects and textareas, and other important text.'],
   '--text-color-body'   => ['bg-(--text-color-body)', 'Body text and descriptions.'],
   '--text-color-muted'  => ['bg-(--text-color-muted)', 'Hints, captions, metadata such as timestamps and counts, and placeholders.'],
+  '--text-color-disabled' => ['bg-(--text-color-disabled)', 'Disabled controls only.'],
 ];
 
 $action_tokens = [
   'primary'                       => ['bg-primary', 'Main action on a page or section.'],
   'primary-hover'                 => ['bg-primary-hover', 'Primary action on hover.'],
   'primary-pressed'               => ['bg-primary-pressed', 'Primary action while pressed.'],
+  'primary-subtle'                => ['bg-primary-subtle', 'A light tint behind text, such as a tinted message.'],
+  'primary-subtle-hover'          => ['bg-primary-subtle-hover', 'The same tint on hover.'],
+  'primary-subtle-pressed'        => ['bg-primary-subtle-pressed', 'The same tint while pressed.'],
   '--text-color-on-primary'       => ['bg-(--text-color-on-primary)', 'Text on primary.'],
   '--text-color-on-primary-body'  => ['bg-(--text-color-on-primary-body)', 'Body text on primary.'],
   '--text-color-on-primary-muted' => ['bg-(--text-color-on-primary-muted)', 'Hints and metadata on primary.'],
@@ -125,6 +161,7 @@ $action_recipes = [
 
 $status_tokens = [
   'info'                          => ['bg-info', 'Updates that need no action.'],
+  'info-bright'                   => ['bg-info-bright', 'Shapes without text, such as a dot or a chart.'],
   '--text-color-on-info'          => ['bg-(--text-color-on-info)', 'Titles and important text on a solid info fill.'],
   '--text-color-on-info-body'     => ['bg-(--text-color-on-info-body)', 'Body text on a solid info fill.'],
   '--text-color-on-info-muted'    => ['bg-(--text-color-on-info-muted)', 'Hints and metadata on a solid info fill.'],
@@ -134,6 +171,7 @@ $status_tokens = [
   'info-soft'                     => ['bg-info-soft', 'Fill of a small info label, such as a badge.'],
   'info-border'                   => ['bg-info-border', 'Outline around info-subtle.'],
   'success'                       => ['bg-success', 'Completed or confirmed.'],
+  'success-bright'                => ['bg-success-bright', 'Shapes without text, such as a dot or a chart.'],
   '--text-color-on-success'       => ['bg-(--text-color-on-success)', 'Titles and important text on a solid success fill.'],
   '--text-color-on-success-body'  => ['bg-(--text-color-on-success-body)', 'Body text on a solid success fill.'],
   '--text-color-on-success-muted' => ['bg-(--text-color-on-success-muted)', 'Hints and metadata on a solid success fill.'],
@@ -153,6 +191,7 @@ $status_tokens = [
   'warning-soft'                  => ['bg-warning-soft', 'Fill of a small warning label, such as a badge.'],
   'warning-border'                => ['bg-warning-border', 'Outline around warning-subtle.'],
   'danger'                        => ['bg-danger', 'Errors and destructive actions.'],
+  'danger-bright'                 => ['bg-danger-bright', 'Shapes without text, such as a dot or a chart.'],
   'danger-hover'                  => ['bg-danger-hover', 'Destructive button on hover.'],
   'danger-pressed'                => ['bg-danger-pressed', 'Destructive button while pressed.'],
   '--text-color-on-danger'        => ['bg-(--text-color-on-danger)', 'Titles, important text and button labels on danger.'],
@@ -164,10 +203,42 @@ $status_tokens = [
   'danger-subtle'                 => ['bg-danger-subtle', 'Background behind danger text.'],
   'danger-soft'                   => ['bg-danger-soft', 'Fill of a small danger label, such as a badge.'],
   'danger-border'                 => ['bg-danger-border', 'Outline around danger-subtle.'],
+  'caution'                       => ['bg-caution', 'A risk to read about first. Between warning and danger.'],
+  'caution-bright'                => ['bg-caution-bright', 'Shapes without text, such as a dot or a chart.'],
+  '--text-color-on-caution'       => ['bg-(--text-color-on-caution)', 'Titles and important text on a solid caution fill.'],
+  '--text-color-on-caution-body'  => ['bg-(--text-color-on-caution-body)', 'Body text on a solid caution fill.'],
+  '--text-color-on-caution-muted' => ['bg-(--text-color-on-caution-muted)', 'Hints and metadata on a solid caution fill.'],
+  '--text-color-caution-strong'   => ['bg-(--text-color-caution-strong)', 'Titles and important text on caution-subtle.'],
+  '--text-color-caution-muted'    => ['bg-(--text-color-caution-muted)', 'Hints and metadata on caution-subtle.'],
+  'caution-subtle'                => ['bg-caution-subtle', 'Background behind caution text.'],
+  'caution-soft'                  => ['bg-caution-soft', 'Fill of a small caution label, such as a badge.'],
+  'caution-border'                => ['bg-caution-border', 'Outline around caution-subtle.'],
+  'highlight'                     => ['bg-highlight', 'New, featured or recommended.'],
+  'highlight-bright'              => ['bg-highlight-bright', 'Shapes without text, such as a dot or a chart.'],
+  '--text-color-on-highlight'     => ['bg-(--text-color-on-highlight)', 'Titles and important text on a solid highlight fill.'],
+  '--text-color-on-highlight-body' => ['bg-(--text-color-on-highlight-body)', 'Body text on a solid highlight fill.'],
+  '--text-color-on-highlight-muted' => ['bg-(--text-color-on-highlight-muted)', 'Hints and metadata on a solid highlight fill.'],
+  '--text-color-highlight-strong' => ['bg-(--text-color-highlight-strong)', 'Titles and important text on highlight-subtle.'],
+  '--text-color-highlight-muted'  => ['bg-(--text-color-highlight-muted)', 'Hints and metadata on highlight-subtle.'],
+  'highlight-subtle'              => ['bg-highlight-subtle', 'Background behind highlight text.'],
+  'highlight-soft'                => ['bg-highlight-soft', 'Fill of a small highlight label, such as a badge.'],
+  'highlight-border'              => ['bg-highlight-border', 'Outline around highlight-subtle.'],
+  'neutral'                       => ['bg-neutral', 'No status yet, such as a draft.'],
+  'neutral-bright'                => ['bg-neutral-bright', 'Shapes without text, such as a dot or a chart.'],
+  '--text-color-on-neutral'       => ['bg-(--text-color-on-neutral)', 'Titles and important text on a solid neutral fill.'],
+  '--text-color-on-neutral-body'  => ['bg-(--text-color-on-neutral-body)', 'Body text on a solid neutral fill.'],
+  '--text-color-on-neutral-muted' => ['bg-(--text-color-on-neutral-muted)', 'Hints and metadata on a solid neutral fill.'],
+  '--text-color-neutral-strong'   => ['bg-(--text-color-neutral-strong)', 'Titles and important text on neutral-subtle.'],
+  '--text-color-neutral-muted'    => ['bg-(--text-color-neutral-muted)', 'Hints and metadata on neutral-subtle.'],
+  'neutral-subtle'                => ['bg-neutral-subtle', 'Background behind neutral text.'],
+  'neutral-soft'                  => ['bg-neutral-soft', 'Fill of a small neutral label, such as a badge.'],
+  'neutral-border'                => ['bg-neutral-border', 'Outline around neutral-subtle.'],
 ];
+
+$states = ['info', 'success', 'warning', 'caution', 'danger', 'highlight', 'neutral'];
 ?>
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">How to use color</h2>
+  <h2 class="docs-section-title text-section-title text-strong">How to use color</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Pick a token by its job. Each token points to one palette shade, so a rebrand happens in one file.</p>
   <dl class="docs-suffixes mt-item grid gap-related">
     <div class="sm:flex sm:gap-item">
@@ -194,6 +265,10 @@ $status_tokens = [
       <dt class="w-28 shrink-0 font-mono text-sm font-medium text-strong">-border</dt>
       <dd>The outline around a subtle background.</dd>
     </div>
+    <div class="sm:flex sm:gap-item">
+      <dt class="w-28 shrink-0 font-mono text-sm font-medium text-strong">-bright</dt>
+      <dd>A lighter, stronger shade for shapes without text. At least 3:1 on surface.</dd>
+    </div>
   </dl>
   <p class="mt-item leading-content">
     Background, line and interaction colors have their own pages:
@@ -204,19 +279,19 @@ $status_tokens = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Text</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Text</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Three levels: important text, body text, and hints or metadata. Most text is body text.</p>
   <div class="docs-sample mt-item grid gap-tight rounded-container border border-border bg-surface p-container">
     <p class="font-semibold text-strong">Follow-up visit</p>
     <p class="text-body">Bring your last report.</p>
-    <p class="text-sm text-muted">Updated 5 minutes ago</p>
+    <p class="text-hint text-muted">Updated 5 minutes ago</p>
   </div>
   <?php $tokens = $text_tokens; ?>
   <?php include APP_ROOT . '/pages/docs/partials/token-list.php'; ?>
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Actions</h2>
+  <h2 class="docs-section-title text-section-title text-strong">Actions</h2>
   <p class="docs-section-description mt-tight leading-content text-body">Primary uses the indigo accent, so the main action stands out from the zinc interface. Navigation, tabs and filters show the current item in neutral colors.</p>
   <ul class="docs-sample mt-item divide-y divide-border rounded-container border border-border bg-surface px-container">
     <?php foreach ($action_recipes as $action_variant => $recipe): ?>
@@ -231,21 +306,27 @@ $status_tokens = [
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Status</h2>
-  <p class="docs-section-description mt-tight leading-content text-body">Always pair the color with a clear label.</p>
+  <h2 class="docs-section-title text-section-title text-strong">Status</h2>
+  <p class="docs-section-description mt-tight leading-content text-body">Always pair the color with a clear label. Strips run from dark to light: strong, base, bright, border, soft and subtle.</p>
+  <div class="mt-item rounded-container border border-border bg-surface p-container">
+    <?php include APP_ROOT . '/pages/docs/partials/state-strips.php'; ?>
+  </div>
   <div class="docs-sample mt-item rounded-container border border-border grid gap-item bg-surface p-container sm:grid-cols-2">
     <?php component('alert', ['title' => 'Info', 'message' => 'The schedule changes next week.']); ?>
     <?php component('alert', ['title' => 'Success', 'message' => 'Changes saved.', 'variant' => 'success']); ?>
     <?php component('alert', ['title' => 'Warning', 'message' => 'Add a phone number.', 'variant' => 'warning']); ?>
     <?php component('alert', ['title' => 'Danger', 'message' => 'Changes not saved.', 'variant' => 'danger']); ?>
+    <?php component('alert', ['title' => 'Caution', 'message' => 'Other people lose access.', 'variant' => 'caution']); ?>
+    <?php component('alert', ['title' => 'Highlight', 'message' => 'Shared calendars are here.', 'variant' => 'highlight']); ?>
+    <?php component('alert', ['title' => 'Neutral', 'message' => 'Only you can see this draft.', 'variant' => 'neutral']); ?>
   </div>
   <?php $tokens = $status_tokens; ?>
   <?php include APP_ROOT . '/pages/docs/partials/token-list.php'; ?>
 </section>
 
 <section class="docs-section mt-section">
-  <h2 class="docs-section-title text-xl font-semibold text-strong">Palette</h2>
-  <p class="docs-section-description mt-tight leading-content text-body">Six hues are in use. Zinc covers the interface, indigo is the accent, and the others show status.</p>
+  <h2 class="docs-section-title text-section-title text-strong">Palette</h2>
+  <p class="docs-section-description mt-tight leading-content text-body">Zinc covers the interface, primary is the accent, and the others show status. A rebrand changes the primary palette in tokens.css, and every role follows.</p>
   <ul class="docs-palettes mt-item grid gap-group">
     <?php foreach ($palettes as $hue => $palette): ?>
       <li>

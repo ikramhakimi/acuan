@@ -48,7 +48,7 @@ $avatar_sizes = ['row' => 'md', 'details' => 'lg'];
 <template class="js-appt-row-template">
   <tr class="appt-row js-appt-row" data-appointment="__ID__">
     <td class="<?= e($cell_classes); ?> align-top whitespace-nowrap tabular-nums @xl:align-middle">
-      <span class="block text-sm text-muted js-appt-date"></span>
+      <span class="block text-hint text-muted js-appt-date"></span>
       <span class="block font-medium text-strong js-appt-time"></span>
     </td>
     <th class="<?= e($cell_classes); ?> w-full text-left font-normal @xl:w-auto" scope="row">
@@ -56,21 +56,21 @@ $avatar_sizes = ['row' => 'md', 'details' => 'lg'];
         <span class="js-appt-avatar"></span>
         <div class="grid min-w-0 justify-items-start gap-tight @xl:gap-0">
           <button class="<?= e($name_classes); ?>" type="button" aria-haspopup="dialog" data-dialog="appt-details"></button>
-          <span class="hidden text-sm text-muted tabular-nums @xl:block js-appt-reference"></span>
+          <span class="hidden text-hint text-muted tabular-nums @xl:block js-appt-reference"></span>
           <?php // On a narrow list these replace the columns that do not fit. ?>
-          <span class="text-sm text-muted @xl:hidden js-appt-short"></span>
+          <span class="text-hint text-muted @xl:hidden js-appt-short"></span>
           <span class="@xl:hidden js-appt-badge"></span>
         </div>
       </div>
     </th>
     <td class="<?= e($cell_classes); ?> hidden @xl:table-cell">
       <span class="block js-appt-service"></span>
-      <span class="block text-sm text-muted @4xl:hidden js-appt-clinician"></span>
-      <span class="hidden text-sm text-muted @4xl:block js-appt-length"></span>
+      <span class="block text-hint text-muted @4xl:hidden js-appt-clinician"></span>
+      <span class="hidden text-hint text-muted @4xl:block js-appt-length"></span>
     </td>
     <td class="<?= e($cell_classes); ?> hidden @4xl:table-cell">
       <span class="block js-appt-clinician"></span>
-      <span class="block text-sm text-muted js-appt-room"></span>
+      <span class="block text-hint text-muted js-appt-room"></span>
     </td>
     <td class="<?= e($cell_classes); ?> hidden whitespace-nowrap @xl:table-cell"><span class="js-appt-badge"></span></td>
     <td class="<?= e($cell_classes); ?> align-top @xl:align-middle">
@@ -148,7 +148,7 @@ $avatar_sizes = ['row' => 'md', 'details' => 'lg'];
     </span>
     <div class="grid min-w-0">
       <p class="font-medium text-strong group-data-[kind=next]/event:font-normal group-data-[kind=next]/event:text-body js-appt-event-label"></p>
-      <p class="text-sm text-muted tabular-nums js-appt-event-text"></p>
+      <p class="text-hint text-muted tabular-nums js-appt-event-text"></p>
     </div>
   </li>
 </template>
