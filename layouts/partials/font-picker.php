@@ -13,9 +13,10 @@ $google_fonts = [
   'IBM Plex Sans',
   'Instrument Sans',
   'Inter',
-  // 'Manrope',
+  'Rubik',
   'Onest',
   'Outfit',
+  'Poppins',
   // 'Plus Jakarta Sans',
   // 'Public Sans',
   'Rethink Sans',
@@ -35,7 +36,7 @@ foreach (array_diff($google_fonts, [$token_font]) as $family) {
     'family' => $family,
     'stack'  => implode(', ', array_merge([$name], array_diff($fallbacks, [$name]))),
     'href'   => 'https://fonts.googleapis.com/css2?family=' . str_replace(' ', '+', $family)
-      . ':wght@400;500;600;700&display=swap',
+      . ':wght@400;500;600;700;900&display=swap',
   ];
 }
 $fonts['System font'] = [
@@ -125,12 +126,13 @@ component('card', [
         : `${font.family} did not load. Check your connection, then choose it again.`;
     }
 
-    // A saved font that is now the token, or has left the list, ends the preview.
-    function show_saved() {
+    // On page load, a saved font that is now the token, or has left the list, ends the preview. Later calls never clear
+    // it: a tab opened before a font was added would undo the choice in every tab.
+    function show_saved({ can_clear = false } = {}) {
       const saved = window.font_preview.read();
       const font  = saved ? fonts[saved.family] ?? null : null;
 
-      if (saved && !font) window.font_preview.save(null);
+      if (can_clear && saved && !font) window.font_preview.save(null);
       show(font);
     }
 
@@ -144,10 +146,10 @@ component('card', [
       select.value       = "";
       status.textContent = "The browser blocked storage, so nothing was saved. Allow site data and try again.";
     });
-    addEventListener("storage", show_saved);
+    addEventListener("storage", () => show_saved());
     addEventListener("pageshow", (event) => {
       if (event.persisted) show_saved();
     });
-    show_saved();
+    show_saved({ can_clear: true });
   })();
 </script>
