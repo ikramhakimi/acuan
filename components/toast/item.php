@@ -38,15 +38,16 @@ $has_action     = $toast['action'] !== [];
 $href           = $toast['action']['href'] ?? '';
 $name           = $toast['title'] !== '' ? $toast['title'] : $toast['message'];
 
-// A toast that stays needs a way to close it.
-$stays          = $toast['duration'] === null ? $has_action : (int) $toast['duration'] === 0;
+// A toast that stays needs a way to close it. Without a duration, danger and toasts with an action stay.
+$stays_default  = $has_action || $toast['variant'] === 'danger';
+$stays          = $toast['duration'] === null ? $stays_default : (int) $toast['duration'] === 0;
 $is_dismissible = $is_template || $toast['dismissible'] || $stays;
 
 // Lighter than the shared tokens, for the icon tile and the color tone. Only inside a toast.
 // Body text on these fills is plain white, because a tint is too faint. White on success and warning is about 3.2:1.
 $palette_classes = class_names(
-  '[--color-info:var(--color-blue-600)] [--color-success:var(--color-green-600)]',
-  '[--color-warning:var(--color-amber-600)] [--color-danger:var(--color-red-600)]',
+  '[--color-info:var(--color-info-bright)] [--color-success:var(--color-success-bright)]',
+  '[--color-warning:var(--color-warning-bright)] [--color-danger:var(--color-danger-bright)]',
   '[--text-color-on-info-body:var(--color-white)] [--text-color-on-success-body:var(--color-white)]',
   '[--text-color-on-warning-body:var(--color-white)] [--text-color-on-danger-body:var(--color-white)]'
 );

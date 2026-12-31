@@ -8,7 +8,7 @@
 // A modal dialog makes everything outside it inert, even in the top layer. So the toaster moves into the dialog that is
 // open on top, and back to <body> when it closes. As a popover it stays above the dialog and is not cut off by it.
 const READING_TIME = 5000;
-const URGENT_READING_TIME = 8000;
+const WARNING_READING_TIME = 15000;
 const TIME_PER_CHARACTER = 60;
 // After a pause, a toast stays at least this long.
 const MIN_REMAINING = 1500;
@@ -69,11 +69,12 @@ function place_toaster() {
 
 function get_duration(toast) {
   if (toast.dataset.duration) return Math.max(0, Number(toast.dataset.duration) || 0);
-  if (toast.querySelector(".js-toast-action")) return 0;
+  // Something failed, or there is something to press. Neither leaves before someone has seen it. item.php repeats this.
+  if (toast.dataset.variant === "danger" || toast.querySelector(".js-toast-action")) return 0;
 
   const length = toast.querySelector(".toast-text").textContent.trim().length;
-  const is_urgent = toast.dataset.variant === "warning" || toast.dataset.variant === "danger";
-  return Math.max(is_urgent ? URGENT_READING_TIME : READING_TIME, 2000 + length * TIME_PER_CHARACTER);
+  const reading_time = toast.dataset.variant === "warning" ? WARNING_READING_TIME : READING_TIME;
+  return Math.max(reading_time, 2000 + length * TIME_PER_CHARACTER);
 }
 
 function sync_timers() {
