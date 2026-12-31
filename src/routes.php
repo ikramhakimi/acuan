@@ -10,6 +10,7 @@ $routes = [
   '/docs'                    => ['page' => 'docs/index', 'layout' => 'docs'],
   '/docs/overview'           => ['page' => 'docs/overview', 'layout' => 'docs'],
   '/docs/showcase'           => ['page' => 'docs/showcase', 'layout' => 'showcase'],
+  '/docs/studio'             => ['page' => 'docs/studio', 'layout' => 'studio'],
   '/docs/foundations'        => ['page' => 'docs/foundations', 'layout' => 'docs'],
   '/docs/foundations/{slug}' => ['page' => 'docs/foundation', 'layout' => 'docs'],
   '/docs/components'         => ['page' => 'docs/components', 'layout' => 'docs'],

@@ -3,47 +3,9 @@
  * Local font picker, for /development and /docs/showcase. Previews a font on every page and gives the code to keep it.
  * Needs font-preview.php in <head>. Include it on local requests only, once per page.
  */
-$google_fonts = [
-  'Be Vietnam Pro',
-  'DM Sans',
-  'Figtree',
-  'Geist',
-  'Google Sans Flex',
-  // 'Hanken Grotesk',
-  'IBM Plex Sans',
-  'Instrument Sans',
-  'Inter',
-  'Rubik',
-  'Onest',
-  'Outfit',
-  'Poppins',
-  // 'Plus Jakarta Sans',
-  // 'Public Sans',
-  'Rethink Sans',
-  // 'Source Sans 3',
-  // 'Strichpunkt Sans',
-  // 'Work Sans',
-];
-
 $token_font  = font_family_name('--font-sans');
 $token_stack = token_values()['--font-sans'];
-$fallbacks   = array_slice(array_map('trim', explode(',', $token_stack)), 1);
-
-$fonts = [];
-foreach (array_diff($google_fonts, [$token_font]) as $family) {
-  $name           = '"' . $family . '"';
-  $fonts[$family] = [
-    'family' => $family,
-    'stack'  => implode(', ', array_merge([$name], array_diff($fallbacks, [$name]))),
-    'href'   => 'https://fonts.googleapis.com/css2?family=' . str_replace(' ', '+', $family)
-      . ':wght@400;500;600;700;900&display=swap',
-  ];
-}
-$fonts['System font'] = [
-  'family' => 'System font',
-  'stack'  => 'ui-sans-serif, system-ui, sans-serif',
-  'href'   => '',
-];
+$fonts       = require __DIR__ . '/preview-fonts.php';
 
 $token_option = ['' => $token_font . ' (current token)'];
 $font_options = $token_option + array_column($fonts, 'family', 'family');

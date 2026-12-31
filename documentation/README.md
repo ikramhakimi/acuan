@@ -23,7 +23,21 @@ The dashboard reads the saved file on every request. Git commits do not change t
 Choose a sans font on the dashboard or in the Showcase to see it on every page. The choice stays in
 `localStorage`, in this browser only, until you go back to the current token. To keep a font, copy the
 line into `styles/tokens.css`, and the link into `layouts/partials/head.php` when the picker shows one.
-Add fonts to the list in `layouts/partials/font-picker.php`. Like the dashboard, it works on loopback requests only.
+Add fonts to the list in `layouts/partials/preview-fonts.php`. Like the dashboard, it works on loopback requests only.
+
+## Studio
+
+[Open the studio](http://localhost/acuan-main/docs/studio) to try a brand on the sample screens: font, text size,
+primary color, neutrals, corners, spacing and shadows. It starts from `styles/tokens.css`, keeps the draft in
+`localStorage` and never edits files. **Export** gives three things to hand over:
+
+- `DESIGN.md`: the direction, tokens, type roles, components, rules and a checklist, for an agent to follow.
+- `tokens.css`: a complete replacement for `styles/tokens.css`.
+- A prompt that tells an agent how to apply both on a project branch.
+
+Keep the exported files on the project branch, because `main` stays brand-neutral. The code is in `pages/docs/studio/`:
+`color.js` does the color math, `tokens.js` turns the controls into tokens, `design-md.js` writes the files and
+`studio.js` runs the page. A new token appears in the export once it is in the token index.
 
 ## New components
 
