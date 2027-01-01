@@ -2,7 +2,8 @@
 /**
  * Block:     cta
  * Purpose:   Asks for one action near the end of a page, after people know what they get.
- * Structure: portraits: Section > curved row of customers, the quote of the selected one, then the offer.
+ * Structure: portraits: Section > wave of portraits, the title, the quote of the selected one, then the offer.
+ *            portraits-below: Section > the portraits view upside down, with the title first and the wave at the bottom.
  *            quote:     Section > dark panel with one large quote, beside a card with the offer.
  *            result:    Section > picture with a quote, beside a panel with one large number and the offer.
  *            product:   Section > panel with the product between the words of the title, the days to try it, the offer.
@@ -21,41 +22,47 @@
  *            last doubt, such as the price or how to cancel. The data of a single view is under a comment with its name.
  *            person is a key of the sample people: replace sample_person() with your own name and picture. Delete what
  *            you do not use.
- * Behavior:  cta.js, beside this file, moves the parts in once, and keeps the selected portrait in view on a phone. Load
- *            it in scripts/app.js. The portraits are tabs, so they use tabs.js.
+ * Behavior:  cta.js, beside this file, moves the parts in once. Load it in scripts/app.js. The portraits are tabs, so they
+ *            use tabs.js.
  */
 
-// portraits, quote, result, product, simple, order, deal, collage, band, glow, interface, proof, landscape, gallery or
-// service.
+// portraits, portraits-below, quote, result, product, simple, order, deal, collage, band, glow, interface, proof,
+// landscape, gallery or service.
 $view = $view ?? 'portraits';
 
 // Sample content. Replace it with your own offer, and use only numbers and quotes that are true.
 $offers = [
-  'portraits' => [
+  'portraits'       => [
     'title'  => 'They borrowed first. You can too.',
     'text'   => 'Live with a lamp for 14 days, then decide.',
     'action' => ['label' => 'Borrow a Lamp', 'href' => '#cta'],
     'note'   => 'Free delivery and returns. No card needed.',
   ],
-  'quote'     => [
+  'portraits-below' => [
+    'title'  => 'They borrowed first. You can too.',
+    'text'   => 'Live with a lamp for 14 days, then decide.',
+    'action' => ['label' => 'Borrow a Lamp', 'href' => '#cta'],
+    'note'   => 'Free delivery and returns. No card needed.',
+  ],
+  'quote'           => [
     'title'  => 'Furnish your next space with us',
     'text'   => 'Send a floor plan. You get a list of pieces and one price within two working days.',
     'action' => ['label' => 'Plan My Space', 'href' => '#cta'],
     'note'   => 'The plan is free, and you do not have to order.',
   ],
-  'result'    => [
+  'result'          => [
     'title'  => 'people keep the lamp they borrow',
     'text'   => 'Find out in your own room, for 14 days.',
     'action' => ['label' => 'Borrow a Lamp', 'href' => '#cta'],
     'note'   => 'Not for you? We collect it for free.',
   ],
-  'product'   => [
+  'product'         => [
     'title'  => ['14 days', 'at home'],
     'text'   => 'See the lamp in your own light, beside your own sofa. Pay only if it stays.',
     'action' => ['label' => 'Try It at Home', 'href' => '#cta'],
     'note'   => 'No card needed.',
   ],
-  'simple'    => [
+  'simple'          => [
     'title'  => 'Good light starts with one lamp',
     'text'   => 'Order before 3 pm, and it leaves our workshop today.',
     'action' => ['label' => 'Choose a Lamp', 'href' => '#cta'],
@@ -63,61 +70,61 @@ $offers = [
     'link'   => ['label' => 'Visit the Showroom', 'href' => '#cta'],
   ],
   // The label ends with the name of the color, such as Order in Clay. Each color has its own href, in $colors.
-  'order'     => [
+  'order'           => [
     'title'  => 'Which color is yours?',
     'text'   => 'One lamp, four colors. From $64.',
     'action' => ['label' => 'Order'],
     'note'   => 'Free returns for 30 days.',
   ],
-  'deal'      => [
+  'deal'            => [
     'title'  => 'The desk set',
     'text'   => 'Three pieces that make a desk a good place to sit.',
     'action' => ['label' => 'Buy the Set', 'href' => '#cta'],
     'note'   => 'Until 31 January. Free delivery.',
   ],
-  'collage'   => [
+  'collage'         => [
     'title'  => 'Made in small batches',
     'text'   => 'We make what we can finish by hand, and then we start the next one. The January batch is ready.',
     'action' => ['label' => 'Shop the January Batch', 'href' => '#cta'],
     'note'   => 'The next one comes in March.',
   ],
-  'band'      => [
+  'band'            => [
     'title'  => 'lamps repaired, not thrown away',
     'text'   => 'Loose switch, worn cable, chipped shade? Send it in, whatever its age.',
     'action' => ['label' => 'Book a Repair', 'href' => '#cta'],
     'note'   => 'You see the price before we start.',
   ],
-  'glow'      => [
+  'glow'            => [
     'title'  => 'Make tonight a little warmer',
     'text'   => 'Lamps that dim with one touch, for the hours after dinner.',
     'action' => ['label' => 'Shop Table Lamps', 'href' => '#cta'],
     'note'   => 'Free delivery over $75.',
   ],
-  'interface' => [
+  'interface'       => [
     'title'  => 'Know where your lamp is',
     'text'   => 'Follow each delivery, book a repair and order the right bulb again, all in one place.',
     'action' => ['label' => 'Create an Account', 'href' => '#cta'],
     'note'   => 'You need only an email address.',
   ],
-  'proof'     => [
+  'proof'           => [
     'title'  => 'The lamp people leave on',
     'text'   => 'Dims with one touch, and stays cool enough to move.',
     'action' => ['label' => 'Shop the Dome Lamp', 'href' => '#cta'],
     'note'   => 'From $64. Free returns for 30 days.',
   ],
-  'landscape' => [
+  'landscape'       => [
     'title'  => 'See every lamp after dark',
     'text'   => 'The showroom stays open until 9 pm on Thursdays',
     'action' => ['label' => 'Book an Evening Visit', 'href' => '#cta'],
     'note'   => 'Free, and you can change the time until the same day.',
   ],
-  'gallery'   => [
+  'gallery'         => [
     'title'  => 'Made for every room',
     'text'   => 'Start with the room you use most.',
     'action' => ['label' => 'Shop by Room', 'href' => '#cta'],
     'note'   => 'Free delivery over $75.',
   ],
-  'service'   => [
+  'service'         => [
     'title'  => 'We bring it, set it up and keep it working',
     'text'   => 'One visit for everything you order, at a time that suits you.',
     'action' => ['label' => 'Book a Visit', 'href' => '#cta'],
@@ -127,21 +134,40 @@ $offers = [
 ];
 $offer  = $offers[$view];
 
-// Portraits view: an odd number of people, so one is in the middle. Keep the quotes under about 90 characters.
+// Portraits and portraits below views. Keep the quotes under about 90 characters.
 $people = [
-  ['person' => 'henry', 'role' => 'Kept the slate lamp', 'text' => 'I borrowed one for my desk. It never went back.'],
-  ['person' => 'mei_ling', 'role' => 'Kept the white lamp', 'text' => 'The large one was too big for my shelf. They swapped it the same week.'],
-  ['person' => 'samuel', 'role' => 'Kept two lamps', 'text' => 'After three evenings I had asked for a second one.'],
-  ['person' => 'salmah', 'role' => 'Kept the sage lamp', 'text' => 'On a screen I would have picked clay. In my room it had to be sage.'],
-  ['person' => 'marcus', 'role' => 'Kept 16 lamps', 'text' => 'We tried one in a meeting room, then ordered for the whole office.'],
-  ['person' => 'rania', 'role' => 'Kept the clay lamp', 'text' => 'My guests asked about it before I had decided. That decided it.'],
-  ['person' => 'callum', 'role' => 'Sent it back', 'text' => 'It was not for me. They collected it on Tuesday, and that was that.'],
-  ['person' => 'kavitha', 'role' => 'Kept the clay lamp', 'text' => 'Two weeks was enough to see it in the morning, at night and in the rain.'],
-  ['person' => 'zainuddin', 'role' => 'Kept the white lamp', 'text' => 'I could test if it was bright enough to read by. It is.'],
+  'henry'     => ['role' => 'Kept the slate lamp', 'text' => 'I borrowed one for my desk. It never went back.'],
+  'mei_ling'  => ['role' => 'Kept the white lamp', 'text' => 'The large one was too big for my shelf. They swapped it the same week.'],
+  'samuel'    => ['role' => 'Kept two lamps', 'text' => 'After three evenings I had asked for a second one.'],
+  'salmah'    => ['role' => 'Kept the sage lamp', 'text' => 'On a screen I would have picked clay. In my room it had to be sage.'],
+  'marcus'    => ['role' => 'Kept 16 lamps', 'text' => 'We tried one in a meeting room, then ordered for the whole office.'],
+  'rania'     => ['role' => 'Kept the clay lamp', 'text' => 'My guests asked about it before I had decided. That decided it.'],
+  'callum'    => ['role' => 'Sent it back', 'text' => 'It was not for me. They collected it on Tuesday, and that was that.'],
+  'kavitha'   => ['role' => 'Kept the clay lamp', 'text' => 'Two weeks was enough to see it in the morning, at night and in the rain.'],
+  'zainuddin' => ['role' => 'Kept the white lamp', 'text' => 'I could test if it was bright enough to read by. It is.'],
+  'teresa'    => ['role' => 'Kept the sage lamp', 'text' => 'I moved it to a new room every day. It stayed in the kitchen.'],
+  'arjun'     => ['role' => 'Kept the slate lamp', 'text' => 'I had the box ready to send it back. Now the box is in the attic.'],
+  'grace'     => ['role' => 'Kept the white lamp', 'text' => 'My desk is tiny, so I had to see it there first. It fits.'],
+  'abena'     => ['role' => 'Kept the clay lamp', 'text' => 'I forgot that it was a trial until they wrote to ask.'],
 ];
 
-// Lowers each portrait from sm, so the row curves over the title. One class per person, and the middle is the highest.
-$curve = ['sm:mt-24', 'sm:mt-14', 'sm:mt-7', 'sm:mt-2', 'sm:mt-0', 'sm:mt-2', 'sm:mt-7', 'sm:mt-14', 'sm:mt-24'];
+// One list of people per column, from left to right. From sm, above lowers a column and below lifts it, so the row makes
+// a wave.
+$portrait_columns = [
+  ['above' => 'sm:mt-10', 'below' => 'sm:mb-10', 'people' => ['henry', 'grace']],
+  ['above' => 'sm:mt-2', 'below' => 'sm:mb-2', 'people' => ['mei_ling', 'teresa']],
+  ['above' => 'sm:mt-8', 'below' => 'sm:mb-8', 'people' => ['samuel']],
+  ['above' => 'sm:mt-3', 'below' => 'sm:mb-3', 'people' => ['salmah']],
+  ['above' => 'sm:mt-6', 'below' => 'sm:mb-6', 'people' => ['marcus']],
+  ['above' => 'sm:mt-3', 'below' => 'sm:mb-3', 'people' => ['rania']],
+  ['above' => 'sm:mt-8', 'below' => 'sm:mb-8', 'people' => ['callum']],
+  ['above' => 'sm:mt-2', 'below' => 'sm:mb-2', 'people' => ['kavitha', 'arjun']],
+  ['above' => 'sm:mt-10', 'below' => 'sm:mb-10', 'people' => ['zainuddin', 'abena']],
+];
+$portrait_selected = 'marcus';
+
+// Colors behind the cut-out portraits. They take turns.
+$tints = ['#f0d9cd', '#dce3d8', '#d5dae2', '#f1e3c4', '#dddcd8'];
 
 // Quote view.
 $quote = [
@@ -261,12 +287,13 @@ $services = [
   ['title' => 'Repair', 'text' => 'Something broke? We fix it, or bring the part that you need.', 'picture' => 'service-repair', 'alt' => 'Slate lamp in parts, with a bulb', 'color' => '#dcc7a3', 'class' => ''],
 ];
 
+$is_portraits  = in_array($view, ['portraits', 'portraits-below'], true);
 $title_classes = 'cta-title text-public-title text-balance sm:text-5xl sm:font-semibold';
 $section_class = class_names(
   'cta w-full text-base text-body js-cta',
   ['band' => 'bg-ink', 'gallery' => 'bg-surface'][$view] ?? 'mx-auto px-gutter py-page-y',
-  $view === 'portraits' ? 'max-w-page' : '',
-  in_array($view, ['portraits', 'band', 'gallery'], true) ? '' : 'max-w-wide'
+  $is_portraits ? 'max-w-page' : '',
+  $is_portraits || in_array($view, ['band', 'gallery'], true) ? '' : 'max-w-wide'
 );
 ?>
 <?php // The button, then the note that answers the last doubt. ?>
@@ -290,65 +317,79 @@ $section_class = class_names(
 <?php }; ?>
 
 <section class="<?= e($section_class); ?>" id="cta" aria-labelledby="cta-title">
-  <?php if ($view === 'portraits'): ?>
-    <?php $selected = intdiv(count($people), 2); ?>
-    <?php // On a phone the row scrolls. Its padding leaves room for the focus ring, and the margin takes that back. ?>
+  <?php if ($is_portraits): ?>
+    <?php $is_below = $view === 'portraits-below'; ?>
+    <?php $portrait_keys = array_merge(...array_column($portrait_columns, 'people')); ?>
+    <?php $selected = (int) array_search($portrait_selected, $portrait_keys, true); ?>
+    <?php $index = 0; ?>
+    <?php ob_start(); ?>
+    <?php // On a phone the columns dissolve, and the portraits wrap in rows of five. ?>
     <div
-      class="cta-portraits -mx-gutter flex snap-x scroll-px-gutter gap-related overflow-x-auto px-gutter py-related [scrollbar-width:none] sm:mx-0 sm:gap-inset sm:overflow-visible sm:px-0 lg:gap-item js-tabs-list js-cta-row"
+      class="<?= e('cta-portraits flex flex-wrap justify-center gap-related sm:flex-nowrap sm:gap-inset lg:gap-item ' . ($is_below ? 'mt-section sm:mt-group sm:items-end lg:-mt-item' : 'sm:items-start') . ' js-tabs-list'); ?>"
       role="tablist"
       aria-label="People who borrowed a lamp"
     >
-      <?php // Half the width is 37.5% of the height at 3/4, so the top is a half circle and the bottom keeps its corners. ?>
-      <?php foreach ($people as $index => $item): ?>
-        <?php $person = sample_person($item['person'], ''); ?>
-        <div class="<?= e(class_names('cta-portrait-item w-20 shrink-0 snap-start sm:w-auto sm:min-w-0 sm:flex-1', $curve[$index] ?? '', 'js-cta-enter')); ?>" role="presentation">
-          <button
-            class="cta-portrait group/portrait relative block aspect-3/4 w-full cursor-pointer overflow-hidden rounded-[50%_50%_var(--radius-container-lg)_var(--radius-container-lg)/37.5%_37.5%_var(--radius-container-lg)_var(--radius-container-lg)] border border-border bg-surface outline-ring transition-colors duration-fast hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 aria-selected:border-primary aria-selected:bg-primary motion-reduce:transition-none js-tabs-tab"
-            id="<?= e('cta-tab-' . $index); ?>"
-            type="button"
-            role="tab"
-            aria-label="<?= e($person['name']); ?>"
-            aria-selected="<?= $index === $selected ? 'true' : 'false'; ?>"
-            aria-controls="<?= e('cta-panel-' . $index); ?>"
-            tabindex="<?= $index === $selected ? '0' : '-1'; ?>"
-          >
-            <?php // The cut-out stands on the bottom edge. The selected one is larger, so color is not the only sign. ?>
-            <img
-              class="cta-portrait-image absolute inset-x-0 bottom-0 w-full origin-bottom transition-transform duration-normal ease-move group-aria-selected/portrait:scale-120 motion-reduce:transition-none"
-              src="<?= e($person['src']); ?>"
-              alt=""
-              width="600"
-              height="600"
+      <?php foreach ($portrait_columns as $column): ?>
+        <div class="<?= e('cta-portrait-column contents sm:grid sm:min-w-0 sm:flex-1 sm:gap-inset lg:gap-item ' . $column[$is_below ? 'below' : 'above']); ?>" role="presentation">
+          <?php foreach ($column['people'] as $key): ?>
+            <?php $person = sample_person($key, ''); ?>
+            <button
+              class="cta-portrait group/portrait relative block aspect-square w-[calc((100%-2rem)/5)] cursor-pointer overflow-hidden rounded-container-lg outline-offset-2 outline-ring focus-visible:outline-2 aria-selected:bg-primary! sm:aspect-4/5 sm:w-full js-tabs-tab js-cta-enter"
+              id="<?= e('cta-tab-' . $index); ?>"
+              style="<?= e('background-color: ' . $tints[$index % count($tints)]); ?>"
+              type="button"
+              role="tab"
+              aria-label="<?= e($person['name']); ?>"
+              aria-selected="<?= $index === $selected ? 'true' : 'false'; ?>"
+              aria-controls="<?= e('cta-panel-' . $index); ?>"
+              tabindex="<?= $index === $selected ? '0' : '-1'; ?>"
             >
-          </button>
+              <?php // The selected one is larger, so color is not the only sign. ?>
+              <img
+                class="cta-portrait-image absolute inset-x-0 bottom-0 w-full origin-bottom transition-transform duration-normal ease-move group-hover/portrait:scale-110 group-aria-selected/portrait:scale-125 motion-reduce:transition-none"
+                src="<?= e($person['src']); ?>"
+                alt=""
+                width="600"
+                height="600"
+              >
+            </button>
+            <?php $index++; ?>
+          <?php endforeach; ?>
         </div>
       <?php endforeach; ?>
     </div>
-    <div class="cta-main mx-auto mt-group grid max-w-reading justify-items-center text-center lg:-mt-related">
+    <?php $portraits_html = ob_get_clean(); ?>
+
+    <?= $is_below ? '' : $portraits_html; ?>
+    <?php // The text reaches into the curve of the wave, so it stays on top. ?>
+    <div class="<?= e('cta-main relative z-1 mx-auto grid max-w-reading justify-items-center gap-group text-center lg:max-w-medium ' . ($is_below ? '' : 'mt-section sm:mt-group lg:-mt-item')); ?>">
+      <h2 class="<?= e($title_classes . ' text-strong'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
       <?php // The height fits the longest quote, so the offer below stays in place. ?>
-      <div class="cta-quotes grid min-h-28 w-full content-start sm:min-h-20">
-        <?php foreach ($people as $index => $item): ?>
+      <div class="cta-quotes grid min-h-28 w-full content-start sm:min-h-24">
+        <?php foreach ($portrait_keys as $index => $key): ?>
           <div
-            class="cta-quote rounded-control outline-ring transition-opacity duration-normal ease-enter focus-visible:outline-2 focus-visible:outline-offset-2 starting:opacity-0 motion-reduce:transition-none"
+            class="cta-quote rounded-control outline-ring transition duration-slow ease-enter focus-visible:outline-2 focus-visible:outline-offset-2 starting:translate-y-6 starting:opacity-0 motion-reduce:transition-none"
             id="<?= e('cta-panel-' . $index); ?>"
             role="tabpanel"
             aria-labelledby="<?= e('cta-tab-' . $index); ?>"
             <?= $index === $selected ? '' : 'hidden'; ?>
           >
-            <figure class="cta-quote-figure grid gap-tight">
-              <blockquote class="cta-quote-text text-lg text-pretty text-strong"><?= e('“' . $item['text'] . '”'); ?></blockquote>
+            <figure class="cta-quote-figure grid gap-inset">
+              <blockquote class="cta-quote-text text-xl text-pretty text-strong"><?= e('“' . $people[$key]['text'] . '”'); ?></blockquote>
               <figcaption class="cta-quote-person text-muted">
-                <span class="cta-name font-medium text-strong"><?= e(sample_person($item['person'])['name']); ?></span>
-                · <?= e($item['role']); ?>
+                <span class="cta-name font-medium text-strong"><?= e(sample_person($key)['name']); ?></span>
+                · <?= e($people[$key]['role']); ?>
               </figcaption>
             </figure>
           </div>
         <?php endforeach; ?>
       </div>
-      <h2 class="<?= e($title_classes . ' mt-group text-strong'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
-      <p class="cta-text mt-inset text-lg"><?= e($offer['text']); ?></p>
-      <?php $render_action('primary', 'text-muted', 'mt-group justify-items-center'); ?>
+      <div class="cta-offer grid justify-items-center gap-item">
+        <p class="cta-text text-lg"><?= e($offer['text']); ?></p>
+        <?php $render_action('primary', 'text-muted', 'justify-items-center'); ?>
+      </div>
     </div>
+    <?= $is_below ? $portraits_html : ''; ?>
 
   <?php elseif ($view === 'quote'): ?>
     <div class="cta-panel grid gap-section rounded-container-lg bg-ink p-container-lg sm:p-section lg:grid-cols-12 lg:items-end lg:p-page-y js-cta-enter">

@@ -386,8 +386,8 @@ return [
         'title'  => 'CTA',
         'status' => 'done',
         'link'   => 'docs/blocks/marketing/cta',
-        'detail' => '15 views: portraits, quote, result, product, simple, order, deal, collage, band, glow, interface, '
-          . 'proof, landscape, gallery and service. Each fits at 1440px and 390px, and works with a keyboard.',
+        'detail' => '16 views: portraits, portraits below, quote, result, product, simple, order, deal, collage, band, glow, '
+          . 'interface, proof, landscape, gallery and service. Each fits at 1440px and 390px, and works with a keyboard.',
         'work'   => [
           'Keep one message and one main action',
           'Make it stand apart from the sections around it',
@@ -420,8 +420,8 @@ return [
         'title'  => 'Testimonial',
         'status' => 'active',
         'link'   => 'docs/blocks/marketing/testimonial',
-        'detail' => '15 views: quote, row, results, wall, reveal, floating, portraits, voices, companies, video, centered, '
-          . 'numbers, platforms, stories and bento. Ready to review.',
+        'detail' => '16 views: quote, row, results, wall, reveal, floating, portraits, portraits below, voices, companies, '
+          . 'video, centered, numbers, platforms, stories and bento. Ready to review.',
         'work'   => [
           'Show one large quote at a time beside the person, with a count and a link to the full story',
           'Put quote cards in a row that swipes, with the average rating and a link to all reviews',
