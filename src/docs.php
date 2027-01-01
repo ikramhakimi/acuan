@@ -191,7 +191,7 @@ function block_groups(): array
       'blocks'      => [
         'product-listing'    => [
           'title'       => 'Product listing',
-          'description' => 'A section of products with a heading, in four views. Products can be on sale or sold out.',
+          'description' => 'A section of products with filters, in four views. On a small screen the filters open in a drawer.',
           'views'       => [
             'card'       => ['Card view', 'A white card around each product. For a gray page.'],
             'plain'      => ['Plain view', 'Only the pictures and text. Works on any page color.'],
@@ -200,13 +200,13 @@ function block_groups(): array
           ],
           'use'         => [
             'People compare products by picture and price, such as on a category or collection page.',
-            'The products fit on one page, about 4 to 12. In a grid, use a multiple of 4, so the last row is full.',
+            'All products are on one page, about 6 to 24, and people narrow them down by material, price or stock.',
             'Use a list view when people need a sentence about each product to choose.',
           ],
           'avoid'       => [
             'The products are a side note on another page. Use a Carousel.',
             'People choose by specifications more than by looks. Use a Table.',
-            'The list is long enough to need filters. This block does not have them yet.',
+            'The list needs several pages. The filters only see products on the page, so filter on the server instead.',
           ],
           'needs'       => [
             'toast' => 'Once in the layout. It confirms that a product was added.',

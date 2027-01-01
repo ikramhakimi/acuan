@@ -210,16 +210,16 @@ return [
       [
         'code'   => 'BLOCK-009',
         'title'  => 'Product listing',
-        'status' => 'active',
+        'status' => 'done',
         'link'   => 'docs/blocks/ecommerce/product-listing',
-        'detail' => 'The first block. Round one has four views, and products with normal, sale and sold out states. '
-          . 'Filters and no results remain. Start them from the filters pattern.',
+        'detail' => 'Four views with filters for material, price, sale and stock. Works with the keyboard and reduced motion, '
+          . 'and fits at 1440px and 390px.',
         'work'   => [
-          'Round one: show a heading, and normal, sale and sold out products',
-          'Round one: add card, plain, list card and list plain views',
-          'Remaining: filter the products, and show how many match',
-          'Remaining: move the filters into a drawer on phones',
-          'Remaining: show no results, with a way to clear the filters',
+          'Show a heading, and normal, sale and sold out products',
+          'Add card, plain, list card and list plain views',
+          'Filter the products, and show how many match',
+          'Move the filters into a drawer on phones',
+          'Show no results, with a way to clear the filters',
         ],
       ],
       [

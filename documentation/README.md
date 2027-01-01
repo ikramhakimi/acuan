@@ -103,6 +103,8 @@ Each block has its own docs page at `/docs/blocks/<group>/<name>`, and the page 
 The Code tab reads the file, and so does the list of components. The preview is the block without the docs around it,
 at `/docs/blocks/<group>/<name>/preview`, so its breakpoints follow the width of the frame.
 A block with several looks sets `$view` at the top of its file and lists them as `views`. Each gets its own preview.
+A block that needs JavaScript has a file with the same name beside it, loaded in `scripts/app.js`. Say so at the top of
+the block, because the Code tab shows only the PHP.
 
 Use the sprint status names for each block. Mark it done once its preview and copied example work
 with keyboard navigation, visible focus, reduced motion and layouts checked at 390px and 1440px.
