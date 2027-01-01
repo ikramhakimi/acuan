@@ -88,7 +88,8 @@ A block is a reusable page section composed of Acuan components and tokens. Use
 [Shadcn Space](https://shadcnspace.com/blocks) as a reference for browsing by use case.
 Keep layouts original, brand-neutral and compatible with PHP 7.4 and Tailwind.
 
-1. Build the library together with the Product listing, then finish Ecommerce: Cart summary, Product detail and Checkout.
+1. Build the library together with the Product listing, then finish Ecommerce: Cart summary, Product detail, Checkout
+   and Receipt.
 2. Build Marketing. Assemble the six sections into one landing page to check spacing, heading order and navigation
    across sections.
 3. Expand into Dashboard UI and Applications. Add variants when a different layout solves a distinct use case.

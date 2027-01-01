@@ -212,6 +212,28 @@ function block_groups(): array
             'toast' => 'Once in the layout. It confirms that a product was added.',
           ],
         ],
+        'receipt'         => [
+          'title'       => 'Receipt',
+          'description' => 'What people paid for, how they paid and where the order is, in three views. All can be printed.',
+          'views'       => [
+            'slip'  => ['Slip view', 'Everything on one narrow piece of paper, with the amount on top.'],
+            'page'  => ['Page view', 'A full page after checkout, with the progress of the order.'],
+            'split' => ['Split view', 'The parcel on one side, and the totals and progress on a dark panel.'],
+          ],
+          'use'         => [
+            'The payment is done, and people want proof of it.',
+            'Use the slip for a link in an email, or for a past order.',
+            'Use the page where people come back to follow the order.',
+            'Use the split view right after checkout, on a page without other content.',
+          ],
+          'avoid'       => [
+            'The order is not paid yet. Show a cart or an invoice.',
+            'People compare several orders. Use a Table.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that the items were added to the cart again.',
+          ],
+        ],
       ],
     ],
   ];

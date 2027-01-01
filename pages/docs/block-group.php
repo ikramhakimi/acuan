@@ -12,7 +12,8 @@ if ($group === null) {
 
 $page_title   = $group['title'] . ' blocks';
 $page_current = 'docs/blocks';
-$page_width   = 'max-w-wide';
+$page_width   = 'max-w-none'; // The previews need all the room beside the menu.
+$page_gutter  = 'px-gutter';
 $all_docs     = component_docs();
 ?>
 <header class="docs-header">

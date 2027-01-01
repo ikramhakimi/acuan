@@ -86,9 +86,10 @@ $sidebar = [
 ];
 
 // The content is centered beside the menu. With $page_toc, it is centered together with "On this page" from xl.
-// $page_width is the width class of the content, for a page that needs more room.
+// $page_width and $page_gutter are the width and side padding classes of the content, for a page that needs more room.
 $page_toc        = $page_toc ?? [];
 $page_width      = $page_width ?? 'max-w-content';
+$page_gutter     = $page_gutter ?? 'px-gutter lg:px-gutter-lg';
 $content_classes = class_names(
   'docs-content min-w-0',
   $page_toc !== [] ? 'xl:grid xl:grid-cols-[minmax(0,var(--container-content))_15rem] xl:justify-center' : ''
@@ -101,7 +102,7 @@ $content_classes = class_names(
   <?php include __DIR__ . '/partials/skip-link.php'; ?>
   <?php include __DIR__ . '/partials/sidebar.php'; ?>
   <div class="<?= e($content_classes); ?>">
-    <main class="docs-main mx-auto w-full min-w-0 <?= e($page_width); ?> px-gutter py-section outline-hidden lg:px-gutter-lg" id="main" tabindex="-1">
+    <main class="docs-main mx-auto w-full min-w-0 <?= e($page_width); ?> <?= e($page_gutter); ?> py-section outline-hidden" id="main" tabindex="-1">
       <?= $content; ?>
     </main>
     <?php if ($page_toc !== []): ?>

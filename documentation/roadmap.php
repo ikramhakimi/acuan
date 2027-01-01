@@ -250,6 +250,19 @@ return [
           'Keep the order total visible, and never take a real payment',
         ],
       ],
+      [
+        'code'   => 'BLOCK-020',
+        'title'  => 'Receipt',
+        'status' => 'active',
+        'detail' => 'Three views are built: a slip to print, a page with the progress of the order, and a split screen. '
+          . 'Waiting for review.',
+        'work'   => [
+          'Show the items, totals, payment, billing and delivery',
+          'Show the progress of the order',
+          'Order the same items again, or return them',
+          'Print without the buttons, or save as a PDF',
+        ],
+      ],
     ],
     'Marketing'    => [
       [
