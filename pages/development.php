@@ -21,8 +21,8 @@ $priorities   = ['P1' => 'warning', 'P2' => 'info', 'P3' => 'neutral'];
 $gallery      = $plan['gallery'];
 $candidates   = $plan['components'];
 $completed    = count(array_filter($candidates, fn ($item) => $item[1] === 'done'));
-$block_states = array_merge([], ...array_map('array_values', array_values($plan['blocks'])));
-$blocks_done  = count(array_keys($block_states, 'done', true));
+$block_tasks  = array_merge([], ...array_values($plan['blocks']));
+$count_done   = fn (array $items): int => count(array_keys(array_column($items, 'status'), 'done', true));
 
 // A dot marks a status, so it stands apart from a priority.
 $status_badge = fn ($status) => ['label' => $states[$status][0], 'variant' => $states[$status][1], 'dot' => true];
@@ -49,6 +49,53 @@ $toggle_classes  = class_names(
 $chevron_classes = class_names(
   'transition-transform duration-normal ease-move group-open/section:rotate-90 motion-reduce:transition-none'
 );
+
+// Name and count of a group of blocks. Muted text is one shade darker here, for 4.5:1 on the gray band.
+$group_classes   = class_names(
+  'flex items-center justify-between gap-related bg-muted px-(--card-spacing) py-row-y-sm',
+  '[--text-color-muted:var(--text-color-neutral-muted)]'
+);
+
+// One row of a task list. Set $in_group when the list has its own heading, so the title goes one level down.
+$render_task = function (array $task, bool $open, bool $in_group = false) use (
+  $details_classes,
+  $summary_classes,
+  $toggle_classes,
+  $chevron_classes,
+  $status_badge
+): void {
+?>
+  <?php ob_start(); ?>
+  <p><?= e($task['detail']); ?></p>
+  <?php if (!empty($task['work'])): ?>
+    <ul class="mt-related grid list-disc gap-tight pl-5">
+      <?php foreach ($task['work'] as $item): ?>
+        <li><?= e($item); ?></li>
+      <?php endforeach; ?>
+    </ul>
+  <?php endif; ?>
+  <p class="mt-related font-mono text-sm text-muted"><?= e($task['code']); ?></p>
+  <?php $task_body = ob_get_clean(); ?>
+
+  <?php // The summary holds the row padding, so the whole row opens the task. ?>
+  <li class="px-(--card-spacing)">
+    <details class="<?= e($details_classes); ?>"<?= attributes(['open' => $open]); ?>>
+      <summary class="<?= e($summary_classes); ?>">
+        <span class="<?= e($toggle_classes); ?>" aria-hidden="true">
+          <?php component('icon', ['name' => 'chevron-right', 'size' => 'sm', 'class' => $chevron_classes]); ?>
+        </span>
+        <?php if ($in_group): ?>
+          <h4 class="min-w-0 py-1 text-label text-strong"><?= e($task['title']); ?></h4>
+        <?php else: ?>
+          <h3 class="min-w-0 py-1 text-label text-strong"><?= e($task['title']); ?></h3>
+        <?php endif; ?>
+        <?php component('badge', $status_badge($task['status']) + ['class' => 'mt-0.5 ml-auto shrink-0']); ?>
+      </summary>
+      <div class="-mt-inset pb-row-y-lg pl-9"><?= $task_body; ?></div>
+    </details>
+  </li>
+<?php
+};
 ?>
 <header class="flex flex-wrap items-center justify-between gap-item">
   <div>
@@ -156,31 +203,7 @@ $chevron_classes = class_names(
   <?php else: ?>
     <ul class="divide-y divide-border">
       <?php foreach ($visible as $task): ?>
-        <?php ob_start(); ?>
-        <p><?= e($task['detail']); ?></p>
-        <?php if (!empty($task['work'])): ?>
-          <ul class="mt-related grid list-disc gap-tight pl-5">
-            <?php foreach ($task['work'] as $item): ?>
-              <li><?= e($item); ?></li>
-            <?php endforeach; ?>
-          </ul>
-        <?php endif; ?>
-        <p class="mt-related font-mono text-sm text-muted"><?= e($task['code']); ?></p>
-        <?php $task_body = ob_get_clean(); ?>
-
-        <?php // Done tasks start closed. The summary holds the row padding, so the whole row opens the task. ?>
-        <li class="px-(--card-spacing)">
-          <details class="<?= e($details_classes); ?>"<?= attributes(['open' => $task['status'] !== 'done']); ?>>
-            <summary class="<?= e($summary_classes); ?>">
-              <span class="<?= e($toggle_classes); ?>" aria-hidden="true">
-                <?php component('icon', ['name' => 'chevron-right', 'size' => 'sm', 'class' => $chevron_classes]); ?>
-              </span>
-              <h3 class="min-w-0 py-1 text-label text-strong"><?= e($task['title']); ?></h3>
-              <?php component('badge', $status_badge($task['status']) + ['class' => 'mt-0.5 ml-auto shrink-0']); ?>
-            </summary>
-            <div class="-mt-inset pb-row-y-lg pl-9"><?= $task_body; ?></div>
-          </details>
-        </li>
+        <?php $render_task($task, $task['status'] !== 'done'); ?>
       <?php endforeach; ?>
     </ul>
   <?php endif; ?>
@@ -190,30 +213,24 @@ $chevron_classes = class_names(
 <?php // In the content, not the card description, so the count beside the title does not narrow it on phones. ?>
 <?php ob_start(); ?>
 <p class="-mt-inset">
-  Start after the UI review, fixes and component checks are complete.
-  Build a landing page first, with a live preview and copyable PHP for each section.
+  One task for each block. Start with the library and the Hero, then finish Marketing as one landing page.
 </p>
-<ul class="mt-item grid gap-item">
-  <?php foreach ($plan['blocks'] as $category => $blocks): ?>
-    <li>
-      <div class="flex items-center justify-between gap-related">
-        <h3 class="text-group-title text-strong"><?= e($category); ?></h3>
-        <?= $count_text(count(array_keys($blocks, 'done', true)), count($blocks)); ?>
+<?php // Negative margins take the dividers to the card edges. Only a task in progress or blocked starts open. ?>
+<div class="-mx-(--card-spacing) mt-item divide-y divide-border border-t border-border">
+  <?php foreach ($plan['blocks'] as $group => $group_tasks): ?>
+    <section>
+      <div class="<?= e($group_classes); ?>">
+        <h3 class="text-group-title text-strong"><?= e($group); ?></h3>
+        <?= $count_text($count_done($group_tasks), count($group_tasks)); ?>
       </div>
-      <ul class="mt-tight flex flex-wrap gap-related">
-        <?php foreach ($blocks as $name => $status): ?>
-          <li>
-            <?php component('badge', [
-              'label'   => $name . ($status === 'planned' ? '' : ' · ' . $states[$status][0]),
-              'variant' => $states[$status][1],
-              'dot'     => $status !== 'planned',
-            ]); ?>
-          </li>
+      <ul class="divide-y divide-border border-t border-border">
+        <?php foreach ($group_tasks as $task): ?>
+          <?php $render_task($task, in_array($task['status'], ['active', 'blocked'], true), true); ?>
         <?php endforeach; ?>
       </ul>
-    </li>
+    </section>
   <?php endforeach; ?>
-</ul>
+</div>
 <?php $blocks_content = ob_get_clean(); ?>
 
 <?php ob_start(); ?>
@@ -281,7 +298,7 @@ $chevron_classes = class_names(
       <?php component('card', [
         'title'         => 'Phase 2 · Blocks library',
         'heading_level' => 2,
-        'header_action' => $count_text($blocks_done, count($block_states)),
+        'header_action' => $count_text($count_done($block_tasks), count($block_tasks)),
         'content'       => $blocks_content,
       ]); ?>
     </section>

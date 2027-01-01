@@ -10,8 +10,8 @@ app's base URL. The route is available to loopback requests only. Keep sensitive
 1. Edit the sprint name, review date and tasks in `roadmap.php`. Put the most important work first.
 2. Set each task to `planned`, `active`, `blocked` or `done`. Include the reason for a block in the detail.
 3. List the work in a task under `work`, one line per item. Use one task per component.
-4. Give each task the next free `code` for its type: `COMP-` for a component, `REV-` for a review.
-   Keep the code when the task moves, and never reuse it.
+4. Give each task the next free `code` for its type: `COMP-` for a component, `REV-` for a review,
+   `BLOCK-` for a block. Keep the code when the task moves, and never reuse it.
 5. Record the result of a completed task in its detail. Refresh the dashboard to check the totals.
 6. Keep future work under `later`. Move it into `tasks` when it enters the sprint.
 
@@ -80,19 +80,19 @@ and isolate form groups so interacting with one demo cannot change another.
 
 ## Phase 2 · Blocks library
 
-Start after the UI review is complete, confirmed issues are resolved and the components in scope
-have passed their documentation, accessibility and responsive checks. Sprint completion alone only
-measures the review. Keep the block plan separate under `blocks` in [the roadmap](roadmap.php).
+This phase runs beside the remaining UI review tasks. Fix a component problem in the component, not in the block
+that found it. Each block is one task under `blocks` in [the roadmap](roadmap.php), in its group. These tasks have the
+same fields as sprint tasks, and their own count on the dashboard.
 
 A block is a reusable page section composed of Acuan components and tokens. Use
 [Shadcn Space](https://shadcnspace.com/blocks) as a reference for browsing by use case.
 Keep layouts original, brand-neutral and compatible with PHP 7.4 and Tailwind.
 
-1. Start with Marketing. Assemble the six proposed sections into one landing page to check spacing,
-   heading order and navigation across sections.
+1. Build the library together with the Hero, then the rest of Marketing. Assemble the six sections into one landing
+   page to check spacing, heading order and navigation across sections.
 2. Organize the library by category. Give each block a responsive preview, copyable PHP,
    sample data and a list of required components. Use the existing docs and showcase as starting points.
-3. Expand into Dashboard UI, Ecommerce and Applications. Add variants when a different layout solves
+3. Expand into Ecommerce, Dashboard UI and Applications. Add variants when a different layout solves
    a distinct use case.
 
 Use the sprint status names for each block. Mark it done once its preview and copied example work

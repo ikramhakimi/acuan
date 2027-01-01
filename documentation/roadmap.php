@@ -3,7 +3,7 @@
 return [
   'sprint'     => 'Sprint 01',
   'goal'       => 'Components first, then UI review',
-  'reviewed'   => '2026-12-30',
+  'reviewed'   => '2027-01-02',
   'tasks'      => [
     [
       'code'   => 'COMP-001',
@@ -172,27 +172,209 @@ return [
     'Timeline'     => 'Show order history or account activity.',
   ],
   'blocks'     => [
-    'Marketing'    => [
-      'Navbar'   => 'planned',
-      'Hero'     => 'planned',
-      'Features' => 'planned',
-      'FAQ'      => 'planned',
-      'CTA'      => 'planned',
-      'Footer'   => 'planned',
+    'Library'      => [
+      [
+        'code'   => 'BLOCK-001',
+        'title'  => 'Build the library and block preview',
+        'status' => 'planned',
+        'detail' => 'Browse blocks by group, see each at three widths and copy its code. Build it together with the Hero.',
+        'work'   => [
+          'Add /docs/blocks and a page for each group, and list only blocks that exist',
+          'Keep one file per block, with its sample data on top',
+          'Record when to use each block, when not to, and the components it uses',
+          'Show a bare page in a frame, with desktop, tablet, phone and full screen',
+          'Show the code from the real block file, with a copy button',
+        ],
+      ],
     ],
-    'Dashboard UI' => [
-      'App shell'     => 'planned',
-      'Stats summary' => 'planned',
-      'Data table'    => 'planned',
+    'Marketing'    => [
+      [
+        'code'   => 'BLOCK-002',
+        'title'  => 'Hero',
+        'status' => 'planned',
+        'detail' => 'The first block. It tests the library before more blocks are built.',
+        'work'   => [
+          'Design one strong idea, not a card made larger',
+          'Keep large type and section spacing local to the block',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-003',
+        'title'  => 'Navbar',
+        'status' => 'planned',
+        'detail' => 'Site navigation with a submenu, a main action and a phone menu.',
+        'work'   => [
+          'Compose it from Nav menu and Drawer',
+          'Check it above a light and a dark hero',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-004',
+        'title'  => 'Features',
+        'status' => 'planned',
+        'detail' => 'Explains what the product does, with more than a row of icons.',
+        'work'   => [
+          'Give the main feature more weight than the rest',
+          'Use pictures or real interface parts',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-005',
+        'title'  => 'FAQ',
+        'status' => 'planned',
+        'detail' => 'Answers the questions that stop someone from buying.',
+        'work'   => [
+          'Compose it from Accordion',
+          'Add a way to ask a question that is not listed',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-006',
+        'title'  => 'CTA',
+        'status' => 'planned',
+        'detail' => 'One clear action near the end of a page.',
+        'work'   => [
+          'Keep one message and one main action',
+          'Make it stand apart from the sections around it',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-007',
+        'title'  => 'Footer',
+        'status' => 'planned',
+        'detail' => 'Links, contact details and legal text at the end of every page.',
+        'work'   => [
+          'Group the links with headings',
+          'Keep the groups easy to scan on phones',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-008',
+        'title'  => 'Landing page',
+        'status' => 'planned',
+        'detail' => 'All six Marketing blocks on one page, to check them together.',
+        'work'   => [
+          'Check the heading order, spacing and change of background between sections',
+          'Check that navigation links reach their sections',
+          'Propose tokens for large type and section spacing, based on what the page needs',
+        ],
+      ],
     ],
     'Ecommerce'    => [
-      'Product grid'   => 'planned',
-      'Product detail' => 'planned',
-      'Cart summary'   => 'planned',
+      [
+        'code'   => 'BLOCK-009',
+        'title'  => 'Product grid',
+        'status' => 'planned',
+        'detail' => 'Browse and filter products. Start from the also-like and filters patterns.',
+        'work'   => [
+          'Show sale, sold out and no results states',
+          'Move the filters into a drawer on phones',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-010',
+        'title'  => 'Product detail',
+        'status' => 'planned',
+        'detail' => 'Pictures, choices, price and add to cart. Start from the product patterns.',
+        'work'   => [
+          'Show the selected choice and its stock',
+          'Keep the main action easy to reach on phones',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-011',
+        'title'  => 'Cart summary',
+        'status' => 'planned',
+        'detail' => 'Items, quantities and totals. Start from the cart pattern.',
+        'work'   => [
+          'Update the totals when a quantity changes',
+          'Show an empty cart',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-012',
+        'title'  => 'Checkout',
+        'status' => 'planned',
+        'detail' => 'Address, delivery and payment steps. Start from the checkout address pattern.',
+        'work'   => [
+          'Show errors beside their fields',
+          'Keep the order total visible, and never take a real payment',
+        ],
+      ],
+    ],
+    'Dashboard UI' => [
+      [
+        'code'   => 'BLOCK-013',
+        'title'  => 'App shell',
+        'status' => 'planned',
+        'detail' => 'Sidebar, page header and content area for an app.',
+        'work'   => [
+          'Compose it from Sidebar and Breadcrumb',
+          'Open the sidebar from a button on phones',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-014',
+        'title'  => 'Stats summary',
+        'status' => 'planned',
+        'detail' => 'Key numbers and how they changed. Start from the stats patterns.',
+        'work'   => [
+          'Compose it from Stat and Chart',
+          'Show a loading state and a period with no data',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-015',
+        'title'  => 'Data table',
+        'status' => 'planned',
+        'detail' => 'Search, filter and page through records. Start from the orders pattern.',
+        'work'   => [
+          'Add search, a status filter, row actions and pagination',
+          'Show no results, and keep it readable at 390px',
+        ],
+      ],
     ],
     'Applications' => [
-      'Sign in'          => 'planned',
-      'Account settings' => 'planned',
+      [
+        'code'   => 'BLOCK-016',
+        'title'  => 'Sign in',
+        'status' => 'planned',
+        'detail' => 'Sign in and verify a code. Start from the sign in and verify patterns.',
+        'work'   => [
+          'Show a wrong password and an expired code',
+          'Link to password reset and account creation',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-017',
+        'title'  => 'Account settings',
+        'status' => 'planned',
+        'detail' => 'Profile, password and notification settings.',
+        'work'   => [
+          'Group settings by topic, with a clear save action',
+          'Show saved, error and unsaved states',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-018',
+        'title'  => 'Board',
+        'status' => 'planned',
+        'detail' => 'Tasks in columns by status. Start from the board pattern.',
+        'work'   => [
+          'Move a task by keyboard as well as by drag',
+          'Show an empty column',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-019',
+        'title'  => 'Chat',
+        'status' => 'planned',
+        'detail' => 'Conversations and messages. Start from the chat pattern.',
+        'work'   => [
+          'Show sending, failed and unread messages',
+          'Show the list and the conversation one at a time on phones',
+        ],
+      ],
     ],
   ],
   'gallery'    => [
