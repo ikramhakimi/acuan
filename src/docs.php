@@ -347,12 +347,18 @@ function block_groups(): array
       'blocks'      => [
         'faq'    => [
           'title'       => 'FAQ',
-          'description' => 'Answers the questions that stop someone from buying, in four views, with a form for the rest.',
+          'description' => 'Answers the questions that stop someone from buying, in ten views, with a form for the rest.',
           'views'       => [
-            'split'  => ['Split view', 'The heading and the person who replies, beside about six questions.'],
-            'topics' => ['Topics view', 'Many questions in topics, with a menu that follows the page and a search.'],
-            'open'   => ['Open view', 'Every answer in large type, with nothing to open.'],
-            'order'  => ['Order view', 'A receipt beside the questions. The open question marks its line.'],
+            'split'   => ['Split view', 'The heading and the person who replies, beside about six questions.'],
+            'topics'  => ['Topics view', 'Many questions in topics, with a menu that follows the page and a search.'],
+            'open'    => ['Open view', 'Every answer in large type, with nothing to open.'],
+            'order'   => ['Order view', 'A receipt beside the questions. The open question marks its line.'],
+            'tabs'    => ['Tabs view', 'One narrow column, with a tab for each topic.'],
+            'photo'   => ['Photo view', 'A large picture with the contact on it, beside the questions.'],
+            'help'    => ['Help center view', 'A search, cards of topics and popular questions. Each topic opens in their place.'],
+            'journey' => ['Journey view', 'Questions along a line, from before the order to years later.'],
+            'hotspot' => ['Hotspot view', 'Numbers on a picture of the product. Each one opens the question about that part.'],
+            'finder'  => ['Finder view', 'Two questions about what happened, then what to do next.'],
           ],
           'use'         => [
             'People stop before they buy, because they are not sure about delivery, returns or how something works.',
@@ -360,6 +366,11 @@ function block_groups(): array
             'Use the topics view on a help page, with more than ten questions.',
             'Use the open view when each answer fits in a few words.',
             'Use the order view after the payment, to explain what people paid.',
+            'Use the tabs or photo view when the page needs something short and simple.',
+            'Use the help center view as the start of a help page, when people come with a question of their own.',
+            'Use the journey view for anything that happens in steps, such as an order, a booking or a treatment.',
+            'Use the hotspot view on a product page, when the questions are about parts people can see.',
+            'Use the finder view when the answer depends on what happened, such as a return or a repair.',
           ],
           'avoid'       => [
             'Everyone needs the answer, such as the price of delivery. Show it where people decide.',

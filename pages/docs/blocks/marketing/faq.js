@@ -1,10 +1,13 @@
-// Runs the FAQ block: search, links to a question, feedback, the marked line of the receipt, and a form that acts out
-// sending. Nothing is sent or saved. Required hooks: .js-faq around everything. .js-faq-answer with an ID inside the
-// panel of each question, and .js-faq-text on its text. Optional: data-keywords on the answer, with other words to find
-// it by. In each answer: -copy, and -feedback with -feedback-question, -yes, -no, -thanks and -sorry. Search: a -search
-// form with one field, -count, -status, -results, -empty, -clear and -ask-search. Topics: a -topic with an ID, and a
-// -menu with a -menu-link to that ID and a -menu-count inside. Receipt: -line with data-question="<answer ID>". Form:
-// -form in a dialog, with fields named faq_question and faq_email, -form-send, -suggestions (-list, -template,
+// Runs the FAQ block: search, links to a question, feedback, the marked line or pin, and a form that acts out sending.
+// Nothing is sent or saved.
+// Required hooks: .js-faq around everything. .js-faq-answer with an ID inside the panel of each question, and
+// .js-faq-text on its text. Optional: data-keywords on the answer, with other words to find it by.
+// In each answer: -copy, and -feedback with -feedback-question, -yes, -no, -thanks and -sorry.
+// Search: a -search form with one field, -count, -status, -results, -empty, -clear and -ask-search. A -topic with an ID.
+// Menu of topics: a -menu with a -menu-link to the ID of each topic, and a -menu-count inside.
+// Places: -place with an ID on each part that shows alone, with data-shown on the first, and -place-title inside.
+// Receipt or picture: -line with data-question="<answer ID>".
+// Form: -form in a dialog, with fields named faq_question and faq_email, -form-send, -suggestions (-list, -template,
 // -status), and -done with -done-message and -done-email.
 import { set_button_loading } from "../../../../components/button/button.js";
 import { show_toast } from "../../../../components/toast/toast.js";
@@ -68,7 +71,7 @@ function set_marked_text(element, text, pattern) {
 
 /* Search. Returns a function that clears it. */
 
-function init_search(root, questions) {
+function init_search(root, questions, places) {
   const form = root.querySelector(".js-faq-search");
   if (!form) return () => {};
 
@@ -115,10 +118,12 @@ function init_search(root, questions) {
     topics.forEach(({ topic, link }) => {
       const topic_matches = topic.querySelectorAll("details:not([hidden])").length;
       topic.hidden = topic_matches === 0;
+      if (!link) return; // The help view has no menu.
       link.parentElement.hidden = topic_matches === 0;
       link.querySelector(".js-faq-menu-count").textContent = topic_matches;
     });
 
+    places.set_searching(words.length > 0);
     const total = count_text(questions.length);
     const text = words.length > 0 ? `${matches} of ${total}` : total;
     count.textContent = text;
@@ -153,6 +158,37 @@ function init_search(root, questions) {
   return clear;
 }
 
+/* Places: one part of the block shows at a time. A search shows all of them but the first, which is the start. */
+
+function init_places(root) {
+  const places = [...root.querySelectorAll(".js-faq-place")];
+  let current = places[0];
+  let is_searching = false;
+
+  function update() {
+    places.forEach((place) => {
+      place.toggleAttribute("data-shown", is_searching ? place !== places[0] : place === current);
+    });
+  }
+
+  return {
+    find: (hash) => (hash === "" ? places[0] : places.find((place) => `#${place.id}` === hash)),
+    show(place) {
+      current = place;
+      update();
+    },
+    show_around(element) {
+      const place = places.find((other) => other.contains(element));
+      if (place) this.show(place);
+    },
+    set_searching(value) {
+      is_searching = value;
+      root.toggleAttribute("data-searching", value);
+      update();
+    },
+  };
+}
+
 /* Menu: marks the last topic that reached the top part of the screen, and keeps its link in view. */
 
 function init_menu(root) {
@@ -179,13 +215,21 @@ function init_menu(root) {
   window.addEventListener("scroll", update, { passive: true });
 }
 
-/* Links: a link to a question opens it. */
+/* Links: a link to a question opens it, and a link to a place shows it. */
 
-function init_links(root, questions, clear_search) {
+function init_links(root, questions, clear_search, places) {
   const find_question = (hash) => questions.find(({ answer }) => `#${answer.id}` === hash);
 
-  async function open_question({ details }, block) {
+  // The question can be out of the search results, in another place, or in another tab.
+  function reveal(details) {
     if (details.hidden) clear_search();
+    places.show_around(details);
+    const panel = details.closest('[role="tabpanel"][hidden]');
+    if (panel) document.getElementById(panel.getAttribute("aria-labelledby")).click();
+  }
+
+  async function open_question({ details }, block) {
+    reveal(details);
     details.open = true;
     // Another question may be closing above this one, which moves it.
     await new Promise(requestAnimationFrame);
@@ -195,7 +239,20 @@ function init_links(root, questions, clear_search) {
 
   function open_location() {
     const question = find_question(location.hash);
+    const place = places.find(location.hash);
     if (question) open_question(question, "start");
+    if (!place) return;
+
+    clear_search();
+    places.show(place);
+    return place;
+  }
+
+  // The link that was pressed is gone, so focus goes to the title of the new place.
+  function follow_location() {
+    const title = open_location()?.querySelector(".js-faq-place-title");
+    title?.focus({ preventScroll: true });
+    title?.scrollIntoView({ block: "nearest" });
   }
 
   root.addEventListener("click", (event) => {
@@ -207,12 +264,12 @@ function init_links(root, questions, clear_search) {
     history.pushState(null, "", link.hash);
     // Closing returns focus to the button that opened the dialog, so the question takes it after that.
     link.closest("dialog")?.close();
-    if (question.details.hidden) clear_search();
+    reveal(question.details);
     question.details.querySelector("summary").focus({ preventScroll: true });
     open_question(question, "nearest");
   });
 
-  window.addEventListener("hashchange", open_location);
+  window.addEventListener("hashchange", follow_location);
   open_location();
 }
 
@@ -324,12 +381,12 @@ function init_form(root, questions) {
 function init_faq(root) {
   const questions = read_questions(root);
 
-  init_form(root, questions);
-  if (questions.length === 0) return;
+  const places = init_places(root);
 
-  const clear_search = init_search(root, questions);
+  init_form(root, questions);
+  const clear_search = init_search(root, questions, places);
   init_menu(root);
-  init_links(root, questions, clear_search);
+  init_links(root, questions, clear_search, places);
 
   root.addEventListener("click", (event) => {
     const button = event.target.closest("button");
@@ -339,7 +396,7 @@ function init_faq(root) {
     if (button.matches(".js-faq-feedback-no")) give_feedback(button, "sorry");
   });
 
-  // The toggle event does not bubble, so listen in the capture phase.
+  // A line of the receipt, or a pin on the picture. The toggle event does not bubble, so listen in the capture phase.
   root.addEventListener("toggle", ({ target }) => {
     const answer = target.querySelector?.(".js-faq-answer");
     const line = answer && root.querySelector(`.js-faq-line[data-question="${CSS.escape(answer.id)}"]`);

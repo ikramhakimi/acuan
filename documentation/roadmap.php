@@ -352,7 +352,7 @@ return [
         'title'  => 'FAQ',
         'status' => 'active',
         'link'   => 'docs/blocks/marketing/faq',
-        'detail' => 'Four views: split, topics, open and order. Started from the questions pattern and the receipt. '
+        'detail' => 'Ten views: split, topics, open, order, tabs, photo, help center, journey, hotspot and finder. '
           . 'Ready to review.',
         'work'   => [
           'Compose it from Accordion, with the heading and contact beside the questions in the split view',
@@ -366,6 +366,11 @@ return [
           'Ask if an answer helped, and offer contact when it did not',
           'Ask a question that is not listed in a short form, and say when a reply comes',
           'Suggest answers while people write their question',
+          'Show a short FAQ in tabs, and one beside a picture',
+          'Start a help center with cards of topics and popular questions, and open each topic in their place',
+          'Follow the order from before the purchase to years later in the journey view',
+          'Number the parts of a product on its picture in the hotspot view',
+          'Ask what happened and end with what to do next in the finder view',
         ],
       ],
       [
