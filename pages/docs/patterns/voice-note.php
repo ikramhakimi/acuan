@@ -28,7 +28,7 @@ $layers = ['text-field' => '', 'text-primary' => '[clip-path:inset(0_calc(100%-v
   <div class="flex items-center gap-related">
     <?php include __DIR__ . '/player-toggle.php'; ?>
     <?php component('button', ['label' => 'Stop', 'icon' => 'square', 'icon_only' => true, 'size' => 'lg', 'shape' => 'pill', 'variant' => 'secondary', 'class' => 'js-player-start']); ?>
-    <?php component('button', ['label' => 'Record', 'icon' => 'circle-dot', 'variant' => 'secondary', 'size' => 'lg', 'class' => 'ml-auto text-danger']); ?>
+    <?php component('button', ['label' => 'Record', 'icon' => 'circle-dot', 'variant' => 'secondary', 'size' => 'lg', 'class' => 'ml-auto']); ?>
   </div>
 </div>
 <?= $pattern_card(['content' => ob_get_clean()]); ?>
