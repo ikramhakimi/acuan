@@ -1,11 +1,11 @@
 <?php
 /** Showcase scene: an app dashboard. Sample data only. */
 $people = [
-  'alex'  => ['name' => 'Alex Tan', 'src' => url('images/avatars/female-01.jpeg')],
-  'sam'   => ['name' => 'Sam Lee', 'src' => url('images/avatars/male-01.jpeg')],
-  'kim'   => ['name' => 'Kim Wong', 'src' => url('images/avatars/female-02.jpeg')],
-  'robin' => ['name' => 'Robin Shah', 'src' => url('images/avatars/male-02.jpeg')],
-  'jamie' => ['name' => 'Jamie Lim', 'src' => url('images/avatars/female-03.jpeg')],
+  'aisyah'   => sample_person('aisyah'),
+  'oliver'   => sample_person('oliver'),
+  'mei_ling' => sample_person('mei_ling'),
+  'arjun'    => sample_person('arjun'),
+  'salmah'   => sample_person('salmah'),
 ];
 
 $stats = [
@@ -24,29 +24,29 @@ $project_columns = [
 
 $project_tabs = [
   'Active'    => [
-    ['Website refresh', 'Alex Tan', '14 January', '$12,400'],
-    ['Mobile app launch', 'Sam Lee', '28 January', '$38,000'],
-    ['Customer survey', 'Kim Wong', '3 February', '$4,250'],
-    ['Office move', 'Robin Shah', '20 February', '$21,900'],
-    ['Help center rewrite', 'Jamie Lim', '27 February', '$7,600'],
-    ['Partner portal', 'Sam Lee', '6 March', '$29,500'],
-    ['Billing upgrade', 'Alex Tan', '13 March', '$16,200'],
-    ['Security review', 'Robin Shah', '20 March', '$9,800'],
-    ['Spring campaign', 'Kim Wong', '2 April', '$18,300'],
-    ['Data migration', 'Sam Lee', '10 April', '$24,000'],
-    ['Staff training', 'Jamie Lim', '24 April', '$5,400'],
-    ['Product photos', 'Kim Wong', '8 May', '$3,900'],
+    ['Website refresh', 'Aisyah Rahman', '14 January', '$12,400'],
+    ['Mobile app launch', 'Oliver Hughes', '28 January', '$38,000'],
+    ['Customer survey', 'Mei Ling Tan', '3 February', '$4,250'],
+    ['Office move', 'Arjun Pillai', '20 February', '$21,900'],
+    ['Help center rewrite', 'Salmah Idris', '27 February', '$7,600'],
+    ['Partner portal', 'Oliver Hughes', '6 March', '$29,500'],
+    ['Billing upgrade', 'Aisyah Rahman', '13 March', '$16,200'],
+    ['Security review', 'Arjun Pillai', '20 March', '$9,800'],
+    ['Spring campaign', 'Mei Ling Tan', '2 April', '$18,300'],
+    ['Data migration', 'Oliver Hughes', '10 April', '$24,000'],
+    ['Staff training', 'Salmah Idris', '24 April', '$5,400'],
+    ['Product photos', 'Mei Ling Tan', '8 May', '$3,900'],
   ],
   'Completed' => [
-    ['Annual report', 'Jamie Lim', '12 December', '$6,800'],
-    ['Team handbook', 'Alex Tan', '5 December', '$1,500'],
+    ['Annual report', 'Salmah Idris', '12 December', '$6,800'],
+    ['Team handbook', 'Aisyah Rahman', '5 December', '$1,500'],
   ],
 ];
 
 $updates = [
-  ['person' => 'sam', 'text' => 'moved Mobile app launch to testing', 'status' => ['label' => 'In testing', 'variant' => 'info']],
-  ['person' => 'kim', 'text' => 'sent the survey to 240 customers', 'status' => ['label' => 'Sent', 'variant' => 'success']],
-  ['person' => 'robin', 'text' => 'is waiting for the lease to be signed', 'status' => ['label' => 'Waiting', 'variant' => 'warning']],
+  ['person' => 'oliver', 'text' => 'moved Mobile app launch to testing', 'status' => ['label' => 'In testing', 'variant' => 'info']],
+  ['person' => 'mei_ling', 'text' => 'sent the survey to 240 customers', 'status' => ['label' => 'Sent', 'variant' => 'success']],
+  ['person' => 'arjun', 'text' => 'is waiting for the lease to be signed', 'status' => ['label' => 'Waiting', 'variant' => 'warning']],
 ];
 
 $sidebar_groups = [
@@ -137,7 +137,7 @@ foreach ($project_tabs as $label => $rows) {
   ]); ?>
   <div class="flex flex-wrap items-center justify-between gap-item">
     <div class="grid gap-tight">
-      <h3 class="text-card-title text-strong">Good morning, Alex</h3>
+      <h3 class="text-card-title text-strong">Good morning, Aisyah</h3>
       <p class="text-muted">Three tasks are due today.</p>
     </div>
     <div class="flex flex-wrap items-center gap-related">
@@ -180,9 +180,9 @@ foreach ($project_tabs as $label => $rows) {
   'header'      => ['title' => 'Example workspace', 'description' => 'Team plan', 'icon' => 'shapes', 'href' => '#dashboard'],
   'groups'      => $sidebar_groups,
   'footer'      => [
-    'title'       => 'Alex Tan',
-    'description' => 'alex@example.com',
-    'avatar'      => $people['alex'],
+    'title'       => 'Aisyah Rahman',
+    'description' => 'aisyah@example.com',
+    'avatar'      => $people['aisyah'],
     'menu'        => [
       'id'    => 'showcase-sidebar-user',
       'items' => [['label' => 'Account', 'icon' => 'user'], ['label' => 'Notifications', 'icon' => 'bell']],

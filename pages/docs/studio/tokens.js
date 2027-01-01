@@ -9,7 +9,7 @@ const NO_SHADOW = "0 0 #0000";
 
 // Control sizes, indents and gutters are left out: they line up with icons, touch areas and the page edge.
 const DENSITY_TOKENS = [
-  "row-y-md", "row-y-lg", "inset", "container", "container-lg", "container-xl", "page-y", "item", "group", "section",
+  "row-y-md", "row-y-lg", "inset", "container", "container-md", "container-lg", "container-xl", "page-y", "item", "group", "section",
 ].map((name) => `--spacing-${name}`);
 const DENSITIES = { tight: 0.75, roomy: 1.25 };
 

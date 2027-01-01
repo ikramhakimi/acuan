@@ -16,15 +16,15 @@ $toast = [
 
 $messages = [
   [
-    'name'    => 'Sam Lee',
-    'avatar'  => ['name' => 'Sam Lee', 'src' => url('images/avatars/male-01.jpeg')],
+    'name'    => 'Oliver Hughes',
+    'avatar'  => sample_person('oliver'),
     'bubbles' => [['text' => 'Can we move the review to Thursday?']],
   ],
   [
     'name'      => 'You',
     'hide_name' => true,
     'align'     => 'end',
-    'avatar'    => ['name' => 'Alex Tan', 'src' => url('images/avatars/female-01.jpeg')],
+    'avatar'    => sample_person('aisyah'),
     'bubbles'   => [['text' => 'Thursday at 10:00 works. I will update the invite.']],
     'status'    => ['label' => 'Delivered'],
   ],
@@ -33,7 +33,7 @@ $messages = [
 $drawer_content = component_html('data-list', [
   'divided' => true,
   'items'   => [
-    ['label' => 'Owner', 'value' => 'Alex Tan'],
+    ['label' => 'Owner', 'value' => 'Aisyah Rahman'],
     ['label' => 'Due', 'value' => '14 January'],
     ['label' => 'Budget', 'value' => '$12,400'],
     ['label' => 'State', 'content' => component_html('badge', ['label' => 'On track', 'variant' => 'success'])],
@@ -106,7 +106,7 @@ $drawer_content = component_html('data-list', [
       <?php foreach ($messages as $message): ?>
         <?php component('message', $message); ?>
       <?php endforeach; ?>
-      <?php component('shimmer', ['text' => 'Sam is typing…']); ?>
+      <?php component('shimmer', ['text' => 'Oliver is typing…']); ?>
     </div>
   </div>
 

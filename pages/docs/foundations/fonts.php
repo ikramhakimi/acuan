@@ -13,6 +13,24 @@ $families = [
 // Surface => [surface class, strong, base and muted text class].
 $text_colors = text_color_pairs();
 
+// Rule => [title on top of a card, title of an article, product or similar].
+$card_title_rules = [
+  'Role'        => ['text-card-title', 'text-card-title text-pretty'],
+  'Lines'       => ['One', 'Two at most. Add line-clamp-2 when people write the title.'],
+  'Length'      => ['2 to 4 words, up to 28 characters. Up to 20 beside a button.', 'Up to 50 characters'],
+  'Wording'     => ['Name the subject: “Team members”, not “Manage your team members”', 'Say what the reader gets'],
+  'Description' => ['Takes what does not fit in the title', 'One or two sentences'],
+];
+
+ob_start();
+?>
+<div class="grid gap-related">
+  <h3 class="max-w-56 text-card-title text-pretty text-strong">How to style a shelf you use every day</h3>
+  <p class="leading-content">Start with the things you reach for, then leave a third of the space empty.</p>
+</div>
+<?php
+$story_html = ob_get_clean();
+
 // Full class names, so Tailwind can find them.
 $type_sizes = [
   'xs'   => 'text-xs',
@@ -133,6 +151,53 @@ $type_sizes = [
       </div>
     </div>
   </div>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title scroll-mt-group text-section-title text-strong" id="card-titles">Card titles</h2>
+  <p class="docs-section-description mt-tight leading-content text-body">
+    Every title in a card is text-card-title. Its line height is tight (16px / 20px), so there is little empty space above it and two lines read as one title.
+  </p>
+  <div class="docs-sample mt-item grid items-start gap-item rounded-container border border-border bg-background p-container sm:grid-cols-2">
+    <div class="grid gap-related">
+      <p class="text-hint text-muted">On top of a card: one line</p>
+      <?php component('card', [
+        'title'         => 'Team members',
+        'description'   => 'Manage who has access to this workspace.',
+        'header_action' => component_html('button', ['label' => 'Invite', 'variant' => 'secondary']),
+      ]); ?>
+    </div>
+    <div class="grid gap-related">
+      <p class="text-hint text-muted">Title of an article or product: up to two lines</p>
+      <?php component('card', ['content' => $story_html]); ?>
+    </div>
+  </div>
+  <div class="docs-card-titles mt-item overflow-x-auto outline-ring focus-visible:outline-2" tabindex="0" role="region" aria-label="Rules for card titles">
+    <table class="w-full min-w-medium">
+      <thead class="border-b border-border text-hint text-muted">
+        <tr>
+          <th class="py-row-y-sm pr-item text-left font-normal" scope="col">Rule</th>
+          <th class="py-row-y-sm pr-item text-left font-normal" scope="col">On top of a card</th>
+          <th class="py-row-y-sm text-left font-normal" scope="col">Article, product and similar</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-border border-b border-border">
+        <?php foreach ($card_title_rules as $rule => [$on_top, $story]): ?>
+          <tr class="align-top">
+            <th class="py-row-y-md pr-item text-left font-medium text-strong" scope="row"><?= e($rule); ?></th>
+            <td class="py-row-y-md pr-item"><?= e($on_top); ?></td>
+            <td class="py-row-y-md"><?= e($story); ?></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
+    <li>Do not use text-section-title or text-page-title for a card title. They are made for the space of a page, so two lines drift apart.</li>
+    <li>Two exceptions may use text-page-title, on one line: a feature card beside a large picture, and a card that is the whole page, such as sign in.</li>
+    <li>A title without a description lines up with the middle of its button or badge. With a description, both start at the top.</li>
+    <li>If a title does not fit, rewrite it before you change its size.</li>
+  </ul>
 </section>
 
 <section class="docs-section mt-section">

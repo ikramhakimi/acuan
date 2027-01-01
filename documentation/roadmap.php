@@ -160,12 +160,15 @@ return [
     'Progress'   => ['P2', 'done', 'Shows completion for uploads and quizzes. Quiz keeps its own question bar.'],
     'Stepper'    => ['P3', 'done', 'Show the current step in a multi-step form.'],
     'Collapse'   => ['P3', 'done', 'Show or hide one section, such as advanced options or long text.'],
+    'Chart'      => ['P2', 'done', 'Show a trend, a comparison or the parts of a whole.'],
+    'Stat'       => ['P2', 'done', 'Show one important number and how it changed.'],
+    'Calendar'   => ['P2', 'done', 'Choose one date in a booking or a form.'],
+    'Input OTP'  => ['P3', 'done', 'Enter a verification code during sign-in.'],
+    'Rating'     => ['P3', 'done', 'Show a score in stars, or ask for one.'],
   ],
   'consider'   => [
     'Skeleton'     => 'Reserve space while product cards load.',
-    'Rating'       => 'Display customer ratings on product pages.',
     'Toggle group' => 'Switch between grid and list views.',
-    'Input OTP'    => 'Enter a verification code during sign-in.',
     'Timeline'     => 'Show order history or account activity.',
   ],
   'blocks'     => [

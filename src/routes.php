@@ -9,6 +9,7 @@ $routes = [
   '/dashboard/example-form'  => ['page' => 'dashboard/example-form', 'layout' => 'dashboard'],
   '/docs'                    => ['page' => 'docs/index', 'layout' => 'docs'],
   '/docs/overview'           => ['page' => 'docs/overview', 'layout' => 'docs'],
+  '/docs/patterns'           => ['page' => 'docs/patterns', 'layout' => 'showcase'],
   '/docs/showcase'           => ['page' => 'docs/showcase', 'layout' => 'showcase'],
   '/docs/studio'             => ['page' => 'docs/studio', 'layout' => 'studio'],
   '/docs/foundations'        => ['page' => 'docs/foundations', 'layout' => 'docs'],

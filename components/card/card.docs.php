@@ -41,6 +41,7 @@ return [
 CODE,
     'notes' => [
       'Use one card for one subject.',
+      'Keep the title to one line: two to four words, without a full stop. The rules are on the Fonts page, under Card titles.',
       'Do not put a card inside a card. Use a gap, a divider or an inset instead.',
       'content, media and header_action are raw HTML. Escape dynamic values with e().',
     ],
@@ -114,7 +115,7 @@ CODE,
     ],
     [
       'title'       => 'Padding',
-      'description' => 'md (16px) is the default. Use sm (12px) in dense grids, and lg (24px) for a card with a form, '
+      'description' => 'md (20px) is the default. Use sm (16px) in dense grids, and lg (24px) for a card with a form, '
         . 'or one that stands alone.',
       'items'       => [
         ['title' => 'Small', 'description' => 'padding: sm', 'padding' => 'sm'],
@@ -216,7 +217,7 @@ CODE,
     ['media', 'HTML string', "''", 'Image or other media above the header, flush with the edges.'],
     ['content', 'HTML string', "''", 'Raw HTML body. Escape dynamic values with e() first.'],
     ['actions', 'array', '[]', 'List of button props.'],
-    ['padding', 'string', "'md'", 'sm (12px), md (16px) or lg (24px). Sets the gaps too. sm has a smaller title.'],
+    ['padding', 'string', "'md'", 'sm (16px), md (20px) or lg (24px). Sets the gaps too. sm has a smaller title.'],
     ['tone', 'string', "'outline'", 'outline, plain or scene. Use outline in docs and dashboard.'],
     ['class', 'string', "''", 'Extra layout classes.'],
   ],

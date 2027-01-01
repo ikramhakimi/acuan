@@ -6,6 +6,7 @@
    @import "../components/accordion/accordion.css"; */
 @import "../components/field/field.css";
 @import "../components/progress/progress.css";
+@import "../components/rating/rating.css";
 @import "../components/shimmer/shimmer.css";
 
 /* A 1px edge drawn inside the element, on top of its picture. Takes no space.

@@ -21,8 +21,8 @@ $props = array_merge([
 ], $props);
 
 $paddings = [
-  'md' => '[--card-spacing:var(--spacing-container)]',
-  'sm' => '[--card-spacing:var(--spacing-inset)]',
+  'md' => '[--card-spacing:var(--spacing-container-md)]',
+  'sm' => '[--card-spacing:var(--spacing-container)]',
   'lg' => '[--card-spacing:var(--spacing-container-lg)]',
 ];
 
@@ -59,10 +59,13 @@ $card_classes = class_names(
   $props['class']
 );
 
+// A title alone lines up with the middle of its action. With a description, both start at the top.
+$header_align = $props['description'] === '' ? 'items-center' : 'items-start';
+
 $title_classes = class_names(
-  'card-title font-semibold',
+  'card-title',
   $strong_class,
-  $props['padding'] === 'sm' ? 'text-base' : 'text-lg'
+  $props['padding'] === 'sm' ? 'text-group-title' : 'text-card-title'
 );
 ?>
 <div class="<?= e($card_classes); ?>">
@@ -70,7 +73,7 @@ $title_classes = class_names(
     <div class="<?= e(class_names('card-media overflow-hidden', variant($media_radii, $props['tone']))); ?>"><?= $props['media']; ?></div>
   <?php endif; ?>
   <?php if ($has_header): ?>
-    <div class="card-header flex items-start justify-between gap-item px-(--card-spacing)">
+    <div class="<?= e(class_names('card-header flex justify-between gap-item px-(--card-spacing)', $header_align)); ?>">
       <div class="card-heading grid min-w-0 gap-tight">
         <?php if ($props['title'] !== '' && $props['heading_level'] === 2): ?>
           <h2 class="<?= e($title_classes); ?>"><?= e($props['title']); ?></h2>

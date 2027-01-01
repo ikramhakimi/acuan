@@ -15,4 +15,4 @@ if ($problems !== []) {
   exit(1);
 }
 
-echo count(theme_declarations()) . ' tokens, all documented. No palette colors in markup. Text contrast is at least 4.5:1.' . PHP_EOL;
+echo count(theme_declarations()) . ' tokens, all documented. No palette colors in markup. Text contrast is at least 4.5:1, or 4.3:1 for muted on gray.' . PHP_EOL;

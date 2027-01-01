@@ -26,12 +26,15 @@ function component_groups(): array
       'input-number'   => 'hash',
       'input-password' => 'eye-off',
       'file-upload'    => 'upload',
+      'input-otp'      => 'rectangle-ellipsis',
+      'calendar'       => 'calendar',
       'textarea'       => 'text-align-start',
       'select'         => 'chevrons-up-down',
       'combobox'       => 'search',
       'checkbox'       => 'square-check',
       'radio'          => 'circle-dot',
       'switch'         => 'toggle-right',
+      'rating'         => 'star',
       'slider'         => 'sliders-horizontal',
       'quiz'           => 'list-checks',
       'stepper'        => 'git-commit-horizontal',
@@ -54,6 +57,8 @@ function component_groups(): array
       'comparison' => 'columns-2',
     ],
     'Data display' => [
+      'chart'        => 'chart-column',
+      'stat'         => 'trending-up',
       'table'        => 'table',
       'data-list'    => 'list',
       'badge'        => 'tag',
@@ -271,6 +276,22 @@ function text_role_spec(string $classes, array $weights): string
   }
 
   return implode(', ', $sizes) . ', weight ' . $weight;
+}
+
+/** Sample people with a picture that fits the name: key => name, sex, age, race, look and picture (the file name). */
+function sample_people(): array
+{
+  $fields = ['picture', 'name', 'sex', 'age', 'race', 'look'];
+  return array_map(fn ($row) => array_combine($fields, $row), require APP_ROOT . '/pages/docs/partials/sample-people.php');
+}
+
+/** Avatar props of one sample person. Size: sm (96px), md (192px) or '' for the 600px file. */
+function sample_person(string $key, string $size = 'sm'): array
+{
+  $person = sample_people()[$key];
+  $suffix = $size !== '' ? '-' . $size : '';
+
+  return ['name' => $person['name'], 'src' => url('images/avatars/' . $person['picture'] . $suffix . '.jpeg')];
 }
 
 /**

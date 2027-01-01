@@ -48,7 +48,7 @@ $surface_rules = [
   </p>
   <div class="docs-sample mt-item rounded-container border border-border bg-background p-container">
     <div class="rounded-container border border-border bg-surface">
-      <div class="grid gap-item p-container">
+      <div class="grid gap-container-md p-container-md">
         <div class="grid gap-tight">
           <h3 class="text-card-title text-strong">Follow-up visit</h3>
           <p class="text-body">Title and description: gap-tight</p>
@@ -70,14 +70,14 @@ $surface_rules = [
           <p class="text-hint text-muted">Hints here use text-muted too.</p>
         </div>
       </div>
-      <div class="flex flex-wrap gap-related border-t border-border p-container">
+      <div class="flex flex-wrap gap-related border-t border-border p-container-md">
         <?php component('button', ['label' => 'Confirm']); ?>
         <?php component('button', ['label' => 'Reschedule', 'variant' => 'secondary']); ?>
       </div>
     </div>
   </div>
   <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
-    <li>The default card is gap-item between groups and p-container around them, both 16px. A large card uses gap-group and p-container-lg, both 24px.</li>
+    <li>A card has the same space around its content and between its groups: 20px by default, 16px when tight and 24px when large.</li>
     <li>Row dividers stop at the padding. The divider above the actions runs edge to edge, so it reads as stronger.</li>
     <li>Do not put a card in a card. Two borders this close compete with each other. For several panels under one heading, use Frame.</li>
   </ul>

@@ -1,12 +1,9 @@
 <?php
 
-$sample_people = [
-  ['name' => 'Alex Tan', 'src' => url('images/avatars/female-01.jpeg')],
-  ['name' => 'Sam Lee', 'src' => url('images/avatars/male-01.jpeg')],
-  ['name' => 'Kim Wong', 'src' => url('images/avatars/female-02.jpeg')],
-  ['name' => 'Robin Shah', 'src' => url('images/avatars/male-02.jpeg')],
-  ['name' => 'Jamie Lim', 'src' => url('images/avatars/female-03.jpeg')],
-];
+$sample_people = array_map(
+  fn ($key) => sample_person($key, 'md'),
+  ['aisyah', 'oliver', 'mei_ling', 'arjun', 'salmah']
+);
 
 return [
   'title'         => 'Avatar group',
@@ -22,10 +19,10 @@ return [
   'label' => 'Project members',
   'max'   => 3,
   'items' => [
-    ['name' => 'Alex Tan', 'src' => $photo_url],
-    ['name' => 'Sam Lee'],
-    ['name' => 'Kim Wong'],
-    ['name' => 'Robin Shah'],
+    ['name' => 'Aisyah Rahman', 'src' => $photo_url],
+    ['name' => 'Oliver Hughes'],
+    ['name' => 'Mei Ling Tan'],
+    ['name' => 'Arjun Pillai'],
   ],
 ]); ?>
 CODE,

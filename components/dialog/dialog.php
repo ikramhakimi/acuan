@@ -101,7 +101,7 @@ $dialog_attributes = [
     'size'      => 'sm',
     'icon'      => 'x',
     'icon_only' => true,
-    'class'     => '-mt-0.5 js-dialog-close',
+    'class'     => '-mt-1 js-dialog-close',
   ]); ?>
 </div>
 <?php if ($has_content): ?>

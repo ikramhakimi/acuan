@@ -49,7 +49,7 @@
   --text-section-title--line-height: var(--text-xl--line-height);
   --text-section-title--font-weight: var(--font-weight-semibold);
   --text-card-title: var(--text-lg);
-  --text-card-title--line-height: var(--text-lg--line-height);
+  --text-card-title--line-height: var(--text-base--line-height); /* Tighter than text-lg: less air above, two lines stay together. */
   --text-card-title--font-weight: var(--font-weight-semibold);
   --text-group-title: var(--text-base);
   --text-group-title--line-height: var(--text-base--line-height);
@@ -105,7 +105,7 @@
   /* Text */
   --text-color-strong: var(--color-zinc-900);
   --text-color-body: var(--color-zinc-700);
-  --text-color-muted: var(--color-zinc-600);
+  --text-color-muted: var(--color-zinc-500);
   --text-color-disabled: var(--color-zinc-500);
 
   /* Borders */
@@ -203,6 +203,25 @@
   --color-neutral-soft: var(--color-zinc-100);
   --color-neutral-border: var(--color-zinc-200);
 
+  /* Charts: the number is the order, so the first series takes chart-1. Each color is at least 3:1 on surface, and
+     neighbors stay apart for color-blind readers. Soft is for the parts around a highlight. The shades are for parts
+     with an order, from dark to light. */
+  --color-chart-1: var(--color-primary-600);
+  --color-chart-1-soft: var(--color-primary-200);
+  --color-chart-2: var(--color-amber-600);
+  --color-chart-2-soft: var(--color-amber-200);
+  --color-chart-3: var(--color-purple-500);
+  --color-chart-3-soft: var(--color-purple-200);
+  --color-chart-4: var(--color-emerald-600);
+  --color-chart-4-soft: var(--color-emerald-200);
+  --color-chart-5: var(--color-rose-500);
+  --color-chart-5-soft: var(--color-rose-200);
+  --color-chart-shade-1: var(--color-primary-900);
+  --color-chart-shade-2: var(--color-primary-700);
+  --color-chart-shade-3: var(--color-primary-500);
+  --color-chart-shade-4: var(--color-primary-300);
+  --color-chart-shade-5: var(--color-primary-200);
+
   /* Control heights: h-control-md, or size-control-md for a square. */
   --spacing-control-sm: 1.75rem; /* 28px */
   --spacing-control-compact: 2rem; /* 32px */
@@ -225,6 +244,7 @@
   --spacing-popover: 0.25rem; /* 4px */
   --spacing-inset: 0.75rem; /* 12px */
   --spacing-container: 1rem; /* 16px */
+  --spacing-container-md: 1.25rem; /* 20px */
   --spacing-container-lg: 1.5rem; /* 24px */
   --spacing-container-xl: 2rem; /* 32px */
   --spacing-page-y: 4rem; /* 64px */

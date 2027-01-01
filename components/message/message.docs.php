@@ -1,7 +1,7 @@
 <?php
 
 // Sample content based on the shadcn/ui message and bubble examples.
-$sample_photo = url('images/avatars/female-01.jpeg');
+$sample_photo = sample_person('aisyah')['src'];
 
 $long_text = <<<'TEXT'
 The accessibility review found two focus states that are too subtle.
@@ -42,25 +42,25 @@ return [
         'name'      => 'You',
         'hide_name' => true,
         'align'     => 'end',
-        'avatar'    => ['name' => 'Alex Tan', 'src' => $sample_photo],
+        'avatar'    => ['name' => 'Aisyah Rahman', 'src' => $sample_photo],
         'bubbles'   => [['text' => 'Deploying to production real quick.']],
       ],
       [
-        'name'    => 'Sam Lee',
-        'avatar'  => ['name' => 'Sam Lee'],
+        'name'    => 'Oliver Hughes',
+        'avatar'  => ['name' => 'Oliver Hughes'],
         'bubbles' => [['text' => 'It is 4:55 PM. On a Friday.']],
       ],
       [
         'name'      => 'You',
         'hide_name' => true,
         'align'     => 'end',
-        'avatar'    => ['name' => 'Alex Tan', 'src' => $sample_photo],
+        'avatar'    => ['name' => 'Aisyah Rahman', 'src' => $sample_photo],
         'bubbles'   => [['text' => 'It is a one-line change.']],
         'status'    => ['label' => 'Delivered'],
       ],
       [
-        'name'    => 'Sam Lee',
-        'avatar'  => ['name' => 'Sam Lee'],
+        'name'    => 'Oliver Hughes',
+        'avatar'  => ['name' => 'Oliver Hughes'],
         'bubbles' => [
           ['text' => 'It is always a one-line change.'],
           ['text' => 'Alright, let me take a look.'],
@@ -70,9 +70,9 @@ return [
   ],
   'usage'         => [
     'code'  => <<<'CODE'
-<div class="grid gap-group" role="log" aria-label="Conversation with Sam Lee" tabindex="0">
+<div class="grid gap-group" role="log" aria-label="Conversation with Oliver Hughes" tabindex="0">
   <?php component('message', [
-    'name'    => 'Sam Lee',
+    'name'    => 'Oliver Hughes',
     'avatar'  => ['src' => $photo_url],
     'bubbles' => [
       ['text' => 'Can you share the exact error?'],
@@ -126,10 +126,10 @@ CODE,
       'title'       => 'Variants',
       'description' => 'Without a variant, start is muted and end is tinted. Ghost has no frame, for long or rich content.',
       'items'       => [
-        ['name' => 'Sam Lee', 'hide_name' => true, 'bubbles' => [['text' => 'Muted, for other people.']]],
+        ['name' => 'Oliver Hughes', 'hide_name' => true, 'bubbles' => [['text' => 'Muted, for other people.']]],
         ['name' => 'You', 'hide_name' => true, 'align' => 'end', 'bubbles' => [['text' => 'Primary, for the reader.']]],
         [
-          'name'      => 'Sam Lee',
+          'name'      => 'Oliver Hughes',
           'hide_name' => true,
           'variant'   => 'outline',
           'bubbles'   => [['text' => 'Outline, for files and other content.']],
@@ -142,7 +142,7 @@ CODE,
           'bubbles'   => [['text' => 'Tinted, a softer primary.']],
         ],
         [
-          'name'      => 'Sam Lee',
+          'name'      => 'Oliver Hughes',
           'hide_name' => true,
           'variant'   => 'danger',
           'bubbles'   => [['text' => 'Danger, for something that failed.']],
@@ -160,8 +160,8 @@ CODE,
       'description' => 'One message holds everything a person sent in a row, with one name and one avatar.',
       'items'       => [
         [
-          'name'    => 'Sam Lee',
-          'avatar'  => ['name' => 'Sam Lee'],
+          'name'    => 'Oliver Hughes',
+          'avatar'  => ['name' => 'Oliver Hughes'],
           'bubbles' => [
             ['text' => 'Here is the error from the logs.'],
             ['text' => 'Something went wrong with the build. The packages are not installed correctly.'],
@@ -171,7 +171,7 @@ CODE,
           'name'      => 'You',
           'hide_name' => true,
           'align'     => 'end',
-          'avatar'    => ['name' => 'Alex Tan', 'src' => $sample_photo],
+          'avatar'    => ['name' => 'Aisyah Rahman', 'src' => $sample_photo],
           'bubbles'   => [
             ['text' => 'It worked yesterday.'],
             ['text' => 'Try running the build again.'],
@@ -184,15 +184,15 @@ CODE,
       'description' => 'The status sits under the last bubble. The avatar stays beside the bubble.',
       'items'       => [
         [
-          'name'    => 'Sam Lee',
-          'avatar'  => ['name' => 'Sam Lee'],
+          'name'    => 'Oliver Hughes',
+          'avatar'  => ['name' => 'Oliver Hughes'],
           'bubbles' => [['text' => 'I already checked the logs.']],
           'status'  => ['label' => '4:32 PM'],
         ],
         [
           'name'    => 'You',
           'align'   => 'end',
-          'avatar'  => ['name' => 'Alex Tan', 'src' => $sample_photo],
+          'avatar'  => ['name' => 'Aisyah Rahman', 'src' => $sample_photo],
           'bubbles' => [['text' => 'Thanks. Send the report to the team.']],
           'status'  => ['label' => 'Read yesterday'],
         ],
@@ -287,13 +287,13 @@ CODE,
       'description' => 'collapsible shows the first four lines. Use it only for text that is longer than that.',
       'items'       => [
         [
-          'name'    => 'Sam Lee',
+          'name'    => 'Oliver Hughes',
           'bubbles' => [['text' => $long_text, 'collapsible' => true]],
         ],
       ],
       'code'        => <<<'CODE'
 <?php component('message', [
-  'name'    => 'Sam Lee',
+  'name'    => 'Oliver Hughes',
   'bubbles' => [
     ['text' => $long_text, 'collapsible' => true],
   ],
@@ -314,7 +314,7 @@ CODE,
           ],
         ],
         [
-          'name'    => 'Sam Lee',
+          'name'    => 'Oliver Hughes',
           'bubbles' => [
             ['text' => 'Done. Here is the PDF with the new cover.'],
             ['content' => $file_html, 'variant' => 'outline'],
@@ -333,7 +333,7 @@ CODE,
 ]); ?>
 
 <?php component('message', [
-  'name'    => 'Sam Lee',
+  'name'    => 'Oliver Hughes',
   'bubbles' => [
     ['text' => 'Done. Here is the PDF with the new cover.'],
     ['content' => $file_html, 'variant' => 'outline'],
