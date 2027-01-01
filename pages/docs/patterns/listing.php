@@ -5,7 +5,7 @@ $facts = [
   ['icon' => 'maximize', 'text' => '78 m²'],
 ];
 ?>
-<div class="grid overflow-hidden rounded-container-lg bg-surface shadow-raised sm:grid-cols-2">
+<div class="grid overflow-hidden rounded-container border border-border bg-surface sm:grid-cols-2">
   <div class="grid content-center gap-group p-container-md max-sm:order-last">
     <div class="grid justify-items-start gap-related">
       <?php component('badge', ['label' => 'Available now', 'variant' => 'success', 'dot' => true]); ?>

@@ -30,7 +30,7 @@ $drawer_links = array_merge([$menu[0]], $categories, [$menu[2]], $about);
 </nav>
 <?php $drawer_content = ob_get_clean(); ?>
 <?php // The top of a shop, cut off after its first section. ?>
-<div class="overflow-hidden rounded-container-lg bg-surface shadow-raised">
+<div class="overflow-hidden rounded-container border border-border bg-surface">
   <?php component('announcement', [
     'label'       => 'News from the shop',
     'message'     => 'Free delivery on every order until Sunday.',

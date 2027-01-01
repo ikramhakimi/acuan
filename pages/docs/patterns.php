@@ -177,11 +177,10 @@ $people = [
   'arjun'    => sample_person('arjun'),
 ];
 
-// White cards without a border: the gray page behind them draws the edge. All have the default padding.
+// White cards with a border, on the gray page. All have the default padding.
 $pattern_card = fn (array $card): string => component_html('card', $card + [
   'heading_level' => 2,
-  'tone'          => 'plain',
-  'class'         => 'shadow-raised',
+  'tone'          => 'outline',
 ]);
 
 // No surface: the pattern sits on the page. Used where pictures, type or the parts inside already hold it together.
@@ -205,7 +204,7 @@ $pattern_dialog = fn (array $dialog): string => component_html('dialog', $dialog
 // An open drawer over a small page, because a drawer needs the page behind it to make sense.
 // The drawer works, except its close button. The page is a picture of one: nothing in it works, and it is cut off where the drawer needs more height than the page.
 $pattern_drawer = function (string $page, array $drawer): string {
-  return '<div class="pattern-scene relative flex min-h-144 overflow-hidden rounded-container-lg bg-background shadow-raised">'
+  return '<div class="pattern-scene relative flex min-h-144 overflow-hidden rounded-container border border-border bg-background">'
     . '<div class="pattern-scene-page absolute inset-0 overflow-hidden p-container-md" inert>' . $page . '</div>'
     . '<div class="pattern-scene-overlay absolute inset-0 bg-overlay"></div>'
     . component_html('drawer', $drawer + ['preview' => true])

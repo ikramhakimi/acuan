@@ -26,7 +26,7 @@ $columns = [
         <?= e($status); ?> <span class="font-normal text-muted tabular-nums"><?= e(count($tasks)); ?></span>
       </h3>
       <?php foreach ($tasks as $task): ?>
-        <article class="grid justify-items-start gap-related rounded-container bg-surface p-container shadow-raised">
+        <article class="grid justify-items-start gap-related rounded-container border border-border bg-surface p-container">
           <?php component('badge', ['label' => $task['tag'], 'variant' => $task['variant']]); ?>
           <h4 class="font-medium text-strong"><?= e($task['title']); ?></h4>
           <div class="flex w-full items-center justify-between gap-related text-hint text-muted">

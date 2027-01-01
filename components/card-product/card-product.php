@@ -38,7 +38,7 @@ $props = array_merge([
   'link_attributes' => [],
 ], $props);
 
-$surface_classes = 'rounded-container-lg bg-surface shadow-raised';
+$surface_classes = 'rounded-container-lg border border-border bg-surface';
 $variants        = [
   'card'  => 'flex flex-col ' . $surface_classes,
   'plain' => 'flex flex-col gap-inset',

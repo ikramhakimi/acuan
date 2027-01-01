@@ -87,7 +87,7 @@ CODE,
     ],
   ],
   'anatomy'       => [
-    'root'  => ['card-product', 'The layout. card and split have a white surface, plain sits on what is behind it.'],
+    'root'  => ['card-product', 'The layout. card and split have a white surface with a border, plain sits on what is behind it.'],
     'parts' => [
       ['media', 'The picture, in media-frame. An icon takes its place when there is none.'],
       ['content', 'Everything beside or under the picture.'],

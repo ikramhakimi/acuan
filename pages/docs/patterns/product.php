@@ -1,4 +1,4 @@
-<div class="grid overflow-hidden rounded-container-lg bg-surface shadow-raised sm:grid-cols-2">
+<div class="grid overflow-hidden rounded-container border border-border bg-surface sm:grid-cols-2">
   <div class="grid p-related max-sm:pb-0 sm:pr-0">
     <div class="relative min-h-64 overflow-hidden rounded-container bg-media">
       <img class="absolute inset-0 size-full object-cover" src="<?= e(asset('samples/homeware/dome-table-lamp.webp')); ?>" alt="Dome table lamp on a wooden surface" loading="lazy">
