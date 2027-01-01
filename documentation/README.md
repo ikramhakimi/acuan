@@ -97,8 +97,9 @@ Keep layouts original, brand-neutral and compatible with PHP 7.4 and Tailwind.
 [Open the library](http://localhost/acuan-main/docs/blocks). Each block is one file in
 `pages/docs/blocks/<group>/<name>.php`, with its sample data on top. To add one, create the file and describe it in
 `block_groups()` in `src/docs.php`: what it is, when to use it and when not to. A group shows once it has a block.
-The Code tab reads the file, and so does the list of components. The preview is the block on a page of its own, at
-`/docs/blocks/<group>/<name>`, so its breakpoints follow the width of the frame.
+Each block has its own docs page at `/docs/blocks/<group>/<name>`, and the page of a group lists its blocks.
+The Code tab reads the file, and so does the list of components. The preview is the block without the docs around it,
+at `/docs/blocks/<group>/<name>/preview`, so its breakpoints follow the width of the frame.
 A block with several looks sets `$view` at the top of its file and lists them as `views`. Each gets its own preview.
 
 Use the sprint status names for each block. Mark it done once its preview and copied example work

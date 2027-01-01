@@ -8,10 +8,10 @@ $nav_paths = [
     'docs/overview' => 'Design system',
     'docs/showcase' => 'Showcase',
     'docs/studio'   => 'Studio',
-    'docs/blocks'   => 'Blocks',
   ],
   'Foundations' => ['docs/foundations' => 'Overview'],
   'Components'  => ['docs/components' => 'Overview'],
+  'Blocks'      => ['docs/blocks' => 'Overview'],
 ];
 
 // Topics without a group sit beside Overview. The others fold in sections, like the components.
@@ -56,7 +56,26 @@ foreach (grouped_component_docs() as $group => $items) {
   $component_sections[] = ['title' => $group, 'links' => $links];
 }
 
-$nav_sections = ['Foundations' => $foundation_sections, 'Components' => $component_sections];
+$block_sections = [];
+foreach (block_groups() as $group_slug => $group) {
+  $links = [];
+  foreach ($group['blocks'] as $name => $block) {
+    $path    = 'docs/blocks/' . $group_slug . '/' . $name;
+    $links[] = [
+      'label'   => $block['title'],
+      'href'    => url($path),
+      'variant' => 'nav-subtle',
+      'current' => ($page_current ?? '') === $path,
+    ];
+  }
+  $block_sections[] = ['title' => $group['title'], 'links' => $links];
+}
+
+$nav_sections = [
+  'Foundations' => $foundation_sections,
+  'Components'  => $component_sections,
+  'Blocks'      => $block_sections,
+];
 
 $nav_groups = [];
 foreach ($nav_paths as $group => $paths) {

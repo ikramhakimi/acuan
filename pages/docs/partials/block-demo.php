@@ -5,7 +5,7 @@
  * The preview is a real page in a frame, so breakpoints follow the chosen width. A width that does not fit is scaled
  * down by blocks/preview.js. Without JavaScript the frame fills the space.
  */
-$preview_url = url('docs/blocks/' . $group_slug . '/' . $name) . ($view !== '' ? '?view=' . $view : '');
+$preview_url = url('docs/blocks/' . $group_slug . '/' . $name . '/preview') . ($view !== '' ? '?view=' . $view : '');
 $demo_id     = $name . ($view !== '' ? '-' . $view : '');
 $demo_title  = $block['title'] . ($view !== '' ? ', ' . $block['views'][$view][0] : '');
 ?>
