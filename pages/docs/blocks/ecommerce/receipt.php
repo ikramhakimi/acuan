@@ -189,7 +189,7 @@ $shortcuts        = [
 <?php ob_start(); ?>
 <dl class="receipt-totals grid gap-related">
   <?php foreach ($amounts as $label => $amount): ?>
-    <div class="receipt-amount flex justify-between gap-item">
+    <div class="receipt-amount flex justify-between gap-item tabular-nums">
       <?php if ($is_page && $label === $discount_label): ?>
         <dt class="receipt-amount-label flex flex-wrap items-center gap-related">
           Discount

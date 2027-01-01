@@ -255,6 +255,25 @@ function block_groups(): array
             'toast' => 'Once in the layout. It confirms that a product was added.',
           ],
         ],
+        'cart-summary'       => [
+          'title'       => 'Cart summary',
+          'description' => 'What people are about to buy, with totals that follow each change, in three views. On a small screen the total and the checkout button stay within reach.',
+          'views'       => [
+            'page'   => ['Page view', 'Lines beside an order summary. People can select which products to buy now.'],
+            'table'  => ['Table view', 'Price, quantity and total in columns, with the summary below.'],
+            'drawer' => ['Drawer view', 'The cart on top of any page, with only the subtotal. Press Open Cart.'],
+          ],
+          'use'         => [
+            'People check, change or remove products before they pay.',
+            'Use the page view for most shops, and when people keep products in the cart for later.',
+            'Use the table view when people order several of each product and compare the amounts.',
+            'Use the drawer view to show the cart without leaving the page.',
+          ],
+          'avoid'       => [
+            'The order is paid. Use Receipt.',
+            'People fill in their address or payment. That belongs in the checkout.',
+          ],
+        ],
         'receipt'            => [
           'title'       => 'Receipt',
           'description' => 'What people paid for, how they paid and where the order is, in three views. All can be printed.',

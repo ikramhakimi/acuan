@@ -238,11 +238,17 @@ return [
       [
         'code'   => 'BLOCK-011',
         'title'  => 'Cart summary',
-        'status' => 'planned',
-        'detail' => 'Items, quantities and totals. Start from the cart pattern.',
+        'status' => 'done',
+        'link'   => 'docs/blocks/ecommerce/cart-summary',
+        'detail' => 'Page, table and drawer views with totals that follow each change. Works with the keyboard and reduced '
+          . 'motion, and fits at 1440px and 390px.',
         'work'   => [
           'Update the totals when a quantity changes',
-          'Show an empty cart',
+          'Select which products to buy now',
+          'Apply a promo code, and show how much more gives free delivery',
+          'Undo a removal',
+          'Show low stock, sold out and an empty cart',
+          'Keep the total and the checkout button in view on phones',
         ],
       ],
       [

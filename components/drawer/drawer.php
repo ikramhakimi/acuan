@@ -2,16 +2,18 @@
 /**
  * Component: drawer
  * Purpose:   Panel that slides in from an edge of the screen, for details or a task that belongs to the page behind it.
- * Structure: Optional trigger button, then native <dialog> > header (title, close button), scroller > content, actions.
+ * Structure: Optional trigger button, then native <dialog> > header (title, close button), scroller > content,
+ *            footer, actions.
  *            Only the scroller scrolls. dialog.js opens and closes it, and shows the dividers.
  *            With preview, the same panel shows in the page without a <dialog>, for docs. Its parent must be a flex row.
- * Data:      See drawer.docs.php. `content` is raw HTML.
+ * Data:      See drawer.docs.php. `content` and `footer` are raw HTML.
  */
 $props = array_merge([
   'id'                => '',
   'title'             => '',
   'description'       => '',
   'content'           => '',
+  'footer'            => '',
   'actions'           => [],
   'trigger'           => [],
   'side'              => 'right',
@@ -26,7 +28,8 @@ $props = array_merge([
 
 $has_description = $props['description'] !== '';
 $has_content     = $props['content'] !== '';
-$has_actions     = $props['actions'] !== [];
+$has_footer      = $props['footer'] !== '';
+$has_actions     = $props['actions'] !== [] || $has_footer;
 $is_vertical     = in_array($props['side'], ['top', 'bottom'], true);
 
 // Each side sets the edge, the border facing the page, and the direction it slides.
@@ -194,6 +197,9 @@ $drawer_attributes = [
 <?php endif; ?>
 <?php if ($has_actions): ?>
   <div class="<?= e($actions_classes); ?>">
+    <?php if ($has_footer): ?>
+      <div class="drawer-footer w-full"><?= $props['footer']; ?></div>
+    <?php endif; ?>
     <?php foreach ($props['actions'] as $action): ?>
       <?php component('button', $action); ?>
     <?php endforeach; ?>

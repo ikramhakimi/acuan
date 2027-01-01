@@ -21,7 +21,7 @@ CODE,
       'Write the label so that ticking the box means yes.',
       'To choose one of several options, use radio.',
       'For a setting that is on or off, use switch.',
-      'An unchecked box sends nothing with the form.',
+      'An unchecked box sends nothing with the form. A partly checked box sends its value only when it is also checked.',
     ],
   ],
   'anatomy'       => [
@@ -68,6 +68,13 @@ CODE,
       ],
     ],
     [
+      'title'       => 'Partly checked',
+      'description' => 'For a box that selects a whole list, while only some of the list is checked.',
+      'items'       => [
+        ['label' => 'Select all products', 'name' => 'select_all', 'indeterminate' => true],
+      ],
+    ],
+    [
       'title' => 'Error',
       'items' => [
         [
@@ -93,6 +100,7 @@ CODE,
     ['id', 'string', 'name', 'Unique ID. Set it when a name appears twice on a page.'],
     ['value', 'string', "'1'", 'Value sent when checked.'],
     ['checked', 'bool', 'false', 'Starts checked.'],
+    ['indeterminate', 'bool', 'false', 'Starts partly checked. Later, set control.indeterminate in your script.'],
     ['hint', 'string', "''", 'Help text below the field.'],
     ['error', 'string', "''", 'Error message. Also sets the invalid state.'],
     ['required', 'bool', 'false', 'Marks the field as required.'],

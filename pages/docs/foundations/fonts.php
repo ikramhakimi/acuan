@@ -203,18 +203,22 @@ $type_sizes = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-section-title text-strong">Numbers</h2>
-  <p class="docs-section-description mt-tight leading-content text-body">Add tabular-nums to times and table columns so digits line up. Do not add it to prices.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">
+    Add tabular-nums when numbers stand above each other, so their digits line up: times, table columns, and the amounts
+    in an order summary. Put it on the list around them, and align amounts to the right with the same number of decimals.
+    Leave it off a price on its own, such as on a product card or a large total.
+  </p>
   <div class="docs-sample mt-item rounded-container border border-border grid grid-cols-2 gap-item bg-surface p-container">
-    <div>
-      <p class="text-hint text-muted">Default</p>
-      <p>11:11</p>
-      <p>08:40</p>
-    </div>
-    <div class="tabular-nums">
-      <p class="text-hint text-muted">tabular-nums</p>
-      <p>11:11</p>
-      <p>08:40</p>
-    </div>
+    <?php foreach (['Default' => '', 'tabular-nums' => 'tabular-nums'] as $label => $number_class): ?>
+      <div class="docs-numbers-sample grid max-w-32 gap-tight">
+        <p class="docs-numbers-label text-hint text-muted"><?= e($label); ?></p>
+        <div class="<?= e(class_names('docs-numbers-list text-right', $number_class)); ?>">
+          <p>$132.00</p>
+          <p>$11.11</p>
+          <p>$7.92</p>
+        </div>
+      </div>
+    <?php endforeach; ?>
   </div>
 </section>
 

@@ -123,7 +123,8 @@ $table = fn (string $label, array $columns, array $rows): string => component_ht
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-section-title text-strong">Prices</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
-    The Price component sets these. Do not add tabular-nums to a price.
+    The Price component sets these. Do not add tabular-nums to a price on its own. Add it where
+    amounts stand above each other, such as in an order summary.
   </p>
   <?= $table('Prices', ['Part', 'Look', 'Why'], $price_rows); ?>
 </section>
