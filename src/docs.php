@@ -212,6 +212,29 @@ function block_groups(): array
             'toast' => 'Once in the layout. It confirms that a product was added.',
           ],
         ],
+        'product-detail'     => [
+          'title'       => 'Product detail',
+          'description' => 'The page of one product, from pictures and choices to reviews, in three views. On a small screen the price and cart button stay within reach.',
+          'views'       => [
+            'standard' => ['Standard view', 'Pictures beside the choices. The pictures follow the chosen color, and each size has its own price and stock.'],
+            'bundle'   => ['Bundle view', 'One product that people buy in sets, with the saving on each set. All pictures show at once.'],
+            'guide'    => ['Guide view', 'Short choices on top, and long information below with a menu that follows the page.'],
+          ],
+          'use'         => [
+            'People need more than a picture and a price to decide, such as sizes, materials or reviews.',
+            'Use the standard view for most products.',
+            'Use the bundle view when people often buy several of the same product.',
+            'Use the guide view when people read before they buy, such as furniture or skincare.',
+          ],
+          'avoid'       => [
+            'People only want to choose a color or size from a list. Use Product quick view.',
+            'A product has more than about six sizes. Put them in a Select.',
+            'The page sells several products as one offer. Use Card Product in its split variant.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that a product was added.',
+          ],
+        ],
         'product-quick-view' => [
           'title'       => 'Product quick view',
           'description' => 'A closer look at a product in a dialog, from two kinds of cards. Press the plus button on a product to open it.',

@@ -248,11 +248,15 @@ return [
       [
         'code'   => 'BLOCK-010',
         'title'  => 'Product detail',
-        'status' => 'planned',
-        'detail' => 'Pictures, choices, price and add to cart. Start from the product patterns.',
+        'status' => 'done',
+        'link'   => 'docs/blocks/ecommerce/product-detail',
+        'detail' => 'Three views: pictures that follow the color, sets with a saving, and long information with a menu. '
+          . 'Works with the keyboard and reduced motion, and fits at 1440px and 390px.',
         'work'   => [
-          'Show the selected choice and its stock',
+          'Show the selected choice, its price and its stock',
+          'Change the pictures with the color, also at full size',
           'Keep the main action easy to reach on phones',
+          'Show reviews with a form, questions and more products',
         ],
       ],
       [
