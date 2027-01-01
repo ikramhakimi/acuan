@@ -328,11 +328,22 @@ return [
       [
         'code'   => 'BLOCK-005',
         'title'  => 'FAQ',
-        'status' => 'planned',
-        'detail' => 'Answers the questions that stop someone from buying.',
+        'status' => 'active',
+        'link'   => 'docs/blocks/marketing/faq',
+        'detail' => 'Four views: split, topics, open and order. Started from the questions pattern and the receipt. '
+          . 'Ready to review.',
         'work'   => [
-          'Compose it from Accordion',
-          'Add a way to ask a question that is not listed',
+          'Compose it from Accordion, with the heading and contact beside the questions in the split view',
+          'Group many questions by topic, count them, and keep the topics in view on phones',
+          'Show short answers without opening them in the open view',
+          'Mark the line of a receipt that the open question is about, in the order view',
+          'Search all topics, mark the matching words and show how many match',
+          'Show no results, with a way to clear the search or ask the question',
+          'Open a question from its own link, and copy that link',
+          'Link an answer to related questions',
+          'Ask if an answer helped, and offer contact when it did not',
+          'Ask a question that is not listed in a short form, and say when a reply comes',
+          'Suggest answers while people write their question',
         ],
       ],
       [

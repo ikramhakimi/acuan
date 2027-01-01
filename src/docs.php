@@ -322,6 +322,31 @@ function block_groups(): array
       'icon'        => 'layout-template',
       'description' => 'Sections for a public site, from the first screen to the end of the page.',
       'blocks'      => [
+        'faq'    => [
+          'title'       => 'FAQ',
+          'description' => 'Answers the questions that stop someone from buying, in four views, with a form for the rest.',
+          'views'       => [
+            'split'  => ['Split view', 'The heading and the person who replies, beside about six questions.'],
+            'topics' => ['Topics view', 'Many questions in topics, with a menu that follows the page and a search.'],
+            'open'   => ['Open view', 'Every answer in large type, with nothing to open.'],
+            'order'  => ['Order view', 'A receipt beside the questions. The open question marks its line.'],
+          ],
+          'use'         => [
+            'People stop before they buy, because they are not sure about delivery, returns or how something works.',
+            'Use the split view on a landing or product page, with five to seven questions.',
+            'Use the topics view on a help page, with more than ten questions.',
+            'Use the open view when each answer fits in a few words.',
+            'Use the order view after the payment, to explain what people paid.',
+          ],
+          'avoid'       => [
+            'Everyone needs the answer, such as the price of delivery. Show it where people decide.',
+            'The answers are long, with steps or pictures. Give each one its own page.',
+            'The questions are not ones that people ask. Write a section about the product instead.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that a link was copied.',
+          ],
+        ],
         'footer' => [
           'title'       => 'Footer',
           'description' => 'The end of every page, with links, contact details and legal text, in 18 views. On a phone, groups of links stay open in two columns.',
