@@ -13,15 +13,20 @@ $columns = [
   ],
 ];
 ?>
+<?php // The tasks are the cards, so the board and its columns have no surface. A line under each name marks the column. ?>
 <?php ob_start(); ?>
-<div class="grid items-start gap-item sm:grid-cols-3">
+<div class="flex items-center justify-between gap-item">
+  <h2 class="text-content-title text-strong">Spring launch</h2>
+  <?php component('button', ['label' => 'Add Task', 'icon' => 'plus', 'variant' => 'secondary']); ?>
+</div>
+<div class="grid items-start gap-x-item gap-y-group sm:grid-cols-3">
   <?php foreach ($columns as $status => $tasks): ?>
-    <section class="grid gap-related rounded-control bg-muted p-related" aria-label="<?= e($status); ?>">
-      <h3 class="flex justify-between gap-related px-tight pt-tight text-group-title text-strong">
+    <section class="grid gap-inset" aria-label="<?= e($status); ?>">
+      <h3 class="flex justify-between gap-related border-b border-field pb-related text-group-title text-strong">
         <?= e($status); ?> <span class="font-normal text-muted tabular-nums"><?= e(count($tasks)); ?></span>
       </h3>
       <?php foreach ($tasks as $task): ?>
-        <article class="grid justify-items-start gap-related rounded-control bg-surface p-inset shadow-raised">
+        <article class="grid justify-items-start gap-related rounded-container bg-surface p-container shadow-raised">
           <?php component('badge', ['label' => $task['tag'], 'variant' => $task['variant']]); ?>
           <h4 class="font-medium text-strong"><?= e($task['title']); ?></h4>
           <div class="flex w-full items-center justify-between gap-related text-hint text-muted">
@@ -33,8 +38,4 @@ $columns = [
     </section>
   <?php endforeach; ?>
 </div>
-<?= $pattern_card([
-  'title'         => 'Spring launch',
-  'header_action' => component_html('button', ['label' => 'Add Task', 'icon' => 'plus', 'variant' => 'secondary']),
-  'content'       => ob_get_clean(),
-]); ?>
+<?= $pattern_open(ob_get_clean(), 'grid gap-container-md py-container-md'); ?>

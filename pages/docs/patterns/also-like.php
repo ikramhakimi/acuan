@@ -12,7 +12,7 @@ $items = [];
 <?php foreach ($products as $product): ?>
   <?php ob_start(); ?>
   <div class="grid gap-inset">
-    <?php component('image', ['src' => asset('samples/homeware/' . $product['src'] . '.webp'), 'ratio' => 'square']); ?>
+    <div><?php component('image', ['src' => asset('samples/homeware/' . $product['src'] . '.webp'), 'ratio' => 'square']); ?></div>
     <div class="flex items-start justify-between gap-related">
       <div class="grid min-w-0 gap-tight">
         <h3 class="font-medium text-strong">
@@ -25,6 +25,8 @@ $items = [];
   </div>
   <?php $items[] = ob_get_clean(); ?>
 <?php endforeach; ?>
-<?= $pattern_card([
-  'content' => component_html('carousel', ['title' => 'You may also like', 'columns' => 3, 'items' => $items]),
-]); ?>
+<?php // A shelf: the pictures line up with the cards above, so the row needs no card of its own. ?>
+<?= $pattern_open(
+  component_html('carousel', ['title' => 'You may also like', 'columns' => 3, 'items' => $items]),
+  'py-container-md'
+); ?>

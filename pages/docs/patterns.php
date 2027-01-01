@@ -184,6 +184,18 @@ $pattern_card = fn (array $card): string => component_html('card', $card + [
   'class'         => 'shadow-raised',
 ]);
 
+// No surface: the pattern sits on the page. Used where pictures, type or the parts inside already hold it together.
+// A pattern with pictures or inner cards lines up with the edges of the cards around it. One with only text or controls
+// takes the side padding of a card, so its text lines up with the text in those cards.
+// Keep a card between two open patterns, on large screens and in one column.
+// Muted text is one shade darker here, for 4.5:1 on the gray page.
+$pattern_open = fn (string $content, string $class = ''): string => '<div class="'
+  . e(class_names(
+    'pattern-open min-w-0 text-base text-body [--text-color-muted:var(--text-color-neutral-muted)]',
+    $class
+  ))
+  . '">' . $content . '</div>';
+
 // For several panels under one heading.
 $pattern_frame = fn (array $frame): string => component_html('frame', $frame);
 
@@ -206,6 +218,7 @@ $render_bands = function (array $bands) use (
   $spans,
   $people,
   $pattern_card,
+  $pattern_open,
   $pattern_frame,
   $pattern_dialog,
   $pattern_drawer

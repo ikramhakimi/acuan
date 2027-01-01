@@ -1,12 +1,12 @@
-<div class="grid overflow-hidden rounded-container-lg bg-surface shadow-raised sm:grid-cols-5">
-  <div class="grid p-related max-sm:pb-0 sm:pr-0 sm:col-span-2">
-    <div class="relative min-h-64 overflow-hidden rounded-container bg-media">
-      <img class="absolute inset-0 size-full object-cover" src="<?= e(asset('images/avatars/male-05.webp')); ?>" alt="" loading="lazy">
-    </div>
+<?php // The quote is the design, so it gets display type and open space. The portrait is the only surface. ?>
+<?php ob_start(); ?>
+<div class="grid gap-group sm:grid-cols-5">
+  <div class="relative min-h-72 overflow-hidden rounded-container-lg bg-media sm:col-span-2">
+    <img class="absolute inset-0 size-full object-cover" src="<?= e(asset('images/avatars/male-05.webp')); ?>" alt="" loading="lazy">
   </div>
-  <figure class="grid content-center gap-group p-container-md sm:col-span-3">
+  <figure class="grid content-center gap-group max-sm:pb-container-md sm:col-span-3 sm:pr-container-md">
     <?php component('rating', ['value' => 5, 'value_hidden' => true]); ?>
-    <blockquote class="text-section-title text-balance text-strong">
+    <blockquote class="text-page-title text-pretty text-strong">
       “We furnished four meeting rooms in a week. Every lamp arrived whole, and the invoice was right the first time.”
     </blockquote>
     <figcaption class="grid">
@@ -15,3 +15,4 @@
     </figcaption>
   </figure>
 </div>
+<?= $pattern_open(ob_get_clean()); ?>
