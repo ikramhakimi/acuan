@@ -1,5 +1,7 @@
 <?php ob_start(); ?>
-<img class="aspect-video w-full object-cover" src="<?= e(asset('samples/homeware/wall-shelves.webp')); ?>" alt="Wall shelves with bowls and vases" loading="lazy">
+<div class="p-related pb-0">
+  <img class="aspect-video w-full rounded-container object-cover" src="<?= e(asset('samples/homeware/wall-shelves.webp')); ?>" alt="Wall shelves with bowls and vases" loading="lazy">
+</div>
 <?php $media = ob_get_clean(); ?>
 <?php ob_start(); ?>
 <div class="grid gap-item">

@@ -32,7 +32,9 @@ $facts = [
       <?php component('button', ['label' => 'Book a Viewing']); ?>
     </div>
   </div>
-  <div class="relative min-h-64">
-    <img class="absolute inset-0 size-full object-cover" src="<?= e(asset('samples/homeware/furnished-room.webp')); ?>" alt="Bright living room with a sofa, a side table and a lamp" loading="lazy">
+  <div class="grid p-related max-sm:pb-0 sm:pl-0">
+    <div class="relative min-h-64 overflow-hidden rounded-container">
+      <img class="absolute inset-0 size-full object-cover" src="<?= e(asset('samples/homeware/furnished-room.webp')); ?>" alt="Bright living room with a sofa, a side table and a lamp" loading="lazy">
+    </div>
   </div>
 </div>

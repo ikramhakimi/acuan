@@ -24,6 +24,14 @@ $surface_rules = [
   'Put a card in it'    => ['Yes', 'Avoid. Use an inset, a divider or a gap'],
   'Least visible text'  => ['text-muted', 'text-muted'],
 ];
+
+// Image in a card => [treatment, reason].
+$image_rules = [
+  'Product, place, article or portrait' => ['Inset', 'It is the subject, and it is complete on its own.'],
+  'Cover or atmosphere'                 => ['Flush', 'It sets the scene for the content below it.'],
+  'Text or an avatar over its edge'     => ['Flush', 'The overlap, the margin and the card edge would compete.'],
+  'Very small card'                     => ['Flush', 'The margin would take too much of the image.'],
+];
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-section-title text-strong">From background to card to inset</h2>
@@ -80,6 +88,61 @@ $surface_rules = [
     <li>A card has the same space around its content and between its groups: 20px by default, 16px when tight and 24px when large.</li>
     <li>Row dividers stop at the padding. The divider above the actions runs edge to edge, so it reads as stronger.</li>
     <li>Do not put a card in a card. Two borders this close compete with each other. For several panels under one heading, use Frame.</li>
+  </ul>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-section-title text-strong" id="card-images">Images in a card</h2>
+  <p class="docs-section-description mt-tight leading-content text-body">
+    Ask if the image is content or backdrop. Inset an image that is content. Keep a backdrop flush with the card edge.
+  </p>
+  <div class="docs-sample mt-item grid items-start gap-item rounded-container bg-muted p-container sm:grid-cols-2">
+    <div class="rounded-container-lg bg-surface shadow-raised">
+      <div class="p-related pb-0">
+        <img class="aspect-video w-full rounded-container object-cover" src="<?= e(asset('samples/homeware/wall-shelves.webp')); ?>" alt="Wall shelves with bowls and vases" loading="lazy">
+      </div>
+      <div class="grid gap-tight p-container-md">
+        <h3 class="text-card-title text-strong">Inset: the image is content</h3>
+        <p class="leading-content text-body">The shelf is what the card is about.</p>
+      </div>
+    </div>
+    <div class="overflow-hidden rounded-container-lg bg-surface shadow-raised">
+      <img class="aspect-video w-full object-cover" src="<?= e(asset('samples/homeware/design-studio.webp')); ?>" alt="" loading="lazy">
+      <div class="grid gap-tight p-container-md">
+        <span class="relative -mt-14 size-16 overflow-hidden rounded-full bg-muted ring-4 ring-surface">
+          <img class="size-full object-cover" src="<?= e(asset('images/avatars/female-02-md.jpeg')); ?>" alt="" loading="lazy">
+        </span>
+        <h3 class="text-card-title text-strong">Flush: the image is a backdrop</h3>
+        <p class="leading-content text-body">The cover sets the scene for the person.</p>
+      </div>
+    </div>
+  </div>
+  <div class="mt-item overflow-x-auto outline-ring focus-visible:outline-2" tabindex="0" role="region" aria-labelledby="card-images">
+    <table class="w-full min-w-xl text-left">
+      <thead>
+        <tr class="border-b border-border">
+          <th class="py-row-y-sm pr-item font-medium text-strong" scope="col">Image</th>
+          <th class="py-row-y-sm pr-item font-medium text-strong" scope="col">Use</th>
+          <th class="py-row-y-sm font-medium text-strong" scope="col">Why</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($image_rules as $image => [$treatment, $reason]): ?>
+          <tr class="border-b border-border align-top">
+            <th class="py-row-y-sm pr-item font-medium text-strong" scope="row"><?= e($image); ?></th>
+            <td class="py-row-y-sm pr-item"><?= e($treatment); ?></td>
+            <td class="py-row-y-sm"><?= e($reason); ?></td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  </div>
+  <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
+    <li>Wrap the image in p-related, 8px. Keep this margin smaller than the padding around the text.</li>
+    <li>Round all four corners with rounded-container, inside a rounded-container-lg card. The image never has a larger radius than its card.</li>
+    <li>Drop the margin on the side that faces the text, because the text has its own padding: pb-0 for an image on top, sm:pr-0 or sm:pl-0 for one at the side.</li>
+    <li>Do not add a border or shadow to an inset image. The margin is its frame.</li>
+    <li>Use one treatment for cards of the same kind, such as the products in a grid.</li>
   </ul>
 </section>
 
