@@ -9,14 +9,15 @@
     <?php $view_count = max(1, count($block['views'] ?? [])); ?>
     <li class="docs-topics-item">
       <a
-        class="docs-topic block h-full rounded-container border border-border bg-surface p-container transition-colors duration-fast hover:border-control outline-ring focus-visible:outline-2 focus-visible:outline-offset-2"
+        class="docs-topic flex h-full flex-col rounded-container border border-border bg-surface p-container transition-colors duration-fast hover:border-control outline-ring focus-visible:outline-2 focus-visible:outline-offset-2"
         href="<?= e(url('docs/blocks/' . $group_slug . '/' . $name)); ?>"
       >
-        <span class="docs-topic-header flex items-baseline justify-between gap-item">
-          <span class="docs-topic-title min-w-0 font-semibold text-strong"><?= e($block['title']); ?></span>
-          <span class="docs-topic-count shrink-0 text-hint text-muted"><?= e($view_count . ($view_count === 1 ? ' view' : ' views')); ?></span>
+        <span class="docs-topic-title font-semibold text-strong"><?= e($block['title']); ?></span>
+        <span class="docs-topic-description text-body"><?= e($block['description']); ?></span>
+        <span class="docs-topic-footer mt-auto flex items-center justify-between gap-item pt-item text-hint text-muted">
+          <span class="docs-topic-count"><?= e($view_count . ($view_count === 1 ? ' view' : ' views')); ?></span>
+          <?php component('icon', ['name' => 'arrow-up-right', 'size' => 'sm']); ?>
         </span>
-        <span class="docs-topic-description block text-body"><?= e($block['description']); ?></span>
       </a>
     </li>
   <?php endforeach; ?>

@@ -191,7 +191,7 @@ function block_groups(): array
       'blocks'      => [
         'product-listing'    => [
           'title'       => 'Product listing',
-          'description' => 'A section of products with filters, in four views. On a small screen the filters open in a drawer.',
+          'description' => 'Products in a grid or list, with filters that open in a drawer on a small screen.',
           'views'       => [
             'card'       => ['Card view', 'A white card around each product. For a gray page.'],
             'plain'      => ['Plain view', 'Only the pictures and text. Works on any page color.'],
@@ -214,7 +214,7 @@ function block_groups(): array
         ],
         'product-detail'     => [
           'title'       => 'Product detail',
-          'description' => 'The page of one product, from pictures and choices to reviews, in three views. On a small screen the price and cart button stay within reach.',
+          'description' => 'The page of one product, from its pictures and choices to its reviews.',
           'views'       => [
             'standard' => ['Standard view', 'Pictures beside the choices. The pictures follow the chosen color, and each size has its own price and stock.'],
             'bundle'   => ['Bundle view', 'One product that people buy in sets, with the saving on each set. All pictures show at once.'],
@@ -237,7 +237,7 @@ function block_groups(): array
         ],
         'product-reviews'    => [
           'title'       => 'Product reviews',
-          'description' => 'All reviews of one product, with filters, sorting and a form to write one, in three views. On a small screen the filters open in a drawer.',
+          'description' => 'All reviews of one product, with filters, sorting and a form to write one.',
           'views'       => [
             'list'   => ['List view', 'The filters beside the reviews, with the most helpful good and critical review on top.'],
             'scores' => ['Scores view', 'Each review also scores comfort, quality and value. People can sort by one of them.'],
@@ -260,7 +260,7 @@ function block_groups(): array
         ],
         'product-quick-view' => [
           'title'       => 'Product quick view',
-          'description' => 'A closer look at a product in a dialog, from two kinds of cards. Press the plus button on a product to open it.',
+          'description' => 'A closer look at a product in a dialog. Press the plus button on a card to open it.',
           'views'       => [
             'card'  => ['Card view', 'A white card around each product, with the button in its corner. For a gray page.'],
             'plain' => ['Plain view', 'Only the pictures and text, with the button on the picture. Works on any page color.'],
@@ -280,7 +280,7 @@ function block_groups(): array
         ],
         'cart-summary'       => [
           'title'       => 'Cart summary',
-          'description' => 'What people are about to buy, with totals that follow each change, in three views. On a small screen the total and the checkout button stay within reach.',
+          'description' => 'What people are about to buy, with totals that follow each change.',
           'views'       => [
             'page'   => ['Page view', 'Lines beside an order summary. People can select which products to buy now.'],
             'table'  => ['Table view', 'Price, quantity and total in columns, with the summary below.'],
@@ -299,9 +299,9 @@ function block_groups(): array
         ],
         'checkout'           => [
           'title'       => 'Checkout',
-          'description' => 'Where an order goes and how it is paid, in three views. The total stays in view, and no payment is taken. Card 4242 4242 4242 4242 is accepted, and 4000 0000 0000 0002 is declined.',
+          'description' => 'Where an order goes and how it is paid, with the total always in view.',
           'views'       => [
-            'page'  => ['Page view', 'Everything on one page, in cards beside the order summary.'],
+            'page'  => ['Page view', 'Everything on one page, in cards beside the order summary. No payment is taken in any view. Card 4242 4242 4242 4242 is accepted, and 4000 0000 0000 0002 is declined.'],
             'steps' => ['Steps view', 'One part at a time. Each step is checked before the next, and the last shows what people chose.'],
             'split' => ['Split view', 'The total on one side and the form on the other, with PayPal and Google Pay on top.'],
           ],
@@ -318,7 +318,7 @@ function block_groups(): array
         ],
         'receipt'            => [
           'title'       => 'Receipt',
-          'description' => 'What people paid for, how they paid and where the order is, in three views. All can be printed.',
+          'description' => 'What people paid for, how they paid and where the order is, ready to print.',
           'views'       => [
             'slip'  => ['Slip view', 'Everything on one narrow piece of paper, with the amount on top.'],
             'page'  => ['Page view', 'Everything about one order in panels, with its progress and shortcuts for what comes next.'],
@@ -347,7 +347,7 @@ function block_groups(): array
       'blocks'      => [
         'faq'    => [
           'title'       => 'FAQ',
-          'description' => 'Answers the questions that stop someone from buying, in ten views, with a form for the rest.',
+          'description' => 'Answers to the questions that stop someone from buying, with a form for the rest.',
           'views'       => [
             'split'   => ['Split view', 'The heading and the person who replies, beside about six questions.'],
             'topics'  => ['Topics view', 'Many questions in topics, with a menu that follows the page and a search.'],
@@ -383,7 +383,7 @@ function block_groups(): array
         ],
         'cta'    => [
           'title'       => 'CTA',
-          'description' => 'One clear action near the end of a page, in 11 views. Each has one message, one button and a short line that answers the last doubt.',
+          'description' => 'One clear action near the end of a page, with a short line that answers the last doubt.',
           'views'       => [
             'portraits' => ['Portraits view', 'A curved row of customers above the offer. Choose one to read what they said.'],
             'quote'     => ['Quote view', 'One large quote on a dark panel, beside a card with the offer.'],
@@ -417,7 +417,7 @@ function block_groups(): array
         ],
         'footer' => [
           'title'       => 'Footer',
-          'description' => 'The end of every page, with links, contact details and legal text, in 18 views. On a phone, groups of links stay open in two columns.',
+          'description' => 'The end of every page, with links, contact details and legal text.',
           'views'       => [
             'sitemap'     => ['Sitemap view', 'A newsletter on top, and four groups of links beside the brand.'],
             'directory'   => ['Directory view', 'Eight groups of links, and a button back to the top.'],
@@ -457,7 +457,7 @@ function block_groups(): array
         ],
         'testimonial' => [
           'title'       => 'Testimonial',
-          'description' => 'Customers say why the product is worth buying, in four views.',
+          'description' => 'Customers say in their own words why the product is worth buying.',
           'views'       => [
             'quote'   => ['Quote view', 'One large quote at a time, beside the person who said it.'],
             'row'     => ['Row view', 'Quote cards side by side, with the average rating below.'],
