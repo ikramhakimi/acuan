@@ -221,6 +221,18 @@ return [
         ],
       ],
       [
+        'code'   => 'BLOCK-021',
+        'title'  => 'Product quick view',
+        'status' => 'active',
+        'detail' => 'Two views are built, card and plain. Both open the same dialog. Waiting for review.',
+        'work'   => [
+          'Open a product from the list, and come back to the same place',
+          'Change the picture, the color and the price of a size without extra JavaScript',
+          'Show sale, few left and sold out products',
+          'Keep the cart button in view on phones',
+        ],
+      ],
+      [
         'code'   => 'BLOCK-011',
         'title'  => 'Cart summary',
         'status' => 'planned',

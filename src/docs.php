@@ -189,7 +189,7 @@ function block_groups(): array
       'icon'        => 'shopping-bag',
       'description' => 'Sections for a shop, from browsing to checkout.',
       'blocks'      => [
-        'product-listing' => [
+        'product-listing'    => [
           'title'       => 'Product listing',
           'description' => 'A section of products with a heading, in four views. Products can be on sale or sold out.',
           'views'       => [
@@ -212,7 +212,27 @@ function block_groups(): array
             'toast' => 'Once in the layout. It confirms that a product was added.',
           ],
         ],
-        'receipt'         => [
+        'product-quick-view' => [
+          'title'       => 'Product quick view',
+          'description' => 'A closer look at a product in a dialog, from two kinds of cards. Press the plus button on a product to open it.',
+          'views'       => [
+            'card'  => ['Card view', 'A white card around each product, with the button in its corner. For a gray page.'],
+            'plain' => ['Plain view', 'Only the pictures and text, with the button on the picture. Works on any page color.'],
+          ],
+          'use'         => [
+            'People choose between several products, and want to add one without losing their place in the list.',
+            'A product has a few simple choices, such as a color and a size.',
+          ],
+          'avoid'       => [
+            'People need reviews, measurements or a long text to decide. Link to the product page.',
+            'A product has no choices. Add it from the card, as in Product listing.',
+            'A product has more than four pictures, colors or sizes. Keep those on the product page.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that a product was added.',
+          ],
+        ],
+        'receipt'            => [
           'title'       => 'Receipt',
           'description' => 'What people paid for, how they paid and where the order is, in three views. All can be printed.',
           'views'       => [
