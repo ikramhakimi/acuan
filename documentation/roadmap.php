@@ -293,6 +293,28 @@ return [
           'Print without the buttons, or save as a PDF',
         ],
       ],
+      [
+        'code'   => 'BLOCK-022',
+        'title'  => 'Product reviews',
+        'status' => 'done',
+        'link'   => 'docs/blocks/ecommerce/product-reviews',
+        'detail' => 'All reviews of one product, in list, scores and wall views. Started from the reviews and review form '
+          . 'patterns, and the reviews in Product detail. Works with the keyboard, and fits at 1440px and 390px.',
+        'work'   => [
+          'Show the average, the count and the share of each star, and filter by pressing a star row',
+          'Filter by stars, verified purchase and photos, and sort by newest, most helpful, highest or lowest',
+          'Show each active filter with a way to remove it, and how many reviews match',
+          'Show no results with a way to clear the filters, and a product with no reviews yet',
+          'Show the person, verified purchase, choice bought, date, photos and seller reply on each review',
+          'Shorten long reviews with a way to read the rest, and load more reviews in steps',
+          'Vote a review helpful, take the vote back, and keep the order while voting',
+          'Put the most helpful good and critical reviews side by side in the list view',
+          'Score comfort, quality and value in the scores view, and sort by one of them',
+          'Show full reviews as cards of different heights in the wall view, for short reviews',
+          'Write a review in a dialog, check it, and say when it will show',
+          'Move the filters into a drawer on phones',
+        ],
+      ],
     ],
     'Marketing'    => [
       [

@@ -235,6 +235,29 @@ function block_groups(): array
             'toast' => 'Once in the layout. It confirms that a product was added.',
           ],
         ],
+        'product-reviews'    => [
+          'title'       => 'Product reviews',
+          'description' => 'All reviews of one product, with filters, sorting and a form to write one, in three views. On a small screen the filters open in a drawer.',
+          'views'       => [
+            'list'   => ['List view', 'The filters beside the reviews, with the most helpful good and critical review on top.'],
+            'scores' => ['Scores view', 'Each review also scores comfort, quality and value. People can sort by one of them.'],
+            'wall'   => ['Wall view', 'Full reviews in cards of different heights, with larger photos.'],
+          ],
+          'use'         => [
+            'A product has more reviews than its own page can show, and people look for the ones about their case.',
+            'Use the list view for most products, and when reviews are long.',
+            'Use the scores view when people weigh the same few things, such as the comfort and price of a chair.',
+            'Use the wall view when most reviews are one or two sentences.',
+          ],
+          'avoid'       => [
+            'A product has only a few reviews. Show them on its page, as in Product detail.',
+            'You choose quotes about your shop. Those are testimonials, not reviews.',
+            'There are more than about 50 reviews. The filters only see reviews on the page, so filter on the server instead.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that a review was sent.',
+          ],
+        ],
         'product-quick-view' => [
           'title'       => 'Product quick view',
           'description' => 'A closer look at a product in a dialog, from two kinds of cards. Press the plus button on a product to open it.',
