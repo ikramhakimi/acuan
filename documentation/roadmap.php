@@ -117,6 +117,21 @@ return [
       ],
     ],
     [
+      'code'   => 'COMP-008',
+      'title'  => 'Build the product components',
+      'status' => 'active',
+      'detail' => 'Card Product, Item Product and Price, with one guideline. Names, states and keyboard remain.',
+      'work'   => [
+        'Write the guideline in Foundations: which component, variants, parts, text and states',
+        'Build Price, with an old price, a saving and a note',
+        'Build Card Product for products to choose: card, plain and split',
+        'Build Item Product for cart and order lines, in three sizes',
+        'List all three under Component usage on the patterns page, without new patterns',
+        'Rebuild five real shop screens with sample data, to find what is missing',
+        'Remaining: check long names, every state, keyboard and both widths',
+      ],
+    ],
+    [
       'code'   => 'REV-002',
       'title'  => 'Audit foundations',
       'status' => 'done',
@@ -154,17 +169,20 @@ return [
     ],
   ],
   'components' => [
-    'Pagination' => ['P1', 'done', 'Navigate long tables and search results.'],
-    'Combobox'   => ['P1', 'done', 'Search long option lists with keyboard support.'],
-    'Toast'      => ['P2', 'done', 'Confirm actions without moving focus.'],
-    'Progress'   => ['P2', 'done', 'Shows completion for uploads and quizzes. Quiz keeps its own question bar.'],
-    'Stepper'    => ['P3', 'done', 'Show the current step in a multi-step form.'],
-    'Collapse'   => ['P3', 'done', 'Show or hide one section, such as advanced options or long text.'],
-    'Chart'      => ['P2', 'done', 'Show a trend, a comparison or the parts of a whole.'],
-    'Stat'       => ['P2', 'done', 'Show one important number and how it changed.'],
-    'Calendar'   => ['P2', 'done', 'Choose one date in a booking or a form.'],
-    'Input OTP'  => ['P3', 'done', 'Enter a verification code during sign-in.'],
-    'Rating'     => ['P3', 'done', 'Show a score in stars, or ask for one.'],
+    'Pagination'   => ['P1', 'done', 'Navigate long tables and search results.'],
+    'Combobox'     => ['P1', 'done', 'Search long option lists with keyboard support.'],
+    'Toast'        => ['P2', 'done', 'Confirm actions without moving focus.'],
+    'Progress'     => ['P2', 'done', 'Shows completion for uploads and quizzes. Quiz keeps its own question bar.'],
+    'Stepper'      => ['P3', 'done', 'Show the current step in a multi-step form.'],
+    'Collapse'     => ['P3', 'done', 'Show or hide one section, such as advanced options or long text.'],
+    'Chart'        => ['P2', 'done', 'Show a trend, a comparison or the parts of a whole.'],
+    'Stat'         => ['P2', 'done', 'Show one important number and how it changed.'],
+    'Calendar'     => ['P2', 'done', 'Choose one date in a booking or a form.'],
+    'Input OTP'    => ['P3', 'done', 'Enter a verification code during sign-in.'],
+    'Rating'       => ['P3', 'done', 'Show a score in stars, or ask for one.'],
+    'Card Product' => ['P1', 'active', 'Show one product to choose, in a grid, a carousel or an offer.'],
+    'Item Product' => ['P1', 'active', 'Show a chosen product in a cart or an order.'],
+    'Price'        => ['P1', 'active', 'Show a price with the old price, saving and note.'],
   ],
   'consider'   => [
     'Skeleton'     => 'Reserve space while product cards load.',
@@ -176,8 +194,8 @@ return [
       [
         'code'   => 'BLOCK-001',
         'title'  => 'Build the library and block preview',
-        'status' => 'planned',
-        'detail' => 'Browse blocks by group, see each at three widths and copy its code. Build it together with the Hero.',
+        'status' => 'done',
+        'detail' => 'Browse blocks by group, see each at three widths and copy its code. Built together with the Product listing.',
         'work'   => [
           'Add /docs/blocks and a page for each group, and list only blocks that exist',
           'Keep one file per block, with its sample data on top',
@@ -187,12 +205,58 @@ return [
         ],
       ],
     ],
+    'Ecommerce'    => [
+      [
+        'code'   => 'BLOCK-009',
+        'title'  => 'Product listing',
+        'status' => 'active',
+        'detail' => 'The first block. Round one has four views, and products with normal, sale and sold out states. '
+          . 'Filters and no results remain. Start them from the filters pattern.',
+        'work'   => [
+          'Round one: show a heading, and normal, sale and sold out products',
+          'Round one: add card, plain, list card and list plain views',
+          'Remaining: filter the products, and show how many match',
+          'Remaining: move the filters into a drawer on phones',
+          'Remaining: show no results, with a way to clear the filters',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-011',
+        'title'  => 'Cart summary',
+        'status' => 'planned',
+        'detail' => 'Items, quantities and totals. Start from the cart pattern.',
+        'work'   => [
+          'Update the totals when a quantity changes',
+          'Show an empty cart',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-010',
+        'title'  => 'Product detail',
+        'status' => 'planned',
+        'detail' => 'Pictures, choices, price and add to cart. Start from the product patterns.',
+        'work'   => [
+          'Show the selected choice and its stock',
+          'Keep the main action easy to reach on phones',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-012',
+        'title'  => 'Checkout',
+        'status' => 'planned',
+        'detail' => 'Address, delivery and payment steps. Start from the checkout address pattern.',
+        'work'   => [
+          'Show errors beside their fields',
+          'Keep the order total visible, and never take a real payment',
+        ],
+      ],
+    ],
     'Marketing'    => [
       [
         'code'   => 'BLOCK-002',
         'title'  => 'Hero',
         'status' => 'planned',
-        'detail' => 'The first block. It tests the library before more blocks are built.',
+        'detail' => 'The first Marketing block, and the opening of the landing page.',
         'work'   => [
           'Design one strong idea, not a card made larger',
           'Keep large type and section spacing local to the block',
@@ -257,48 +321,6 @@ return [
           'Check the heading order, spacing and change of background between sections',
           'Check that navigation links reach their sections',
           'Propose tokens for large type and section spacing, based on what the page needs',
-        ],
-      ],
-    ],
-    'Ecommerce'    => [
-      [
-        'code'   => 'BLOCK-009',
-        'title'  => 'Product grid',
-        'status' => 'planned',
-        'detail' => 'Browse and filter products. Start from the also-like and filters patterns.',
-        'work'   => [
-          'Show sale, sold out and no results states',
-          'Move the filters into a drawer on phones',
-        ],
-      ],
-      [
-        'code'   => 'BLOCK-010',
-        'title'  => 'Product detail',
-        'status' => 'planned',
-        'detail' => 'Pictures, choices, price and add to cart. Start from the product patterns.',
-        'work'   => [
-          'Show the selected choice and its stock',
-          'Keep the main action easy to reach on phones',
-        ],
-      ],
-      [
-        'code'   => 'BLOCK-011',
-        'title'  => 'Cart summary',
-        'status' => 'planned',
-        'detail' => 'Items, quantities and totals. Start from the cart pattern.',
-        'work'   => [
-          'Update the totals when a quantity changes',
-          'Show an empty cart',
-        ],
-      ],
-      [
-        'code'   => 'BLOCK-012',
-        'title'  => 'Checkout',
-        'status' => 'planned',
-        'detail' => 'Address, delivery and payment steps. Start from the checkout address pattern.',
-        'work'   => [
-          'Show errors beside their fields',
-          'Keep the order total visible, and never take a real payment',
         ],
       ],
     ],

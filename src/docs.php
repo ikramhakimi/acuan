@@ -173,6 +173,72 @@ function foundation_docs(): array
 }
 
 /**
+ * The blocks library by group, in menu order: group slug => [title, icon, description, blocks].
+ * Each block has a file at pages/docs/blocks/<group>/<name>.php, and is described here as name => [title, description,
+ * use, avoid, needs, views]. use and avoid say when to choose it and when not to. needs is optional: component name =>
+ * why, for a component that the page must have and the block does not call. views is optional: name => [title,
+ * description], for a block that sets its look with $view. The first is the default.
+ * Add a group or block here only once its file exists.
+ */
+function block_groups(): array
+{
+  return [
+    'ecommerce' => [
+      'title'       => 'Ecommerce',
+      'icon'        => 'shopping-bag',
+      'description' => 'Sections for a shop, from browsing to checkout.',
+      'blocks'      => [
+        'product-listing' => [
+          'title'       => 'Product listing',
+          'description' => 'A section of products with a heading, in four views. Products can be on sale or sold out.',
+          'views'       => [
+            'card'       => ['Card view', 'A white card around each product. For a gray page.'],
+            'plain'      => ['Plain view', 'Only the pictures and text. Works on any page color.'],
+            'list-card'  => ['List view, card', 'One product in a row, with a description. Each row is a card.'],
+            'list-plain' => ['List view, plain', 'The same rows with a line between them.'],
+          ],
+          'use'         => [
+            'People compare products by picture and price, such as on a category or collection page.',
+            'The products fit on one page, about 4 to 12. In a grid, use a multiple of 4, so the last row is full.',
+            'Use a list view when people need a sentence about each product to choose.',
+          ],
+          'avoid'       => [
+            'The products are a side note on another page. Use a Carousel.',
+            'People choose by specifications more than by looks. Use a Table.',
+            'The list is long enough to need filters. This block does not have them yet.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that a product was added.',
+          ],
+        ],
+      ],
+    ],
+  ];
+}
+
+/** Path of a block's file. */
+function block_file(string $group, string $name): string
+{
+  return APP_ROOT . '/pages/docs/blocks/' . $group . '/' . $name . '.php';
+}
+
+/** Code of a block as it is copied. With a view, the line that sets $view has that view. */
+function block_code(string $group, string $name, string $view = ''): string
+{
+  $code = (string) file_get_contents(block_file($group, $name));
+
+  return $view === '' ? $code : (string) preg_replace('/^\$view = .+;$/m', "\$view = '" . $view . "';", $code, 1);
+}
+
+/** Names of the components a block calls, read from its code, in the order of their first use. */
+function block_components(string $code): array
+{
+  preg_match_all('/\bcomponent(?:_html)?\(\s*\'([a-z0-9-]+)\'/', $code, $calls);
+
+  return array_values(array_unique($calls[1]));
+}
+
+/**
  * Tokens of one type from styles/tokens.css, e.g. design_tokens('color') => ['primary' => 'zinc-900'].
  * A same-line comment replaces the raw value, so radius shows "8px" instead of "0.5rem".
  */

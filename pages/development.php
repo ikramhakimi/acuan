@@ -213,7 +213,8 @@ $render_task = function (array $task, bool $open, bool $in_group = false) use (
 <?php // In the content, not the card description, so the count beside the title does not narrow it on phones. ?>
 <?php ob_start(); ?>
 <p class="-mt-inset">
-  One task for each block. Start with the library and the Hero, then finish Marketing as one landing page.
+  One task for each block. Start with the library and the Product listing, finish Ecommerce, then build Marketing as one
+  landing page.
 </p>
 <?php // Negative margins take the dividers to the card edges. Only a task in progress or blocked starts open. ?>
 <div class="-mx-(--card-spacing) mt-item divide-y divide-border border-t border-border">

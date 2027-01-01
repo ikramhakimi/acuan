@@ -88,12 +88,17 @@ A block is a reusable page section composed of Acuan components and tokens. Use
 [Shadcn Space](https://shadcnspace.com/blocks) as a reference for browsing by use case.
 Keep layouts original, brand-neutral and compatible with PHP 7.4 and Tailwind.
 
-1. Build the library together with the Hero, then the rest of Marketing. Assemble the six sections into one landing
-   page to check spacing, heading order and navigation across sections.
-2. Organize the library by category. Give each block a responsive preview, copyable PHP,
-   sample data and a list of required components. Use the existing docs and showcase as starting points.
-3. Expand into Ecommerce, Dashboard UI and Applications. Add variants when a different layout solves
-   a distinct use case.
+1. Build the library together with the Product listing, then finish Ecommerce: Cart summary, Product detail and Checkout.
+2. Build Marketing. Assemble the six sections into one landing page to check spacing, heading order and navigation
+   across sections.
+3. Expand into Dashboard UI and Applications. Add variants when a different layout solves a distinct use case.
+
+[Open the library](http://localhost/acuan-main/docs/blocks). Each block is one file in
+`pages/docs/blocks/<group>/<name>.php`, with its sample data on top. To add one, create the file and describe it in
+`block_groups()` in `src/docs.php`: what it is, when to use it and when not to. A group shows once it has a block.
+The Code tab reads the file, and so does the list of components. The preview is the block on a page of its own, at
+`/docs/blocks/<group>/<name>`, so its breakpoints follow the width of the frame.
+A block with several looks sets `$view` at the top of its file and lists them as `views`. Each gets its own preview.
 
 Use the sprint status names for each block. Mark it done once its preview and copied example work
 with keyboard navigation, visible focus, reduced motion and layouts checked at 390px and 1440px.
