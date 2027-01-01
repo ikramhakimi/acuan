@@ -74,6 +74,16 @@ $render_task = function (array $task, bool $open, bool $in_group = false) use (
       <?php endforeach; ?>
     </ul>
   <?php endif; ?>
+  <?php if (!empty($task['link'])): ?>
+    <p class="development-task-link mt-related">
+      <?php component('link', [
+        'label'      => 'View in the docs',
+        'href'       => url($task['link']),
+        'class'      => 'text-strong',
+        'attributes' => ['aria-label' => 'View in the docs: ' . $task['title']],
+      ]); ?>
+    </p>
+  <?php endif; ?>
   <p class="mt-related font-mono text-sm text-muted"><?= e($task['code']); ?></p>
   <?php $task_body = ob_get_clean(); ?>
 

@@ -195,6 +195,7 @@ return [
         'code'   => 'BLOCK-001',
         'title'  => 'Build the library and block preview',
         'status' => 'done',
+        'link'   => 'docs/blocks',
         'detail' => 'Browse blocks by group, see each at three widths and copy its code. Built together with the Product listing.',
         'work'   => [
           'Add /docs/blocks and a page for each group, and list only blocks that exist',
@@ -210,6 +211,7 @@ return [
         'code'   => 'BLOCK-009',
         'title'  => 'Product listing',
         'status' => 'active',
+        'link'   => 'docs/blocks/ecommerce/product-listing',
         'detail' => 'The first block. Round one has four views, and products with normal, sale and sold out states. '
           . 'Filters and no results remain. Start them from the filters pattern.',
         'work'   => [
@@ -223,8 +225,9 @@ return [
       [
         'code'   => 'BLOCK-021',
         'title'  => 'Product quick view',
-        'status' => 'active',
-        'detail' => 'Two views are built, card and plain. Both open the same dialog. Waiting for review.',
+        'status' => 'done',
+        'link'   => 'docs/blocks/ecommerce/product-quick-view',
+        'detail' => 'Two views, card and plain, open the same dialog. Works with the keyboard, and fits at 1440px and 390px.',
         'work'   => [
           'Open a product from the list, and come back to the same place',
           'Change the picture, the color and the price of a size without extra JavaScript',
@@ -265,9 +268,10 @@ return [
       [
         'code'   => 'BLOCK-020',
         'title'  => 'Receipt',
-        'status' => 'active',
-        'detail' => 'Three views are built: a slip to print, a page with the progress of the order, and a split screen. '
-          . 'Waiting for review.',
+        'status' => 'done',
+        'link'   => 'docs/blocks/ecommerce/receipt',
+        'detail' => 'Three views: a slip to print, a page with the progress of the order, and a split screen. '
+          . 'Each prints on one A4 page without the buttons, and fits at 1440px and 390px.',
         'work'   => [
           'Show the items, totals, payment, billing and delivery',
           'Show the progress of the order',

@@ -12,8 +12,10 @@ app's base URL. The route is available to loopback requests only. Keep sensitive
 3. List the work in a task under `work`, one line per item. Use one task per component.
 4. Give each task the next free `code` for its type: `COMP-` for a component, `REV-` for a review,
    `BLOCK-` for a block. Keep the code when the task moves, and never reuse it.
-5. Record the result of a completed task in its detail. Refresh the dashboard to check the totals.
-6. Keep future work under `later`. Move it into `tasks` when it enters the sprint.
+5. Once the work has a page, add its path under `link`, such as `docs/blocks/ecommerce/receipt`. The dashboard links
+   to it, so people can see the latest version.
+6. Record the result of a completed task in its detail. Refresh the dashboard to check the totals.
+7. Keep future work under `later`. Move it into `tasks` when it enters the sprint.
 
 Each sprint task has equal weight. Only completed tasks count toward the percentage.
 The dashboard reads the saved file on every request. Git commits do not change task status automatically.
