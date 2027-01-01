@@ -350,10 +350,10 @@ return [
       [
         'code'   => 'BLOCK-005',
         'title'  => 'FAQ',
-        'status' => 'active',
+        'status' => 'done',
         'link'   => 'docs/blocks/marketing/faq',
         'detail' => 'Ten views: split, topics, open, order, tabs, photo, help center, journey, hotspot and finder. '
-          . 'Ready to review.',
+          . 'Works with the keyboard and reduced motion, and fits at 1440px and 390px.',
         'work'   => [
           'Compose it from Accordion, with the heading and contact beside the questions in the split view',
           'Group many questions by topic, count them, and keep the topics in view on phones',
@@ -400,10 +400,11 @@ return [
       [
         'code'   => 'BLOCK-023',
         'title'  => 'Testimonial',
-        'status' => 'active',
+        'status' => 'done',
         'link'   => 'docs/blocks/marketing/testimonial',
-        'detail' => 'Four views: quote, row, results and wall. Started from the testimonial pattern. Ready to review. '
-          . 'Faces, companies and video views can follow when a project needs them.',
+        'detail' => 'Four views: quote, row, results and wall. Started from the testimonial pattern. Works with '
+          . 'the keyboard and reduced motion, and fits at 1440px and 390px. Faces, companies '
+          . 'and video views can follow when a project needs them.',
         'work'   => [
           'Show one large quote at a time beside the person, with a count and a link to the full story',
           'Put quote cards in a row that swipes, with the average rating and a link to all reviews',
