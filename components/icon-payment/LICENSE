@@ -1,0 +1,8 @@
+The files in svg/ are Nucleo icons from the npm package nucleo-credit-cards v1.0.4,
+used under the Nucleo Standard License: https://nucleoapp.com/license
+
+They are not covered by the Lucide license in components/icon/LICENSE.
+Up to 100 Nucleo icons may be included in publicly accessible source files.
+Do not publish them as a separate icon library or icon pack.
+
+Brand names and logos are trademarks of their owners.

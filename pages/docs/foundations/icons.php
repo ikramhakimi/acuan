@@ -3,6 +3,10 @@ $icon_names = array_map(
   fn ($file) => basename($file, '.svg'),
   glob(APP_ROOT . '/components/icon/svg/*.svg') ?: []
 );
+$payment_icon_names = array_map(
+  fn ($file) => basename($file, '.svg'),
+  glob(APP_ROOT . '/components/icon-payment/svg/*.svg') ?: []
+);
 ?>
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-section-title text-strong">Set</h2>
@@ -12,6 +16,19 @@ $icon_names = array_map(
       <li class="grid justify-items-center gap-related rounded-control border border-border bg-surface p-container">
         <?php component('icon', ['name' => $icon_name, 'size' => 'lg']); ?>
         <span class="text-center font-mono text-sm"><?= e($icon_name); ?></span>
+      </li>
+    <?php endforeach; ?>
+  </ul>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-section-title text-strong">Payment logos</h2>
+  <p class="docs-section-description mt-tight leading-content text-body">Card brands and payment methods from Nucleo, in their own colors. Show them with the icon-payment component, not icon.</p>
+  <ul class="docs-icons mt-item grid grid-cols-2 gap-item sm:grid-cols-4">
+    <?php foreach ($payment_icon_names as $payment_icon_name): ?>
+      <li class="grid justify-items-center gap-related rounded-control border border-border bg-surface p-container">
+        <?php component('icon-payment', ['name' => $payment_icon_name, 'size' => 'lg']); ?>
+        <span class="text-center font-mono text-sm"><?= e($payment_icon_name); ?></span>
       </li>
     <?php endforeach; ?>
   </ul>
@@ -77,6 +94,6 @@ $icon_names = array_map(
     <li>Pair an icon with text unless its meaning is obvious, such as close or search.</li>
     <li>For an icon-only action, label the button, not the icon. The button component does this with icon_only.</li>
     <li>Icons beside text are decoration, so screen readers skip them.</li>
-    <li>Icons take the text color. Do not give them a separate decorative color.</li>
+    <li>Icons take the text color. Do not give them a separate decorative color. Payment logos are the exception.</li>
   </ul>
 </section>

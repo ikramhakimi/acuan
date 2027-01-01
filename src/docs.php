@@ -70,6 +70,7 @@ function component_groups(): array
       'avatar-group' => 'users',
       'message'      => 'message-square',
       'icon'         => 'shapes',
+      'icon-payment' => 'credit-card',
       'code-block'   => 'code',
     ],
     'Feedback'     => [
