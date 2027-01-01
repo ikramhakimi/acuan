@@ -268,11 +268,15 @@ return [
       [
         'code'   => 'BLOCK-012',
         'title'  => 'Checkout',
-        'status' => 'planned',
-        'detail' => 'Address, delivery and payment steps. Start from the checkout address pattern.',
+        'status' => 'done',
+        'link'   => 'docs/blocks/ecommerce/checkout',
+        'detail' => 'Page, steps and split views, built from the checkout address pattern. Works with the keyboard and '
+          . 'reduced motion, and fits at 1440px and 390px.',
         'work'   => [
           'Show errors beside their fields',
           'Keep the order total visible, and never take a real payment',
+          'Check the card while people fill it in, and show a declined payment',
+          'Ask for another billing address only when it differs',
         ],
       ],
       [

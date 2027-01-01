@@ -274,6 +274,25 @@ function block_groups(): array
             'People fill in their address or payment. That belongs in the checkout.',
           ],
         ],
+        'checkout'           => [
+          'title'       => 'Checkout',
+          'description' => 'Where an order goes and how it is paid, in three views. The total stays in view, and no payment is taken. Card 4242 4242 4242 4242 is accepted, and 4000 0000 0000 0002 is declined.',
+          'views'       => [
+            'page'  => ['Page view', 'Everything on one page, in cards beside the order summary.'],
+            'steps' => ['Steps view', 'One part at a time. Each step is checked before the next, and the last shows what people chose.'],
+            'split' => ['Split view', 'The total on one side and the form on the other, with PayPal and Google Pay on top.'],
+          ],
+          'use'         => [
+            'People know what they buy, and only need to say where it goes and how they pay.',
+            'Use the page view for most shops. People see at once how much there is to fill in.',
+            'Use the steps view when most people are on a phone, or when there is more to fill in.',
+            'Use the split view for a page without other content, and when many people pay with a wallet.',
+          ],
+          'avoid'       => [
+            'People still change products or quantities. Use Cart summary.',
+            'The order is paid. Use Receipt.',
+          ],
+        ],
         'receipt'            => [
           'title'       => 'Receipt',
           'description' => 'What people paid for, how they paid and where the order is, in three views. All can be printed.',
