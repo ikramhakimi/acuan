@@ -317,6 +317,53 @@ function block_groups(): array
         ],
       ],
     ],
+    'marketing' => [
+      'title'       => 'Marketing',
+      'icon'        => 'layout-template',
+      'description' => 'Sections for a public site, from the first screen to the end of the page.',
+      'blocks'      => [
+        'footer' => [
+          'title'       => 'Footer',
+          'description' => 'The end of every page, with links, contact details and legal text, in 18 views. On a phone, groups of links stay open in two columns.',
+          'views'       => [
+            'sitemap'     => ['Sitemap view', 'A newsletter on top, and four groups of links beside the brand.'],
+            'directory'   => ['Directory view', 'Eight groups of links, and a button back to the top.'],
+            'card'        => ['Card view', 'The brand, a newsletter and three groups of links in a white card. For a gray page.'],
+            'action'      => ['Action view', 'A colored band with one last action, above the links.'],
+            'contact'     => ['Contact view', 'Address, opening hours and contact details on a dark surface, with the name in large letters.'],
+            'photo'       => ['Photo view', 'A picture of the place, beside the ways to visit, write and call.'],
+            'person'      => ['Person view', 'The person to talk to, with an email address and a call to book.'],
+            'links'       => ['Large links view', 'A few links in large type on a dark surface, with social links in rows.'],
+            'centered'    => ['Centered view', 'One sentence about the brand, with the links below it.'],
+            'simple'      => ['Simple view', 'The logo and links in one row, and the legal text below.'],
+            'shop'        => ['Shop view', 'Promises on top, a delivery check by postcode, and the ways to pay.'],
+            'preferences' => ['Preferences view', 'Language, currency and cookies in one panel, below the links.'],
+            'location'    => ['Location view', 'A map with directions by train, car or bike, and the hours with today marked.'],
+            'support'     => ['Support view', 'Chat, email and phone with how fast each answers, and five common questions.'],
+            'proof'       => ['Proof view', 'The words of one customer, beside four numbers.'],
+            'updates'     => ['Updates view', 'The two latest articles beside the newsletter, with the topics below.'],
+            'compliance'  => ['Compliance view', 'An important notice on top, with company details and what people have a right to.'],
+            'app'         => ['App view', 'The app stores with a rating, and a QR code on large screens.'],
+          ],
+          'use'         => [
+            'Every page of a public site. Choose one view for the whole site.',
+            'Use the sitemap or card view for most sites, and the directory view for a site with many pages.',
+            'Use the contact or photo view for a place people visit, such as a shop, studio or clinic.',
+            'Use the person view for a studio or freelancer, where the next step is a conversation.',
+            'Use the shop view for an online shop, and the preferences view when you sell in several countries.',
+            'Use the location view when people ask how to get there, and the support view when they often need help.',
+            'Use the proof, updates or app view to end on a customer, your latest articles or your app.',
+            'Use the compliance view when the law asks for company details, such as for a clinic or a finance company.',
+            'Use the large links, centered or simple view when there are about five links.',
+          ],
+          'avoid'       => [
+            'The page is part of a dashboard or an app. Put these links in its menu.',
+            'The page already ends with a large call to action. Leave out the action view, so there is only one.',
+            'People need a link to finish their task. Put it in the page, not only in the footer.',
+          ],
+        ],
+      ],
+    ],
   ];
 }
 

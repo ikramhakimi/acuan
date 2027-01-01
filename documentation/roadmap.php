@@ -348,11 +348,15 @@ return [
       [
         'code'   => 'BLOCK-007',
         'title'  => 'Footer',
-        'status' => 'planned',
-        'detail' => 'Links, contact details and legal text at the end of every page.',
+        'status' => 'done',
+        'link'   => 'docs/blocks/marketing/footer',
+        'detail' => '18 views: sitemap, directory, card, action, contact, photo, person, large links, centered, simple, shop, '
+          . 'preferences, location, support, proof, updates, compliance and app. '
+          . 'Each fits at 1440px and 390px, and works with a keyboard.',
         'work'   => [
           'Group the links with headings',
           'Keep the groups easy to scan on phones',
+          'Check the newsletter address, and say what happens next',
         ],
       ],
       [
