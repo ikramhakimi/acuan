@@ -376,11 +376,21 @@ return [
       [
         'code'   => 'BLOCK-006',
         'title'  => 'CTA',
-        'status' => 'planned',
-        'detail' => 'One clear action near the end of a page.',
+        'status' => 'active',
+        'link'   => 'docs/blocks/marketing/cta',
+        'detail' => '11 views: portraits, quote, result, product, simple, order, deal, collage, band, glow and interface. '
+          . 'These are done. Proof, landscape, gallery and service views come next.',
         'work'   => [
           'Keep one message and one main action',
           'Make it stand apart from the sections around it',
+          'Answer the last doubt in a short line beside the button',
+          'Choose a customer by click, touch or keyboard to read what they said, in the portraits view',
+          'Give one number as the reason to act in the result view',
+          'Show what happens from the first to the last day of a trial in the product view',
+          'Follow the chosen color with the panel, picture and button in the order view',
+          'Show what is in a set, and what people save, in the deal view',
+          'Show a real part of the product in the interface view',
+          'Move the parts in once, and not at all with reduced motion',
         ],
       ],
       [

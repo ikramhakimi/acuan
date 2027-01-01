@@ -1,0 +1,609 @@
+<?php
+/**
+ * Block:     cta
+ * Purpose:   Asks for one action near the end of a page, after people know what they get.
+ * Structure: portraits: Section > curved row of customers, the quote of the selected one, then the offer.
+ *            quote:     Section > dark panel with one large quote, beside a card with the offer.
+ *            result:    Section > picture with a quote, beside a panel with one large number and the offer.
+ *            product:   Section > panel with the product between the words of the title, the days to try it, the offer.
+ *            simple:    Section > colored panel with a title, one sentence and the action.
+ *            order:     Section > panel with a product and its colors. The panel, picture and action follow the color.
+ *            deal:      Section > panel with what is in a set and its price, beside the products.
+ *            collage:   Section > panel with the offer, beside three pictures on colored tiles.
+ *            band:      Section > dark band from side to side, with one large number, the offer and two smaller numbers.
+ *            glow:      Section > panel with warm light from below, a title, one sentence and the action.
+ *            interface: Section > part of the real product, beside the offer.
+ * Data:      $view and $offers, one offer per view: title, text, action, note and an optional link. The note answers the
+ *            last doubt, such as the price or how to cancel. The data of a single view is under a comment with its name.
+ *            person is a key of the sample people: replace sample_person() with your own name and picture. Delete what
+ *            you do not use.
+ * Behavior:  cta.js, beside this file, moves the parts in once, and keeps the selected portrait in view on a phone. Load
+ *            it in scripts/app.js. The portraits are tabs, so they use tabs.js.
+ */
+
+// portraits, quote, result, product, simple, order, deal, collage, band, glow or interface.
+$view = $view ?? 'portraits';
+
+// Sample content. Replace it with your own offer, and use only numbers and quotes that are true.
+$offers = [
+  'portraits' => [
+    'title'  => 'They borrowed first. You can too.',
+    'text'   => 'Live with a lamp for 14 days, then decide.',
+    'action' => ['label' => 'Borrow a Lamp', 'href' => '#cta'],
+    'note'   => 'Free delivery and returns. No card needed.',
+  ],
+  'quote'     => [
+    'title'  => 'Furnish your next space with us',
+    'text'   => 'Send a floor plan. You get a list of pieces and one price within two working days.',
+    'action' => ['label' => 'Plan My Space', 'href' => '#cta'],
+    'note'   => 'The plan is free, and you do not have to order.',
+  ],
+  'result'    => [
+    'title'  => 'people keep the lamp they borrow',
+    'text'   => 'Find out in your own room, for 14 days.',
+    'action' => ['label' => 'Borrow a Lamp', 'href' => '#cta'],
+    'note'   => 'Not for you? We collect it for free.',
+  ],
+  'product'   => [
+    'title'  => ['14 days', 'at home'],
+    'text'   => 'See the lamp in your own light, beside your own sofa. Pay only if it stays.',
+    'action' => ['label' => 'Try It at Home', 'href' => '#cta'],
+    'note'   => 'No card needed.',
+  ],
+  'simple'    => [
+    'title'  => 'Good light starts with one lamp',
+    'text'   => 'Order before 3 pm, and it leaves our workshop today.',
+    'action' => ['label' => 'Choose a Lamp', 'href' => '#cta'],
+    'note'   => 'Free returns for 30 days.',
+    'link'   => ['label' => 'Visit the Showroom', 'href' => '#cta'],
+  ],
+  // The label ends with the name of the color, such as Order in Clay. Each color has its own href, in $colors.
+  'order'     => [
+    'title'  => 'Which color is yours?',
+    'text'   => 'One lamp, four colors. From $64.',
+    'action' => ['label' => 'Order'],
+    'note'   => 'Free returns for 30 days.',
+  ],
+  'deal'      => [
+    'title'  => 'The desk set',
+    'text'   => 'Three pieces that make a desk a good place to sit.',
+    'action' => ['label' => 'Buy the Set', 'href' => '#cta'],
+    'note'   => 'Until 31 January. Free delivery.',
+  ],
+  'collage'   => [
+    'title'  => 'Made in small batches',
+    'text'   => 'We make what we can finish by hand, and then we start the next one. The January batch is ready.',
+    'action' => ['label' => 'Shop the January Batch', 'href' => '#cta'],
+    'note'   => 'The next one comes in March.',
+  ],
+  'band'      => [
+    'title'  => 'lamps repaired, not thrown away',
+    'text'   => 'Loose switch, worn cable, chipped shade? Send it in, whatever its age.',
+    'action' => ['label' => 'Book a Repair', 'href' => '#cta'],
+    'note'   => 'You see the price before we start.',
+  ],
+  'glow'      => [
+    'title'  => 'Make tonight a little warmer',
+    'text'   => 'Lamps that dim with one touch, for the hours after dinner.',
+    'action' => ['label' => 'Shop Table Lamps', 'href' => '#cta'],
+    'note'   => 'Free delivery over $75.',
+  ],
+  'interface' => [
+    'title'  => 'Know where your lamp is',
+    'text'   => 'Follow each delivery, book a repair and order the right bulb again, all in one place.',
+    'action' => ['label' => 'Create an Account', 'href' => '#cta'],
+    'note'   => 'You need only an email address.',
+  ],
+];
+$offer  = $offers[$view];
+
+// Portraits view: an odd number of people, so one is in the middle. Keep the quotes under about 90 characters.
+$people = [
+  ['person' => 'henry', 'role' => 'Kept the slate lamp', 'text' => 'I borrowed one for my desk. It never went back.'],
+  ['person' => 'mei_ling', 'role' => 'Kept the white lamp', 'text' => 'The large one was too big for my shelf. They swapped it the same week.'],
+  ['person' => 'samuel', 'role' => 'Kept two lamps', 'text' => 'After three evenings I had asked for a second one.'],
+  ['person' => 'salmah', 'role' => 'Kept the sage lamp', 'text' => 'On a screen I would have picked clay. In my room it had to be sage.'],
+  ['person' => 'marcus', 'role' => 'Kept 16 lamps', 'text' => 'We tried one in a meeting room, then ordered for the whole office.'],
+  ['person' => 'rania', 'role' => 'Kept the clay lamp', 'text' => 'My guests asked about it before I had decided. That decided it.'],
+  ['person' => 'callum', 'role' => 'Sent it back', 'text' => 'It was not for me. They collected it on Tuesday, and that was that.'],
+  ['person' => 'kavitha', 'role' => 'Kept the clay lamp', 'text' => 'Two weeks was enough to see it in the morning, at night and in the rain.'],
+  ['person' => 'zainuddin', 'role' => 'Kept the white lamp', 'text' => 'I could test if it was bright enough to read by. It is.'],
+];
+
+// Lowers each portrait from sm, so the row curves over the title. One class per person, and the middle is the highest.
+$curve = ['sm:mt-24', 'sm:mt-14', 'sm:mt-7', 'sm:mt-2', 'sm:mt-0', 'sm:mt-2', 'sm:mt-7', 'sm:mt-14', 'sm:mt-24'];
+
+// Quote view.
+$quote = [
+  'person' => 'thandi',
+  'role'   => 'Interior designer',
+  'text'   => 'I sent a floor plan on Monday. By Friday the whole cafe was chosen, priced and on its way.',
+];
+
+// Result view. filled of the total lamps are colored in, so the number is also a picture.
+$result         = ['filled' => 9, 'total' => 10];
+$result_picture = [
+  'src' => 'samples/homeware/dome-table-lamp-pair-sage.webp',
+  'alt' => 'A large and a small dome table lamp in sage green',
+];
+$result_quote   = [
+  'person' => 'aisyah',
+  'role'   => 'Kept both sizes',
+  'text'   => 'I planned to send one back. I still have not chosen which.',
+];
+
+// Product view: what happens on the first and the last day.
+$product_picture = ['src' => 'samples/homeware/dome-table-lamp-clay.webp', 'alt' => 'Dome table lamp in clay'];
+$trial_days      = 14;
+$trial_steps     = [
+  ['label' => 'Day 1', 'text' => 'It arrives, with a bulb'],
+  ['label' => 'Day 14', 'text' => 'Keep it, or we collect it'],
+];
+
+// Order view: the first color is selected. tint is the color of the panel, light enough for dark text.
+$colors = [
+  ['name' => 'Clay', 'color' => '#d59a7c', 'tint' => '#f0d9cd', 'picture' => 'samples/homeware/dome-table-lamp-clay.webp', 'href' => '#cta'],
+  ['name' => 'Sage', 'color' => '#a9b8a0', 'tint' => '#dce3d8', 'picture' => 'samples/homeware/dome-table-lamp-sage.webp', 'href' => '#cta'],
+  ['name' => 'Slate', 'color' => '#8492a6', 'tint' => '#d5dae2', 'picture' => 'samples/homeware/dome-table-lamp-slate.webp', 'href' => '#cta'],
+  ['name' => 'Chalk', 'color' => '#ffffff', 'tint' => '#dddcd8', 'picture' => 'samples/homeware/dome-table-lamp.webp', 'href' => '#cta'],
+];
+
+// Shows what belongs to the checked color: [tint and picture, picture, action]. Written in full so Tailwind finds them.
+$shown_by_color = [
+  ['group-has-[.cta-order-swatch:nth-child(1)_:checked]/order:opacity-100', 'group-has-[.cta-order-swatch:nth-child(1)_:checked]/order:visible', 'group-has-[.cta-order-swatch:nth-child(1)_:checked]/order:inline-flex'],
+  ['group-has-[.cta-order-swatch:nth-child(2)_:checked]/order:opacity-100', 'group-has-[.cta-order-swatch:nth-child(2)_:checked]/order:visible', 'group-has-[.cta-order-swatch:nth-child(2)_:checked]/order:inline-flex'],
+  ['group-has-[.cta-order-swatch:nth-child(3)_:checked]/order:opacity-100', 'group-has-[.cta-order-swatch:nth-child(3)_:checked]/order:visible', 'group-has-[.cta-order-swatch:nth-child(3)_:checked]/order:inline-flex'],
+  ['group-has-[.cta-order-swatch:nth-child(4)_:checked]/order:opacity-100', 'group-has-[.cta-order-swatch:nth-child(4)_:checked]/order:visible', 'group-has-[.cta-order-swatch:nth-child(4)_:checked]/order:inline-flex'],
+];
+
+// Deal view: the prices are finished text. The saving is the price of the mug.
+$deal = [
+  'badge' => 'The mug is free',
+  'items' => ['Dome Table Lamp, 24 cm', 'Storage Canister', 'Everyday Mug'],
+  'price' => ['current' => '$96', 'old' => '$114', 'saving' => 'Save $18'],
+  'alt'   => 'A white dome table lamp between a storage canister and a mug',
+];
+
+// Collage view: the first picture is the tall one. class is how the picture fills its tile.
+$collage = [
+  ['src' => 'samples/homeware/stool-stack.webp', 'alt' => 'Round stools in a stack', 'color' => '#a9b8a0', 'class' => 'scale-150 object-contain sm:scale-110'],
+  ['src' => 'samples/homeware/rounded-vase.webp', 'alt' => 'Rounded vase', 'color' => '#d59a7c', 'class' => 'scale-125 object-contain'],
+  ['src' => 'samples/homeware/desk-flat-lay.webp', 'alt' => 'Notebook, pen, mug and bowl on a desk', 'color' => '#8492a6', 'class' => 'scale-120 object-contain sm:scale-100 sm:object-cover'],
+];
+
+// Band view.
+$band = [
+  'number' => '2,140',
+  'stats'  => [
+    ['value' => '6 days', 'label' => 'from your door and back again'],
+    ['value' => '$0', 'label' => 'for any repair in the first five years'],
+  ],
+];
+
+// Interface view: one order, as the account page shows it.
+$order = [
+  'title'   => 'Out for delivery',
+  'number'  => 'Order HM-2048',
+  'badge'   => ['label' => 'Today by 18:00', 'variant' => 'info'],
+  'current' => 3,
+  'steps'   => [
+    ['label' => 'Ordered', 'description' => '28 Dec, 09:24'],
+    ['label' => 'Shipped', 'description' => '30 Dec, 14:02'],
+    ['label' => 'Out for delivery', 'description' => 'Today, 07:48', 'icon' => 'truck'],
+    ['label' => 'Delivered'],
+  ],
+  'product' => [
+    'name'   => 'Dome Table Lamp',
+    'detail' => 'Sage, 32 cm',
+    'image'  => asset('samples/homeware/dome-table-lamp-sage.webp'),
+    'price'  => ['current' => '$84'],
+  ],
+];
+
+$title_classes = 'cta-title text-public-title text-balance sm:text-5xl sm:font-semibold';
+$section_class = class_names(
+  'cta w-full text-base text-body js-cta',
+  $view === 'band' ? 'bg-ink' : 'mx-auto px-gutter py-page-y',
+  $view === 'portraits' ? 'max-w-page' : '',
+  in_array($view, ['portraits', 'band'], true) ? '' : 'max-w-wide'
+);
+?>
+<?php // The button, then the note that answers the last doubt. ?>
+<?php $render_action = function (string $variant, string $note_class, string $class = '') use ($offer): void { ?>
+  <div class="<?= e(class_names('cta-action grid gap-inset', $class)); ?>">
+    <?php component('button', $offer['action'] + ['variant' => $variant, 'size' => 'lg', 'class' => 'cta-button']); ?>
+    <p class="<?= e('cta-note text-balance ' . $note_class); ?>"><?= e($offer['note']); ?></p>
+  </div>
+<?php }; ?>
+
+<?php // Picture, name and role of the person behind a quote. The colors come from the surface around it. ?>
+<?php $render_person = function (array $item, string $name_class, string $role_class): void { ?>
+  <?php $person = sample_person($item['person'], 'sm'); ?>
+  <figcaption class="cta-person flex items-center gap-inset">
+    <?php component('avatar', $person + ['size' => 'lg', 'decorative' => true, 'class' => 'cta-avatar']); ?>
+    <span class="cta-person-text grid min-w-0">
+      <span class="<?= e('cta-name text-group-title ' . $name_class); ?>"><?= e($person['name']); ?></span>
+      <span class="<?= e('cta-role ' . $role_class); ?>"><?= e($item['role']); ?></span>
+    </span>
+  </figcaption>
+<?php }; ?>
+
+<section class="<?= e($section_class); ?>" id="cta" aria-labelledby="cta-title">
+  <?php if ($view === 'portraits'): ?>
+    <?php $selected = intdiv(count($people), 2); ?>
+    <?php // On a phone the row scrolls. Its padding leaves room for the focus ring, and the margin takes that back. ?>
+    <div
+      class="cta-portraits -mx-gutter flex snap-x scroll-px-gutter gap-related overflow-x-auto px-gutter py-related [scrollbar-width:none] sm:mx-0 sm:gap-inset sm:overflow-visible sm:px-0 lg:gap-item js-tabs-list js-cta-row"
+      role="tablist"
+      aria-label="People who borrowed a lamp"
+    >
+      <?php // Half the width is 37.5% of the height at 3/4, so the top is a half circle and the bottom keeps its corners. ?>
+      <?php foreach ($people as $index => $item): ?>
+        <?php $person = sample_person($item['person'], ''); ?>
+        <div class="<?= e(class_names('cta-portrait-item w-20 shrink-0 snap-start sm:w-auto sm:min-w-0 sm:flex-1', $curve[$index] ?? '', 'js-cta-enter')); ?>" role="presentation">
+          <button
+            class="cta-portrait group/portrait relative block aspect-3/4 w-full cursor-pointer overflow-hidden rounded-[50%_50%_var(--radius-container-lg)_var(--radius-container-lg)/37.5%_37.5%_var(--radius-container-lg)_var(--radius-container-lg)] border border-border bg-surface outline-ring transition-colors duration-fast hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 aria-selected:border-primary aria-selected:bg-primary motion-reduce:transition-none js-tabs-tab"
+            id="<?= e('cta-tab-' . $index); ?>"
+            type="button"
+            role="tab"
+            aria-label="<?= e($person['name']); ?>"
+            aria-selected="<?= $index === $selected ? 'true' : 'false'; ?>"
+            aria-controls="<?= e('cta-panel-' . $index); ?>"
+            tabindex="<?= $index === $selected ? '0' : '-1'; ?>"
+          >
+            <?php // The cut-out stands on the bottom edge. The selected one is larger, so color is not the only sign. ?>
+            <img
+              class="cta-portrait-image absolute inset-x-0 bottom-0 w-full origin-bottom transition-transform duration-normal ease-move group-aria-selected/portrait:scale-120 motion-reduce:transition-none"
+              src="<?= e($person['src']); ?>"
+              alt=""
+              width="600"
+              height="600"
+            >
+          </button>
+        </div>
+      <?php endforeach; ?>
+    </div>
+    <div class="cta-main mx-auto mt-group grid max-w-reading justify-items-center text-center lg:-mt-related">
+      <?php // The height fits the longest quote, so the offer below stays in place. ?>
+      <div class="cta-quotes grid min-h-28 w-full content-start sm:min-h-20">
+        <?php foreach ($people as $index => $item): ?>
+          <div
+            class="cta-quote rounded-control outline-ring transition-opacity duration-normal ease-enter focus-visible:outline-2 focus-visible:outline-offset-2 starting:opacity-0 motion-reduce:transition-none"
+            id="<?= e('cta-panel-' . $index); ?>"
+            role="tabpanel"
+            aria-labelledby="<?= e('cta-tab-' . $index); ?>"
+            <?= $index === $selected ? '' : 'hidden'; ?>
+          >
+            <figure class="cta-quote-figure grid gap-tight">
+              <blockquote class="cta-quote-text text-lg text-pretty text-strong"><?= e('“' . $item['text'] . '”'); ?></blockquote>
+              <figcaption class="cta-quote-person text-muted">
+                <span class="cta-name font-medium text-strong"><?= e(sample_person($item['person'])['name']); ?></span>
+                · <?= e($item['role']); ?>
+              </figcaption>
+            </figure>
+          </div>
+        <?php endforeach; ?>
+      </div>
+      <h2 class="<?= e($title_classes . ' mt-group text-strong'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+      <p class="cta-text mt-inset text-lg"><?= e($offer['text']); ?></p>
+      <?php $render_action('primary', 'text-muted', 'mt-group justify-items-center'); ?>
+    </div>
+
+  <?php elseif ($view === 'quote'): ?>
+    <div class="cta-panel grid gap-section rounded-container-lg bg-ink p-container-lg sm:p-section lg:grid-cols-12 lg:items-end lg:p-page-y js-cta-enter">
+      <figure class="cta-quote grid gap-section lg:col-span-7">
+        <div class="cta-quote-body grid gap-group">
+          <?php component('rating', ['value' => 5, 'value_hidden' => true, 'size' => 'lg', 'class' => 'cta-rating']); ?>
+          <?php // Larger than the type scale from lg, because the quote is the picture of this view. ?>
+          <blockquote class="cta-quote-text text-page-title text-pretty text-on-ink sm:text-5xl sm:font-semibold lg:text-[3.25rem] lg:leading-[1.1]"><?= e('“' . $quote['text'] . '”'); ?></blockquote>
+        </div>
+        <?php $render_person($quote, 'text-on-ink', 'text-on-ink-body'); ?>
+      </figure>
+      <div class="cta-card grid gap-group rounded-container bg-surface p-container-lg sm:p-container-xl lg:col-span-5 lg:col-start-8 xl:col-span-4 xl:col-start-9">
+        <div class="cta-card-text grid gap-related">
+          <h2 class="cta-title text-page-title text-balance text-strong" id="cta-title"><?= e($offer['title']); ?></h2>
+          <p class="cta-text text-lg text-pretty"><?= e($offer['text']); ?></p>
+        </div>
+        <?php $render_action('primary', 'text-center text-muted'); ?>
+      </div>
+    </div>
+
+  <?php elseif ($view === 'result'): ?>
+    <div class="cta-panels grid gap-item lg:grid-cols-12">
+      <?php // The offer comes first in the page, so a phone shows the button before the picture. ?>
+      <div class="cta-result flex flex-col justify-between gap-section rounded-container-lg bg-primary p-container-lg sm:p-section lg:order-last lg:col-span-7 js-cta-enter">
+        <div class="cta-result-main grid gap-group">
+          <h2 class="cta-title grid gap-inset text-on-primary" id="cta-title">
+            <?php // Larger than the type scale, because the number is the picture of this panel. ?>
+            <span class="cta-result-number text-[clamp(4.5rem,11vw,9rem)] leading-none font-semibold tracking-tighter"><?= e($result['filled'] . ' in ' . $result['total']); ?></span>
+            <span class="cta-result-label text-page-title text-balance sm:text-public-title"><?= e($offer['title']); ?></span>
+          </h2>
+          <div class="cta-result-lamps flex gap-tight sm:gap-related" aria-hidden="true">
+            <?php for ($number = 1; $number <= $result['total']; $number++): ?>
+              <svg
+                class="<?= e(class_names(
+                  'cta-result-lamp h-auto w-full max-w-9 text-on-primary',
+                  $number <= $result['filled'] ? 'fill-current' : 'fill-none'
+                )); ?>"
+                viewBox="0 0 24 32"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path d="M2 13a10 10 0 0 1 20 0Z" />
+                <path d="M12 13v5" />
+                <circle cx="12" cy="24" r="6" />
+              </svg>
+            <?php endfor; ?>
+          </div>
+        </div>
+        <div class="cta-result-offer grid gap-group sm:flex sm:items-end sm:justify-between">
+          <div class="cta-result-text grid gap-tight text-on-primary-body">
+            <p class="cta-text text-lg text-on-primary"><?= e($offer['text']); ?></p>
+            <p class="cta-note"><?= e($offer['note']); ?></p>
+          </div>
+          <?php component('button', $offer['action'] + [
+            'variant' => 'secondary',
+            'size'    => 'lg',
+            'class'   => 'cta-button [--color-ring:var(--text-color-on-primary)]',
+          ]); ?>
+        </div>
+      </div>
+      <figure class="cta-story flex flex-col overflow-hidden rounded-container-lg bg-primary-subtle lg:col-span-5 js-cta-enter">
+        <div class="cta-story-media relative min-h-64 grow lg:min-h-80">
+          <img
+            class="cta-story-picture absolute inset-0 size-full scale-125 object-contain"
+            src="<?= e(asset($result_picture['src'])); ?>"
+            alt="<?= e($result_picture['alt']); ?>"
+            loading="lazy"
+          >
+        </div>
+        <div class="cta-story-card m-container grid gap-item rounded-container bg-surface p-container-lg">
+          <blockquote class="cta-quote-text text-content-title text-pretty text-strong"><?= e('“' . $result_quote['text'] . '”'); ?></blockquote>
+          <?php $render_person($result_quote, 'text-strong', 'text-muted'); ?>
+        </div>
+      </figure>
+    </div>
+
+  <?php elseif ($view === 'product'): ?>
+    <div class="cta-panel grid justify-items-center gap-group rounded-container-lg bg-surface px-container-lg py-section sm:px-section lg:py-page-y">
+      <?php // The product stands between the two halves of the title. On a phone the title is on top of it. ?>
+      <div class="cta-hero grid w-full items-center justify-items-center lg:grid-cols-[1fr_22rem_1fr]">
+        <h2 class="cta-title text-center text-[clamp(3rem,15vw,7rem)] leading-none font-semibold tracking-tighter text-strong lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:grid lg:w-full lg:grid-cols-subgrid lg:text-[clamp(5rem,7.5vw,6.5rem)]" id="cta-title">
+          <span class="cta-title-start whitespace-nowrap lg:justify-self-end"><?= e($offer['title'][0]); ?></span>
+          <span class="cta-title-end whitespace-nowrap lg:col-start-3 lg:justify-self-start"><?= e($offer['title'][1]); ?></span>
+        </h2>
+        <img
+          class="cta-product w-full max-w-72 lg:col-start-2 lg:row-start-1 lg:max-w-none js-cta-enter"
+          src="<?= e(asset($product_picture['src'])); ?>"
+          alt="<?= e($product_picture['alt']); ?>"
+          width="1200"
+          height="1200"
+          loading="lazy"
+        >
+      </div>
+      <div class="cta-trial grid w-full max-w-reading gap-inset">
+        <div class="cta-trial-days flex gap-tight sm:gap-related" aria-hidden="true">
+          <?php for ($day = 1; $day <= $trial_days; $day++): ?>
+            <span class="<?= e(class_names('cta-trial-day h-2 flex-1 rounded-full', in_array($day, [1, $trial_days], true) ? 'bg-primary' : 'bg-primary-subtle-hover')); ?>"></span>
+          <?php endfor; ?>
+        </div>
+        <ol class="cta-trial-steps flex justify-between gap-item" role="list">
+          <?php foreach ($trial_steps as $index => $step): ?>
+            <li class="<?= e(class_names('cta-trial-step grid content-start', $index > 0 ? 'text-right' : '')); ?>">
+              <span class="cta-trial-label text-group-title text-strong"><?= e($step['label']); ?></span>
+              <span class="cta-trial-text text-pretty"><?= e($step['text']); ?></span>
+            </li>
+          <?php endforeach; ?>
+        </ol>
+      </div>
+      <p class="cta-text max-w-medium text-center text-lg text-balance"><?= e($offer['text']); ?></p>
+      <?php $render_action('primary', 'text-muted', 'justify-items-center'); ?>
+    </div>
+
+  <?php elseif ($view === 'order'): ?>
+    <?php // The classes in $shown_by_color follow the checked color, so the choice needs no JavaScript. ?>
+    <div class="cta-panel group/order relative grid justify-items-center gap-group overflow-hidden rounded-container-lg bg-surface px-container-lg py-section text-center sm:px-section js-cta-enter">
+      <?php foreach ($colors as $index => $color): ?>
+        <div
+          class="<?= e('cta-order-tint absolute inset-0 opacity-0 transition-opacity duration-slow ease-move motion-reduce:transition-none ' . $shown_by_color[$index][0]); ?>"
+          style="background-color: <?= e($color['tint']); ?>"
+          aria-hidden="true"
+        ></div>
+      <?php endforeach; ?>
+      <div class="cta-order-text relative grid gap-related">
+        <h2 class="<?= e($title_classes . ' text-strong'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+        <p class="cta-text text-lg text-pretty text-strong"><?= e($offer['text']); ?></p>
+      </div>
+      <?php // The pictures lie on top of each other. Their empty space is cut off with a negative margin. ?>
+      <div class="cta-order-pictures relative -my-8 grid w-full max-w-80 sm:-my-12 sm:max-w-96 lg:max-w-[28rem]">
+        <?php foreach ($colors as $index => $color): ?>
+          <img
+            class="<?= e('cta-order-picture invisible col-start-1 row-start-1 w-full opacity-0 transition-[opacity,visibility] duration-slow ease-move motion-reduce:transition-none ' . $shown_by_color[$index][0] . ' ' . $shown_by_color[$index][1]); ?>"
+            src="<?= e(asset($color['picture'])); ?>"
+            alt="<?= e('Dome table lamp in ' . strtolower($color['name'])); ?>"
+            width="1200"
+            height="1200"
+          >
+        <?php endforeach; ?>
+      </div>
+      <fieldset class="cta-order-colors relative">
+        <legend class="cta-order-legend sr-only">Color</legend>
+        <div class="cta-order-swatches flex items-center gap-tight rounded-full bg-surface p-tight shadow-raised">
+          <?php foreach ($colors as $index => $color): ?>
+            <label class="cta-order-swatch grid size-control-lg cursor-pointer place-items-center rounded-full border-2 border-transparent outline-ring transition-colors duration-fast hover:border-control has-checked:border-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 motion-reduce:transition-none">
+              <input
+                class="cta-order-control sr-only"
+                type="radio"
+                name="cta-color"
+                value="<?= e($color['name']); ?>"
+                aria-label="<?= e($color['name']); ?>"
+                <?= $index === 0 ? 'checked' : ''; ?>
+              >
+              <span class="cta-order-swatch-color size-8 rounded-full overlay-border forced-color-adjust-none" style="background-color: <?= e($color['color']); ?>"></span>
+            </label>
+          <?php endforeach; ?>
+        </div>
+      </fieldset>
+      <div class="cta-action relative grid justify-items-center gap-inset">
+        <?php // One link per color, and only the one of the checked color shows. So the choice goes along to the shop. ?>
+        <?php foreach ($colors as $index => $color): ?>
+          <?php component('button', [
+            'label'   => $offer['action']['label'] . ' in ' . $color['name'],
+            'href'    => $color['href'],
+            'variant' => 'dark',
+            'size'    => 'lg',
+            'class'   => 'cta-button hidden ' . $shown_by_color[$index][2],
+          ]); ?>
+        <?php endforeach; ?>
+        <p class="cta-note text-strong"><?= e($offer['note']); ?></p>
+      </div>
+    </div>
+
+  <?php elseif ($view === 'deal'): ?>
+    <div class="cta-panel grid overflow-hidden rounded-container-lg bg-surface lg:grid-cols-2 js-cta-enter">
+      <div class="cta-deal-main grid content-center justify-items-start gap-group p-container-lg sm:p-section lg:py-page-y">
+        <div class="cta-deal-text grid justify-items-start gap-inset">
+          <?php component('badge', ['label' => $deal['badge'], 'variant' => 'success', 'size' => 'md', 'class' => 'cta-deal-badge']); ?>
+          <h2 class="<?= e($title_classes . ' text-strong'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+          <p class="cta-text text-lg text-pretty"><?= e($offer['text']); ?></p>
+        </div>
+        <ul class="cta-deal-items grid gap-related text-lg text-strong" role="list">
+          <?php foreach ($deal['items'] as $item): ?>
+            <li class="cta-deal-item flex items-center gap-related">
+              <?php component('icon', ['name' => 'check', 'class' => 'cta-deal-icon text-success']); ?>
+              <?= e($item); ?>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+        <?php component('price', $deal['price'] + ['size' => 'xl', 'class' => 'cta-deal-price']); ?>
+        <?php $render_action('primary', 'text-muted', 'justify-items-start'); ?>
+      </div>
+      <?php // Each product is placed so that all three stand on one floor. The numbers allow for the space in each file. ?>
+      <div class="cta-deal-media flex items-center bg-[#d59a7c] forced-color-adjust-none" role="img" aria-label="<?= e($deal['alt']); ?>">
+        <div class="cta-deal-set relative mx-auto aspect-4/3 w-full max-w-xl">
+          <img class="cta-deal-canister absolute bottom-[8%] left-[2%] w-[46%]" src="<?= e(asset('samples/homeware/storage-canister.webp')); ?>" alt="" width="1200" height="1200" loading="lazy">
+          <img class="cta-deal-lamp absolute bottom-[2%] left-[12.5%] w-3/4" src="<?= e(asset('samples/homeware/dome-table-lamp.webp')); ?>" alt="" width="1200" height="1200" loading="lazy">
+          <img class="cta-deal-mug absolute bottom-[-1%] left-[54%] w-2/5" src="<?= e(asset('samples/homeware/straight-sided-mug.webp')); ?>" alt="" width="1200" height="1200" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+  <?php elseif ($view === 'collage'): ?>
+    <div class="cta-collage grid gap-item lg:grid-cols-12">
+      <div class="cta-collage-main flex flex-col justify-between gap-section rounded-container-lg bg-surface p-container-lg sm:p-section lg:col-span-5 js-cta-enter">
+        <div class="cta-collage-text grid gap-inset">
+          <h2 class="<?= e($title_classes . ' text-strong'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+          <p class="cta-text text-lg text-pretty"><?= e($offer['text']); ?></p>
+        </div>
+        <?php $render_action('primary', 'text-muted', 'justify-items-start'); ?>
+      </div>
+      <div class="cta-collage-pictures grid grid-cols-2 gap-item lg:col-span-7">
+        <?php foreach ($collage as $index => $picture): ?>
+          <div
+            class="<?= e(class_names('cta-collage-tile relative overflow-hidden rounded-container-lg js-cta-enter', $index === 0 ? 'row-span-2 min-h-80 sm:min-h-[32rem]' : 'min-h-36')); ?>"
+            style="background-color: <?= e($picture['color']); ?>"
+          >
+            <img
+              class="<?= e('cta-collage-picture absolute inset-0 size-full ' . $picture['class']); ?>"
+              src="<?= e(asset($picture['src'])); ?>"
+              alt="<?= e($picture['alt']); ?>"
+              loading="lazy"
+            >
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+
+  <?php elseif ($view === 'band'): ?>
+    <div class="cta-band-inner mx-auto grid w-full max-w-page items-center gap-section px-gutter py-page-y lg:grid-cols-12 js-cta-enter">
+      <div class="cta-band-main grid gap-group lg:col-span-8">
+        <h2 class="cta-title grid items-center gap-item text-on-ink sm:flex sm:gap-group" id="cta-title">
+          <?php // Larger than the type scale, because the number is the picture of this view. ?>
+          <span class="cta-band-number text-[clamp(4.5rem,10vw,8rem)] leading-none font-semibold tracking-tighter text-(--color-ink-accent)"><?= e($band['number']); ?></span>
+          <span class="cta-band-label max-w-72 text-page-title text-balance sm:text-public-title"><?= e($offer['title']); ?></span>
+        </h2>
+        <div class="cta-band-offer grid justify-items-start gap-group">
+          <p class="cta-text max-w-medium text-lg text-pretty text-on-ink-body"><?= e($offer['text']); ?></p>
+          <div class="cta-action flex flex-wrap items-center gap-x-item gap-y-inset">
+            <?php component('button', $offer['action'] + [
+              'variant' => 'secondary',
+              'size'    => 'lg',
+              'class'   => 'cta-button [--color-ring:var(--text-color-on-ink)]',
+            ]); ?>
+            <p class="cta-note text-on-ink-body"><?= e($offer['note']); ?></p>
+          </div>
+        </div>
+      </div>
+      <dl class="cta-band-stats divide-y divide-ink-accent/30 lg:col-span-4">
+        <?php foreach ($band['stats'] as $stat): ?>
+          <div class="cta-band-stat flex flex-col-reverse gap-tight py-row-y-lg first:pt-0 last:pb-0">
+            <dt class="cta-band-stat-label text-on-ink-body"><?= e($stat['label']); ?></dt>
+            <dd class="cta-band-stat-value text-public-title text-on-ink tabular-nums"><?= e($stat['value']); ?></dd>
+          </div>
+        <?php endforeach; ?>
+      </dl>
+    </div>
+
+  <?php elseif ($view === 'glow'): ?>
+    <div class="cta-panel relative isolate grid justify-items-center gap-group overflow-hidden rounded-container-lg overlay-border bg-surface px-container-lg py-page-y text-center sm:px-section lg:py-24 js-cta-enter">
+      <?php // Warm light from below, as from a lamp just out of view. The middle stays light, so the text is easy to read. ?>
+      <div
+        class="cta-glow pointer-events-none absolute inset-0 -z-1 bg-[radial-gradient(60%_90%_at_12%_110%,#d59a7c_0%,transparent_70%),radial-gradient(60%_90%_at_88%_110%,#f2c46d_0%,transparent_70%),radial-gradient(50%_60%_at_50%_115%,#f6dfb4_0%,transparent_75%)]"
+        aria-hidden="true"
+      ></div>
+      <h2 class="<?= e($title_classes . ' max-w-content text-strong lg:text-[4.5rem] lg:leading-[1.05]'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+      <p class="cta-text max-w-medium text-lg text-pretty text-strong sm:text-xl"><?= e($offer['text']); ?></p>
+      <?php $render_action('dark', 'text-strong', 'justify-items-center'); ?>
+    </div>
+
+  <?php elseif ($view === 'interface'): ?>
+    <div class="cta-panel grid overflow-hidden rounded-container-lg bg-surface lg:grid-cols-12 js-cta-enter">
+      <div class="cta-interface-main grid content-center gap-group p-container-lg sm:p-section lg:order-last lg:col-span-6 lg:py-page-y">
+        <div class="cta-interface-text grid gap-inset">
+          <h2 class="<?= e($title_classes . ' text-strong'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+          <p class="cta-text text-lg text-pretty"><?= e($offer['text']); ?></p>
+        </div>
+        <?php $render_action('primary', 'text-muted', 'justify-items-start'); ?>
+      </div>
+      <?php // A real part of the account page, so people see what they get. Replace it with one of your own screens. ?>
+      <div class="cta-interface-media grid place-items-center bg-primary-subtle p-container sm:p-section lg:col-span-6">
+        <div class="cta-order-card grid w-full max-w-narrow gap-group rounded-container-lg bg-surface p-container-md shadow-popover" role="group" aria-label="Example of an order">
+          <div class="cta-order-card-header flex items-start justify-between gap-item">
+            <div class="cta-order-card-title grid gap-tight">
+              <p class="cta-order-card-status text-content-title text-strong"><?= e($order['title']); ?></p>
+              <p class="cta-order-card-number text-muted"><?= e($order['number']); ?></p>
+            </div>
+            <?php component('badge', $order['badge'] + ['class' => 'cta-order-card-badge shrink-0']); ?>
+          </div>
+          <?php component('stepper', [
+            'label'   => 'Delivery',
+            'variant' => 'vertical',
+            'current' => $order['current'],
+            'steps'   => $order['steps'],
+            'class'   => 'cta-order-card-steps',
+          ]); ?>
+          <div class="cta-order-card-product border-t border-border pt-container-md">
+            <?php component('item-product', $order['product']); ?>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  <?php else: ?>
+    <?php // Ink on a light accent, so it does not look like the solid band of the Footer. ?>
+    <div class="cta-panel grid justify-items-center gap-group rounded-container-lg bg-ink-accent px-container-lg py-page-y text-center text-ink [--color-ring:var(--color-ink)] sm:px-section lg:py-24 js-cta-enter">
+      <?php // Larger than the type scale from lg, because this view has no picture. ?>
+      <h2 class="<?= e($title_classes . ' max-w-content lg:text-[4.5rem] lg:leading-[1.05]'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+      <p class="cta-text max-w-medium text-lg text-pretty sm:text-xl"><?= e($offer['text']); ?></p>
+      <div class="cta-action grid justify-items-center gap-inset">
+        <div class="cta-action-row flex flex-wrap items-center justify-center gap-x-group gap-y-inset">
+          <?php component('button', $offer['action'] + ['variant' => 'dark', 'size' => 'lg', 'class' => 'cta-button']); ?>
+          <?php if (isset($offer['link'])): ?>
+            <?php component('link', $offer['link'] + ['class' => 'cta-link inline-block text-label text-ink pointer-coarse:py-row-y-md']); ?>
+          <?php endif; ?>
+        </div>
+        <p class="cta-note"><?= e($offer['note']); ?></p>
+      </div>
+    </div>
+  <?php endif; ?>
+</section>
