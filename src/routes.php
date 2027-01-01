@@ -12,6 +12,7 @@ $routes = [
   '/docs/patterns'                      => ['page' => 'docs/patterns', 'layout' => 'showcase'],
   '/docs/showcase'                      => ['page' => 'docs/showcase', 'layout' => 'showcase'],
   '/docs/studio'                        => ['page' => 'docs/studio', 'layout' => 'studio'],
+  '/docs/studio/glow'                   => ['page' => 'docs/studio/glow', 'layout' => 'studio'],
   '/docs/foundations'                   => ['page' => 'docs/foundations', 'layout' => 'docs'],
   '/docs/foundations/{slug}'            => ['page' => 'docs/foundation', 'layout' => 'docs'],
   '/docs/blocks'                        => ['page' => 'docs/blocks', 'layout' => 'docs'],

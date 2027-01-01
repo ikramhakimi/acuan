@@ -841,10 +841,14 @@ $choice_classes = class_names(
     </div>
 
   <?php elseif ($is_help): ?>
-    <div class="faq-panel rounded-container-lg bg-ink px-container-lg py-section sm:px-section sm:py-page-y">
-      <?= $header_html; ?>
-      <div class="faq-search-area mx-auto mt-group max-w-medium"><?= $search_html; ?></div>
-    </div>
+    <?php ob_start(); ?>
+    <?= $header_html; ?>
+    <div class="faq-search-area mx-auto mt-group max-w-medium"><?= $search_html; ?></div>
+    <?php component('glow', [
+      'preset'  => 'midnight',
+      'content' => ob_get_clean(),
+      'class'   => 'faq-panel rounded-container-lg px-container-lg py-section sm:px-section sm:py-page-y',
+    ]); ?>
     <div class="faq-results mt-section js-faq-results">
       <div class="faq-home grid gap-section <?= e($place_classes); ?>" id="faq-home" data-shown>
         <section class="faq-topic-choices grid gap-item" aria-labelledby="faq-home-title">

@@ -11,8 +11,12 @@
  *            deal:      Section > panel with what is in a set and its price, beside the products.
  *            collage:   Section > panel with the offer, beside three pictures on colored tiles.
  *            band:      Section > dark band from side to side, with one large number, the offer and two smaller numbers.
- *            glow:      Section > panel with warm light from below, a title, one sentence and the action.
+ *            glow:      Section > panel with warm light that moves (glow component), a title, one sentence and the action.
  *            interface: Section > part of the real product, beside the offer.
+ *            proof:     Section > dark panel with a picture on one side, and the offer with customers and their rating.
+ *            landscape: Section > wide picture with the title on top and a card with the offer at the bottom.
+ *            gallery:   Section > the offer, then six pictures from side to side with different heights.
+ *            service:   Section > title beside the offer, then three services with a picture each.
  * Data:      $view and $offers, one offer per view: title, text, action, note and an optional link. The note answers the
  *            last doubt, such as the price or how to cancel. The data of a single view is under a comment with its name.
  *            person is a key of the sample people: replace sample_person() with your own name and picture. Delete what
@@ -21,7 +25,8 @@
  *            it in scripts/app.js. The portraits are tabs, so they use tabs.js.
  */
 
-// portraits, quote, result, product, simple, order, deal, collage, band, glow or interface.
+// portraits, quote, result, product, simple, order, deal, collage, band, glow, interface, proof, landscape, gallery or
+// service.
 $view = $view ?? 'portraits';
 
 // Sample content. Replace it with your own offer, and use only numbers and quotes that are true.
@@ -93,6 +98,31 @@ $offers = [
     'text'   => 'Follow each delivery, book a repair and order the right bulb again, all in one place.',
     'action' => ['label' => 'Create an Account', 'href' => '#cta'],
     'note'   => 'You need only an email address.',
+  ],
+  'proof'     => [
+    'title'  => 'The lamp people leave on',
+    'text'   => 'Dims with one touch, and stays cool enough to move.',
+    'action' => ['label' => 'Shop the Dome Lamp', 'href' => '#cta'],
+    'note'   => 'From $64. Free returns for 30 days.',
+  ],
+  'landscape' => [
+    'title'  => 'See every lamp after dark',
+    'text'   => 'The showroom stays open until 9 pm on Thursdays',
+    'action' => ['label' => 'Book an Evening Visit', 'href' => '#cta'],
+    'note'   => 'Free, and you can change the time until the same day.',
+  ],
+  'gallery'   => [
+    'title'  => 'Made for every room',
+    'text'   => 'Start with the room you use most.',
+    'action' => ['label' => 'Shop by Room', 'href' => '#cta'],
+    'note'   => 'Free delivery over $75.',
+  ],
+  'service'   => [
+    'title'  => 'We bring it, set it up and keep it working',
+    'text'   => 'One visit for everything you order, at a time that suits you.',
+    'action' => ['label' => 'Book a Visit', 'href' => '#cta'],
+    'note'   => 'Free with orders over $250.',
+    'link'   => ['label' => 'See All Services', 'href' => '#cta'],
   ],
 ];
 $offer  = $offers[$view];
@@ -200,12 +230,43 @@ $order = [
   ],
 ];
 
+// Proof view.
+$proof = [
+  'people'  => ['grace', 'arjun', 'salmah', 'callum'],
+  'rating'  => 4.8,
+  'text'    => '4.8 from 1,284 reviews',
+  'picture' => ['src' => 'samples/homeware/evening-lamp.webp', 'alt' => 'A lit dome table lamp in a dark room'],
+];
+
+// Landscape view: two or three promises, in a few words each.
+$landscape = [
+  'promises' => ['Every lamp lit', 'All four colors', 'Tea on the sofa'],
+  'picture'  => ['src' => 'samples/homeware/evening-room.webp', 'alt' => 'A sofa beside a lit lamp in a dark room'],
+];
+
+// Gallery view: class sets the height from lg. Keep a short one at each end.
+$rooms = [
+  ['picture' => 'room-living', 'alt' => 'Living room with a sofa and a clay lamp', 'class' => 'lg:aspect-square'],
+  ['picture' => 'room-bedroom', 'alt' => 'Bedroom with a sage lamp beside the bed', 'class' => 'lg:aspect-3/4'],
+  ['picture' => 'room-entry', 'alt' => 'Entry with a mirror and a slate lamp', 'class' => 'lg:aspect-2/3'],
+  ['picture' => 'room-dining', 'alt' => 'Dining table with two stools and a slate bowl', 'class' => 'lg:aspect-5/6'],
+  ['picture' => 'room-kitchen', 'alt' => 'Kitchen counter below a shelf with three mugs', 'class' => 'lg:aspect-3/4'],
+  ['picture' => 'room-reading', 'alt' => 'Armchair with a sage cushion beside a tall vase', 'class' => 'lg:aspect-square'],
+];
+
+// Service view: class sets the size of the picture in its tile.
+$services = [
+  ['title' => 'Delivery', 'text' => 'Two people carry it to the room you choose, and take the box away.', 'picture' => 'service-delivery', 'alt' => 'Clay lamp in an open box', 'color' => '#a9b8a0', 'class' => 'sm:p-container'],
+  ['title' => 'Setup', 'text' => 'We put up the shelves, level them and check every screw.', 'picture' => 'service-setup', 'alt' => 'Shelf, two brackets, four screws and a screwdriver', 'color' => '#8492a6', 'class' => 'sm:p-container'],
+  ['title' => 'Repair', 'text' => 'Something broke? We fix it, or bring the part that you need.', 'picture' => 'service-repair', 'alt' => 'Slate lamp in parts, with a bulb', 'color' => '#dcc7a3', 'class' => ''],
+];
+
 $title_classes = 'cta-title text-public-title text-balance sm:text-5xl sm:font-semibold';
 $section_class = class_names(
   'cta w-full text-base text-body js-cta',
-  $view === 'band' ? 'bg-ink' : 'mx-auto px-gutter py-page-y',
+  ['band' => 'bg-ink', 'gallery' => 'bg-surface'][$view] ?? 'mx-auto px-gutter py-page-y',
   $view === 'portraits' ? 'max-w-page' : '',
-  in_array($view, ['portraits', 'band'], true) ? '' : 'max-w-wide'
+  in_array($view, ['portraits', 'band', 'gallery'], true) ? '' : 'max-w-wide'
 );
 ?>
 <?php // The button, then the note that answers the last doubt. ?>
@@ -545,16 +606,16 @@ $section_class = class_names(
     </div>
 
   <?php elseif ($view === 'glow'): ?>
-    <div class="cta-panel relative isolate grid justify-items-center gap-group overflow-hidden rounded-container-lg overlay-border bg-surface px-container-lg py-page-y text-center sm:px-section lg:py-24 js-cta-enter">
-      <?php // Warm light from below, as from a lamp just out of view. The middle stays light, so the text is easy to read. ?>
-      <div
-        class="cta-glow pointer-events-none absolute inset-0 -z-1 bg-[radial-gradient(60%_90%_at_12%_110%,#d59a7c_0%,transparent_70%),radial-gradient(60%_90%_at_88%_110%,#f2c46d_0%,transparent_70%),radial-gradient(50%_60%_at_50%_115%,#f6dfb4_0%,transparent_75%)]"
-        aria-hidden="true"
-      ></div>
-      <h2 class="<?= e($title_classes . ' max-w-content text-strong lg:text-[4.5rem] lg:leading-[1.05]'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
-      <p class="cta-text max-w-medium text-lg text-pretty text-strong sm:text-xl"><?= e($offer['text']); ?></p>
-      <?php $render_action('dark', 'text-strong', 'justify-items-center'); ?>
-    </div>
+    <?php ob_start(); ?>
+    <h2 class="<?= e($title_classes . ' max-w-content lg:text-[4.5rem] lg:leading-[1.05]'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+    <p class="cta-text max-w-medium text-lg text-pretty sm:text-xl"><?= e($offer['text']); ?></p>
+    <?php $render_action('dark', '', 'justify-items-center'); ?>
+    <?php // Warm light from below, as from a lamp just out of view. The middle stays light, so the text is easy to read. ?>
+    <?php component('glow', [
+      'preset'  => 'lamp',
+      'content' => ob_get_clean(),
+      'class'   => 'cta-panel grid justify-items-center gap-group rounded-container-lg overlay-border px-container-lg py-page-y text-center sm:px-section lg:py-24 js-cta-enter',
+    ]); ?>
 
   <?php elseif ($view === 'interface'): ?>
     <div class="cta-panel grid overflow-hidden rounded-container-lg bg-surface lg:grid-cols-12 js-cta-enter">
@@ -588,6 +649,136 @@ $section_class = class_names(
         </div>
       </div>
     </div>
+
+  <?php elseif ($view === 'proof'): ?>
+    <?php // The panel has the color of the wall in the picture, so on a small screen the picture fades into it below the text. ?>
+    <div class="cta-panel relative isolate flex flex-col overflow-hidden rounded-container-lg bg-[#0a101a] lg:min-h-[34rem] lg:justify-center js-cta-enter">
+      <div class="cta-proof-main grid justify-items-start gap-group p-container-lg sm:p-section lg:max-w-reading lg:p-page-y">
+        <div class="cta-proof-text grid gap-inset">
+          <h2 class="<?= e($title_classes . ' text-on-ink'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+          <p class="cta-text max-w-medium text-lg text-pretty text-on-ink-body"><?= e($offer['text']); ?></p>
+        </div>
+        <div class="cta-action grid gap-inset">
+          <?php component('button', $offer['action'] + [
+            'variant' => 'secondary',
+            'size'    => 'lg',
+            'class'   => 'cta-button justify-self-start [--color-ring:var(--text-color-on-ink)]',
+          ]); ?>
+          <p class="cta-note text-on-ink-body"><?= e($offer['note']); ?></p>
+        </div>
+        <div class="cta-proof-people flex flex-wrap items-center gap-x-item gap-y-inset">
+          <?php component('avatar-group', [
+            'label' => 'Some of our customers',
+            'items' => array_map(fn (string $person): array => sample_person($person), $proof['people']),
+            'class' => 'cta-proof-avatars',
+          ]); ?>
+          <div class="cta-proof-score grid gap-tight">
+            <?php component('rating', ['value' => $proof['rating'], 'value_hidden' => true, 'class' => 'cta-rating']); ?>
+            <p class="cta-proof-count text-on-ink-body"><?= e($proof['text']); ?></p>
+          </div>
+        </div>
+      </div>
+      <img
+        class="cta-proof-picture aspect-4/3 w-full object-cover object-[85%_100%] max-lg:mask-t-from-75% lg:absolute lg:inset-0 lg:-z-1 lg:aspect-auto lg:size-full lg:object-[100%_70%]"
+        src="<?= e(asset($proof['picture']['src'])); ?>"
+        alt="<?= e($proof['picture']['alt']); ?>"
+        width="1536"
+        height="1024"
+        loading="lazy"
+      >
+    </div>
+
+  <?php elseif ($view === 'landscape'): ?>
+    <?php // From lg the picture fills the panel: the title is on the wall, and the card stands on the floor. ?>
+    <div class="cta-panel relative isolate flex flex-col overflow-hidden rounded-container-lg bg-[#0a101a] lg:min-h-[46rem] lg:justify-between js-cta-enter">
+      <div class="cta-landscape-text grid justify-items-center gap-group px-container-lg pt-section text-center sm:px-section lg:pt-page-y">
+        <h2 class="<?= e($title_classes . ' text-on-ink'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+        <ul class="cta-landscape-promises flex flex-wrap justify-center gap-x-group gap-y-related text-on-ink" role="list">
+          <?php foreach ($landscape['promises'] as $promise): ?>
+            <li class="cta-landscape-promise flex items-center gap-related">
+              <?php component('icon', ['name' => 'check', 'class' => 'cta-landscape-icon text-ink-accent']); ?>
+              <?= e($promise); ?>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <img
+        class="cta-landscape-picture aspect-3/2 w-full object-cover object-bottom max-lg:mask-y-from-85% lg:absolute lg:inset-0 lg:-z-1 lg:aspect-auto lg:size-full"
+        src="<?= e(asset($landscape['picture']['src'])); ?>"
+        alt="<?= e($landscape['picture']['alt']); ?>"
+        width="1536"
+        height="1024"
+        loading="lazy"
+      >
+      <div class="cta-landscape-card m-container grid gap-item rounded-container bg-surface p-container-md sm:flex sm:items-center sm:justify-between sm:gap-group lg:m-container-lg">
+        <div class="cta-landscape-offer grid gap-tight">
+          <p class="cta-text text-content-title text-pretty text-strong"><?= e($offer['text']); ?></p>
+          <p class="cta-note text-muted"><?= e($offer['note']); ?></p>
+        </div>
+        <?php component('button', $offer['action'] + ['size' => 'lg', 'class' => 'cta-button']); ?>
+      </div>
+    </div>
+
+  <?php elseif ($view === 'gallery'): ?>
+    <div class="cta-gallery-main mx-auto grid max-w-reading justify-items-center gap-group px-gutter pt-page-y text-center">
+      <div class="cta-gallery-text grid gap-inset">
+        <h2 class="<?= e($title_classes . ' text-strong'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+        <p class="cta-text text-lg text-pretty"><?= e($offer['text']); ?></p>
+      </div>
+      <?php $render_action('primary', 'text-muted', 'justify-items-center'); ?>
+    </div>
+    <?php // From lg the rooms stand on the bottom edge of the section, each with its own height. ?>
+    <ul class="cta-gallery-rooms mt-section grid grid-cols-3 gap-related px-gutter pb-page-y sm:gap-item lg:grid-cols-6 lg:items-end lg:pb-0" role="list">
+      <?php foreach ($rooms as $room): ?>
+        <li class="<?= e('cta-gallery-room aspect-3/4 overflow-hidden rounded-container-lg bg-media lg:rounded-b-none js-cta-enter ' . $room['class']); ?>">
+          <img
+            class="cta-gallery-picture size-full object-cover object-bottom"
+            src="<?= e(asset('samples/homeware/' . $room['picture'] . '.webp')); ?>"
+            alt="<?= e($room['alt']); ?>"
+            width="1024"
+            height="1536"
+            loading="lazy"
+          >
+        </li>
+      <?php endforeach; ?>
+    </ul>
+
+  <?php elseif ($view === 'service'): ?>
+    <div class="cta-service-header grid gap-group lg:grid-cols-12 lg:items-end">
+      <h2 class="<?= e($title_classes . ' text-strong lg:col-span-7'); ?>" id="cta-title"><?= e($offer['title']); ?></h2>
+      <div class="cta-service-offer grid gap-group lg:col-span-5">
+        <p class="cta-text text-lg text-pretty"><?= e($offer['text']); ?></p>
+        <div class="cta-action grid gap-inset">
+          <div class="cta-action-row flex flex-wrap items-center gap-x-group gap-y-inset">
+            <?php component('button', $offer['action'] + ['size' => 'lg', 'class' => 'cta-button']); ?>
+            <?php if (isset($offer['link'])): ?>
+              <?php component('link', $offer['link'] + ['class' => 'cta-link inline-block text-label text-strong pointer-coarse:py-row-y-md']); ?>
+            <?php endif; ?>
+          </div>
+          <p class="cta-note text-muted"><?= e($offer['note']); ?></p>
+        </div>
+      </div>
+    </div>
+    <ul class="cta-services mt-section grid gap-group sm:grid-cols-3 sm:gap-item" role="list">
+      <?php foreach ($services as $service): ?>
+        <li class="cta-service grid grid-cols-3 items-center gap-item sm:grid-cols-1 sm:content-start js-cta-enter">
+          <div class="cta-service-media aspect-square overflow-hidden rounded-container-lg" style="background-color: <?= e($service['color']); ?>">
+            <img
+              class="<?= e('cta-service-picture size-full object-contain ' . $service['class']); ?>"
+              src="<?= e(asset('samples/homeware/' . $service['picture'] . '.webp')); ?>"
+              alt="<?= e($service['alt']); ?>"
+              width="1024"
+              height="1024"
+              loading="lazy"
+            >
+          </div>
+          <div class="cta-service-text col-span-2 grid gap-tight sm:col-span-1">
+            <h3 class="cta-service-title text-card-title text-strong"><?= e($service['title']); ?></h3>
+            <p class="cta-service-description text-pretty"><?= e($service['text']); ?></p>
+          </div>
+        </li>
+      <?php endforeach; ?>
+    </ul>
 
   <?php else: ?>
     <?php // Ink on a light accent, so it does not look like the solid band of the Footer. ?>

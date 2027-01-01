@@ -340,11 +340,19 @@ return [
       [
         'code'   => 'BLOCK-004',
         'title'  => 'Features',
-        'status' => 'planned',
-        'detail' => 'Explains what the product does, with more than a row of icons.',
+        'status' => 'active',
+        'link'   => 'docs/blocks/marketing/features',
+        'detail' => 'Explains what the product does, with more than a row of icons. Four of eight views are ready to review: '
+          . 'bento, tabs, explorer and callouts.',
         'work'   => [
           'Give the main feature more weight than the rest',
           'Use pictures or real interface parts',
+          'Choose a color and see the product in it, in the bento view',
+          'Show each feature beside its part of the interface, in the tabs view',
+          'Change the picture with the open feature, in the explorer view',
+          'Point from each feature to its part, and turn the light on and off, in the callouts view',
+          'Add the zigzag, steps, photo and index views',
+          'Use the new lamp pictures in the explorer view once they are made',
         ],
       ],
       [
@@ -376,10 +384,10 @@ return [
       [
         'code'   => 'BLOCK-006',
         'title'  => 'CTA',
-        'status' => 'active',
+        'status' => 'done',
         'link'   => 'docs/blocks/marketing/cta',
-        'detail' => '11 views: portraits, quote, result, product, simple, order, deal, collage, band, glow and interface. '
-          . 'These are done. Proof, landscape, gallery and service views come next.',
+        'detail' => '15 views: portraits, quote, result, product, simple, order, deal, collage, band, glow, interface, '
+          . 'proof, landscape, gallery and service. Each fits at 1440px and 390px, and works with a keyboard.',
         'work'   => [
           'Keep one message and one main action',
           'Make it stand apart from the sections around it',
@@ -410,17 +418,23 @@ return [
       [
         'code'   => 'BLOCK-023',
         'title'  => 'Testimonial',
-        'status' => 'done',
+        'status' => 'active',
         'link'   => 'docs/blocks/marketing/testimonial',
-        'detail' => 'Four views: quote, row, results and wall. Started from the testimonial pattern. Works with '
-          . 'the keyboard and reduced motion, and fits at 1440px and 390px. Faces, companies '
-          . 'and video views can follow when a project needs them.',
+        'detail' => '15 views: quote, row, results, wall, reveal, floating, portraits, voices, companies, video, centered, '
+          . 'numbers, platforms, stories and bento. Ready to review.',
         'work'   => [
           'Show one large quote at a time beside the person, with a count and a link to the full story',
           'Put quote cards in a row that swipes, with the average rating and a link to all reviews',
           'Pair each result with the quote of the customer behind it',
           'Show many quotes as cards of different heights, and the rest in steps',
           'Name the person, role and source of each quote, and show initials without a picture',
+          'Open a narrow portrait into a quote, by click, touch or keyboard, in the reveal view',
+          'Move the name, result and quote in around the person in the floating view',
+          'Choose a person to read their quote in the portraits and voices views',
+          'Switch between companies, and see what each one ordered, in the companies view',
+          'Play one video at a time inside its card, and give the focus back at the end, in the video view',
+          'Pause the moving posts, and keep them still with reduced motion, in the platforms view',
+          'Pair quotes with true numbers in the numbers, stories and bento views',
         ],
       ],
       [

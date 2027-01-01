@@ -529,6 +529,7 @@ $row_html = function (
     </div>
 
   <?php elseif ($view === 'contact'): ?>
+    <?php ob_start(); ?>
     <div class="footer-inner mx-auto w-full max-w-page px-gutter pt-page-y">
       <div class="footer-main grid gap-section lg:grid-cols-12">
         <div class="footer-intro grid content-start gap-item lg:col-span-5">
@@ -581,6 +582,12 @@ $row_html = function (
         <p class="footer-wordmark -mb-[0.06em] text-center text-[length:23.5cqi] leading-[0.8] font-semibold tracking-tighter whitespace-nowrap text-ink-accent select-none"><?= e($shop['short_name']); ?></p>
       </div>
     </div>
+    <?php component('glow', [
+      'preset'  => 'midnight',
+      'content' => ob_get_clean(),
+      // The pause button is at the top, because the large name fills the bottom.
+      'class'   => 'footer-glow text-body [&_.glow-control]:top-related [&_.glow-control]:bottom-auto',
+    ]); ?>
 
   <?php elseif ($view === 'card'): ?>
     <div class="footer-inner mx-auto grid w-full max-w-page gap-container-lg px-gutter py-section">
@@ -615,21 +622,25 @@ $row_html = function (
     </div>
 
   <?php elseif ($view === 'action'): ?>
-    <div class="footer-band bg-primary text-on-primary-body">
-      <div class="footer-band-inner mx-auto grid w-full max-w-page justify-items-start gap-group px-gutter py-page-y lg:flex lg:items-center lg:justify-between">
-        <div class="footer-intro grid gap-related">
-          <h2 class="footer-title text-public-title text-balance text-on-primary sm:text-5xl">See it in your room first</h2>
-          <p class="footer-text max-w-reading text-lg">Borrow any lamp for 14 days. Keep it, or send it back for free.</p>
-        </div>
-        <?php component('button', [
-          'label'   => 'Borrow a Lamp',
-          'href'    => $action_link,
-          'variant' => 'secondary',
-          'size'    => 'lg',
-          'class'   => 'footer-action shrink-0 [--color-ring:var(--text-color-on-primary)]',
-        ]); ?>
+    <?php ob_start(); ?>
+    <div class="footer-band-inner mx-auto grid w-full max-w-page justify-items-start gap-group px-gutter py-page-y lg:flex lg:items-center lg:justify-between">
+      <div class="footer-intro grid gap-related">
+        <h2 class="footer-title text-public-title text-balance sm:text-5xl">See it in your room first</h2>
+        <p class="footer-text max-w-reading text-lg">Borrow any lamp for 14 days. Keep it, or send it back for free.</p>
       </div>
+      <?php component('button', [
+        'label'   => 'Borrow a Lamp',
+        'href'    => $action_link,
+        'variant' => 'dark',
+        'size'    => 'lg',
+        'class'   => 'footer-action shrink-0',
+      ]); ?>
     </div>
+    <?php component('glow', [
+      'preset'  => 'apricot',
+      'content' => ob_get_clean(),
+      'class'   => 'footer-band',
+    ]); ?>
     <div class="footer-inner mx-auto w-full max-w-page px-gutter py-section">
       <div class="footer-main grid gap-section lg:grid-cols-2">
         <?= $about_html; ?>

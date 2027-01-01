@@ -51,6 +51,13 @@ reads the pattern files, so it updates by itself.
 People come from `pages/docs/partials/sample-people.php`: a name, sex, age, race and look for each picture. Call
 `sample_person('aisyah')` instead of typing a name beside a picture.
 
+## Glow editor
+
+[Open the glow editor](http://localhost/acuan-main/docs/studio/glow) to shape the lights of the `glow` component. It
+starts from a preset, keeps the draft in the address, and gives the component call, or HTML and CSS for another page.
+Presets are in `components/glow/presets.json`. `glow-state.js` and `components/glow/backdrop.php` write the same markup,
+so change both together.
+
 ## New components
 
 Track proposals under `components` in priority order. Each name maps to a priority, status and use case.
