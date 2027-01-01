@@ -192,5 +192,6 @@ CODE,
     ['align', 'string', "'start'", 'start, center or end. The edge of the trigger it lines up with.'],
     ['size', 'string', "'md'", 'md or lg.'],
     ['class', 'string', "''", 'Extra layout classes.'],
+    ['preview', 'bool', 'false', 'Shows it open in the page. For docs only. Everything in it works, but it does not close.'],
   ],
 ];

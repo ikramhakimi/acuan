@@ -1,0 +1,122 @@
+/* Lights that move behind content. Each light is painted once, then only translate, scale, rotate, transform and opacity
+   change, so the GPU does the work. Positions, sizes and colors are custom properties on the elements, as plain numbers:
+   percentages of the panel, seconds and degrees. */
+@layer components {
+  .glow {
+    --color-ring: var(--color-ink, #18181b);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--text-color-strong, #18181b);
+  }
+
+  .glow[data-tone="dark"] {
+    --color-ring: var(--text-color-on-ink, #fff);
+
+    color: var(--text-color-on-ink, #fff);
+  }
+
+  /* The button is white, also where a dark block around the glow turns its text white. */
+  .glow-control { --text-color-strong: var(--color-inverse, #18181b); }
+
+  .glow-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: inherit;
+    background: var(--glow-base);
+    pointer-events: none;
+  }
+
+  .glow-light {
+    --glow-move: calc(var(--glow-distance) * var(--glow-direction, 1) * 1%);
+    --glow-grow: calc(1 + var(--glow-distance) / 100);
+    --glow-time: calc(var(--glow-seconds) * var(--glow-pace, 1) * 1s);
+
+    position: absolute;
+    top: calc((var(--glow-top) - var(--glow-height)) * 1%);
+    left: calc((var(--glow-left) - var(--glow-width)) * 1%);
+    width: calc(var(--glow-width) * 2%);
+    height: calc(var(--glow-height) * 2%);
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--glow-color) calc(var(--glow-opacity) * 1%), transparent),
+      transparent calc(var(--glow-fade) * 1%)
+    );
+    rotate: calc(var(--glow-angle, 0) * 1deg);
+    animation: var(--glow-motion, none) var(--glow-time) ease-in-out calc(var(--glow-time) * var(--glow-start, 0)) infinite alternate;
+  }
+
+  /* Each light has its own pace, start and direction, so they never move as one. */
+  .glow-light:nth-child(even) { --glow-direction: -1; }
+  .glow-light:nth-child(2) { --glow-pace: 1.3; --glow-start: -0.37; }
+  .glow-light:nth-child(3) { --glow-pace: 0.85; --glow-start: -0.74; }
+  .glow-light:nth-child(4) { --glow-pace: 1.15; --glow-start: -1.11; }
+  .glow-light:nth-child(5) { --glow-pace: 0.95; --glow-start: -1.48; }
+  .glow-light:nth-child(6) { --glow-pace: 1.4; --glow-start: -1.85; }
+
+  .glow-drift { --glow-motion: glow-drift; }
+  .glow-sway { --glow-motion: glow-sway; }
+  .glow-rise { --glow-motion: glow-rise; }
+  .glow-breathe { --glow-motion: glow-breathe; }
+  .glow-orbit { --glow-motion: glow-orbit; }
+  .glow-candle { --glow-motion: glow-candle; }
+
+  .glow-orbit .glow-light { animation-timing-function: linear; animation-direction: normal; }
+  .glow-candle .glow-light { animation-direction: normal; }
+
+  /* Soft light leaves pure white alone, so the grain shows only where there is color. */
+  .glow-grain {
+    position: absolute;
+    inset: 0;
+    opacity: calc(var(--glow-strength) * 1%);
+    mix-blend-mode: soft-light;
+  }
+
+  .glow[data-paused] .glow-light { animation-play-state: paused; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .glow-light { animation: none; }
+  }
+
+  /* The system picks the text color, so the lights could hide it. */
+  @media (forced-colors: active) {
+    .glow-backdrop { display: none; }
+  }
+
+  @keyframes glow-drift {
+    to { translate: var(--glow-move) calc(var(--glow-distance) * -0.5%); }
+  }
+
+  @keyframes glow-sway {
+    from { translate: calc(var(--glow-move) * -1) 0; }
+    to { translate: var(--glow-move) 0; }
+  }
+
+  @keyframes glow-rise {
+    from { translate: 0 calc(var(--glow-distance) * 1%); opacity: 0.55; }
+    to { translate: 0 calc(var(--glow-distance) * -1%); }
+  }
+
+  @keyframes glow-breathe {
+    to { scale: var(--glow-grow); opacity: 0.7; }
+  }
+
+  @keyframes glow-orbit {
+    from { transform: rotate(0deg) translateX(var(--glow-move)) rotate(0deg); }
+    to { transform: rotate(360deg) translateX(var(--glow-move)) rotate(-360deg); }
+  }
+
+  @keyframes glow-candle {
+    0%, 100% { opacity: 1; }
+    22% { opacity: 0.82; }
+    38% { opacity: 0.95; }
+    58% { opacity: 0.74; scale: var(--glow-grow); }
+    76% { opacity: 0.92; }
+    88% { opacity: 0.84; }
+  }
+}

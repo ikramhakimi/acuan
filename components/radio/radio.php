@@ -3,28 +3,34 @@
  * Component: radio
  * Purpose:   Choosing one option when all of them should be visible.
  * Structure: fieldset > one label per option with radio and text, from option.php. The card variant puts a border
- *            around each option.
+ *            around each option. Segmented puts the options in one row, and the chosen one looks raised.
  * Data:      See radio.docs.php. An option is a label, or an array with label and description. The first option gets the field's own ID, so error links reach it.
  */
 $props = array_merge([
-  'legend'     => '',
-  'name'       => '',
-  'id'         => '',
-  'options'    => [],
-  'value'      => '',
-  'hint'       => '',
-  'error'      => '',
-  'required'   => false,
-  'disabled'   => false,
-  'variant'    => 'default',
-  'class'      => '',
-  'attributes' => [],
+  'legend'        => '',
+  'legend_hidden' => false,
+  'name'          => '',
+  'id'            => '',
+  'options'       => [],
+  'value'         => '',
+  'hint'          => '',
+  'error'         => '',
+  'required'      => false,
+  'disabled'      => false,
+  'variant'       => 'default',
+  'class'         => '',
+  'attributes'    => [],
 ], $props);
 
 $id = field_id($props);
 
 // Fieldset removes its gap on touch screens, where rows have padding instead. Cards still need a gap.
-$options_classes = class_names('radio-options grid gap-related', $props['variant'] === 'card' ? '' : 'pointer-coarse:gap-0');
+$layouts = [
+  'default'   => 'grid gap-related pointer-coarse:gap-0',
+  'card'      => 'grid gap-related',
+  'segmented' => 'flex gap-tight rounded-control bg-hover p-tight',
+];
+$options_classes = class_names('radio-options', variant($layouts, $props['variant']));
 
 $position = 0;
 ?>
@@ -52,14 +58,15 @@ $position = 0;
 </div>
 <?php
 component('fieldset', [
-  'legend'     => $props['legend'],
-  'id'         => $id,
-  'content'    => ob_get_clean(),
-  'hint'       => $props['hint'],
-  'error'      => $props['error'],
-  'required'   => $props['required'],
-  'class'      => class_names('radio', $props['class']),
-  'attributes' => [
+  'legend'        => $props['legend'],
+  'legend_hidden' => $props['legend_hidden'],
+  'id'            => $id,
+  'content'       => ob_get_clean(),
+  'hint'          => $props['hint'],
+  'error'         => $props['error'],
+  'required'      => $props['required'],
+  'class'         => class_names('radio', $props['class']),
+  'attributes'    => [
     'role'          => 'radiogroup',
     'aria-required' => $props['required'] ? 'true' : '',
     'aria-invalid'  => $props['error'] !== '' ? 'true' : '',

@@ -1,9 +1,9 @@
 <?php
 
 $sample_people = [
-  ['name' => 'Alex Tan', 'src' => url('images/avatars/female-01.jpeg')],
-  ['name' => 'Sam Lee'],
-  ['name' => 'Kim Wong'],
+  sample_person('aisyah', 'md'),
+  ['name' => 'Oliver Hughes'],
+  ['name' => 'Mei Ling Tan'],
 ];
 
 $search_html = '<div class="grid gap-item"><div class="text-left">'
@@ -118,10 +118,10 @@ CODE,
       'description' => 'Set media to replace the icon. The title holds the name, so the avatar is decorative.',
       'items'       => [
         [
-          'title'         => 'Alex Tan is offline',
+          'title'         => 'Aisyah Rahman is offline',
           'heading_level' => 4,
-          'description'   => 'Leave a message for Alex to read later.',
-          'media'         => component_html('avatar', ['name' => 'Alex Tan', 'size' => 'lg', 'decorative' => true]),
+          'description'   => 'Leave a message for Aisyah to read later.',
+          'media'         => component_html('avatar', ['name' => 'Aisyah Rahman', 'size' => 'lg', 'decorative' => true]),
           'actions'       => [
             ['label' => 'Leave a Message'],
           ],
@@ -129,9 +129,9 @@ CODE,
       ],
       'code'        => <<<'CODE'
 <?php component('empty', [
-  'title'       => 'Alex Tan is offline',
-  'description' => 'Leave a message for Alex to read later.',
-  'media'       => component_html('avatar', ['name' => 'Alex Tan', 'size' => 'lg', 'decorative' => true]),
+  'title'       => 'Aisyah Rahman is offline',
+  'description' => 'Leave a message for Aisyah to read later.',
+  'media'       => component_html('avatar', ['name' => 'Aisyah Rahman', 'size' => 'lg', 'decorative' => true]),
   'actions'     => [
     ['label' => 'Leave a Message'],
   ],

@@ -134,7 +134,7 @@ Check each one against "Before showing a design", then show me the screenshots.
 | Need | Use |
 | --- | --- |
 | Scene colors | `bg-mist` with `text-strong`, `text-body` and `text-primary`. `bg-ink` with `text-on-ink`, `text-on-ink-body` and `text-ink-accent`. |
-| Corners | `rounded-container-lg` (12px) for section panels and frames, `rounded-container` (8px) for cards and pictures. Nothing larger: no `rounded-tile`, `rounded-scene`, or custom value above 12px. |
+| Corners | `rounded-container-lg` (12px) for section panels and frames, `rounded-container` (8px) for cards and pictures. Nothing larger: no custom value above 12px. |
 | Display title | `text-4xl sm:text-5xl`, for one headline per page. 40px is the largest size in the scale. |
 | Overlapping card | `shadow-lifted`, with no border. |
 | Card without an outline | `card` with `tone` set to `plain` or `scene`. |

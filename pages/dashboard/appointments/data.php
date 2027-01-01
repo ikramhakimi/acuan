@@ -86,27 +86,28 @@ $services = [
 ];
 
 // Key => [name, phone, photo in public/images/avatars, or '' for initials, and notes for the front desk].
+// Name and photo match the profiles in pages/docs/partials/sample-people.php.
 $patient_rows = [
   'aisyah'    => ['Aisyah Rahman', '555-0114', 'female-01', ['Prefers morning visits.', 'Allergic to penicillin.']],
-  'ismail'    => ['Ismail Yusof', '555-0127', 'male-01', ['Call instead of sending a text message.', 'Needs a receipt for the insurer.']],
-  'nadia'     => ['Nadia Karim', '555-0131', 'female-02', ['Moved in October. Check the address on file.', 'Prefers a video call when possible.']],
-  'danial'    => ['Danial Roslan', '555-0146', 'male-02', ['Uses a wheelchair. Keep the wide entrance clear.', 'A relative collects him after the visit.']],
-  'mei_ling'  => ['Mei Ling Tan', '555-0152', '', ['Ask for the referral letter at check-in.', 'Interpreter booked for Mandarin.']],
+  'ismail'    => ['Ismail Yusof', '555-0127', 'male-09', ['Call instead of sending a text message.', 'Needs a receipt for the insurer.']],
+  'nadia'     => ['Nadia Karim', '555-0131', 'female-14', ['Moved in October. Check the address on file.', 'Prefers a video call when possible.']],
+  'danial'    => ['Danial Roslan', '555-0146', 'male-14', ['Uses a wheelchair. Keep the wide entrance clear.', 'A relative collects him after the visit.']],
+  'mei_ling'  => ['Mei Ling Tan', '555-0152', 'female-02', ['Ask for the referral letter at check-in.', 'Interpreter booked for Mandarin.']],
   'farid'     => ['Farid Osman', '555-0163', 'male-03', ['Nervous about needles. Offer the quiet room.', 'Lie-down chair works best.']],
   'salmah'    => ['Salmah Idris', '555-0168', 'female-03', ['Second visit this month.', 'Send results by email.']],
-  'hafiz'     => ['Hafiz Zainal', '555-0175', 'male-04', ['Works nights. Do not call before noon.', 'Asks for a printed receipt.']],
-  'intan'     => ['Intan Zulkifli', '555-0179', 'female-04', ['Travels on the 09:40 bus and may be a few minutes late.', 'Allergic to latex.']],
-  'arjun'     => ['Arjun Pillai', '555-0182', '', ['New patient. Registration form still to sign.', 'Emergency contact is missing.']],
-  'laila'     => ['Laila Hamzah', '555-0186', 'female-05', ['Prefers written instructions.', 'Bring the large-print form.']],
-  'kamal'     => ['Kamal Ariffin', '555-0191', 'male-05', ['Recovering from a knee injury. Offer a seat near the door.', 'Has a parking permit for bay 4.']],
+  'hafiz'     => ['Hafiz Zainal', '555-0175', '', ['Works nights. Do not call before noon.', 'Asks for a printed receipt.']],
+  'intan'     => ['Intan Zulkifli', '555-0179', '', ['Travels on the 09:40 bus and may be a few minutes late.', 'Allergic to latex.']],
+  'arjun'     => ['Arjun Pillai', '555-0182', 'male-02', ['New patient. Registration form still to sign.', 'Emergency contact is missing.']],
+  'laila'     => ['Laila Hamzah', '555-0186', 'female-11', ['Prefers written instructions.', 'Bring the large-print form.']],
+  'kamal'     => ['Kamal Ariffin', '555-0191', '', ['Recovering from a knee injury. Offer a seat near the door.', 'Has a parking permit for bay 4.']],
   'maya'      => ['Maya Sulaiman', '555-0103', 'female-06', ['Comes with her baby. Keep space for a pram.', 'Prefers appointments after 09:30.']],
   'zainuddin' => ['Zainuddin Salleh', '555-0108', 'male-06', ['Hearing aid in the left ear. Speak facing him.', 'Pays by card.']],
-  'sofea'     => ['Sofea Azman', '555-0119', 'female-07', ['Has asked for an earlier time if one opens.', 'Works near the clinic, 10 minutes away.']],
+  'sofea'     => ['Sofea Azman', '555-0119', 'female-08', ['Has asked for an earlier time if one opens.', 'Works near the clinic, 10 minutes away.']],
   'adam'      => ['Adam Firdaus', '555-0122', 'male-07', ['Bring the blood pressure diary.', 'Prefers a phone call the day before.']],
-  'rania'     => ['Rania Haddad', '555-0135', 'female-08', ['Prefers a female clinician.', 'Needs a letter for her employer.']],
+  'rania'     => ['Rania Haddad', '555-0135', 'female-04', ['Prefers a female clinician.', 'Needs a letter for her employer.']],
   'irfan'     => ['Irfan Malik', '555-0139', 'male-08', ['Missed one visit in autumn. Confirm by phone.', 'Shares a phone number with his partner.']],
-  'grace'     => ['Grace Wong', '555-0143', '', ['Student. Free on Tuesday and Thursday.', 'Allergic to ibuprofen.']],
-  'yusuf'     => ['Yusuf Rahim', '555-0157', 'male-09', ['Bring the previous X-ray.', 'Asked for a reminder on the same day.']],
+  'grace'     => ['Grace Wong', '555-0143', 'female-13', ['Student. Free on Tuesday and Thursday.', 'Allergic to ibuprofen.']],
+  'yusuf'     => ['Yusuf Rahim', '555-0157', '', ['Bring the previous X-ray.', 'Asked for a reminder on the same day.']],
 ];
 
 $patients = [];
@@ -114,7 +115,7 @@ foreach ($patient_rows as $key => [$name, $phone, $photo, $notes]) {
   $patients[$key] = [
     'name'  => $name,
     'phone' => $phone,
-    'photo' => $photo !== '' ? asset('images/avatars/' . $photo . '.jpeg') : '',
+    'photo' => $photo !== '' ? asset('images/avatars/' . $photo . '-md.webp') : '',
     'notes' => $notes,
   ];
 }

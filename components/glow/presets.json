@@ -1,0 +1,223 @@
+{
+  "lamp": {
+    "name": "Lamp", "about": "Warm light from below. Drifts.",
+    "group": "light", "tone": "light", "base": "#ffffff", "motion": "drift", "seconds": 14, "distance": 10,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 50, "y": 115, "width": 50, "height": 60, "angle": 0, "color": "#f6dfb4", "opacity": 100, "fade": 75 },
+      { "x": 88, "y": 110, "width": 60, "height": 90, "angle": 0, "color": "#f2c46d", "opacity": 100, "fade": 70 },
+      { "x": 12, "y": 110, "width": 60, "height": 90, "angle": 0, "color": "#d59a7c", "opacity": 100, "fade": 70 }
+    ]
+  },
+  "dawn": {
+    "name": "Dawn", "about": "Peach and lilac. Rises and fades back.",
+    "group": "light", "tone": "light", "base": "#fffdfb", "motion": "rise", "seconds": 12, "distance": 10,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 80, "y": 105, "width": 65, "height": 80, "angle": 0, "color": "#d9c6f5", "opacity": 100, "fade": 90 },
+      { "x": 20, "y": 110, "width": 65, "height": 80, "angle": 0, "color": "#ffc9a8", "opacity": 100, "fade": 90 },
+      { "x": 50, "y": 120, "width": 55, "height": 60, "angle": 0, "color": "#ffb3bd", "opacity": 90, "fade": 90 }
+    ]
+  },
+  "candle": {
+    "name": "Candle", "about": "One small flame. Flickers slowly.",
+    "group": "light", "tone": "light", "base": "#fffcf5", "motion": "candle", "seconds": 7, "distance": 12,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 50, "y": 112, "width": 70, "height": 100, "angle": 0, "color": "#fde3ac", "opacity": 90, "fade": 95 },
+      { "x": 50, "y": 112, "width": 34, "height": 62, "angle": 0, "color": "#f7b46a", "opacity": 90, "fade": 95 }
+    ]
+  },
+  "mist": {
+    "name": "Mist", "about": "Cool, flat bands. Sways from side to side.",
+    "group": "light", "tone": "light", "base": "#fbfdfe", "motion": "sway", "seconds": 18, "distance": 12,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 30, "y": 100, "width": 85, "height": 42, "angle": 0, "color": "#b9dce6", "opacity": 100, "fade": 95 },
+      { "x": 75, "y": 84, "width": 75, "height": 32, "angle": 0, "color": "#cfe6de", "opacity": 100, "fade": 95 },
+      { "x": 60, "y": 112, "width": 80, "height": 36, "angle": 0, "color": "#a9c8e8", "opacity": 90, "fade": 95 }
+    ]
+  },
+  "aurora": {
+    "name": "Aurora", "about": "Slanted ribbons from above. Drifts.",
+    "group": "light", "tone": "light", "base": "#fcfefd", "motion": "drift", "seconds": 16, "distance": 14,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 16, "y": 18, "width": 52, "height": 34, "angle": -24, "color": "#b5ecd2", "opacity": 100, "fade": 95 },
+      { "x": 58, "y": 2, "width": 56, "height": 30, "angle": -18, "color": "#bfe3fb", "opacity": 100, "fade": 95 },
+      { "x": 94, "y": 26, "width": 46, "height": 40, "angle": -28, "color": "#d9cdfb", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "blossom": {
+    "name": "Blossom", "about": "Pink in two corners. Breathes.",
+    "group": "light", "tone": "light", "base": "#fffcfc", "motion": "breathe", "seconds": 10, "distance": 18,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 4, "y": 4, "width": 52, "height": 80, "angle": 0, "color": "#ffcfd9", "opacity": 100, "fade": 95 },
+      { "x": 98, "y": 98, "width": 58, "height": 88, "angle": 0, "color": "#fbb8cb", "opacity": 90, "fade": 95 },
+      { "x": 76, "y": 104, "width": 40, "height": 50, "angle": 0, "color": "#ffe2bd", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "halo": {
+    "name": "Halo", "about": "One wide light behind the title. Breathes.",
+    "group": "light", "tone": "light", "base": "#ffffff", "motion": "breathe", "seconds": 9, "distance": 14,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 50, "y": 46, "width": 52, "height": 78, "angle": 0, "color": "#ffe9a8", "opacity": 100, "fade": 100 },
+      { "x": 50, "y": 46, "width": 26, "height": 40, "angle": 0, "color": "#fff8e0", "opacity": 100, "fade": 100 }
+    ]
+  },
+  "pearl": {
+    "name": "Pearl", "about": "Four pastels. Each moves in a slow circle.",
+    "group": "light", "tone": "light", "base": "#fdfcff", "motion": "orbit", "seconds": 20, "distance": 10,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 10, "y": 12, "width": 48, "height": 76, "angle": 0, "color": "#cfe0ff", "opacity": 100, "fade": 95 },
+      { "x": 92, "y": 10, "width": 48, "height": 76, "angle": 0, "color": "#ffdcea", "opacity": 100, "fade": 95 },
+      { "x": 88, "y": 96, "width": 50, "height": 76, "angle": 0, "color": "#ffeccb", "opacity": 100, "fade": 95 },
+      { "x": 12, "y": 98, "width": 50, "height": 76, "angle": 0, "color": "#d3f2e4", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "sand": {
+    "name": "Sand", "about": "Apricot with grain. Sways under still dots.",
+    "group": "light", "tone": "light", "base": "#fffdf9", "motion": "sway", "seconds": 15, "distance": 10,
+    "grain": true, "hardness": 60, "strength": 65, "size": 3,
+    "lights": [
+      { "x": 24, "y": 108, "width": 72, "height": 88, "angle": 0, "color": "#f6c79a", "opacity": 100, "fade": 90 },
+      { "x": 84, "y": 112, "width": 60, "height": 84, "angle": 0, "color": "#eda98f", "opacity": 95, "fade": 90 }
+    ]
+  },
+  "apricot": {
+    "name": "Apricot", "about": "Full orange. Drifts.",
+    "group": "solid", "tone": "light", "base": "#ffbe85", "motion": "drift", "seconds": 14, "distance": 12,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 86, "y": 6, "width": 60, "height": 90, "angle": 0, "color": "#ffdca6", "opacity": 100, "fade": 95 },
+      { "x": 10, "y": 104, "width": 62, "height": 95, "angle": 0, "color": "#ff9a76", "opacity": 100, "fade": 95 },
+      { "x": 74, "y": 112, "width": 50, "height": 70, "angle": 0, "color": "#ffa29a", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "honey": {
+    "name": "Honey", "about": "Deep yellow. Breathes.",
+    "group": "solid", "tone": "light", "base": "#f9cf5f", "motion": "breathe", "seconds": 10, "distance": 16,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 18, "y": 0, "width": 58, "height": 90, "angle": 0, "color": "#ffe9a3", "opacity": 100, "fade": 95 },
+      { "x": 88, "y": 104, "width": 64, "height": 95, "angle": 0, "color": "#fbb040", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "rose": {
+    "name": "Rose", "about": "Full pink. Sways.",
+    "group": "solid", "tone": "light", "base": "#f6a5b8", "motion": "sway", "seconds": 16, "distance": 12,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 14, "y": 4, "width": 56, "height": 88, "angle": 0, "color": "#ffcdb8", "opacity": 100, "fade": 95 },
+      { "x": 88, "y": 16, "width": 48, "height": 70, "angle": 0, "color": "#f9bfe0", "opacity": 100, "fade": 95 },
+      { "x": 64, "y": 112, "width": 74, "height": 84, "angle": 0, "color": "#f0809e", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "iris": {
+    "name": "Iris", "about": "Violet and sky blue. Moves in slow circles.",
+    "group": "solid", "tone": "light", "base": "#b8b0f4", "motion": "orbit", "seconds": 20, "distance": 10,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 8, "y": 10, "width": 52, "height": 84, "angle": 0, "color": "#a5c8fa", "opacity": 100, "fade": 95 },
+      { "x": 94, "y": 14, "width": 50, "height": 80, "angle": 0, "color": "#dcc6fc", "opacity": 100, "fade": 95 },
+      { "x": 60, "y": 114, "width": 70, "height": 80, "angle": 0, "color": "#9a90ee", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "lagoon": {
+    "name": "Lagoon", "about": "Full teal. Sways.",
+    "group": "solid", "tone": "light", "base": "#86d2cf", "motion": "sway", "seconds": 18, "distance": 12,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 84, "y": 4, "width": 60, "height": 80, "angle": 0, "color": "#bdeecb", "opacity": 100, "fade": 95 },
+      { "x": 12, "y": 100, "width": 66, "height": 90, "angle": 0, "color": "#5dbdca", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "meadow": {
+    "name": "Meadow", "about": "Fresh green. Rises.",
+    "group": "solid", "tone": "light", "base": "#a9d897", "motion": "rise", "seconds": 13, "distance": 10,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 82, "y": 0, "width": 56, "height": 80, "angle": 0, "color": "#dfee9f", "opacity": 100, "fade": 95 },
+      { "x": 20, "y": 108, "width": 70, "height": 90, "angle": 0, "color": "#7cc488", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "clay": {
+    "name": "Clay", "about": "Terracotta with grain. Drifts under still dots.",
+    "group": "solid", "tone": "light", "base": "#e3a98e", "motion": "drift", "seconds": 16, "distance": 12,
+    "grain": true, "hardness": 60, "strength": 32, "size": 3,
+    "lights": [
+      { "x": 84, "y": 6, "width": 60, "height": 86, "angle": 0, "color": "#f3cba8", "opacity": 100, "fade": 95 },
+      { "x": 16, "y": 106, "width": 68, "height": 92, "angle": 0, "color": "#cf8365", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "ember": {
+    "name": "Ember", "about": "Coals in a dark room. Flickers slowly.",
+    "group": "dark", "tone": "dark", "base": "#1a0f0c", "motion": "candle", "seconds": 8, "distance": 12,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 50, "y": 118, "width": 85, "height": 90, "angle": 0, "color": "#7d2416", "opacity": 100, "fade": 95 },
+      { "x": 50, "y": 122, "width": 46, "height": 58, "angle": 0, "color": "#d4642a", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "midnight": {
+    "name": "Midnight", "about": "Navy with blue and violet. Drifts.",
+    "group": "dark", "tone": "dark", "base": "#0b1026", "motion": "drift", "seconds": 16, "distance": 14,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 12, "y": 8, "width": 58, "height": 90, "angle": 0, "color": "#1d4f8f", "opacity": 100, "fade": 95 },
+      { "x": 90, "y": 100, "width": 64, "height": 100, "angle": 0, "color": "#4b2f9f", "opacity": 100, "fade": 95 },
+      { "x": 40, "y": 120, "width": 50, "height": 64, "angle": 0, "color": "#2b45ad", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "borealis": {
+    "name": "Borealis", "about": "Green ribbons in a night sky. Sways.",
+    "group": "dark", "tone": "dark", "base": "#071a1a", "motion": "sway", "seconds": 18, "distance": 12,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 18, "y": 16, "width": 60, "height": 34, "angle": -24, "color": "#157c6b", "opacity": 100, "fade": 95 },
+      { "x": 62, "y": 4, "width": 58, "height": 30, "angle": -18, "color": "#1f6c94", "opacity": 100, "fade": 95 },
+      { "x": 96, "y": 34, "width": 46, "height": 38, "angle": -28, "color": "#2c8350", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "nebula": {
+    "name": "Nebula", "about": "Magenta and violet. Moves in slow circles.",
+    "group": "dark", "tone": "dark", "base": "#170b22", "motion": "orbit", "seconds": 22, "distance": 10,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 10, "y": 12, "width": 52, "height": 82, "angle": 0, "color": "#43299a", "opacity": 100, "fade": 95 },
+      { "x": 92, "y": 16, "width": 46, "height": 74, "angle": 0, "color": "#7b2782", "opacity": 100, "fade": 95 },
+      { "x": 72, "y": 110, "width": 60, "height": 76, "angle": 0, "color": "#98295c", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "abyss": {
+    "name": "Abyss", "about": "Deep water. Rises.",
+    "group": "dark", "tone": "dark", "base": "#06161f", "motion": "rise", "seconds": 15, "distance": 12,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 24, "y": 110, "width": 72, "height": 92, "angle": 0, "color": "#14788f", "opacity": 100, "fade": 95 },
+      { "x": 86, "y": 104, "width": 56, "height": 84, "angle": 0, "color": "#1b56a3", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "velvet": {
+    "name": "Velvet", "about": "Wine red. Breathes.",
+    "group": "dark", "tone": "dark", "base": "#1d0713", "motion": "breathe", "seconds": 11, "distance": 18,
+    "grain": false, "hardness": 25, "strength": 55, "size": 4,
+    "lights": [
+      { "x": 6, "y": 0, "width": 56, "height": 90, "angle": 0, "color": "#5c1750", "opacity": 100, "fade": 95 },
+      { "x": 92, "y": 104, "width": 66, "height": 100, "angle": 0, "color": "#951a42", "opacity": 100, "fade": 95 }
+    ]
+  },
+  "dusk": {
+    "name": "Dusk", "about": "Last light with grain. Drifts under still dots.",
+    "group": "dark", "tone": "dark", "base": "#17141f", "motion": "drift", "seconds": 16, "distance": 12,
+    "grain": true, "hardness": 60, "strength": 42, "size": 3,
+    "lights": [
+      { "x": 14, "y": 6, "width": 56, "height": 80, "angle": 0, "color": "#46346f", "opacity": 100, "fade": 95 },
+      { "x": 84, "y": 108, "width": 60, "height": 86, "angle": 0, "color": "#8c3d52", "opacity": 100, "fade": 95 },
+      { "x": 40, "y": 122, "width": 60, "height": 62, "angle": 0, "color": "#b4652f", "opacity": 100, "fade": 95 }
+    ]
+  }
+}

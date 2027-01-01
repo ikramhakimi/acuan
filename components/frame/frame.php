@@ -21,12 +21,15 @@ $has_heading = $props['title'] !== '' || $props['description'] !== '';
 $has_header  = $has_heading || $props['header_action'] !== '';
 $has_footer  = $props['footer'] !== '' || $props['actions'] !== [];
 
+// A title alone lines up with the middle of its action. With a description, both start at the top.
+$header_align = $props['description'] === '' ? 'items-center' : 'items-start';
+
 $title_classes       = 'frame-title text-card-title text-strong';
 $panel_title_classes = 'frame-panel-title text-group-title text-strong';
 ?>
 <section class="<?= e(class_names('frame grid w-full content-start gap-tight rounded-container-lg border border-border bg-muted p-tight', $props['class'])); ?>">
   <?php if ($has_header): ?>
-    <div class="frame-header flex items-start justify-between gap-item px-container py-row-y-sm">
+    <div class="<?= e(class_names('frame-header flex justify-between gap-item px-container py-row-y-sm', $header_align)); ?>">
       <div class="frame-heading grid min-w-0 gap-tight">
         <?php if ($props['title'] !== '' && $props['heading_level'] === 3): ?>
           <h3 class="<?= e($title_classes); ?>"><?= e($props['title']); ?></h3>

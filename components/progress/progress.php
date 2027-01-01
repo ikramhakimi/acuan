@@ -82,10 +82,11 @@ $track_classes = class_names(
 );
 
 // The fill moves with translate, so its rounded end keeps its shape.
+// States use the bright shades: the base ones are made for text and look dull on a thin bar.
 $fill_classes = class_names(
   'progress-fill h-full w-full -translate-x-[calc(100%-var(--progress))] rounded-full bg-primary',
-  'group-data-[variant=info]/progress:bg-info group-data-[variant=success]/progress:bg-success',
-  'group-data-[variant=warning]/progress:bg-warning-bright group-data-[variant=danger]/progress:bg-danger',
+  'group-data-[variant=info]/progress:bg-info-bright group-data-[variant=success]/progress:bg-success-bright',
+  'group-data-[variant=warning]/progress:bg-warning-bright group-data-[variant=danger]/progress:bg-danger-bright',
   'group-data-indeterminate/progress:w-2/5 motion-reduce:group-data-indeterminate/progress:w-full',
   'transition-transform duration-slow ease-move motion-reduce:transition-none forced-colors:bg-[Highlight]!'
 );

@@ -6,14 +6,15 @@
  * Data:      See fieldset.docs.php. `content` is raw HTML.
  */
 $props = array_merge([
-  'legend'     => '',
-  'id'         => '',
-  'content'    => '',
-  'hint'       => '',
-  'error'      => '',
-  'required'   => false,
-  'class'      => '',
-  'attributes' => [],
+  'legend'        => '',
+  'legend_hidden' => false,
+  'id'            => '',
+  'content'       => '',
+  'hint'          => '',
+  'error'         => '',
+  'required'      => false,
+  'class'         => '',
+  'attributes'    => [],
 ], $props);
 
 $fieldset_attributes = [
@@ -24,7 +25,7 @@ $fieldset_attributes = [
   class="<?= e(class_names('fieldset group/fieldset grid w-full min-w-0 gap-related', $props['class'], 'js-field')); ?>"
   <?= attributes($fieldset_attributes); ?>
 >
-  <legend class="fieldset-legend mb-related text-label text-strong">
+  <legend class="<?= e(class_names('fieldset-legend', $props['legend_hidden'] ? 'sr-only' : 'mb-related text-label text-strong')); ?>">
     <?= e($props['legend']); ?>
     <?php if ($props['required']): ?>
       <span class="fieldset-required font-normal text-body">(required)</span>

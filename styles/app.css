@@ -4,8 +4,11 @@
 
 /* Component CSS: one import per component that has its own file, e.g.
    @import "../components/accordion/accordion.css"; */
+@import "../components/button/button.css";
 @import "../components/field/field.css";
+@import "../components/glow/glow.css";
 @import "../components/progress/progress.css";
+@import "../components/rating/rating.css";
 @import "../components/shimmer/shimmer.css";
 
 /* A 1px edge drawn inside the element, on top of its picture. Takes no space.

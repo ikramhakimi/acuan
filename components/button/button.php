@@ -4,7 +4,7 @@
  * Purpose:   Triggers an action, or links to a page when `href` is set.
  * Structure: <a> with href, otherwise <button>. A disabled link renders as a disabled <button>.
  *            Optional count after the label. Optional icon beside them, or on its own with icon_only.
- *            Loading behaviour is in button.js.
+ *            The look is in button.css. Loading behaviour is in button.js.
  * Data:      See button.docs.php.
  */
 $props = array_merge([
@@ -24,58 +24,33 @@ $props = array_merge([
   'attributes'    => [],
 ], $props);
 
-// The secondary border is translucent and bg-clip-padding keeps the fill from under it, so the edge takes its shade
-// from whatever is behind the button: a white page, a color or a picture.
 $variants = [
-  'primary'   => 'border-transparent bg-primary text-on-primary shadow-raised hover:bg-primary-hover active:bg-primary-pressed',
-  'secondary' => 'border-border-overlay bg-surface bg-clip-padding text-strong shadow-raised hover:bg-hover active:bg-pressed',
-  'dark'      => 'border-transparent bg-inverse text-on-inverse shadow-raised hover:bg-inverse-hover active:bg-inverse-pressed',
-  'ghost'     => 'border-transparent bg-transparent text-strong hover:bg-hover active:bg-pressed',
-  'danger'    => 'border-transparent bg-danger text-on-danger shadow-raised hover:bg-danger-hover active:bg-danger-pressed',
+  'primary'   => 'button-primary',
+  'secondary' => 'button-secondary',
+  'dark'      => 'button-dark',
+  'ghost'     => 'button-ghost',
+  'danger'    => 'button-danger',
 ];
 
-// The count is quieter than the label. On dark, it gets lighter with the fill so it stays readable.
-$count_colors = [
-  'primary'   => 'text-on-primary-muted',
-  'secondary' => 'text-muted',
-  'dark'      => 'text-on-inverse-muted group-hover/button:text-on-inverse-body group-active/button:text-on-inverse-body',
-  'ghost'     => 'text-muted',
-  'danger'    => 'text-on-danger-muted',
-];
-
-// The after: layer extends the hit area to 44px on touch screens without changing the visible size.
 $sizes = [
-  'sm'      => 'h-control-sm text-sm pointer-coarse:after:-inset-y-2.25',
-  'compact' => 'h-control-compact text-base pointer-coarse:after:-inset-y-1.75',
-  'md'      => 'h-control-md text-base pointer-coarse:after:-inset-y-1.25',
-  'lg'      => 'h-control-lg text-base',
+  'sm'      => 'button-sm',
+  'compact' => 'button-compact',
+  'md'      => 'button-md',
+  'lg'      => 'button-lg',
 ];
 
 $shapes = [
-  'default' => 'rounded-control',
-  'pill'    => 'rounded-full',
+  'default' => '',
+  'pill'    => 'button-pill',
 ];
 
-$paddings = [
-  'sm'      => 'px-control-x-sm',
-  'compact' => 'px-control-x-sm',
-  'md'      => 'px-control-x-md',
-  'lg'      => 'px-control-x-lg',
-];
-
-$squares = [
-  'sm'      => 'w-control-sm pointer-coarse:after:-inset-x-2.25',
-  'compact' => 'w-control-compact pointer-coarse:after:-inset-x-1.75',
-  'md'      => 'w-control-md pointer-coarse:after:-inset-x-1.25',
-  'lg'      => 'w-control-lg',
-];
-
-// Icon sizes without a label. Beside a label the icon is always sm, close to the size of the text.
+// Icon sizes without a label. A large button stays at md, so its icon does not outweigh a labeled button next to it.
+// Beside a label the icon is always sm, close to the size of the text.
 $only_icon_sizes = [
   'sm'      => 'sm',
   'compact' => 'md',
   'md'      => 'md',
-  'lg'      => 'lg',
+  'lg'      => 'md',
 ];
 
 $is_link     = $props['href'] !== '' && !$props['disabled'];
@@ -84,22 +59,13 @@ $has_count   = !$props['icon_only'] && (string) $props['count'] !== '';
 $has_spinner = !$is_link && ($props['loading'] || $props['type'] === 'submit');
 
 $classes = class_names(
-  'button group/button relative inline-flex shrink-0 items-center justify-center gap-related border',
-  'cursor-pointer font-medium whitespace-nowrap transition-colors duration-fast',
-  'pointer-coarse:after:absolute pointer-coarse:after:inset-x-0',
-  'outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 aria-busy:pointer-events-none',
-  'disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-disabled disabled:shadow-none',
-  variant($shapes, $props['shape']),
-  variant($sizes, $props['size']),
-  variant($props['icon_only'] ? $squares : $paddings, $props['size']),
+  'button group/button',
   variant($variants, $props['variant']),
+  variant($sizes, $props['size']),
+  variant($shapes, $props['shape']),
+  $props['icon_only'] ? 'button-icon-only' : '',
   $props['class'],
   'js-button'
-);
-
-$count_classes = class_names(
-  'button-count font-normal tabular-nums group-disabled/button:text-inherit',
-  variant($count_colors, $props['variant'])
 );
 
 // An icon needs the label as its name. With text, attributes can set a longer one, such as “Remove Alex”.
@@ -146,7 +112,7 @@ $icon_props = [
   <?= e($props['label']); ?>
 <?php endif; ?>
 <?php if ($has_count): ?>
-  <span class="<?= e($count_classes); ?>"><?= e($props['count']); ?></span>
+  <span class="button-count"><?= e($props['count']); ?></span>
 <?php endif; ?>
 <?php if ($has_icon && $is_icon_end): ?>
   <?php component('icon', $icon_props); ?>

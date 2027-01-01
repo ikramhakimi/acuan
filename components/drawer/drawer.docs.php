@@ -82,6 +82,9 @@ for ($number = 1; $number <= 12; $number++) {
 }
 $long_content = '<div class="grid gap-item">' . $long_content . '</div>';
 
+$footer_total = '<p class="flex justify-between gap-item pb-related font-medium text-strong">'
+  . '<span>Subtotal</span><span>$102.00</span></p>';
+
 return [
   'title'         => 'Drawer',
   'description'   => 'Panel that slides in from an edge of the screen, for details or a task that belongs to the page behind it.',
@@ -153,6 +156,7 @@ CODE,
     'parts' => [
       ['header', 'Title, description and close button. Always in view.'],
       ['content', 'Optional raw HTML. The only part that scrolls.'],
+      ['footer', 'Optional raw HTML above the buttons, such as a total. Always in view.'],
       ['actions', 'Row of buttons at the bottom. Always in view.'],
     ],
   ],
@@ -239,6 +243,34 @@ CODE,
 CODE,
     ],
     [
+      'title'       => 'Footer',
+      'description' => 'For what people need to see before they press the button, such as a total. Keep it to a few lines.',
+      'items'       => [
+        [
+          'id'      => 'footer-drawer',
+          'title'   => 'Your order',
+          'trigger' => ['label' => 'Open With Footer', 'variant' => 'secondary'],
+          'content' => $long_content,
+          'footer'  => $footer_total,
+          'actions' => $close_actions,
+        ],
+      ],
+      'code'        => <<<'CODE'
+<?php component('drawer', [
+  'id'      => 'footer-drawer',
+  'title'   => 'Your order',
+  'trigger' => ['label' => 'Open With Footer', 'variant' => 'secondary'],
+  'content' => $long_content,
+  'footer'  => '<p class="flex justify-between gap-item pb-related font-medium text-strong">'
+    . '<span>Subtotal</span><span>$102.00</span></p>',
+  'actions' => [
+    ['label' => 'Done', 'class' => 'js-dialog-close'],
+    ['label' => 'Cancel', 'variant' => 'secondary', 'class' => 'js-dialog-close'],
+  ],
+]); ?>
+CODE,
+    ],
+    [
       'title'       => 'No close button',
       'description' => 'Always add an action that closes it. People on a phone have no Escape key.',
       'items'       => [
@@ -274,13 +306,16 @@ CODE,
     ['title', 'string', "''", 'Heading. Also names the drawer for screen readers.'],
     ['description', 'string', "''", 'Short text under the title.'],
     ['content', 'HTML string', "''", 'Raw HTML body. Escape dynamic values with e() first.'],
+    ['footer', 'HTML string', "''", 'Raw HTML above the buttons. Escape dynamic values with e() first.'],
     ['actions', 'array', '[]', 'List of button props. Add the class js-dialog-close to close the drawer.'],
     ['trigger', 'array', '[]', 'Button props. To open it from elsewhere, use js-dialog-open and data-dialog.'],
     ['side', 'string', "'right'", 'right, left, top or bottom.'],
     ['size', 'string', "'sm'", 'sm (448px), md (512px) or lg (672px). For left and right only.'],
+    ['padding', 'string', "'md'", 'sm (16px), md (20px) or lg (24px). The same steps as card. Also sets the gaps between the parts.'],
     ['inset', 'bool', 'false', 'Rounded corners and a gap on every side.'],
     ['close_button', 'bool', 'true', 'Shows the close button. Without it, add an action that closes the drawer.'],
     ['close_on_backdrop', 'bool', 'false', 'Closes the drawer on a click outside it.'],
+    ['preview', 'bool', 'false', 'Shows the panel in the page, on its side of a flex row. For docs only. Everything in it works, except the close button.'],
     ['class', 'string', "''", 'Extra classes on the drawer.'],
   ],
 ];

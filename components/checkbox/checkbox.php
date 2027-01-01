@@ -4,21 +4,23 @@
  * Purpose:   One yes or no choice. Put several inside a fieldset for related choices.
  * Structure: Wrapper > label with checkbox and text, hint, error. The whole label is clickable.
  *            The card variant puts a border around the label and moves the hint inside it.
+ *            HTML has no attribute for a partly checked box, so checkbox.js sets it from data-indeterminate.
  * Data:      See checkbox.docs.php.
  */
 $props = array_merge([
-  'label'      => '',
-  'name'       => '',
-  'id'         => '',
-  'value'      => '1',
-  'checked'    => false,
-  'hint'       => '',
-  'error'      => '',
-  'required'   => false,
-  'disabled'   => false,
-  'variant'    => 'default',
-  'class'      => '',
-  'attributes' => [],
+  'label'         => '',
+  'name'          => '',
+  'id'            => '',
+  'value'         => '1',
+  'checked'       => false,
+  'indeterminate' => false,
+  'hint'          => '',
+  'error'         => '',
+  'required'      => false,
+  'disabled'      => false,
+  'variant'       => 'default',
+  'class'         => '',
+  'attributes'    => [],
 ], $props);
 
 $id      = field_id($props);
@@ -26,10 +28,11 @@ $is_card = $props['variant'] === 'card';
 
 // The hint is part of a card's label, so the text names the control and the hint only describes it.
 $control_attributes = field_attributes($props) + [
-  'type'            => 'checkbox',
-  'value'           => $props['value'],
-  'checked'         => $props['checked'],
-  'aria-labelledby' => $is_card ? $id . '-label' : '',
+  'type'               => 'checkbox',
+  'value'              => $props['value'],
+  'checked'            => $props['checked'],
+  'data-indeterminate' => $props['indeterminate'],
+  'aria-labelledby'    => $is_card ? $id . '-label' : '',
 ] + $props['attributes'];
 
 // A card shows the focus outline itself. On its checked fill, a soft outline around the control is hard to see.
@@ -38,6 +41,7 @@ $control_classes = class_names(
   'checkbox-control peer size-5 cursor-pointer appearance-none rounded-item border border-field bg-surface',
   'forced-colors:appearance-auto',
   'checked:border-primary checked:bg-primary focus-visible:border-primary',
+  'indeterminate:border-primary indeterminate:bg-primary',
   $is_card
     ? 'outline-none group-hover/choice:border-primary aria-[invalid=true]:group-hover/choice:border-danger'
     : 'outline-ring-soft focus-visible:outline-2',
@@ -70,7 +74,15 @@ $label_classes = class_names(
         'name'  => 'check',
         'size'  => 'sm',
         'class' => class_names(
-          'pointer-events-none absolute hidden text-on-primary peer-checked:block',
+          'pointer-events-none absolute hidden text-on-primary peer-checked:block peer-indeterminate:hidden',
+          'peer-disabled:text-disabled forced-colors:hidden'
+        ),
+      ]); ?>
+      <?php component('icon', [
+        'name'  => 'minus',
+        'size'  => 'sm',
+        'class' => class_names(
+          'pointer-events-none absolute hidden text-on-primary peer-indeterminate:block',
           'peer-disabled:text-disabled forced-colors:hidden'
         ),
       ]); ?>

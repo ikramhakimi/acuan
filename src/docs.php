@@ -26,12 +26,15 @@ function component_groups(): array
       'input-number'   => 'hash',
       'input-password' => 'eye-off',
       'file-upload'    => 'upload',
+      'input-otp'      => 'rectangle-ellipsis',
+      'calendar'       => 'calendar',
       'textarea'       => 'text-align-start',
       'select'         => 'chevrons-up-down',
       'combobox'       => 'search',
       'checkbox'       => 'square-check',
       'radio'          => 'circle-dot',
       'switch'         => 'toggle-right',
+      'rating'         => 'star',
       'slider'         => 'sliders-horizontal',
       'quiz'           => 'list-checks',
       'stepper'        => 'git-commit-horizontal',
@@ -52,8 +55,14 @@ function component_groups(): array
       'gallery'    => 'images',
       'lightbox'   => 'maximize',
       'comparison' => 'columns-2',
+      'glow'       => 'eclipse',
     ],
     'Data display' => [
+      'card-product' => 'shopping-bag',
+      'item-product' => 'shopping-cart',
+      'price'        => 'tag',
+      'chart'        => 'chart-column',
+      'stat'         => 'trending-up',
       'table'        => 'table',
       'data-list'    => 'list',
       'badge'        => 'tag',
@@ -62,6 +71,7 @@ function component_groups(): array
       'avatar-group' => 'users',
       'message'      => 'message-square',
       'icon'         => 'shapes',
+      'icon-payment' => 'credit-card',
       'code-block'   => 'code',
     ],
     'Feedback'     => [
@@ -139,6 +149,7 @@ function foundation_groups(): array
       'layout'   => ['title' => 'Layout', 'icon' => 'layout-template', 'description' => 'Page widths, breakpoints, gutters and columns.'],
       'grouping' => ['title' => 'Grouping', 'icon' => 'group', 'description' => 'Spacing that shows what belongs together.'],
       'dividers' => ['title' => 'Dividers', 'icon' => 'separator-horizontal', 'description' => 'Lines that separate content, and the space around them.'],
+      'products' => ['title' => 'Products', 'icon' => 'shopping-bag', 'description' => 'Which component shows a product, its parts and states.'],
       'lists'    => ['title' => 'Lists', 'icon' => 'list', 'description' => 'Bullets, numbers, rows, and labels with values.'],
     ],
     'Surfaces'    => [
@@ -161,6 +172,381 @@ function foundation_groups(): array
 function foundation_docs(): array
 {
   return array_merge([], ...array_values(foundation_groups()));
+}
+
+/**
+ * The blocks library by group, in menu order: group slug => [title, icon, description, blocks].
+ * Each block has a file at pages/docs/blocks/<group>/<name>.php, and is described here as name => [title, description,
+ * use, avoid, needs, views]. use and avoid say when to choose it and when not to. needs is optional: component name =>
+ * why, for a component that the page must have and the block does not call. views is optional: name => [title,
+ * description], for a block that sets its look with $view. The first is the default.
+ * Add a group or block here only once its file exists.
+ */
+function block_groups(): array
+{
+  return [
+    'ecommerce' => [
+      'title'       => 'Ecommerce',
+      'icon'        => 'shopping-bag',
+      'description' => 'Sections for a shop, from browsing to checkout.',
+      'blocks'      => [
+        'product-listing'    => [
+          'title'       => 'Product listing',
+          'description' => 'Products in a grid or list, with filters that open in a drawer on a small screen.',
+          'views'       => [
+            'card'       => ['Card view', 'A white card around each product. For a gray page.'],
+            'plain'      => ['Plain view', 'Only the pictures and text. Works on any page color.'],
+            'list-card'  => ['List view, card', 'One product in a row, with a description. Each row is a card.'],
+            'list-plain' => ['List view, plain', 'The same rows with a line between them.'],
+          ],
+          'use'         => [
+            'People compare products by picture and price, such as on a category or collection page.',
+            'All products are on one page, about 6 to 24, and people narrow them down by material, price or stock.',
+            'Use a list view when people need a sentence about each product to choose.',
+          ],
+          'avoid'       => [
+            'The products are a side note on another page. Use a Carousel.',
+            'People choose by specifications more than by looks. Use a Table.',
+            'The list needs several pages. The filters only see products on the page, so filter on the server instead.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that a product was added.',
+          ],
+        ],
+        'product-detail'     => [
+          'title'       => 'Product detail',
+          'description' => 'The page of one product, from its pictures and choices to its reviews.',
+          'views'       => [
+            'standard' => ['Standard view', 'Pictures beside the choices. The pictures follow the chosen color, and each size has its own price and stock.'],
+            'bundle'   => ['Bundle view', 'One product that people buy in sets, with the saving on each set. All pictures show at once.'],
+            'guide'    => ['Guide view', 'Short choices on top, and long information below with a menu that follows the page.'],
+          ],
+          'use'         => [
+            'People need more than a picture and a price to decide, such as sizes, materials or reviews.',
+            'Use the standard view for most products.',
+            'Use the bundle view when people often buy several of the same product.',
+            'Use the guide view when people read before they buy, such as furniture or skincare.',
+          ],
+          'avoid'       => [
+            'People only want to choose a color or size from a list. Use Product quick view.',
+            'A product has more than about six sizes. Put them in a Select.',
+            'The page sells several products as one offer. Use Card Product in its split variant.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that a product was added.',
+          ],
+        ],
+        'product-reviews'    => [
+          'title'       => 'Product reviews',
+          'description' => 'All reviews of one product, with filters, sorting and a form to write one.',
+          'views'       => [
+            'list'   => ['List view', 'The filters beside the reviews, with the most helpful good and critical review on top.'],
+            'scores' => ['Scores view', 'Each review also scores comfort, quality and value. People can sort by one of them.'],
+            'wall'   => ['Wall view', 'Full reviews in cards of different heights, with larger photos.'],
+          ],
+          'use'         => [
+            'A product has more reviews than its own page can show, and people look for the ones about their case.',
+            'Use the list view for most products, and when reviews are long.',
+            'Use the scores view when people weigh the same few things, such as the comfort and price of a chair.',
+            'Use the wall view when most reviews are one or two sentences.',
+          ],
+          'avoid'       => [
+            'A product has only a few reviews. Show them on its page, as in Product detail.',
+            'You choose quotes about your shop. Those are testimonials, not reviews.',
+            'There are more than about 50 reviews. The filters only see reviews on the page, so filter on the server instead.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that a review was sent.',
+          ],
+        ],
+        'product-quick-view' => [
+          'title'       => 'Product quick view',
+          'description' => 'A closer look at a product in a dialog. Press the plus button on a card to open it.',
+          'views'       => [
+            'card'  => ['Card view', 'A white card around each product, with the button in its corner. For a gray page.'],
+            'plain' => ['Plain view', 'Only the pictures and text, with the button on the picture. Works on any page color.'],
+          ],
+          'use'         => [
+            'People choose between several products, and want to add one without losing their place in the list.',
+            'A product has a few simple choices, such as a color and a size.',
+          ],
+          'avoid'       => [
+            'People need reviews, measurements or a long text to decide. Link to the product page.',
+            'A product has no choices. Add it from the card, as in Product listing.',
+            'A product has more than four pictures, colors or sizes. Keep those on the product page.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that a product was added.',
+          ],
+        ],
+        'cart-summary'       => [
+          'title'       => 'Cart summary',
+          'description' => 'What people are about to buy, with totals that follow each change.',
+          'views'       => [
+            'page'   => ['Page view', 'Lines beside an order summary. People can select which products to buy now.'],
+            'table'  => ['Table view', 'Price, quantity and total in columns, with the summary below.'],
+            'drawer' => ['Drawer view', 'The cart on top of any page, with only the subtotal. Press Open Cart.'],
+          ],
+          'use'         => [
+            'People check, change or remove products before they pay.',
+            'Use the page view for most shops, and when people keep products in the cart for later.',
+            'Use the table view when people order several of each product and compare the amounts.',
+            'Use the drawer view to show the cart without leaving the page.',
+          ],
+          'avoid'       => [
+            'The order is paid. Use Receipt.',
+            'People fill in their address or payment. That belongs in the checkout.',
+          ],
+        ],
+        'checkout'           => [
+          'title'       => 'Checkout',
+          'description' => 'Where an order goes and how it is paid, with the total always in view.',
+          'views'       => [
+            'page'  => ['Page view', 'Everything on one page, in cards beside the order summary. No payment is taken in any view. Card 4242 4242 4242 4242 is accepted, and 4000 0000 0000 0002 is declined.'],
+            'steps' => ['Steps view', 'One part at a time. Each step is checked before the next, and the last shows what people chose.'],
+            'split' => ['Split view', 'The total on one side and the form on the other, with PayPal and Google Pay on top.'],
+          ],
+          'use'         => [
+            'People know what they buy, and only need to say where it goes and how they pay.',
+            'Use the page view for most shops. People see at once how much there is to fill in.',
+            'Use the steps view when most people are on a phone, or when there is more to fill in.',
+            'Use the split view for a page without other content, and when many people pay with a wallet.',
+          ],
+          'avoid'       => [
+            'People still change products or quantities. Use Cart summary.',
+            'The order is paid. Use Receipt.',
+          ],
+        ],
+        'receipt'            => [
+          'title'       => 'Receipt',
+          'description' => 'What people paid for, how they paid and where the order is, ready to print.',
+          'views'       => [
+            'slip'  => ['Slip view', 'Everything on one narrow piece of paper, with the amount on top.'],
+            'page'  => ['Page view', 'Everything about one order in panels, with its progress and shortcuts for what comes next.'],
+            'split' => ['Split view', 'The parcel on one side, and the totals and progress on a dark panel.'],
+          ],
+          'use'         => [
+            'The payment is done, and people want proof of it.',
+            'Use the slip for a link in an email, or for a past order.',
+            'Use the page where people come back to follow the order.',
+            'Use the split view right after checkout, on a page without other content.',
+          ],
+          'avoid'       => [
+            'The order is not paid yet. Show a cart or an invoice.',
+            'People compare several orders. Use a Table.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that the items were added to the cart again.',
+          ],
+        ],
+      ],
+    ],
+    'marketing' => [
+      'title'       => 'Marketing',
+      'icon'        => 'layout-template',
+      'description' => 'Sections for a public site, from the first screen to the end of the page.',
+      'blocks'      => [
+        'faq'    => [
+          'title'       => 'FAQ',
+          'description' => 'Answers to the questions that stop someone from buying, with a form for the rest.',
+          'views'       => [
+            'split'   => ['Split view', 'The heading and the person who replies, beside about six questions.'],
+            'topics'  => ['Topics view', 'Many questions in topics, with a menu that follows the page and a search.'],
+            'open'    => ['Open view', 'Every answer in large type, with nothing to open.'],
+            'order'   => ['Order view', 'A receipt beside the questions. The open question marks its line.'],
+            'tabs'    => ['Tabs view', 'One narrow column, with a tab for each topic.'],
+            'photo'   => ['Photo view', 'A large picture with the contact on it, beside the questions.'],
+            'help'    => ['Help center view', 'A search, cards of topics and popular questions. Each topic opens in their place.'],
+            'journey' => ['Journey view', 'Questions along a line, from before the order to years later.'],
+            'hotspot' => ['Hotspot view', 'Numbers on a picture of the product. Each one opens the question about that part.'],
+            'finder'  => ['Finder view', 'Two questions about what happened, then what to do next.'],
+          ],
+          'use'         => [
+            'People stop before they buy, because they are not sure about delivery, returns or how something works.',
+            'Use the split view on a landing or product page, with five to seven questions.',
+            'Use the topics view on a help page, with more than ten questions.',
+            'Use the open view when each answer fits in a few words.',
+            'Use the order view after the payment, to explain what people paid.',
+            'Use the tabs or photo view when the page needs something short and simple.',
+            'Use the help center view as the start of a help page, when people come with a question of their own.',
+            'Use the journey view for anything that happens in steps, such as an order, a booking or a treatment.',
+            'Use the hotspot view on a product page, when the questions are about parts people can see.',
+            'Use the finder view when the answer depends on what happened, such as a return or a repair.',
+          ],
+          'avoid'       => [
+            'Everyone needs the answer, such as the price of delivery. Show it where people decide.',
+            'The answers are long, with steps or pictures. Give each one its own page.',
+            'The questions are not ones that people ask. Write a section about the product instead.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that a link was copied.',
+          ],
+        ],
+        'cta'    => [
+          'title'       => 'CTA',
+          'description' => 'One clear action near the end of a page, with a short line that answers the last doubt.',
+          'views'       => [
+            'portraits' => ['Portraits view', 'A curved row of customers above the offer. Choose one to read what they said.'],
+            'quote'     => ['Quote view', 'One large quote on a dark panel, beside a card with the offer.'],
+            'result'    => ['Result view', 'One large number that gives a reason to act, beside a picture with a quote.'],
+            'product'   => ['Product view', 'The product between the words of the title, with what happens from the first to the last day.'],
+            'simple'    => ['Simple view', 'A title, one sentence and a button on a colored panel.'],
+            'order'     => ['Order view', 'One product in several colors. The panel, the picture and the button follow the color.'],
+            'deal'      => ['Deal view', 'What is in a set, the old and new price, and the products beside it.'],
+            'collage'   => ['Collage view', 'The offer beside three pictures on colored tiles.'],
+            'band'      => ['Band view', 'A dark band from side to side, with one large number and two smaller ones.'],
+            'glow'      => ['Glow view', 'A large title on a light panel, with warm light from below.'],
+            'interface' => ['Interface view', 'A real part of the product beside the offer, such as an order on its way.'],
+            'proof'     => ['Proof view', 'A dark panel with one picture, and the faces and rating of customers below the button.'],
+            'landscape' => ['Landscape view', 'A wide picture with the title on top, and a card with the offer at the bottom.'],
+            'gallery'   => ['Gallery view', 'The offer above six pictures with different heights, from side to side.'],
+            'service'   => ['Service view', 'The title beside the offer, and three services with a picture each.'],
+          ],
+          'use'         => [
+            'People have read what you offer, and the next step is clear.',
+            'Use the portraits view when many people have done the same thing, and have something short to say about it.',
+            'Use the quote view when the action takes some trust, such as a project or a consultation.',
+            'Use the result view when one true number is the best reason to act.',
+            'Use the product view for a trial or a launch, with one product that people know by its shape.',
+            'Use the simple or glow view on a page that already has many pictures, or has little room.',
+            'Use the order view when a product has two to five colors, and people only need to choose one.',
+            'Use the deal view for a set or a sale with one price.',
+            'Use the collage view for a new collection, and the band view between two light sections.',
+            'Use the interface view when the offer is an account or an app, and people can see what it does.',
+            'Use the proof or landscape view when one picture sets the mood. It needs a dark, empty area for the text.',
+            'Use the gallery view when the offer leads to several categories, and the service view for work you do at home.',
+          ],
+          'avoid'       => [
+            'There are two actions that matter as much. Choose one, or ask in two places.',
+            'The Footer below has the action view. Use another view of the Footer, so there is only one.',
+            'You want to show several quotes in full. Use Testimonial.',
+          ],
+        ],
+        'features' => [
+          'title'       => 'Features',
+          'description' => 'What a product or service does, shown with pictures or real parts of the interface.',
+          'views'       => [
+            'bento'    => ['Bento view', 'One large tile with the product in each color, and smaller tiles around it.'],
+            'tabs'     => ['Tabs view', 'One feature at a time, beside the part of the interface it is about.'],
+            'explorer' => ['Explorer view', 'A list of features beside a large picture that follows the open one.'],
+            'callouts' => ['Callouts view', 'The product on a dark panel, with a line from each feature to its part.'],
+          ],
+          'use'         => [
+            'People know what you offer, and want to know how it helps them.',
+            'Use the bento view for a service with one main feature and about four smaller ones.',
+            'Use the tabs view for software, with three to five features that each have a screen.',
+            'Use the explorer view when each feature needs a picture and a sentence or two.',
+            'Use the callouts view for one product with parts that people can point at.',
+          ],
+          'avoid'       => [
+            'You want to answer doubts, such as returns or delivery costs. Use FAQ.',
+            'All features matter as much, and none has a picture. Use a short list in the text.',
+            'People compare products or plans. Use a table, so the differences line up.',
+          ],
+        ],
+        'footer' => [
+          'title'       => 'Footer',
+          'description' => 'The end of every page, with links, contact details and legal text.',
+          'views'       => [
+            'sitemap'     => ['Sitemap view', 'A newsletter on top, and four groups of links beside the brand.'],
+            'directory'   => ['Directory view', 'Eight groups of links, and a button back to the top.'],
+            'card'        => ['Card view', 'The brand, a newsletter and three groups of links in a white card. For a gray page.'],
+            'action'      => ['Action view', 'A colored band with one last action, above the links.'],
+            'contact'     => ['Contact view', 'Address, opening hours and contact details on a dark surface, with the name in large letters.'],
+            'photo'       => ['Photo view', 'A picture of the place, beside the ways to visit, write and call.'],
+            'person'      => ['Person view', 'The person to talk to, with an email address and a call to book.'],
+            'links'       => ['Large links view', 'A few links in large type on a dark surface, with social links in rows.'],
+            'centered'    => ['Centered view', 'One sentence about the brand, with the links below it.'],
+            'simple'      => ['Simple view', 'The logo and links in one row, and the legal text below.'],
+            'shop'        => ['Shop view', 'Promises on top, a delivery check by postcode, and the ways to pay.'],
+            'preferences' => ['Preferences view', 'Language, currency and cookies in one panel, below the links.'],
+            'location'    => ['Location view', 'A map with directions by train, car or bike, and the hours with today marked.'],
+            'support'     => ['Support view', 'Chat, email and phone with how fast each answers, and five common questions.'],
+            'proof'       => ['Proof view', 'The words of one customer, beside four numbers.'],
+            'updates'     => ['Updates view', 'The two latest articles beside the newsletter, with the topics below.'],
+            'compliance'  => ['Compliance view', 'An important notice on top, with company details and what people have a right to.'],
+            'app'         => ['App view', 'The app stores with a rating, and a QR code on large screens.'],
+          ],
+          'use'         => [
+            'Every page of a public site. Choose one view for the whole site.',
+            'Use the sitemap or card view for most sites, and the directory view for a site with many pages.',
+            'Use the contact or photo view for a place people visit, such as a shop, studio or clinic.',
+            'Use the person view for a studio or freelancer, where the next step is a conversation.',
+            'Use the shop view for an online shop, and the preferences view when you sell in several countries.',
+            'Use the location view when people ask how to get there, and the support view when they often need help.',
+            'Use the proof, updates or app view to end on a customer, your latest articles or your app.',
+            'Use the compliance view when the law asks for company details, such as for a clinic or a finance company.',
+            'Use the large links, centered or simple view when there are about five links.',
+          ],
+          'avoid'       => [
+            'The page is part of a dashboard or an app. Put these links in its menu.',
+            'The page already ends with a large call to action. Leave out the action view, so there is only one.',
+            'People need a link to finish their task. Put it in the page, not only in the footer.',
+          ],
+        ],
+        'testimonial' => [
+          'title'       => 'Testimonial',
+          'description' => 'Customers say in their own words why the product is worth buying.',
+          'views'       => [
+            'quote'     => ['Quote view', 'One large quote at a time, beside the person who said it, with logos below.'],
+            'row'       => ['Row view', 'Quote cards side by side, with a bar for the place in the row and the average rating.'],
+            'results'   => ['Results view', 'A number per customer, with the quote that explains it.'],
+            'wall'      => ['Wall view', 'Many short quotes in cards of different heights, shown in steps.'],
+            'reveal'    => ['Reveal view', 'A row of narrow portraits. Choose one to open it and read the quote.'],
+            'floating'  => ['Floating view', 'One person at a time, with the name, result and quote as loose pieces around them.'],
+            'portraits' => ['Portraits view', 'A wave of 13 portraits above the title. Choose one to read what they said.'],
+            'voices'    => ['Voices view', 'A large title and portrait on one panel, with the quote on a glass card.'],
+            'companies' => ['Companies view', 'A tab per company, with the person, the quote and what they ordered.'],
+            'video'     => ['Video view', 'Videos and written quotes side by side. A video plays inside its card.'],
+            'centered'  => ['Centered view', 'One large quote in the middle, under the logo of the company.'],
+            'numbers'   => ['Numbers view', 'Rooms with a quote over them, beside one large number.'],
+            'platforms' => ['Platforms view', 'Short posts from different places, in columns that move slowly.'],
+            'stories'   => ['Stories view', 'One large quote at a time, beside two results.'],
+            'bento'     => ['Bento view', 'A story, a number, a picture, a quote and the rating, in tiles of different sizes.'],
+          ],
+          'use'         => [
+            'People know what you sell, but are not sure that it is good.',
+            'Use the quote view before a call to action, with one to five strong quotes.',
+            'Use the row view on a landing, product or service page, with three to eight quotes.',
+            'Use the results view when customers can name a number, such as time saved.',
+            'Use the wall view on a page about customers, with ten quotes or more.',
+            'Use the reveal, floating, portraits or voices view when you have good pictures of the people, cut out from their background.',
+            'Use the companies, centered or stories view when your customers are businesses that others know.',
+            'Use the video view with short clips that have captions, and say in one line what each is about.',
+            'Use the numbers or bento view when one true number supports what people say.',
+            'Use the platforms view for short posts that people wrote in different places.',
+          ],
+          'avoid'       => [
+            'You do not have real quotes yet. Show what the product does instead.',
+            'People want to compare all opinions of one product. Show its reviews, with the critical ones too.',
+            'The quote only says that you are great. Choose one that names what happened.',
+          ],
+        ],
+      ],
+    ],
+  ];
+}
+
+/** Path of a block's file. */
+function block_file(string $group, string $name): string
+{
+  return APP_ROOT . '/pages/docs/blocks/' . $group . '/' . $name . '.php';
+}
+
+/** Code of a block as it is copied. With a view, the line that sets $view has that view. */
+function block_code(string $group, string $name, string $view = ''): string
+{
+  $code = (string) file_get_contents(block_file($group, $name));
+
+  return $view === '' ? $code : (string) preg_replace('/^\$view = .+;$/m', "\$view = '" . $view . "';", $code, 1);
+}
+
+/** Names of the components a block calls, read from its code, in the order of their first use. */
+function block_components(string $code): array
+{
+  preg_match_all('/\bcomponent(?:_html)?\(\s*\'([a-z0-9-]+)\'/', $code, $calls);
+
+  return array_values(array_unique($calls[1]));
 }
 
 /**
@@ -273,6 +659,22 @@ function text_role_spec(string $classes, array $weights): string
   return implode(', ', $sizes) . ', weight ' . $weight;
 }
 
+/** Sample people with a picture that fits the name: key => name, sex, age, race, look and picture (the file name). */
+function sample_people(): array
+{
+  $fields = ['picture', 'name', 'sex', 'age', 'race', 'look'];
+  return array_map(fn ($row) => array_combine($fields, $row), require APP_ROOT . '/pages/docs/partials/sample-people.php');
+}
+
+/** Avatar props of one sample person. Size: sm (96px), md (192px) or '' for the 600px file. */
+function sample_person(string $key, string $size = 'sm'): array
+{
+  $person = sample_people()[$key];
+  $suffix = $size !== '' ? '-' . $size : '';
+
+  return ['name' => $person['name'], 'src' => url('images/avatars/' . $person['picture'] . $suffix . '.webp')];
+}
+
 /**
  * Props for a preview outside the component's own page: the items of its first example.
  * Examples that show another component are skipped.
@@ -290,6 +692,44 @@ function component_preview_items(string $name): array
   });
 
   return $items;
+}
+
+/** Names of the components a pattern calls, read from its file and the files it includes. */
+function pattern_components(string $pattern): array
+{
+  $folder = APP_ROOT . '/pages/docs/patterns/';
+  $code   = (string) file_get_contents($folder . $pattern . '.php');
+
+  preg_match_all('/\bcomponent(?:_html)?\(\s*\'([a-z0-9-]+)\'/', $code, $calls);
+  preg_match_all('/\$pattern_(card|frame|dialog|drawer)\(/', $code, $wrappers);
+  preg_match_all('/\binclude __DIR__ \. \'\/([a-z0-9-]+)\.php\'/', $code, $includes);
+
+  return array_values(array_unique(array_merge(
+    $calls[1],
+    $wrappers[1],
+    ...array_map('pattern_components', $includes[1])
+  )));
+}
+
+/**
+ * Patterns by the component they call, most used first, then in menu order: component name => [pattern name, ...].
+ * A component that no pattern calls has an empty list.
+ */
+function pattern_component_usage(array $patterns): array
+{
+  $usage = array_fill_keys(array_keys(component_docs()), []);
+
+  foreach ($patterns as $pattern) {
+    foreach (pattern_components($pattern) as $name) {
+      $usage[$name][] = $pattern;
+    }
+  }
+
+  // PHP 7.4 does not keep the order of equal items, so the menu position decides.
+  $position = array_flip(array_keys($usage));
+  uksort($usage, fn ($a, $b) => [count($usage[$b]), $position[$a]] <=> [count($usage[$a]), $position[$b]]);
+
+  return $usage;
 }
 
 /** Readable value: "0.5rem" => "8px" and "var(--color-zinc-50)" => "zinc-50". Other values stay the same. */

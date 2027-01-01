@@ -10,10 +10,12 @@ app's base URL. The route is available to loopback requests only. Keep sensitive
 1. Edit the sprint name, review date and tasks in `roadmap.php`. Put the most important work first.
 2. Set each task to `planned`, `active`, `blocked` or `done`. Include the reason for a block in the detail.
 3. List the work in a task under `work`, one line per item. Use one task per component.
-4. Give each task the next free `code` for its type: `COMP-` for a component, `REV-` for a review.
-   Keep the code when the task moves, and never reuse it.
-5. Record the result of a completed task in its detail. Refresh the dashboard to check the totals.
-6. Keep future work under `later`. Move it into `tasks` when it enters the sprint.
+4. Give each task the next free `code` for its type: `COMP-` for a component, `REV-` for a review,
+   `BLOCK-` for a block. Keep the code when the task moves, and never reuse it.
+5. Once the work has a page, add its path under `link`, such as `docs/blocks/ecommerce/receipt`. The dashboard links
+   to it, so people can see the latest version.
+6. Record the result of a completed task in its detail. Refresh the dashboard to check the totals.
+7. Keep future work under `later`. Move it into `tasks` when it enters the sprint.
 
 Each sprint task has equal weight. Only completed tasks count toward the percentage.
 The dashboard reads the saved file on every request. Git commits do not change task status automatically.
@@ -27,7 +29,7 @@ Add fonts to the list in `layouts/partials/preview-fonts.php`. Like the dashboar
 
 ## Studio
 
-[Open the studio](http://localhost/acuan-main/docs/studio) to try a brand on the sample screens: font, text size,
+[Open the studio](http://localhost/acuan-main/docs/studio) to try a brand on a wall of patterns: font, text size,
 primary color, neutrals, corners, spacing and shadows. It starts from `styles/tokens.css`, keeps the draft in
 `localStorage` and never edits files. **Export** gives three things to hand over:
 
@@ -38,6 +40,23 @@ primary color, neutrals, corners, spacing and shadows. It starts from `styles/to
 Keep the exported files on the project branch, because `main` stays brand-neutral. The code is in `pages/docs/studio/`:
 `color.js` does the color math, `tokens.js` turns the controls into tokens, `design-md.js` writes the files and
 `studio.js` runs the page. A new token appears in the export once it is in the token index.
+
+The preview shows `/docs/patterns`. Each pattern is one file in `pages/docs/patterns/`. To add one, create the file and
+put it in a band in `pages/docs/patterns.php`. A band has three columns, for cards of 1/3 and 2/3, or two, for halves. A
+span of 3 fills the full width, for the top of a page. Every card keeps its own height, and `masonry.js` moves a later
+card up to fill a gap. Keep every pattern complete on its own. What opens above a page, such as a dialog, goes in
+`$overlay_bands` and uses the `preview` of its component, so it shows open. The component usage table under the wall
+reads the pattern files, so it updates by itself.
+
+People come from `pages/docs/partials/sample-people.php`: a name, sex, age, race and look for each picture. Call
+`sample_person('aisyah')` instead of typing a name beside a picture.
+
+## Glow editor
+
+[Open the glow editor](http://localhost/acuan-main/docs/studio/glow) to shape the lights of the `glow` component. It
+starts from a preset, keeps the draft in the address, and gives the component call, or HTML and CSS for another page.
+Presets are in `components/glow/presets.json`. `glow-state.js` and `components/glow/backdrop.php` write the same markup,
+so change both together.
 
 ## New components
 
@@ -70,20 +89,29 @@ and isolate form groups so interacting with one demo cannot change another.
 
 ## Phase 2 · Blocks library
 
-Start after the UI review is complete, confirmed issues are resolved and the components in scope
-have passed their documentation, accessibility and responsive checks. Sprint completion alone only
-measures the review. Keep the block plan separate under `blocks` in [the roadmap](roadmap.php).
+This phase runs beside the remaining UI review tasks. Fix a component problem in the component, not in the block
+that found it. Each block is one task under `blocks` in [the roadmap](roadmap.php), in its group. These tasks have the
+same fields as sprint tasks, and their own count on the dashboard.
 
 A block is a reusable page section composed of Acuan components and tokens. Use
 [Shadcn Space](https://shadcnspace.com/blocks) as a reference for browsing by use case.
 Keep layouts original, brand-neutral and compatible with PHP 7.4 and Tailwind.
 
-1. Start with Marketing. Assemble the six proposed sections into one landing page to check spacing,
-   heading order and navigation across sections.
-2. Organize the library by category. Give each block a responsive preview, copyable PHP,
-   sample data and a list of required components. Use the existing docs and showcase as starting points.
-3. Expand into Dashboard UI, Ecommerce and Applications. Add variants when a different layout solves
-   a distinct use case.
+1. Build the library together with the Product listing, then finish Ecommerce: Cart summary, Product detail, Checkout
+   and Receipt.
+2. Build Marketing. Assemble the six sections into one landing page to check spacing, heading order and navigation
+   across sections.
+3. Expand into Dashboard UI and Applications. Add variants when a different layout solves a distinct use case.
+
+[Open the library](http://localhost/acuan-main/docs/blocks). Each block is one file in
+`pages/docs/blocks/<group>/<name>.php`, with its sample data on top. To add one, create the file and describe it in
+`block_groups()` in `src/docs.php`: what it is, when to use it and when not to. A group shows once it has a block.
+Each block has its own docs page at `/docs/blocks/<group>/<name>`, and the page of a group lists its blocks.
+The Code tab reads the file, and so does the list of components. The preview is the block without the docs around it,
+at `/docs/blocks/<group>/<name>/preview`, so its breakpoints follow the width of the frame.
+A block with several looks sets `$view` at the top of its file and lists them as `views`. Each gets its own preview.
+A block that needs JavaScript has a file with the same name beside it, loaded in `scripts/app.js`. Say so at the top of
+the block, because the Code tab shows only the PHP.
 
 Use the sprint status names for each block. Mark it done once its preview and copied example work
 with keyboard navigation, visible focus, reduced motion and layouts checked at 390px and 1440px.

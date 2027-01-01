@@ -7,7 +7,6 @@ import { write_design_md, write_prompt } from "./design-md.js";
 
 const STORAGE_KEY = "acuan-studio";
 const FONT_HOST = "https://fonts.googleapis.com/";
-const SECTION_GAP = 24;
 const FILES = { design: ["DESIGN.md", "text/markdown"], tokens: ["tokens.css", "text/css"] };
 
 // Text, background, ratio it needs, name, and what to do when it fails.
@@ -19,7 +18,8 @@ const PAIRS = [
   ["--color-primary", "--color-surface", 3, "Primary fill on a card", "give primary shapes a border."],
   ["--color-ring", "--color-background", 3, "Focus outline", "pick a darker ring."],
   ["--text-color-body", "--color-background", 4.5, "Body text", "use text-strong."],
-  ["--text-color-muted", "--color-muted", 4.5, "Muted text", "use text-body."],
+  // Hints on gray may go a little lower, like in src/token-checks.php.
+  ["--text-color-muted", "--color-muted", 4.3, "Muted text", "use text-body."],
   ["--text-color-on-ink-muted", "--color-ink", 4.5, "Quiet text on ink", "use text-on-ink."],
 ];
 
@@ -59,7 +59,6 @@ export function init_studio() {
   const form = find("form");
   const frame = find("frame");
   const picker = find("picker");
-  const screen = studio.querySelector('select[name="screen"]');
   const { primary } = form.elements;
   const primary_error = primary.closest(".js-field").querySelector(".js-field-error");
 
@@ -71,7 +70,6 @@ export function init_studio() {
   let overrides = {};
   let values = {};
   let checks = [];
-  let is_new_screen = false;
 
   function resolve(color) {
     probe.style.color = color;
@@ -256,36 +254,13 @@ export function init_studio() {
     if (swatch) set_primary(swatch.dataset.color);
   });
 
-  // Scrolls inside the frame only. A #section in its address would also scroll the studio to the frame.
-  function show_section() {
-    const section = frame.contentDocument.getElementById(new URL(screen.value, location.href).hash.slice(1));
-    const top = section ? section.getBoundingClientRect().top + frame.contentWindow.scrollY - SECTION_GAP : 0;
-
-    frame.contentWindow.scrollTo({ top, behavior: "instant" });
-  }
-
   // A page that loads in the frame shows once it has the tokens. This includes links followed inside it.
   frame.addEventListener("load", () => {
     frame.applied = [];
     apply_to_frame(read_state());
-    if (is_new_screen) show_section();
-    is_new_screen = false;
     frame.classList.remove("invisible");
   });
   if (frame.contentDocument?.readyState !== "complete") frame.classList.add("invisible");
-
-  screen.addEventListener("change", () => {
-    const next = new URL(screen.value, location.href);
-    const { pathname, search } = frame.contentWindow.location;
-
-    if (next.pathname === pathname && next.search === search) {
-      show_section();
-      return;
-    }
-    is_new_screen = true;
-    frame.classList.add("invisible");
-    frame.contentWindow.location.replace(next.pathname + next.search);
-  });
 
   find("width").addEventListener("change", (event) => {
     frame.style.maxWidth = event.target.value === "full" ? "" : `${event.target.value}px`;

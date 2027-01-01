@@ -27,9 +27,10 @@ $layouts = [
 ];
 
 // Secondary buttons have a translucent border, so neighbors overlap by 1px and only the first one draws the shared line. Filled ones have none, so a 1px gap is the line.
+// A disabled button keeps its full border.
 $overlaps = [
-  'horizontal' => '-ml-px border-l-transparent',
-  'vertical'   => '-mt-px border-t-transparent',
+  'horizontal' => '-ml-px not-disabled:border-l-transparent',
+  'vertical'   => '-mt-px not-disabled:border-t-transparent',
 ];
 
 $seams = [

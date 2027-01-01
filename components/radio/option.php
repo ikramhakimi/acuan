@@ -6,7 +6,8 @@
  */
 // A card shows the focus outline itself. On its checked fill, a soft outline around the control is hard to see.
 // On hover, the card and its control get the checked border, without the fill.
-$control_classes = class_names(
+$is_segmented    = $radio_option['variant'] === 'segmented';
+$control_classes = $is_segmented ? 'radio-control sr-only' : class_names(
   'radio-control peer size-5 cursor-pointer appearance-none rounded-full border border-field bg-surface',
   'forced-colors:appearance-auto',
   'checked:border-primary checked:bg-primary focus-visible:border-primary',
@@ -23,8 +24,8 @@ $dot_classes = class_names(
 );
 
 $variants = [
-  'default' => 'pointer-coarse:py-row-y-md',
-  'card'    => class_names(
+  'default'   => 'pointer-coarse:py-row-y-md',
+  'card'      => class_names(
     'rounded-container border p-container group-aria-[invalid=true]/fieldset:border-danger',
     $radio_option['disabled']
       ? 'border-border bg-muted'
@@ -33,11 +34,18 @@ $variants = [
     'outline-ring-soft has-focus-visible:border-primary has-focus-visible:outline-2',
     'group-aria-[invalid=true]/fieldset:not-has-checked:has-focus-visible:border-danger'
   ),
+  'segmented' => class_names(
+    'relative h-control-sm flex-1 items-center justify-center rounded-item px-related font-medium whitespace-nowrap',
+    'text-body has-checked:bg-surface has-checked:shadow-raised',
+    $radio_option['disabled'] ? '' : 'hover:text-strong has-checked:text-strong',
+    'outline-ring has-focus-visible:outline-2 pointer-coarse:h-control-lg forced-colors:has-checked:outline-2',
+    'group-aria-[invalid=true]/fieldset:text-danger'
+  ),
 ];
 
 $label_classes = class_names(
-  'radio-label flex cursor-pointer items-start gap-related text-base text-strong',
-  'has-disabled:cursor-not-allowed has-disabled:text-disabled',
+  'radio-label flex cursor-pointer text-base has-disabled:cursor-not-allowed has-disabled:text-disabled',
+  $is_segmented ? '' : 'items-start gap-related text-strong',
   variant($variants, $radio_option['variant'])
 );
 
@@ -53,10 +61,14 @@ $control_attributes = [
 ] + $radio_option['attributes'];
 ?>
 <label class="<?= e($label_classes); ?>">
-  <span class="radio-circle relative grid shrink-0 place-items-center">
+  <?php if ($is_segmented): ?>
     <input class="<?= e($control_classes); ?>" value="<?= e($radio_option['value']); ?>"<?= attributes($control_attributes); ?>>
-    <span class="<?= e($dot_classes); ?>"></span>
-  </span>
+  <?php else: ?>
+    <span class="radio-circle relative grid shrink-0 place-items-center">
+      <input class="<?= e($control_classes); ?>" value="<?= e($radio_option['value']); ?>"<?= attributes($control_attributes); ?>>
+      <span class="<?= e($dot_classes); ?>"></span>
+    </span>
+  <?php endif; ?>
   <?php if ($radio_option['description'] === ''): ?>
     <span class="radio-text"><?= e($radio_option['label']); ?></span>
   <?php else: ?>

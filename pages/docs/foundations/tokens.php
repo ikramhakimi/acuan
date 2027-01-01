@@ -37,7 +37,7 @@ $built_in = [
   'gap-3, p-2, mt-4 and similar'       => ['Steps of 4px', 'For layout inside one component, when no token fits.'],
   'font-normal, -medium, -semibold'    => ['400, 500, 600', 'Weights. See Fonts.'],
   'tracking-tight'                     => ['-0.025em', 'Large titles without a role of their own. Page titles already have it.'],
-  'tabular-nums'                       => ['Even digit widths', 'Times, prices and table columns.'],
+  'tabular-nums'                       => ['Even digit widths', 'Numbers above each other: times, table columns and order totals. Not a price on its own.'],
   'rounded-full'                       => ['Pill or circle', 'Counts, pill buttons and radio buttons.'],
   'sm, lg, xl'                         => ['640, 1024, 1280px', 'Breakpoints. See Layout.'],
   'leading-*'                          => ['Named ratios removed', 'Use leading-content for content. leading-5 and similar still work.'],
@@ -47,7 +47,7 @@ $built_in = [
   <h2 class="docs-section-title text-section-title text-strong">Coverage</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
     This page reads styles/tokens.css and compares it with pages/docs/partials/token-metadata.php each time it loads.
-    It also looks for palette colors in markup, and for text below 4.5:1 contrast.
+    It also looks for palette colors in markup, and for text below 4.5:1 contrast. Muted text on bg-muted may be 4.3:1.
   </p>
   <div class="mt-item">
     <?php if ($problems === []): ?>

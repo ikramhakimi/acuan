@@ -134,7 +134,7 @@ $palettes = [
 $text_tokens = [
   '--text-color-strong' => ['bg-(--text-color-strong)', 'Headings, titles, labels, text in inputs, selects and textareas, and other important text.'],
   '--text-color-body'   => ['bg-(--text-color-body)', 'Body text and descriptions.'],
-  '--text-color-muted'  => ['bg-(--text-color-muted)', 'Hints, captions, metadata such as timestamps and counts, and placeholders.'],
+  '--text-color-muted'  => ['bg-(--text-color-muted)', 'Hints, captions, metadata such as timestamps and counts, and placeholders. 4.8:1 on white and 4.4:1 on bg-muted, so keep body text in text-body.'],
   '--text-color-disabled' => ['bg-(--text-color-disabled)', 'Disabled controls only.'],
 ];
 
@@ -235,6 +235,40 @@ $status_tokens = [
   'neutral-border'                => ['bg-neutral-border', 'Outline around neutral-subtle.'],
 ];
 
+$chart_parts = [
+  ['label' => 'Online store', 'value' => 38],
+  ['label' => 'Showroom', 'value' => 24],
+  ['label' => 'Trade', 'value' => 18],
+  ['label' => 'Marketplace', 'value' => 12],
+  ['label' => 'Phone', 'value' => 8],
+];
+
+$chart_steps = [
+  ['label' => '1 item', 'value' => 36],
+  ['label' => '2 to 3 items', 'value' => 28],
+  ['label' => '4 to 6 items', 'value' => 18],
+  ['label' => '7 to 10 items', 'value' => 11],
+  ['label' => 'More than 10', 'value' => 7],
+];
+
+$chart_tokens = [
+  'chart-1'       => ['bg-chart-1', 'First series, or the only one. Follows primary.'],
+  'chart-1-soft'  => ['bg-chart-1-soft', 'The quiet bars around a highlighted one in chart-1.'],
+  'chart-2'       => ['bg-chart-2', 'Second series.'],
+  'chart-2-soft'  => ['bg-chart-2-soft', 'The quiet bars around a highlighted one in chart-2.'],
+  'chart-3'       => ['bg-chart-3', 'Third series.'],
+  'chart-3-soft'  => ['bg-chart-3-soft', 'The quiet bars around a highlighted one in chart-3.'],
+  'chart-4'       => ['bg-chart-4', 'Fourth series.'],
+  'chart-4-soft'  => ['bg-chart-4-soft', 'The quiet bars around a highlighted one in chart-4.'],
+  'chart-5'       => ['bg-chart-5', 'Fifth series. Group anything after it as Other.'],
+  'chart-5-soft'  => ['bg-chart-5-soft', 'The quiet bars around a highlighted one in chart-5.'],
+  'chart-shade-1' => ['bg-chart-shade-1', 'First part of an ordered whole. The darkest shade.'],
+  'chart-shade-2' => ['bg-chart-shade-2', 'Second part of an ordered whole.'],
+  'chart-shade-3' => ['bg-chart-shade-3', 'Third part of an ordered whole.'],
+  'chart-shade-4' => ['bg-chart-shade-4', 'Fourth part of an ordered whole.'],
+  'chart-shade-5' => ['bg-chart-shade-5', 'Fifth part of an ordered whole. Always print its value.'],
+];
+
 $states = ['info', 'success', 'warning', 'caution', 'danger', 'highlight', 'neutral'];
 ?>
 <section class="docs-section mt-section">
@@ -321,6 +355,18 @@ $states = ['info', 'success', 'warning', 'caution', 'danger', 'highlight', 'neut
     <?php component('alert', ['title' => 'Neutral', 'message' => 'Only you can see this draft.', 'variant' => 'neutral']); ?>
   </div>
   <?php $tokens = $status_tokens; ?>
+  <?php include APP_ROOT . '/pages/docs/partials/token-list.php'; ?>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-section-title text-strong">Charts</h2>
+  <p class="docs-section-description mt-tight leading-content text-body">Use the colors in order, and keep a series in its color when others are hidden. For parts that have an order, such as small to large, use the shades. Status colors stay for status. After a rebrand, check that primary is not too close to chart-2.</p>
+  <div class="docs-sample mt-item grid gap-group rounded-container border border-border bg-surface p-container sm:grid-cols-2">
+    <?php component('chart', ['type' => 'donut', 'size' => 'sm', 'label' => 'Orders by channel', 'suffix' => '%', 'series' => $chart_parts]); ?>
+    <?php component('chart', ['type' => 'donut', 'size' => 'sm', 'label' => 'Orders by size', 'suffix' => '%', 'shades' => true, 'series' => $chart_steps]); ?>
+  </div>
+  <p class="mt-item leading-content">See <?php component('link', ['label' => 'Chart', 'href' => url('docs/components/chart')]); ?> for the types.</p>
+  <?php $tokens = $chart_tokens; ?>
   <?php include APP_ROOT . '/pages/docs/partials/token-list.php'; ?>
 </section>
 

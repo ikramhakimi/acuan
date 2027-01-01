@@ -83,6 +83,7 @@ ${failed.length ? `\nDo not use the pairs that fail. ${failed.map(({ label, advi
 - Weights: ${Object.values(weights).map(([weight, use]) => `${weight} for ${use.charAt(0).toLowerCase()}${use.slice(1).replace(/\.$/, "")}`).join("; ")}.
 - Text people read adds \`leading-content\`, a line height of ${to_display(values["--leading-content"])}. The interface keeps ${to_display(values["--text-base--line-height"])}.
 - Use text roles, not sizes picked by eye. Set headings in sentence case, and keep their levels in order.
+- The title on top of a card is \`text-card-title\`: one line of two to four words, and the description holds the rest. The title of an article, product or similar in a card is \`text-content-title\` with \`text-pretty\`, on up to two lines. Do not use a section or page title in a card.
 
 ### Roles
 

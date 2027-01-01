@@ -3,7 +3,7 @@
 $sample = [
   'src'    => url('samples/homeware/lamp-push-in.mp4'),
   'label'  => 'A table lamp turning on in a white room',
-  'poster' => url('samples/homeware/furnished-room.webp'),
+  'poster' => url('samples/homeware/lamp-push-in-poster.webp'),
 ];
 
 return [
@@ -15,7 +15,7 @@ return [
 <?php component('video', [
   'src'    => url('samples/homeware/lamp-push-in.mp4'),
   'label'  => 'A table lamp turning on in a white room',
-  'poster' => url('samples/homeware/furnished-room.webp'),
+  'poster' => url('samples/homeware/lamp-push-in-poster.webp'),
   'class'  => 'max-w-medium',
 ]); ?>
 CODE,
@@ -73,7 +73,7 @@ CODE,
 <?php component('video', [
   'src'     => url('samples/homeware/lamp-push-in.mp4'),
   'label'   => 'A table lamp turning on in a white room',
-  'poster'  => url('samples/homeware/furnished-room.webp'),
+  'poster'  => url('samples/homeware/lamp-push-in-poster.webp'),
   'caption' => 'Sample caption under the video.',
   'tracks'  => [
     ['src' => url('samples/homeware/lamp-push-in.vtt'), 'srclang' => 'en', 'label' => 'English', 'default' => true],

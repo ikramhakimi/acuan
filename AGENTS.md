@@ -55,6 +55,7 @@ the relevant Foundations page. Read `DESIGN.md` when present and apply it to the
 | --- | --- |
 | Lines between rows, items or card parts | `dividers.php` |
 | Bullets, steps, rows, labels with values | `lists.php` |
+| A product, a price, a cart or order line | `products.php` |
 | Cards, insets, anything inside a card, z-index | `layering.php`, `surfaces.php` |
 | Spacing between and inside groups | `grouping.php` |
 | Page width, columns, breakpoints | `layout.php` |
@@ -87,7 +88,7 @@ start the blocks library.
 - **Grid**: use standard columns and spans for simple layouts. Use custom tracks, intrinsic sizing or other techniques
   when they express the composition more clearly or respond better.
 - **Radius**: do not use large corners. The largest is `rounded-container-lg` (12px), also for a frame around cards. Do
-  not use `rounded-tile`, `rounded-scene`, or a custom or calculated radius above 12px. `rounded-full` is for pills and
+  not use a custom or calculated radius above 12px. `rounded-full` is for pills and
   circles only.
 - **Depth**: docs and dashboards start with subtle borders. Elsewhere use space, color, imagery, overlap and shadow
   as the composition needs.
@@ -133,6 +134,10 @@ A direct request to build or improve something needs no prototype or selection s
   layers. Shared tokens go in `styles/tokens.css`. Component CSS goes in `@layer components`.
 - Tailwind scans only `components/`, `layouts/`, `pages/` and `scripts/`. Put new markup there, or add its folder to
   `@source` in `styles/app.css`.
+- Name a component by type, then subject: `card-product`, `input-number`. Layouts are variants and states are props, not
+  new components.
+- Give every element in new markup a descriptive class, including wrappers. Prefix it with the full name of its
+  component, block or page, and reuse the part names of the base: `card-product-media`, `card-product-content`.
 - Put the descriptive class first, then utilities, then the `.js-component-block-name` hook. Check the computed style
   when a caller overrides a component's utility.
 - Use `snake_case` in PHP, two spaces, aligned `=` and `=>`, and trailing commas where valid. Aim for at most 120

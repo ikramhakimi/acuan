@@ -3,6 +3,7 @@ $tokens = [
   'background'                    => ['bg-background', 'The page itself.'],
   'surface'                       => ['bg-surface', 'Cards, inputs, sidebars, menus and dialogs.'],
   'muted'                         => ['bg-muted', 'Inset areas inside a surface: code, and read-only or disabled fields.'],
+  'media'                         => ['bg-media', 'Behind a picture: shows through a cut-out, and while the file loads.'],
   'inverse'                       => ['bg-inverse', 'Tooltips, toasts and dark buttons that must stand out from any surface.'],
   'inverse-hover'                 => ['bg-inverse-hover', 'Dark button on hover. Lighter, because inverse is almost black.'],
   'inverse-pressed'               => ['bg-inverse-pressed', 'Dark button while pressed.'],

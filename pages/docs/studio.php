@@ -1,6 +1,7 @@
 <?php
 /**
- * Design studio: try a brand on the sample screens, then export DESIGN.md and tokens.css for an agent.
+ * Design studio: try a brand on the pattern wall, then export DESIGN.md and tokens.css for an agent.
+ * The preview is pages/docs/patterns.php in a frame, so its breakpoints follow the chosen width.
  * Everything starts from styles/tokens.css. No files are edited. Behavior is in studio/studio.js.
  */
 $page_title   = 'Studio';
@@ -41,16 +42,6 @@ $studio_data = [
   'roles'      => $typography['roles'],
   'weights'    => $typography['weights'],
   'components' => $components,
-];
-
-$screens = [
-  url('docs/showcase') . '?embed=1#dashboard' => 'App dashboard',
-  url('docs/showcase') . '?embed=1#settings'  => 'Settings form',
-  url('docs/showcase') . '?embed=1#product'   => 'Product page',
-  url('docs/showcase') . '?embed=1#marketing' => 'Marketing page',
-  url('docs/showcase') . '?embed=1#overlays'  => 'Overlays and states',
-  url('dashboard')                            => 'Dashboard starter',
-  url('docs/components')                      => 'All components',
 ];
 
 $swatches = [
@@ -188,14 +179,14 @@ component('tabs', ['id' => 'studio-export-tabs', 'label' => 'Export', 'tabs' => 
         'options' => ['' => $token_font . ' (current)'] + array_column($fonts, 'family', 'family'),
       ]); ?>
       <?php
-      $segmented = [
+      component('radio', [
         'legend'  => 'Interface text',
         'name'    => 'text_size',
+        'variant' => 'segmented',
         'options' => array_combine($text_sizes, array_map(fn ($size) => $size . 'px', $text_sizes)),
         'value'   => $text_size,
         'hint'    => 'The other sizes scale with it. Line heights stay on the 4px grid.',
-      ];
-      include __DIR__ . '/studio/segmented.php';
+      ]);
       ?>
     </section>
 
@@ -211,22 +202,22 @@ component('tabs', ['id' => 'studio-export-tabs', 'label' => 'Export', 'tabs' => 
         'hint'  => 'Cards and dialogs follow in proportion.',
       ]); ?>
       <?php
-      $segmented = [
+      component('radio', [
         'legend'  => 'Spacing',
         'name'    => 'density',
+        'variant' => 'segmented',
         'options' => ['tight' => 'Tighter', 'current' => 'Current', 'roomy' => 'Roomier'],
         'value'   => 'current',
         'hint'    => 'Gaps and padding. Control heights stay, so touch areas keep their size.',
-      ];
-      include __DIR__ . '/studio/segmented.php';
+      ]);
 
-      $segmented = [
+      component('radio', [
         'legend'  => 'Shadows',
         'name'    => 'shadow',
+        'variant' => 'segmented',
         'options' => ['flat' => 'Flat', 'current' => 'Current', 'deep' => 'Deeper'],
         'value'   => 'current',
-      ];
-      include __DIR__ . '/studio/segmented.php';
+      ]);
       ?>
     </section>
 
@@ -252,23 +243,16 @@ component('tabs', ['id' => 'studio-export-tabs', 'label' => 'Export', 'tabs' => 
   <?php // On small screens the preview stays at the bottom, so a change shows while the controls scroll. ?>
   <section class="studio-preview sticky bottom-0 flex h-[45dvh] min-w-0 flex-col border-t border-border bg-muted lg:static lg:h-full lg:border-t-0" aria-label="Preview">
     <div class="studio-toolbar flex items-center gap-related border-b border-border bg-surface px-container py-related">
-      <?php component('select', [
-        'label'      => 'Screen',
-        'name'       => 'screen',
-        'options'    => $screens,
-        'class'      => 'min-w-0 max-w-60 flex-1 [&>.field-label]:sr-only',
-        'attributes' => ['autocomplete' => 'off'],
-      ]); ?>
       <div class="max-lg:hidden js-studio-width">
         <?php
-        $segmented = [
-          'legend'           => 'Preview width',
-          'name'             => 'width',
-          'options'          => ['full' => 'Full', '768' => 'Tablet', '390' => 'Phone'],
-          'value'            => 'full',
-          'is_legend_hidden' => true,
-        ];
-        include __DIR__ . '/studio/segmented.php';
+        component('radio', [
+          'legend'        => 'Preview width',
+          'name'          => 'width',
+          'variant'       => 'segmented',
+          'options'       => ['full' => 'Full', '768' => 'Tablet', '390' => 'Phone'],
+          'value'         => 'full',
+          'legend_hidden' => true,
+        ]);
         ?>
       </div>
       <div class="ml-auto flex shrink-0 gap-related">
@@ -283,7 +267,7 @@ component('tabs', ['id' => 'studio-export-tabs', 'label' => 'Export', 'tabs' => 
       </div>
     </div>
     <div class="flex min-h-0 flex-1 justify-center">
-      <iframe class="h-full w-full bg-background js-studio-frame" src="<?= e(strtok(array_key_first($screens), '#')); ?>" title="Preview of the design system"></iframe>
+      <iframe class="h-full w-full bg-background js-studio-frame" src="<?= e(url('docs/patterns')); ?>" title="Preview of the design system"></iframe>
     </div>
   </section>
 

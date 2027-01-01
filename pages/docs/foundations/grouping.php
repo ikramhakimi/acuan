@@ -3,8 +3,9 @@ $spacing_values = token_values();
 
 // Padding: token name => [class, usage]. Padding inside controls is on the Sizing page.
 $paddings = [
-  'container'    => ['p-container', 'Inside a container. The default.'],
-  'container-lg' => ['p-container-lg', 'Inside a large container, or one holding a form.'],
+  'container'    => ['p-container', 'Inside a tight card, a panel or another small container.'],
+  'container-md' => ['p-container-md', 'Inside a card, dialog or drawer. The default.'],
+  'container-lg' => ['p-container-lg', 'Inside a large card, dialog or drawer, or one holding a long form.'],
   'container-xl' => ['p-container-xl', 'Inside a feature panel on a public page.'],
   'inset'        => ['p-inset', 'A muted area inside a container.'],
   'popover'      => ['p-popover', 'Around the items of a floating list.'],

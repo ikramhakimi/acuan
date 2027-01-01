@@ -1,0 +1,44 @@
+@layer components {
+  /* An empty star is an outline, a chosen one is filled, so the score does not depend on color. */
+  .rating-option {
+    color: var(--text-color-muted);
+
+    & svg {
+      fill: none;
+    }
+  }
+
+  /* The chosen star and every star before it. */
+  .rating-option:has(:checked),
+  .rating-option:has(~ .rating-option :checked) {
+    color: var(--color-warning-bright);
+
+    & svg {
+      fill: currentColor;
+    }
+  }
+
+  @media (hover: hover) {
+    /* The pointer shows the score it would give. Stars after it go back to an outline. */
+    .rating-options:not(:has(:disabled)):hover .rating-option {
+      color: var(--text-color-muted);
+
+      & svg {
+        fill: none;
+      }
+    }
+
+    .rating-options:not(:has(:disabled)):hover .rating-option:hover,
+    .rating-options:not(:has(:disabled)):hover .rating-option:has(~ .rating-option:hover) {
+      color: var(--color-warning-bright);
+
+      & svg {
+        fill: currentColor;
+      }
+    }
+  }
+
+  .rating-option:has(:disabled) {
+    color: var(--text-color-disabled);
+  }
+}

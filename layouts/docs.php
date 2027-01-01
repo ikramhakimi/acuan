@@ -11,6 +11,7 @@ $nav_paths = [
   ],
   'Foundations' => ['docs/foundations' => 'Overview'],
   'Components'  => ['docs/components' => 'Overview'],
+  'Blocks'      => ['docs/blocks' => 'Overview'],
 ];
 
 // Topics without a group sit beside Overview. The others fold in sections, like the components.
@@ -55,7 +56,26 @@ foreach (grouped_component_docs() as $group => $items) {
   $component_sections[] = ['title' => $group, 'links' => $links];
 }
 
-$nav_sections = ['Foundations' => $foundation_sections, 'Components' => $component_sections];
+$block_sections = [];
+foreach (block_groups() as $group_slug => $group) {
+  $links = [];
+  foreach ($group['blocks'] as $name => $block) {
+    $path    = 'docs/blocks/' . $group_slug . '/' . $name;
+    $links[] = [
+      'label'   => $block['title'],
+      'href'    => url($path),
+      'variant' => 'nav-subtle',
+      'current' => ($page_current ?? '') === $path,
+    ];
+  }
+  $block_sections[] = ['title' => $group['title'], 'links' => $links];
+}
+
+$nav_sections = [
+  'Foundations' => $foundation_sections,
+  'Components'  => $component_sections,
+  'Blocks'      => $block_sections,
+];
 
 $nav_groups = [];
 foreach ($nav_paths as $group => $paths) {
@@ -85,7 +105,10 @@ $sidebar = [
 ];
 
 // The content is centered beside the menu. With $page_toc, it is centered together with "On this page" from xl.
+// $page_width and $page_gutter are the width and side padding classes of the content, for a page that needs more room.
 $page_toc        = $page_toc ?? [];
+$page_width      = $page_width ?? 'max-w-content';
+$page_gutter     = $page_gutter ?? 'px-gutter lg:px-gutter-lg';
 $content_classes = class_names(
   'docs-content min-w-0',
   $page_toc !== [] ? 'xl:grid xl:grid-cols-[minmax(0,var(--container-content))_15rem] xl:justify-center' : ''
@@ -98,7 +121,7 @@ $content_classes = class_names(
   <?php include __DIR__ . '/partials/skip-link.php'; ?>
   <?php include __DIR__ . '/partials/sidebar.php'; ?>
   <div class="<?= e($content_classes); ?>">
-    <main class="docs-main mx-auto w-full min-w-0 max-w-content px-gutter py-section outline-hidden lg:px-gutter-lg" id="main" tabindex="-1">
+    <main class="docs-main mx-auto w-full min-w-0 <?= e($page_width); ?> <?= e($page_gutter); ?> py-section outline-hidden" id="main" tabindex="-1">
       <?= $content; ?>
     </main>
     <?php if ($page_toc !== []): ?>

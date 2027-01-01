@@ -51,6 +51,26 @@ function component_html(string $name, array $props = []): string
   }
 }
 
+/**
+ * Button that sends a form of its own, such as Add to Cart. Without $form['action'] it is only the button.
+ * $form: action (URL), fields (name => value, for hidden inputs), method, class (such as a JS hook) and attributes.
+ */
+function form_button_html(array $button, array $form = [], string $class = ''): string
+{
+  if (($form['action'] ?? '') === '') {
+    return '<div class="' . e(class_names('form-button', $class)) . '">' . component_html('button', $button) . '</div>';
+  }
+
+  $attributes = ['method' => $form['method'] ?? 'post', 'action' => $form['action']] + ($form['attributes'] ?? []);
+  $html       = '<form class="' . e(class_names('form-button', $class, $form['class'] ?? '')) . '"' . attributes($attributes) . '>';
+
+  foreach ($form['fields'] ?? [] as $name => $value) {
+    $html .= '<input type="hidden" name="' . e($name) . '" value="' . e($value) . '">';
+  }
+
+  return $html . component_html('button', ['type' => 'submit'] + $button) . '</form>';
+}
+
 /** Joins class names and skips empty ones. */
 function class_names(string ...$classes): string
 {

@@ -81,6 +81,7 @@ CODE,
   'related'       => ['checkbox', 'radio', 'field'],
   'props'         => [
     ['legend', 'string', "''", 'Name of the group.'],
+    ['legend_hidden', 'bool', 'false', 'Hides the legend from view. Screen readers still read it.'],
     ['id', 'string', "''", 'Unique prefix for the hint and error IDs.'],
     ['content', 'HTML string', "''", 'Raw HTML, usually from component_html().'],
     ['hint', 'string', "''", 'Help text below the group.'],
