@@ -2,7 +2,8 @@
 /**
  * Component: image
  * Purpose:   Image with a fixed ratio, rounded corners, a thin edge and an optional caption.
- * Structure: <figure> > <img>, <figcaption>. The muted background holds the space while the file loads.
+ * Structure: <figure> > <img>, <figcaption>. The media background shows through a cut-out picture, and while the file
+ *            loads.
  *            The edge is overlay-border from styles/app.css. It is drawn on the picture and takes no space.
  * Data:      See image.docs.php.
  */
@@ -36,7 +37,7 @@ $variants = [
 ];
 
 $image_classes = class_names(
-  'image-media block w-full bg-muted',
+  'image-media block w-full bg-media',
   variant($ratios, $props['ratio']),
   variant($fits, $props['fit']),
   variant($variants, $props['variant'])
@@ -54,4 +55,3 @@ $image_attributes = $props['attributes'] + ['loading' => 'lazy', 'decoding' => '
   <?php if ($props['caption'] !== ''): ?>
     <figcaption class="image-caption text-hint text-muted"><?= e($props['caption']); ?></figcaption>
   <?php endif; ?>
-</figure>

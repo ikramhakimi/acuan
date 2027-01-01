@@ -97,5 +97,6 @@ CODE,
     ['trigger', 'array', '[]', 'Button props. Secondary by default.'],
     ['items', 'array', '[]', 'List of items: label, plus optional icon, href, checked, variant (danger), class and attributes.'],
     ['align', 'string', "'start'", 'start or end. The edge of the trigger the menu lines up with.'],
+    ['preview', 'bool', 'false', 'Shows it open in the page. For docs only. The items and arrow keys work, but it does not close.'],
   ],
 ];

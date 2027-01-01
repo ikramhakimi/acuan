@@ -4,7 +4,7 @@ $sample_video = [
   'type'    => 'video',
   'src'     => url('samples/homeware/lamp-push-in.mp4'),
   'alt'     => 'A table lamp turning on in a white room',
-  'poster'  => url('samples/homeware/furnished-room.webp'),
+  'poster'  => url('samples/homeware/lamp-push-in-poster.webp'),
   'caption' => 'Videos pause when you move on or close the lightbox.',
 ];
 
@@ -42,7 +42,7 @@ return [
       'type'    => 'video',
       'src'     => url('samples/homeware/lamp-push-in.mp4'),
       'alt'     => 'A table lamp turning on in a white room',
-      'poster'  => url('samples/homeware/furnished-room.webp'),
+      'poster'  => url('samples/homeware/lamp-push-in-poster.webp'),
       'caption' => 'Videos pause when you move on or close the lightbox.',
     ],
   ],
@@ -150,5 +150,6 @@ CODE,
     ['trigger', 'array', '[]', 'Button props. Replaces the thumbnails.'],
     ['thumbnails', 'bool', 'true', 'Shows thumbnails that open the lightbox. Turn off to open it from elsewhere.'],
     ['class', 'string', "''", 'Extra layout classes on the thumbnails, such as a width.'],
+    ['preview', 'bool', 'false', 'Shows it open in the page. For docs only. Everything in it works, except the close button.'],
   ],
 ];

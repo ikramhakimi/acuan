@@ -1,13 +1,13 @@
 <?php
 
 $sample_before = [
-  'src' => url('samples/homeware/empty-room.webp'),
-  'alt' => 'Empty white room with a window',
+  'src' => url('samples/garden/bare-bed.webp'),
+  'alt' => 'Wooden garden bed with bare soil, next to a watering can',
 ];
 
 $sample_after = [
-  'src' => url('samples/homeware/furnished-room.webp'),
-  'alt' => 'The same room with a sofa, a side table and a lamp',
+  'src' => url('samples/garden/planted-bed.webp'),
+  'alt' => 'The same bed full of cabbages, lettuces, carrots, tomatoes and marigolds',
 ];
 
 $sample_wireframe = <<<'HTML'
@@ -28,8 +28,8 @@ HTML;
 
 $sample_tabs = [
   ['label' => 'Version 1', 'after' => $sample_after],
-  ['label' => 'Version 2', 'after' => ['alt' => 'The furnished room in a warm tone', 'class' => 'sepia'] + $sample_after],
-  ['label' => 'Version 3', 'after' => ['alt' => 'The furnished room in dim light', 'class' => 'brightness-75'] + $sample_after],
+  ['label' => 'Version 2', 'after' => ['alt' => 'The planted bed in a warm tone', 'class' => 'sepia'] + $sample_after],
+  ['label' => 'Version 3', 'after' => ['alt' => 'The planted bed in dim light', 'class' => 'brightness-75'] + $sample_after],
 ];
 
 return [
@@ -40,23 +40,23 @@ return [
       [
         'before' => $sample_before + ['label' => 'Before'],
         'after'  => $sample_after + ['label' => 'After'],
-        'label'  => 'Divider between the empty and furnished room',
+        'label'  => 'Divider between the bare and planted garden bed',
         'class'  => 'max-w-medium',
       ],
     ],
     'code'  => <<<'CODE'
 <?php component('comparison', [
   'before' => [
-    'src'   => url('samples/homeware/empty-room.webp'),
-    'alt'   => 'Empty white room with a window',
+    'src'   => url('samples/garden/bare-bed.webp'),
+    'alt'   => 'Wooden garden bed with bare soil, next to a watering can',
     'label' => 'Before',
   ],
   'after'  => [
-    'src'   => url('samples/homeware/furnished-room.webp'),
-    'alt'   => 'The same room with a sofa, a side table and a lamp',
+    'src'   => url('samples/garden/planted-bed.webp'),
+    'alt'   => 'The same bed full of cabbages, lettuces, carrots, tomatoes and marigolds',
     'label' => 'After',
   ],
-  'label'  => 'Divider between the empty and furnished room',
+  'label'  => 'Divider between the bare and planted garden bed',
   'class'  => 'max-w-medium',
 ]); ?>
 CODE,
@@ -106,7 +106,7 @@ CODE,
         [
           'before'  => $sample_before,
           'after'   => $sample_after,
-          'label'   => 'Divider between the empty and furnished room, without labels',
+          'label'   => 'Divider between the bare and planted garden bed, without labels',
           'value'   => 25,
           'caption' => 'Sample caption.',
           'class'   => 'max-w-medium',
@@ -116,7 +116,7 @@ CODE,
 <?php component('comparison', [
   'before'  => ['src' => $before_src, 'alt' => $before_alt],
   'after'   => ['src' => $after_src, 'alt' => $after_alt],
-  'label'   => 'Divider between the empty and furnished room',
+  'label'   => 'Divider between the bare and planted garden bed',
   'value'   => 25,
   'caption' => 'Sample caption.',
 ]); ?>
@@ -129,7 +129,7 @@ CODE,
         [
           'before'        => $sample_before,
           'after'         => $sample_after,
-          'label'         => 'Divider between the empty and furnished room, with two ratios',
+          'label'         => 'Divider between the bare and planted garden bed, with two ratios',
           'ratio'         => 'photo',
           'ratio_desktop' => 'video',
           'class'         => 'max-w-medium',
@@ -139,7 +139,7 @@ CODE,
 <?php component('comparison', [
   'before'        => ['src' => $before_src, 'alt' => $before_alt],
   'after'         => ['src' => $after_src, 'alt' => $after_alt],
-  'label'         => 'Divider between the empty and furnished room',
+  'label'         => 'Divider between the bare and planted garden bed',
   'ratio'         => 'photo',
   'ratio_desktop' => 'video',
 ]); ?>
@@ -153,7 +153,7 @@ CODE,
           'id'     => 'comparison-tabs',
           'before' => $sample_before + ['label' => 'Before'],
           'tabs'   => $sample_tabs,
-          'label'  => 'Divider between the empty room and the chosen version',
+          'label'  => 'Divider between the bare garden bed and the chosen version',
           'ratio'  => 'square',
           'class'  => 'max-w-narrow',
         ],
@@ -179,7 +179,7 @@ CODE,
           'before' => $sample_before + ['label' => 'Before'],
           'after'  => $sample_after + ['label' => 'After'],
           'info'   => ['title' => 'Sample title', 'meta' => 'Sample detail'],
-          'label'  => 'Divider between the empty and furnished room, with info',
+          'label'  => 'Divider between the bare and planted garden bed, with info',
           'ratio'  => 'square',
           'class'  => 'max-w-narrow',
         ],
@@ -201,7 +201,7 @@ CODE,
         [
           'before' => $sample_before,
           'after'  => $sample_after,
-          'label'  => 'Divider between the empty and furnished room, on hover',
+          'label'  => 'Divider between the bare and planted garden bed, on hover',
           'mode'   => 'hover',
           'class'  => 'max-w-medium',
         ],
@@ -210,7 +210,7 @@ CODE,
 <?php component('comparison', [
   'before' => ['src' => $before_src, 'alt' => $before_alt],
   'after'  => ['src' => $after_src, 'alt' => $after_alt],
-  'label'  => 'Divider between the empty and furnished room',
+  'label'  => 'Divider between the bare and planted garden bed',
   'mode'   => 'hover',
 ]); ?>
 CODE,

@@ -1,12 +1,12 @@
 <?php $numbers = ['Guides' => '24', 'Followers' => '3,180', 'Following' => '212']; ?>
 <?php ob_start(); ?>
-<img class="h-40 w-full object-cover" src="<?= e(asset('samples/homeware/design-studio.webp')); ?>" alt="" loading="lazy">
+<img class="h-40 w-full bg-media object-cover" src="<?= e(asset('samples/homeware/design-studio.webp')); ?>" alt="" loading="lazy">
 <?php $media = ob_get_clean(); ?>
 <?php ob_start(); ?>
 <div class="grid gap-item">
   <div class="flex items-end justify-between gap-item">
-    <span class="relative -mt-16 size-20 shrink-0 overflow-hidden rounded-full bg-muted ring-4 ring-surface">
-      <img class="size-full object-cover" src="<?= e(asset('images/avatars/female-02-md.jpeg')); ?>" alt="">
+    <span class="relative -mt-16 size-20 shrink-0 overflow-hidden rounded-full bg-media ring-4 ring-surface">
+      <img class="size-full object-cover" src="<?= e(asset('images/avatars/female-02-md.webp')); ?>" alt="">
     </span>
     <div class="flex gap-related">
       <?php component('button', ['label' => 'Message', 'icon' => 'mail', 'icon_only' => true, 'variant' => 'secondary']); ?>

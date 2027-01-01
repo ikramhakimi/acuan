@@ -1,5 +1,5 @@
 // Moves between the items of a lightbox. Opening, closing and pausing on close are in dialog.js.
-// Required hooks: .js-lightbox on the dialog and .js-lightbox-item on each item. With two or more items also
+// Required hooks: .js-lightbox on the dialog, or on a preview in the page, and .js-lightbox-item on each item. With two or more items also
 // .js-lightbox-previous, -next, -thumb (one per item, in the same order), -current and -status.
 // Optional: data-lightbox-index on an opener, counted from 0, picks the first item to show.
 function get_items(lightbox) {

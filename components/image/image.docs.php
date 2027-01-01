@@ -42,7 +42,7 @@ CODE,
   'anatomy'       => [
     'root'  => ['image', '<figure> that sets the width.'],
     'parts' => [
-      ['media', 'The <img>, with a thin edge, on a muted background while it loads.'],
+      ['media', 'The <img>, with a thin edge, on the media background while it loads.'],
       ['caption', 'Optional text under the image.'],
     ],
   ],

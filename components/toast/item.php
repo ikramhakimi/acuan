@@ -2,7 +2,7 @@
 /**
  * One toast, for toast.php.
  * Structure: <li> > icon tile, body (title, message, action), dismiss button.
- * Data: $toast (message, title, variant, tone, action, duration, dismissible) and $is_template.
+ * Data: $toast (message, title, variant, tone, action, duration, dismissible, preview) and $is_template.
  *       The template has every icon and both kinds of action. toast.js keeps the ones it needs.
  */
 $toast = array_merge([
@@ -13,6 +13,7 @@ $toast = array_merge([
   'action'      => [],
   'duration'    => null,
   'dismissible' => true,
+  'preview'     => false,
 ], $toast);
 
 // Variant => [icon, name for screen readers, tile]. The icons differ in shape, so color is only an extra cue.
@@ -138,12 +139,14 @@ if (!$is_template) {
   </div>
   <?php if ($is_dismissible): ?>
     <?php component('button', [
-      'label'     => 'Dismiss: ' . $name,
-      'variant'   => 'dark',
-      'size'      => 'sm',
-      'icon'      => 'x',
-      'icon_only' => true,
-      'class'     => $dismiss_classes,
+      'label'      => 'Dismiss: ' . $name,
+      'variant'    => 'dark',
+      'size'       => 'sm',
+      'icon'       => 'x',
+      'icon_only'  => true,
+      'class'      => $dismiss_classes,
+      // A preview cannot close, so its dismiss button is only for show.
+      'attributes' => ['inert' => $toast['preview']],
     ]); ?>
   <?php endif; ?>
 </li>

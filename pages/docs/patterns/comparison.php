@@ -1,13 +1,22 @@
-<?= $pattern_card([
-  'title'       => 'One room, two hours',
-  'description' => 'Drag the handle to see what a sofa, a side table and a lamp do.',
-  'content'     => component_html('comparison', [
-    'before' => ['src' => asset('samples/homeware/empty-room.webp'), 'alt' => 'Empty white room with a window', 'label' => 'Before'],
+<?php // The comparison is the subject of the card, so it sits inside it: a small margin on three sides. ?>
+<?php ob_start(); ?>
+<div class="p-related pb-0">
+  <?php component('comparison', [
+    'before' => [
+      'src'   => asset('samples/garden/bare-bed.webp'),
+      'alt'   => 'Wooden garden bed with bare soil, next to a watering can',
+      'label' => 'Before',
+    ],
     'after'  => [
-      'src'   => asset('samples/homeware/furnished-room.webp'),
-      'alt'   => 'The same room with a sofa, a side table and a lamp',
+      'src'   => asset('samples/garden/planted-bed.webp'),
+      'alt'   => 'The same bed full of cabbages, lettuces, carrots, tomatoes and marigolds',
       'label' => 'After',
     ],
-    'label'  => 'Divider between the empty and furnished room',
-  ]),
+    'label'  => 'Divider between the bare and planted garden bed',
+  ]); ?>
+</div>
+<?= $pattern_card([
+  'title'       => 'One bed, twelve weeks',
+  'description' => 'Drag the handle to see what grows from bare soil.',
+  'media'       => ob_get_clean(),
 ]); ?>

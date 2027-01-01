@@ -99,7 +99,7 @@ $image_rules = [
   <div class="docs-sample mt-item grid items-start gap-item rounded-container bg-muted p-container sm:grid-cols-2">
     <div class="rounded-container-lg bg-surface shadow-raised">
       <div class="p-related pb-0">
-        <img class="aspect-video w-full rounded-container object-cover" src="<?= e(asset('samples/homeware/wall-shelves.webp')); ?>" alt="Wall shelves with bowls and vases" loading="lazy">
+        <img class="aspect-video w-full rounded-container bg-media object-cover" src="<?= e(asset('samples/homeware/wall-shelves.webp')); ?>" alt="Wall shelves with bowls and vases" loading="lazy">
       </div>
       <div class="grid gap-tight p-container-md">
         <h3 class="text-card-title text-strong">Inset: the image is content</h3>
@@ -107,10 +107,10 @@ $image_rules = [
       </div>
     </div>
     <div class="overflow-hidden rounded-container-lg bg-surface shadow-raised">
-      <img class="aspect-video w-full object-cover" src="<?= e(asset('samples/homeware/design-studio.webp')); ?>" alt="" loading="lazy">
+      <img class="aspect-video w-full bg-media object-cover" src="<?= e(asset('samples/homeware/design-studio.webp')); ?>" alt="" loading="lazy">
       <div class="grid gap-tight p-container-md">
-        <span class="relative -mt-14 size-16 overflow-hidden rounded-full bg-muted ring-4 ring-surface">
-          <img class="size-full object-cover" src="<?= e(asset('images/avatars/female-02-md.jpeg')); ?>" alt="" loading="lazy">
+        <span class="relative -mt-14 size-16 overflow-hidden rounded-full bg-media ring-4 ring-surface">
+          <img class="size-full object-cover" src="<?= e(asset('images/avatars/female-02-md.webp')); ?>" alt="" loading="lazy">
         </span>
         <h3 class="text-card-title text-strong">Flush: the image is a backdrop</h3>
         <p class="leading-content text-body">The cover sets the scene for the person.</p>

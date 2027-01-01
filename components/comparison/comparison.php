@@ -71,7 +71,7 @@ $sides = [
 $value = max(0, min(100, $props['value']));
 
 $frame_classes = class_names(
-  'comparison-frame group/comparison relative w-full touch-pan-y overflow-hidden bg-muted select-none',
+  'comparison-frame group/comparison relative w-full touch-pan-y overflow-hidden bg-media select-none',
   variant($ratios, $props['ratio']),
   $props['ratio_desktop'] === '' ? '' : variant($desktop_ratios, $props['ratio_desktop']),
   variant($variants, $props['variant']),

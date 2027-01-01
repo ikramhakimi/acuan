@@ -15,7 +15,7 @@ $text_colors = text_color_pairs();
 
 // Rule => [title on top of a card, title of an article, product or similar].
 $card_title_rules = [
-  'Role'        => ['text-card-title', 'text-card-title text-pretty'],
+  'Role'        => ['text-card-title', 'text-content-title text-pretty'],
   'Lines'       => ['One', 'Two at most. Add line-clamp-2 when people write the title.'],
   'Length'      => ['2 to 4 words, up to 28 characters. Up to 20 beside a button.', 'Up to 50 characters'],
   'Wording'     => ['Name the subject: “Team members”, not “Manage your team members”', 'Say what the reader gets'],
@@ -25,7 +25,7 @@ $card_title_rules = [
 ob_start();
 ?>
 <div class="grid gap-related">
-  <h3 class="max-w-56 text-card-title text-pretty text-strong">How to style a shelf you use every day</h3>
+  <h3 class="max-w-64 text-content-title text-pretty text-strong">How to style a shelf you use every day</h3>
   <p class="leading-content">Start with the things you reach for, then leave a third of the space empty.</p>
 </div>
 <?php
@@ -156,7 +156,8 @@ $type_sizes = [
 <section class="docs-section mt-section">
   <h2 class="docs-section-title scroll-mt-group text-section-title text-strong" id="card-titles">Card titles</h2>
   <p class="docs-section-description mt-tight leading-content text-body">
-    Every title in a card is text-card-title. Its line height is tight (16px / 20px), so there is little empty space above it and two lines read as one title.
+    The title on top of a card names it: text-card-title, 16px / 20px. The title of an article or product is the content itself: text-content-title, 20px / 24px.
+    Both line heights are tight, so there is little empty space above them and two lines read as one title.
   </p>
   <div class="docs-sample mt-item grid items-start gap-item rounded-container border border-border bg-background p-container sm:grid-cols-2">
     <div class="grid gap-related">
@@ -194,7 +195,7 @@ $type_sizes = [
   </div>
   <ul class="mt-item grid list-square gap-related pl-indent-list leading-content">
     <li>Do not use text-section-title or text-page-title for a card title. They are made for the space of a page, so two lines drift apart.</li>
-    <li>Two exceptions may use text-page-title, on one line: a feature card beside a large picture, and a card that is the whole page, such as sign in.</li>
+    <li>One exception may use text-page-title, on one line: a card that is the whole page, such as sign in.</li>
     <li>A title without a description lines up with the middle of its button or badge. With a description, both start at the top.</li>
     <li>If a title does not fit, rewrite it before you change its size.</li>
   </ul>

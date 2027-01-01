@@ -291,7 +291,7 @@ function sample_person(string $key, string $size = 'sm'): array
   $person = sample_people()[$key];
   $suffix = $size !== '' ? '-' . $size : '';
 
-  return ['name' => $person['name'], 'src' => url('images/avatars/' . $person['picture'] . $suffix . '.jpeg')];
+  return ['name' => $person['name'], 'src' => url('images/avatars/' . $person['picture'] . $suffix . '.webp')];
 }
 
 /**
@@ -311,6 +311,44 @@ function component_preview_items(string $name): array
   });
 
   return $items;
+}
+
+/** Names of the components a pattern calls, read from its file and the files it includes. */
+function pattern_components(string $pattern): array
+{
+  $folder = APP_ROOT . '/pages/docs/patterns/';
+  $code   = (string) file_get_contents($folder . $pattern . '.php');
+
+  preg_match_all('/\bcomponent(?:_html)?\(\s*\'([a-z0-9-]+)\'/', $code, $calls);
+  preg_match_all('/\$pattern_(card|frame|dialog|drawer)\(/', $code, $wrappers);
+  preg_match_all('/\binclude __DIR__ \. \'\/([a-z0-9-]+)\.php\'/', $code, $includes);
+
+  return array_values(array_unique(array_merge(
+    $calls[1],
+    $wrappers[1],
+    ...array_map('pattern_components', $includes[1])
+  )));
+}
+
+/**
+ * Patterns by the component they call, most used first, then in menu order: component name => [pattern name, ...].
+ * A component that no pattern calls has an empty list.
+ */
+function pattern_component_usage(array $patterns): array
+{
+  $usage = array_fill_keys(array_keys(component_docs()), []);
+
+  foreach ($patterns as $pattern) {
+    foreach (pattern_components($pattern) as $name) {
+      $usage[$name][] = $pattern;
+    }
+  }
+
+  // PHP 7.4 does not keep the order of equal items, so the menu position decides.
+  $position = array_flip(array_keys($usage));
+  uksort($usage, fn ($a, $b) => [count($usage[$b]), $position[$a]] <=> [count($usage[$a]), $position[$b]]);
+
+  return $usage;
 }
 
 /** Readable value: "0.5rem" => "8px" and "var(--color-zinc-50)" => "zinc-50". Other values stay the same. */

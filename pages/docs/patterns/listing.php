@@ -9,7 +9,7 @@ $facts = [
   <div class="grid content-center gap-group p-container-md max-sm:order-last">
     <div class="grid justify-items-start gap-related">
       <?php component('badge', ['label' => 'Available now', 'variant' => 'success', 'dot' => true]); ?>
-      <h2 class="text-page-title text-strong">Garden Row 14</h2>
+      <h2 class="text-content-title text-pretty text-strong">Garden Row 14</h2>
       <p class="flex items-center gap-tight">
         <?php component('icon', ['name' => 'map-pin', 'size' => 'sm']); ?> Northside, 6 minutes from the station
       </p>
@@ -33,7 +33,7 @@ $facts = [
     </div>
   </div>
   <div class="grid p-related max-sm:pb-0 sm:pl-0">
-    <div class="relative min-h-64 overflow-hidden rounded-container">
+    <div class="relative min-h-64 overflow-hidden rounded-container bg-media">
       <img class="absolute inset-0 size-full object-cover" src="<?= e(asset('samples/homeware/furnished-room.webp')); ?>" alt="Bright living room with a sofa, a side table and a lamp" loading="lazy">
     </div>
   </div>

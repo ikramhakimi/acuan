@@ -4,6 +4,7 @@
  * Purpose:   Short messages that confirm an action, above everything else on the page, without moving focus.
  * Structure: Toaster > one list per position > toasts (item.php), and a template that toast.js copies for new ones.
  *            After it, two hidden live regions that announce each toast.
+ *            With preview, only the toasts show, in the page, for docs.
  *            Put it once at the end of <body>. Opening, timers, focus and use over a dialog are in toast.js.
  * Data:      See toast.docs.php. `toasts` are messages from the server, oldest first.
  */
@@ -12,7 +13,22 @@ $props = array_merge([
   'position' => 'bottom-right',
   'tone'     => 'dark',
   'limit'    => 3,
+  'preview'  => false,
 ], $props);
+?>
+<?php if ($props['preview']): ?>
+  <ol class="toaster-preview grid w-full gap-related" aria-label="Notifications">
+    <?php foreach ($props['toasts'] as $toast): ?>
+      <?php
+      $toast      += ['tone' => $props['tone'], 'preview' => true];
+      $is_template = false;
+      include __DIR__ . '/item.php';
+      ?>
+    <?php endforeach; ?>
+  </ol>
+  <?php return; ?>
+<?php endif; ?>
+<?php
 
 // On phones every list is full width. From sm, each one has its own column.
 $positions = [

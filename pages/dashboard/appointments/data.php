@@ -115,7 +115,7 @@ foreach ($patient_rows as $key => [$name, $phone, $photo, $notes]) {
   $patients[$key] = [
     'name'  => $name,
     'phone' => $phone,
-    'photo' => $photo !== '' ? asset('images/avatars/' . $photo . '-md.jpeg') : '',
+    'photo' => $photo !== '' ? asset('images/avatars/' . $photo . '-md.webp') : '',
     'notes' => $notes,
   ];
 }

@@ -92,7 +92,7 @@ $title_classes = class_names(
     </div>
   <?php endif; ?>
   <?php if ($props['content'] !== ''): ?>
-    <div class="<?= e(class_names('card-content px-(--card-spacing) text-base', $body_class)); ?>"><?= $props['content']; ?></div>
+    <div class="<?= e(class_names('card-content min-w-0 px-(--card-spacing) text-base', $body_class)); ?>"><?= $props['content']; ?></div>
   <?php endif; ?>
   <?php if ($props['actions'] !== []): ?>
     <div class="card-actions flex flex-wrap gap-related px-(--card-spacing)">

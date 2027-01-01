@@ -42,7 +42,8 @@ Keep the exported files on the project branch, because `main` stays brand-neutra
 The preview shows `/docs/patterns`. Each pattern is one file in `pages/docs/patterns/`. To add one, create the file and
 put it in a band in `pages/docs/patterns.php`. A band has three columns, for cards of 1/3 and 2/3, or two, for
 halves. Every card keeps its own height, and `masonry.js` moves a later card up to fill a gap. Keep every pattern
-complete on its own.
+complete on its own. What opens above a page, such as a dialog, goes in `$overlay_bands` and uses the `preview` of its
+component, so it shows open. The component usage table under the wall reads the pattern files, so it updates by itself.
 
 People come from `pages/docs/partials/sample-people.php`: a name, sex, age, race and look for each picture. Call
 `sample_person('aisyah')` instead of typing a name beside a picture.

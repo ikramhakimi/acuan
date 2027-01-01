@@ -20,16 +20,16 @@ $features = [
 
 $comparison = [
   'before' => [
-    'src'   => url('samples/homeware/empty-room.webp'),
-    'alt'   => 'Empty white room with a window',
+    'src'   => url('samples/garden/bare-bed.webp'),
+    'alt'   => 'Wooden garden bed with bare soil, next to a watering can',
     'label' => 'Before',
   ],
   'after'  => [
-    'src'   => url('samples/homeware/furnished-room.webp'),
-    'alt'   => 'The same room with a sofa, a side table and a lamp',
+    'src'   => url('samples/garden/planted-bed.webp'),
+    'alt'   => 'The same bed full of cabbages, lettuces, carrots, tomatoes and marigolds',
     'label' => 'After',
   ],
-  'label'  => 'Divider between the empty and furnished room',
+  'label'  => 'Divider between the bare and planted garden bed',
 ];
 ?>
 <?php component('announcement', [
@@ -72,7 +72,7 @@ $comparison = [
   <?php component('video', [
     'src'    => url('samples/homeware/lamp-push-in.mp4'),
     'label'  => 'A table lamp turning on in a white room',
-    'poster' => url('samples/homeware/furnished-room.webp'),
+    'poster' => url('samples/homeware/lamp-push-in-poster.webp'),
     'tracks' => [
       ['src' => url('samples/homeware/lamp-push-in.vtt'), 'srclang' => 'en', 'label' => 'English'],
     ],

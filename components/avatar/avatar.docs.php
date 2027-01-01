@@ -43,11 +43,11 @@ CODE,
       'Always pass the name, even with a picture. The initials come from it.',
       'Use a square picture at least 88px wide, so it stays sharp. Other shapes are cropped to the middle.',
       'Sample people are in public/images/avatars: female-01 to female-14 and male-01 to male-14, in three files each. '
-        . 'Use -sm.jpeg (96px) for small and medium avatars and -md.jpeg (192px) for large ones. The file without a '
+        . 'Use -sm.webp (96px) for small and medium avatars and -md.webp (192px) for large ones. The file without a '
         . 'suffix is 600px, for a picture bigger than an avatar.',
       'Each picture has its own name, sex, age, race and look, listed under Sample people. In samples, call '
         . 'sample_person() with the key, so a face never gets the wrong name.',
-      'Use a picture without transparent parts. The initials behind it would show through.',
+      'A cut-out picture gets the media background behind it, so it follows the neutral color and hides the initials.',
       'For several people together, use Avatar group.',
     ],
   ],

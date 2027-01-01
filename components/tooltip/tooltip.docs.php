@@ -135,5 +135,6 @@ CODE,
     ['trigger', 'array', '[]', 'Button props. Secondary by default.'],
     ['open_on', 'string', "'hover'", 'hover or click. Hover also opens on keyboard focus.'],
     ['side', 'string', "'top'", 'top, right, bottom or left. The side of the trigger the note opens on.'],
+    ['preview', 'bool', 'false', 'Shows it open in the page. For docs only. The button works, but the note stays.'],
   ],
 ];

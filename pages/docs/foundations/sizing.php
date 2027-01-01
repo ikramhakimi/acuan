@@ -6,7 +6,7 @@ $sizes = [
   'sm'      => ['h-control-sm', 'px-control-x-sm', '16px', '16px', 'text-sm', 'Tight places such as table rows.'],
   'compact' => ['h-control-compact', 'px-control-x-sm', '16px', '20px', 'text-base', 'Buttons only, in bars such as a navbar.'],
   'md'      => ['h-control-md', 'px-control-x-md', '16px', '20px', 'text-base', 'Default. Fields use this height too.'],
-  'lg'      => ['h-control-lg', 'px-control-x-lg', '16px', '24px', 'text-base', 'Main action on a public page.'],
+  'lg'      => ['h-control-lg', 'px-control-x-lg', '16px', '20px', 'text-base', 'Main action on a public page.'],
 ];
 
 // Padding inside controls: token name => [class, usage].

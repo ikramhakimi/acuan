@@ -33,7 +33,7 @@ $bands = [
     'columns'  => 3,
     'patterns' => [
       'testimonial'   => 2,
-      'article-inset' => 1,
+      'cart'          => 1,
       'voice-note'    => 1,
       'music'         => 1,
       'review-form'   => 1,
@@ -45,6 +45,13 @@ $bands = [
     'patterns' => [
       'profile' => 1,
       'reviews' => 1,
+    ],
+  ],
+  [
+    'columns'  => 3,
+    'patterns' => [
+      'video'       => 1,
+      'stats-trend' => 2,
     ],
   ],
   [
@@ -63,7 +70,7 @@ $bands = [
       'article'       => 1,
       'shop-health'   => 1,
       'notifications' => 1,
-      'checklist'     => 1,
+      'delivery'      => 1,
       'listing'       => 2,
     ],
   ],
@@ -79,12 +86,52 @@ $bands = [
   [
     'columns'  => 3,
     'patterns' => [
-      'booking'  => 1,
-      'product'  => 2,
+      'product'       => 2,
+      'booking'       => 1,
+      'checklist'     => 1,
+      'article-inset' => 1,
+      'kiln'          => 1,
+    ],
+  ],
+];
+
+// What opens above a page, each shown open. All use the preview of their component.
+// They can be used, but not closed: a close or dismiss button is only for show.
+$overlay_bands = [
+  [
+    'columns'  => 3,
+    'patterns' => [
+      'dialog-news'       => 1,
+      'dialog-close-shop' => 1,
+      'dialog-unsaved'    => 1,
+      'dialog-timeout'    => 1,
+    ],
+  ],
+  [
+    'columns'  => 2,
+    'patterns' => [
+      'dialog-share'  => 1,
+      'dialog-refund' => 1,
+    ],
+  ],
+  [
+    'columns'  => 3,
+    'patterns' => [
+      'drawer-order'   => 2,
+      'drawer-filters' => 1,
+      'drawer-menu'    => 1,
+      'drawer-product' => 2,
+    ],
+  ],
+  [
+    'columns'  => 3,
+    'patterns' => [
+      'lightbox' => 2,
+      'toast'    => 1,
       'delete'   => 1,
-      'cart'     => 1,
-      'delivery' => 1,
-      'kiln'     => 1,
+      'tooltip'  => 1,
+      'popover'  => 1,
+      'menu'     => 1,
     ],
   ],
 ];
@@ -111,16 +158,88 @@ $pattern_card = fn (array $card): string => component_html('card', $card + [
 
 // For several panels under one heading.
 $pattern_frame = fn (array $frame): string => component_html('frame', $frame);
+
+// An open dialog in the page. Everything in it works, except the close button. Size full fills the column.
+$pattern_dialog = fn (array $dialog): string => component_html('dialog', $dialog + ['preview' => true, 'size' => 'full']);
+
+// An open drawer over a small page, because a drawer needs the page behind it to make sense.
+// The drawer works, except its close button. The page is a picture of one: nothing in it works, and it is cut off where the drawer needs more height than the page.
+$pattern_drawer = function (string $page, array $drawer): string {
+  return '<div class="pattern-scene relative flex min-h-144 overflow-hidden rounded-container-lg bg-background shadow-raised">'
+    . '<div class="pattern-scene-page absolute inset-0 overflow-hidden p-container-md" inert>' . $page . '</div>'
+    . '<div class="pattern-scene-overlay absolute inset-0 bg-overlay"></div>'
+    . component_html('drawer', $drawer + ['preview' => true])
+    . '</div>';
+};
+
+// The pattern files use these helpers and the sample people.
+$render_bands = function (array $bands) use (
+  $grids,
+  $spans,
+  $people,
+  $pattern_card,
+  $pattern_frame,
+  $pattern_dialog,
+  $pattern_drawer
+): void {
+?>
+<?php foreach ($bands as $band): ?>
+  <div class="<?= e('pattern-band grid gap-item ' . $grids[$band['columns']]); ?>">
+    <?php foreach ($band['patterns'] as $pattern => $span): ?>
+      <section class="<?= e(class_names('pattern min-w-0', $spans[$span])); ?>" data-pattern="<?= e($pattern); ?>">
+        <?php include __DIR__ . '/patterns/' . $pattern . '.php'; ?>
+      </section>
+    <?php endforeach; ?>
+  </div>
+<?php endforeach; ?>
+<?php
+};
+
+// Component usage, read from the pattern files, so it follows the wall.
+$patterns     = array_merge([], ...array_map(fn ($band) => array_keys($band['patterns']), array_merge($bands, $overlay_bands)));
+$usage        = pattern_component_usage($patterns);
+$pattern_name = fn (string $pattern): string => ucfirst(str_replace('-', ' ', $pattern));
+$usage_groups = [];
+
+foreach (grouped_component_docs() as $group => $items) {
+  foreach (array_intersect_key($usage, $items) as $name => $used_in) {
+    $usage_groups[$group][] = [
+      ['label' => $items[$name]['title'], 'href' => url('docs/components/' . $name)],
+      (string) count($used_in),
+      $used_in !== [] ? implode(', ', array_map($pattern_name, $used_in)) : 'Not used',
+    ];
+  }
+}
 ?>
 <h1 class="sr-only">Patterns</h1>
 <div class="patterns grid gap-item">
-  <?php foreach ($bands as $band): ?>
-    <div class="<?= e('pattern-band grid gap-item ' . $grids[$band['columns']]); ?>">
-      <?php foreach ($band['patterns'] as $pattern => $span): ?>
-        <section class="<?= e(class_names('pattern min-w-0', $spans[$span])); ?>" data-pattern="<?= e($pattern); ?>">
-          <?php include __DIR__ . '/patterns/' . $pattern . '.php'; ?>
-        </section>
-      <?php endforeach; ?>
-    </div>
-  <?php endforeach; ?>
+  <?php $render_bands($bands); ?>
 </div>
+
+<section class="pattern-overlays mt-section border-t border-dashed border-border pt-section" aria-labelledby="pattern-overlays-title">
+  <h2 class="text-section-title text-strong" id="pattern-overlays-title">Overlays</h2>
+  <p class="mt-tight max-w-reading leading-content text-body">
+    Dialogs, drawers and other parts that open above the page, shown open.
+  </p>
+  <div class="patterns mt-item grid gap-item">
+    <?php $render_bands($overlay_bands); ?>
+  </div>
+</section>
+
+<section class="pattern-usage mt-section border-t border-border pt-section" aria-labelledby="pattern-usage-title">
+  <h2 class="text-section-title text-strong" id="pattern-usage-title">Component usage</h2>
+  <p class="mt-tight max-w-reading leading-content text-body">
+    <?= e(count(array_filter($usage)) . ' of ' . count($usage) . ' components build these ' . count($patterns) . ' patterns.'); ?>
+    Components that another component adds by itself are not counted.
+  </p>
+  <?php component('table', [
+    'label'   => 'Component usage',
+    'columns' => [
+      ['label' => 'Component'],
+      ['label' => 'Patterns', 'align' => 'end'],
+      ['label' => 'Used in', 'wide' => true],
+    ],
+    'groups'  => $usage_groups,
+    'class'   => 'mt-item',
+  ]); ?>
+</section>

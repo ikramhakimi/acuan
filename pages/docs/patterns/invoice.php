@@ -17,24 +17,17 @@ $totals = [
     <div class="grid content-start gap-tight"><span class="text-hint text-muted">Issued</span><span class="font-medium text-strong">18 Dec 2026</span></div>
     <div class="grid content-start gap-tight"><span class="text-hint text-muted">Due</span><span class="font-medium text-strong">17 Jan 2027</span></div>
   </div>
-  <table class="w-full">
-    <thead class="text-hint text-muted">
-      <tr class="border-b border-border">
-        <th class="pb-related text-left font-normal" scope="col">Item</th>
-        <th class="px-item pb-related text-right font-normal" scope="col">Qty</th>
-        <th class="pb-related text-right font-normal" scope="col">Amount</th>
-      </tr>
-    </thead>
-    <tbody class="divide-y divide-border border-b border-border">
-      <?php foreach ($lines as [$item, $quantity, $amount]): ?>
-        <tr>
-          <th class="py-row-y-md text-left font-medium text-strong" scope="row"><?= e($item); ?></th>
-          <td class="px-item py-row-y-md text-right tabular-nums"><?= e($quantity); ?></td>
-          <td class="py-row-y-md text-right text-strong tabular-nums"><?= e($amount); ?></td>
-        </tr>
-      <?php endforeach; ?>
-    </tbody>
-  </table>
+  <?php component('table', [
+    'label'   => 'Items on the invoice',
+    'variant' => 'flush',
+    'columns' => [
+      ['label' => 'Item'],
+      ['label' => 'Qty', 'align' => 'end'],
+      ['label' => 'Amount', 'align' => 'end'],
+    ],
+    'rows'    => $lines,
+    'class'   => 'border-b border-border',
+  ]); ?>
   <dl class="ml-auto grid w-full gap-related sm:w-1/2">
     <?php foreach ($totals as $total): ?>
       <div class="flex justify-between gap-item"><dt><?= e($total['label']); ?></dt><dd class="text-strong tabular-nums"><?= e($total['value']); ?></dd></div>

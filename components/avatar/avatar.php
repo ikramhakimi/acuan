@@ -3,6 +3,7 @@
  * Component: avatar
  * Purpose:   Small round picture of a person, with initials or an icon when there is no picture.
  * Structure: <span> > media (fallback, with the <img> on top) and an optional status dot.
+ *            The image has the media background, so the fallback does not show through a cut-out picture.
  *            avatar.js hides an image that fails to load, so the fallback shows.
  * Data:      See avatar.docs.php.
  */
@@ -71,7 +72,7 @@ $avatar_attributes = ($is_hidden ? ['aria-hidden' => 'true'] : ['role' => 'img',
     <?php endif; ?>
     <?php if ($props['src'] !== ''): ?>
       <img
-        class="avatar-image absolute inset-0 size-full object-cover js-avatar-image"
+        class="avatar-image absolute inset-0 size-full bg-media object-cover js-avatar-image"
         src="<?= e($props['src']); ?>"
         alt=""
         decoding="async"

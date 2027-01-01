@@ -1,5 +1,6 @@
 // Positions a menu beside its trigger and adds arrow keys, Home, End and type-to-find.
 // The native popover handles Escape, outside clicks and stacking, so a menu also works inside a dialog.
+// A preview is a .js-menu without popover: it has the same keys, and never closes.
 // Required hooks: .js-menu-trigger with popovertarget, .js-menu with popover, .js-menu-item on each item.
 const GAP = 4;
 const EDGE = 8;
@@ -53,6 +54,13 @@ function find_by_text(items, key) {
   return items.find((item) => item.textContent.trim().toLowerCase().startsWith(search_text));
 }
 
+function close_menu(menu) {
+  if (!menu.popover) return;
+
+  menu.hidePopover();
+  get_trigger(menu)?.focus();
+}
+
 function handle_menu_key(event, menu) {
   const items = get_items(menu);
   const index = items.indexOf(document.activeElement);
@@ -66,8 +74,7 @@ function handle_menu_key(event, menu) {
 
   // Focus returns to the trigger, then the browser moves on from there.
   if (event.key === "Tab") {
-    menu.hidePopover();
-    get_trigger(menu)?.focus();
+    close_menu(menu);
     return;
   }
 
@@ -85,8 +92,7 @@ function select_item(item, menu) {
     });
   }
 
-  menu.hidePopover();
-  get_trigger(menu)?.focus();
+  close_menu(menu);
 }
 
 // Call before init_dialogs(): an item can open a dialog, and the trigger needs focus first to get it back later.

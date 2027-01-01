@@ -10,7 +10,7 @@ $cart = [
   <ul class="grid gap-item" role="list">
     <?php foreach ($cart as $item): ?>
       <li class="flex items-center gap-inset">
-        <img class="size-14 shrink-0 rounded-control object-cover overlay-border" src="<?= e(asset($item['src'])); ?>" alt="" loading="lazy">
+        <img class="size-14 shrink-0 rounded-control bg-media object-cover overlay-border" src="<?= e(asset($item['src'])); ?>" alt="" loading="lazy">
         <div class="grid min-w-0 flex-1">
           <span class="font-medium text-strong"><?= e($item['name']); ?></span>
           <span class="text-hint text-muted"><?= e($item['detail']); ?></span>

@@ -15,6 +15,7 @@ $props = array_merge([
   'actions'           => [],
   'trigger'           => [],
   'size'              => 'md',
+  'padding'           => 'md',
   'close_on_backdrop' => false,
   'preview'           => false,
   'class'             => '',
@@ -32,6 +33,13 @@ $sizes = [
   'full' => 'max-w-none',
 ];
 
+// The same steps as card. The padding also sets the gaps between the header, the content and the actions.
+$paddings = [
+  'md' => '[--dialog-spacing:var(--spacing-container-md)]',
+  'sm' => '[--dialog-spacing:var(--spacing-container)]',
+  'lg' => '[--dialog-spacing:var(--spacing-container-lg)]',
+];
+
 $frame_classes = $props['size'] === 'full'
   ? 'm-0 h-dvh max-h-none w-full'
   : 'm-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] rounded-container-lg border border-border-overlay';
@@ -44,6 +52,7 @@ $dialog_classes = class_names(
   $frame_classes,
   variant($sizes, $props['size']),
   $panel_classes,
+  variant($paddings, $props['padding']),
   'backdrop:bg-overlay',
   require __DIR__ . '/motion-classes.php',
   $props['class'],
@@ -54,29 +63,40 @@ $preview_classes = class_names(
   'dialog dialog-preview flex w-full flex-col rounded-container-lg border border-border-overlay',
   variant($sizes, $props['size']),
   $panel_classes,
+  variant($paddings, $props['padding']),
   $props['class']
 );
 
+// The scroller has pt-related and pb-related, so the part beside it adds the rest of the gap.
+$gap_above = 'pt-[calc(var(--dialog-spacing)-var(--spacing-related))]';
+$gap_below = 'pb-[calc(var(--dialog-spacing)-var(--spacing-related))]';
+
 // The side facing the scroller always has a border. It gets its color when the content overflows.
 $header_classes = class_names(
-  'dialog-header flex shrink-0 items-start justify-between gap-item border-b border-transparent px-container-lg',
-  'pt-container-lg group-data-scrollable/dialog:border-border',
-  $has_content || $has_actions ? 'pb-item' : 'pb-container-lg'
+  'dialog-header flex shrink-0 items-start justify-between gap-item border-b border-transparent px-(--dialog-spacing)',
+  'pt-(--dialog-spacing) group-data-scrollable/dialog:border-border',
+  $has_content || $has_actions ? $gap_below : 'pb-(--dialog-spacing)'
 );
 
 // The padding above and below also keeps focus outlines from being cut off.
 $scroller_classes = class_names(
-  'dialog-scroller min-h-0 flex-1 overflow-y-auto overscroll-contain px-container-lg pt-related',
+  'dialog-scroller min-h-0 flex-1 overflow-y-auto overscroll-contain px-(--dialog-spacing) pt-related',
   'outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2',
-  $has_actions ? 'pb-related' : 'pb-container-lg',
+  $has_actions ? 'pb-related' : 'pb-(--dialog-spacing)',
   'js-dialog-scroller'
 );
 
 $actions_classes = class_names(
-  'dialog-actions flex shrink-0 flex-wrap gap-related border-t border-transparent px-container-lg pb-container-lg',
+  'dialog-actions flex shrink-0 flex-wrap gap-related border-t border-transparent px-(--dialog-spacing) pb-(--dialog-spacing)',
   'group-data-scrollable/dialog:border-border',
-  $has_content ? 'pt-item' : 'pt-related'
+  $has_content ? $gap_above : 'pt-related'
 );
+
+$preview_attributes = [
+  'id'               => $props['id'],
+  'aria-labelledby'  => $props['id'] . '-title',
+  'aria-describedby' => $has_description ? $props['id'] . '-description' : '',
+];
 
 $dialog_attributes = [
   'id'                     => $props['id'],
@@ -96,12 +116,14 @@ $dialog_attributes = [
     <?php endif; ?>
   </div>
   <?php component('button', [
-    'label'     => 'Close',
-    'variant'   => 'secondary',
-    'size'      => 'sm',
-    'icon'      => 'x',
-    'icon_only' => true,
-    'class'     => '-mt-1 js-dialog-close',
+    'label'      => 'Close',
+    'variant'    => 'secondary',
+    'size'       => 'sm',
+    'icon'       => 'x',
+    'icon_only'  => true,
+    'class'      => '-mt-1 js-dialog-close',
+    // A preview cannot close, so its close button is only for show.
+    'attributes' => ['inert' => $props['preview']],
   ]); ?>
 </div>
 <?php if ($has_content): ?>
@@ -118,7 +140,7 @@ $dialog_attributes = [
 <?php endif; ?>
 <?php $panel = ob_get_clean(); ?>
 <?php if ($props['preview']): ?>
-  <div class="<?= e($preview_classes); ?>" id="<?= e($props['id']); ?>" inert><?= $panel; ?></div>
+  <div class="<?= e($preview_classes); ?>" role="group"<?= attributes($preview_attributes); ?>><?= $panel; ?></div>
   <?php return; ?>
 <?php endif; ?>
 <?php if ($props['trigger'] !== []): ?>

@@ -47,7 +47,7 @@ $pictures = [
       </div>
     <?php endforeach; ?>
     <div class="relative flex items-center justify-center p-container-lg">
-      <img class="absolute inset-0 size-full object-cover object-bottom" src="<?= e(asset('images/avatars/male-02.jpeg')); ?>" alt="">
+      <img class="absolute inset-0 size-full bg-media object-cover object-bottom" src="<?= e(asset('images/avatars/male-02.webp')); ?>" alt="">
       <?php component('button', ['label' => 'Next', 'variant' => 'secondary', 'icon' => 'arrow-right', 'icon_position' => 'end']); ?>
     </div>
   </div>

@@ -4,6 +4,7 @@
  * Purpose:   Short note about a button. Opens on hover and keyboard focus, or on click.
  * Structure: Trigger button, then a native popover > content, arrow. Position and hover behaviour are in tooltip.js.
  *            The popover is a <span>, so a tooltip can sit inside a paragraph.
+ *            With preview, the open note stays beside the button in the page, for docs.
  * Data:      See tooltip.docs.php. `content` is raw inline HTML.
  */
 $props = array_merge([
@@ -12,6 +13,7 @@ $props = array_merge([
   'trigger' => [],
   'open_on' => 'hover',
   'side'    => 'top',
+  'preview' => false,
 ], $props);
 
 $trigger_id = $props['id'] . '-trigger';
@@ -42,10 +44,15 @@ if (!isset($tooltip_modes[$props['open_on']])) {
   throw new InvalidArgumentException('Unknown open_on: ' . $props['open_on'] . '. Use hover or click.');
 }
 
+$note_classes = class_names(
+  'tooltip group/tooltip w-max max-w-64 rounded-control bg-inverse px-row-x py-row-y-sm text-left text-sm font-normal',
+  'wrap-anywhere whitespace-normal text-on-inverse shadow-popover'
+);
+
 $tooltip_classes = class_names(
-  'tooltip group/tooltip pointer-events-none fixed inset-auto w-max max-w-64 overflow-visible rounded-control',
-  'bg-inverse px-row-x py-row-y-sm text-left text-sm font-normal wrap-anywhere whitespace-normal text-on-inverse',
-  'shadow-popover [--color-ring:var(--text-color-on-inverse)]',
+  'pointer-events-none fixed inset-auto overflow-visible',
+  $note_classes,
+  '[--color-ring:var(--text-color-on-inverse)]',
   'outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2',
   'opacity-0 open:pointer-events-auto open:opacity-100 starting:open:opacity-0',
   'transition-[opacity,overlay,display] transition-discrete duration-normal ease-exit open:ease-enter',
@@ -64,6 +71,28 @@ $tooltip_attributes = [
   'data-side' => $props['side'],
 ] + $tooltip_modes[$props['open_on']];
 
+// Side => [note, arrow]. Outside a preview, tooltip.js sets these positions.
+$preview_sides = [
+  'top'    => ['bottom-full left-1/2 mb-related -translate-x-1/2', 'left-1/2 -translate-x-1/2'],
+  'right'  => ['top-1/2 left-full ml-related -translate-y-1/2', 'top-1/2 -translate-y-1/2'],
+  'bottom' => ['top-full left-1/2 mt-related -translate-x-1/2', 'left-1/2 -translate-x-1/2'],
+  'left'   => ['top-1/2 right-full mr-related -translate-y-1/2', 'top-1/2 -translate-y-1/2'],
+];
+?>
+<?php if ($props['preview']): ?>
+  <?php [$note_position, $arrow_position] = $preview_sides[$props['side']]; ?>
+  <span class="tooltip-preview relative inline-flex">
+    <?php component('button', array_merge(['variant' => 'secondary'], $props['trigger'], [
+      'attributes' => ['aria-describedby' => $repeats_label ? '' : $props['id']] + ($props['trigger']['attributes'] ?? []),
+    ])); ?>
+    <span class="<?= e(class_names('absolute', $note_position, $note_classes)); ?>" id="<?= e($props['id']); ?>" role="tooltip" data-placement="<?= e($props['side']); ?>">
+      <span class="tooltip-content"><?= $props['content']; ?></span>
+      <span class="<?= e(class_names($arrow_classes, $arrow_position)); ?>" aria-hidden="true"></span>
+    </span>
+  </span>
+  <?php return; ?>
+<?php endif; ?>
+<?php
 component('button', array_merge(['variant' => 'secondary'], $props['trigger'], [
   'class'      => class_names($props['trigger']['class'] ?? '', 'js-tooltip-trigger'),
   'attributes' => ['id' => $trigger_id] + $trigger_modes[$props['open_on']] + ($props['trigger']['attributes'] ?? []),

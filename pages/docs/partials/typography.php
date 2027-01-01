@@ -13,8 +13,9 @@ return [
   'roles' => [
     'Page title'      => ['text-page-title text-strong', 'One per page, in docs and dashboard.'],
     'Public title'    => ['text-public-title text-strong sm:text-5xl', 'One per public page. 32px on phones, 40px from sm.'],
+    'Content title'   => ['text-content-title text-pretty text-strong', 'An article, product or similar shown in a card. Up to two lines.'],
     'Section title'   => ['text-section-title text-strong', 'Main parts of a page.'],
-    'Card title'      => ['text-card-title text-strong', 'Every title in a card, also of an article or product, and dialogs.'],
+    'Card title'      => ['text-card-title text-strong', 'The title on top of a card, and dialogs.'],
     'Group title'     => ['text-group-title text-strong', 'Groups inside a card or form.'],
     'Item title'      => ['text-label text-strong', 'Rows and items in a list.'],
     'Label'           => ['text-label text-strong', 'Fields and buttons.'],

@@ -48,6 +48,9 @@
   --text-section-title: var(--text-xl);
   --text-section-title--line-height: var(--text-xl--line-height);
   --text-section-title--font-weight: var(--font-weight-semibold);
+  --text-content-title: var(--text-2xl);
+  --text-content-title--line-height: var(--text-lg--line-height); /* Tighter than text-2xl: two lines stay together. */
+  --text-content-title--font-weight: var(--font-weight-semibold);
   --text-card-title: var(--text-lg);
   --text-card-title--line-height: var(--text-base--line-height); /* Tighter than text-lg: less air above, two lines stay together. */
   --text-card-title--font-weight: var(--font-weight-semibold);
@@ -79,6 +82,7 @@
   --color-background: var(--color-zinc-50);
   --color-surface: var(--color-white);
   --color-muted: var(--color-zinc-100);
+  --color-media: var(--color-zinc-200);
   --color-inverse: var(--color-zinc-900);
   --color-inverse-hover: var(--color-zinc-700);
   --color-inverse-pressed: var(--color-zinc-600);
