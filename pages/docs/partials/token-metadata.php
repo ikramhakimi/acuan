@@ -236,8 +236,6 @@ return [
   '--radius-control'                   => ['rounded-control', 'Controls and labels, such as buttons, fields and badges.', 'radius'],
   '--radius-container'                 => ['rounded-container', 'Contained surfaces, such as cards, alerts and menus.', 'radius'],
   '--radius-container-lg'              => ['rounded-container-lg', 'Large surfaces, such as dialogs.', 'radius'],
-  '--radius-tile'                      => ['rounded-tile', 'Large. Do not use it in new work.', 'radius'],
-  '--radius-scene'                     => ['rounded-scene', 'Very large. Do not use it in new work.', 'radius'],
   '--shadow-raised'                    => ['shadow-raised', 'Elements lifted slightly, such as a sticky header, and buttons except ghost.', 'shadows'],
   '--shadow-popover'                   => ['shadow-popover', 'Floating elements anchored to the page.', 'shadows'],
   '--shadow-modal'                     => ['shadow-modal', 'Surfaces above an overlay.', 'shadows'],

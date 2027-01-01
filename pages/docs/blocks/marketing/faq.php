@@ -827,7 +827,7 @@ $choice_classes = class_names(
         <?= $header_html; ?>
         <?php $render_questions('faq-list', $shown); ?>
       </div>
-      <div class="faq-photo relative flex min-h-[34rem] items-end overflow-hidden rounded-tile bg-media p-item lg:col-span-5 lg:row-start-1">
+      <div class="faq-photo relative flex min-h-[34rem] items-end overflow-hidden rounded-container-lg bg-media p-item lg:col-span-5 lg:row-start-1">
         <img
           class="faq-photo-image absolute inset-x-0 top-0 h-[calc(100%-8rem)] w-full object-cover"
           src="<?= e(asset('samples/homeware/dome-table-lamp-three-quarter-clay.webp')); ?>"
@@ -841,7 +841,7 @@ $choice_classes = class_names(
     </div>
 
   <?php elseif ($is_help): ?>
-    <div class="faq-panel rounded-tile bg-ink px-container-lg py-section sm:px-section sm:py-page-y">
+    <div class="faq-panel rounded-container-lg bg-ink px-container-lg py-section sm:px-section sm:py-page-y">
       <?= $header_html; ?>
       <div class="faq-search-area mx-auto mt-group max-w-medium"><?= $search_html; ?></div>
     </div>
@@ -950,7 +950,7 @@ $choice_classes = class_names(
     <?php $first_pin = array_key_first($product_questions); ?>
     <div class="faq-layout grid items-start gap-group lg:grid-cols-12 lg:gap-x-gutter-lg">
       <?php // The pins follow the picture, so its box keeps the shape of the file. ?>
-      <div class="faq-product relative aspect-square overflow-hidden rounded-tile bg-media lg:sticky lg:top-group lg:col-span-6">
+      <div class="faq-product relative aspect-square overflow-hidden rounded-container-lg bg-media lg:sticky lg:top-group lg:col-span-6">
         <img
           class="faq-product-image size-full object-cover"
           src="<?= e($product['image']); ?>"
@@ -992,7 +992,7 @@ $choice_classes = class_names(
   <?php elseif ($is_finder): ?>
     <div class="faq-layout grid gap-section lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-gutter-lg lg:gap-y-group">
       <div class="faq-intro lg:col-span-5"><?= $header_html; ?></div>
-      <div class="faq-finder grid min-w-0 content-start gap-section rounded-tile border border-border bg-surface p-container-lg sm:p-container-xl lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+      <div class="faq-finder grid min-w-0 content-start gap-section rounded-container-lg border border-border bg-surface p-container-lg sm:p-container-xl lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
         <?php foreach ($finder_steps as $name => $step): ?>
           <section
             class="faq-step grid scroll-mt-group gap-group <?= e($place_classes); ?>"

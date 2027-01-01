@@ -5,9 +5,7 @@ $radii = [
   'item'         => ['rounded-item', 'Small parts and items inside a control or container.'],
   'control'      => ['rounded-control', 'Controls and labels, such as buttons, fields and badges.'],
   'container'    => ['rounded-container', 'Contained surfaces, such as cards, alerts and menus.'],
-  'container-lg' => ['rounded-container-lg', 'Large surfaces, such as dialogs, section panels and frames around cards. The largest corner for new work.'],
-  'tile'         => ['rounded-tile', 'Large. Do not use it in new work.'],
-  'scene'        => ['rounded-scene', 'Very large. Do not use it in new work.'],
+  'container-lg' => ['rounded-container-lg', 'Large surfaces, such as dialogs, section panels and frames around cards. The largest corner.'],
   'full'         => ['rounded-full', 'Pills and circles, such as counts, pill buttons and radio buttons.'],
 ];
 ?>
