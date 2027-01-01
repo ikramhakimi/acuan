@@ -36,7 +36,7 @@ $products       = [
           <span class="text-hint text-muted"><?= e($product['detail']); ?></span>
         </div>
         <?php component('badge', ['label' => $product['stock'], 'variant' => $product['variant'], 'class' => 'shrink-0']); ?>
-        <span class="w-16 shrink-0 text-right text-strong tabular-nums max-sm:hidden"><?= e($product['price']); ?></span>
+        <span class="w-16 shrink-0 text-right text-strong max-sm:hidden"><?= e($product['price']); ?></span>
       </li>
     <?php endforeach; ?>
   </ul>

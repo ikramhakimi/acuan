@@ -203,7 +203,7 @@ $type_sizes = [
 
 <section class="docs-section mt-section">
   <h2 class="docs-section-title text-section-title text-strong">Numbers</h2>
-  <p class="docs-section-description mt-tight leading-content text-body">Add tabular-nums to times, prices and table columns so digits line up.</p>
+  <p class="docs-section-description mt-tight leading-content text-body">Add tabular-nums to times and table columns so digits line up. Do not add it to prices.</p>
   <div class="docs-sample mt-item rounded-container border border-border grid grid-cols-2 gap-item bg-surface p-container">
     <div>
       <p class="text-hint text-muted">Default</p>

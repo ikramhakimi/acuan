@@ -24,9 +24,9 @@
   </div>
   <?php component('checkbox', ['label' => 'Put the item back in stock', 'name' => 'pattern_refund_stock']); ?>
   <dl class="grid gap-related border-t border-border pt-item">
-    <div class="flex justify-between gap-item"><dt>Item</dt><dd class="text-strong tabular-nums">$120.00</dd></div>
-    <div class="flex justify-between gap-item"><dt>Tax (6%)</dt><dd class="text-strong tabular-nums">$7.20</dd></div>
-    <div class="flex items-baseline justify-between gap-item text-strong"><dt class="font-medium">Refund to Visa 4242</dt><dd class="text-section-title tabular-nums">$127.20</dd></div>
+    <div class="flex justify-between gap-item"><dt>Item</dt><dd class="text-strong">$120.00</dd></div>
+    <div class="flex justify-between gap-item"><dt>Tax (6%)</dt><dd class="text-strong">$7.20</dd></div>
+    <div class="flex items-baseline justify-between gap-item text-strong"><dt class="font-medium">Refund to Visa 4242</dt><dd class="text-section-title">$127.20</dd></div>
   </dl>
 </div>
 <?= $pattern_dialog([

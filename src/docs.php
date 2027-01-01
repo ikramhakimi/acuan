@@ -57,6 +57,9 @@ function component_groups(): array
       'comparison' => 'columns-2',
     ],
     'Data display' => [
+      'card-product' => 'shopping-bag',
+      'item-product' => 'shopping-cart',
+      'price'        => 'tag',
       'chart'        => 'chart-column',
       'stat'         => 'trending-up',
       'table'        => 'table',
@@ -144,6 +147,7 @@ function foundation_groups(): array
       'layout'   => ['title' => 'Layout', 'icon' => 'layout-template', 'description' => 'Page widths, breakpoints, gutters and columns.'],
       'grouping' => ['title' => 'Grouping', 'icon' => 'group', 'description' => 'Spacing that shows what belongs together.'],
       'dividers' => ['title' => 'Dividers', 'icon' => 'separator-horizontal', 'description' => 'Lines that separate content, and the space around them.'],
+      'products' => ['title' => 'Products', 'icon' => 'shopping-bag', 'description' => 'Which component shows a product, its parts and states.'],
       'lists'    => ['title' => 'Lists', 'icon' => 'list', 'description' => 'Bullets, numbers, rows, and labels with values.'],
     ],
     'Surfaces'    => [

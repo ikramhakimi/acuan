@@ -24,7 +24,7 @@ $items = array_map(
       <h2 class="text-content-title text-pretty text-strong">Dome Table Lamp</h2>
       <p>Matte white steel, 32 cm</p>
     </div>
-    <p class="text-section-title text-strong tabular-nums">$84.00</p>
+    <p class="text-section-title text-strong">$84.00</p>
   </div>
 </div>
 <?= $pattern_card(['content' => ob_get_clean()]); ?>

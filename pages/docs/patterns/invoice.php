@@ -30,10 +30,10 @@ $totals = [
   ]); ?>
   <dl class="ml-auto grid w-full gap-related sm:w-1/2">
     <?php foreach ($totals as $total): ?>
-      <div class="flex justify-between gap-item"><dt><?= e($total['label']); ?></dt><dd class="text-strong tabular-nums"><?= e($total['value']); ?></dd></div>
+      <div class="flex justify-between gap-item"><dt><?= e($total['label']); ?></dt><dd class="text-strong"><?= e($total['value']); ?></dd></div>
     <?php endforeach; ?>
     <div class="flex items-baseline justify-between gap-item border-t border-border pt-related text-strong">
-      <dt class="font-medium">Total due</dt><dd class="text-section-title tabular-nums">$407.04</dd>
+      <dt class="font-medium">Total due</dt><dd class="text-section-title">$407.04</dd>
     </div>
   </dl>
   <div class="flex flex-wrap justify-end gap-related">

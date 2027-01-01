@@ -35,7 +35,7 @@ $orders = component_html('table', [
           <p class="font-medium text-strong"><?= e($item['name']); ?></p>
           <p class="text-muted"><?= e($item['detail']); ?></p>
         </div>
-        <p class="text-strong tabular-nums"><?= e($item['price']); ?></p>
+        <p class="text-strong"><?= e($item['price']); ?></p>
       </li>
     <?php endforeach; ?>
   </ul>

@@ -20,7 +20,7 @@ $items = [];
         </h3>
         <p class="text-hint text-muted"><?= e($product['detail']); ?></p>
       </div>
-      <p class="shrink-0 text-strong tabular-nums"><?= e($product['price']); ?></p>
+      <p class="shrink-0 text-strong"><?= e($product['price']); ?></p>
     </div>
   </div>
   <?php $items[] = ob_get_clean(); ?>

@@ -15,7 +15,7 @@ $cart = [
           <span class="font-medium text-strong"><?= e($item['name']); ?></span>
           <span class="text-hint text-muted"><?= e($item['detail']); ?></span>
         </div>
-        <span class="shrink-0 text-strong tabular-nums"><?= e($item['price']); ?></span>
+        <span class="shrink-0 text-strong"><?= e($item['price']); ?></span>
       </li>
     <?php endforeach; ?>
   </ul>
@@ -25,7 +25,7 @@ $cart = [
   </div>
   <dl class="grid gap-related border-t border-border pt-item">
     <div class="flex justify-between gap-item"><dt>Delivery</dt><dd class="text-strong">Free</dd></div>
-    <div class="flex items-baseline justify-between gap-item text-strong"><dt class="font-medium">Total</dt><dd class="text-section-title tabular-nums">$102.00</dd></div>
+    <div class="flex items-baseline justify-between gap-item text-strong"><dt class="font-medium">Total</dt><dd class="text-section-title">$102.00</dd></div>
   </dl>
   <?php component('button', ['label' => 'Check Out', 'size' => 'lg']); ?>
 </div>
