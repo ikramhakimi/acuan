@@ -398,6 +398,21 @@ return [
         ],
       ],
       [
+        'code'   => 'BLOCK-023',
+        'title'  => 'Testimonial',
+        'status' => 'active',
+        'link'   => 'docs/blocks/marketing/testimonial',
+        'detail' => 'Four views: quote, row, results and wall. Started from the testimonial pattern. Ready to review. '
+          . 'Faces, companies and video views can follow when a project needs them.',
+        'work'   => [
+          'Show one large quote at a time beside the person, with a count and a link to the full story',
+          'Put quote cards in a row that swipes, with the average rating and a link to all reviews',
+          'Pair each result with the quote of the customer behind it',
+          'Show many quotes as cards of different heights, and the rest in steps',
+          'Name the person, role and source of each quote, and show initials without a picture',
+        ],
+      ],
+      [
         'code'   => 'BLOCK-008',
         'title'  => 'Landing page',
         'status' => 'planned',

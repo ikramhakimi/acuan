@@ -421,6 +421,28 @@ function block_groups(): array
             'People need a link to finish their task. Put it in the page, not only in the footer.',
           ],
         ],
+        'testimonial' => [
+          'title'       => 'Testimonial',
+          'description' => 'Customers say why the product is worth buying, in four views.',
+          'views'       => [
+            'quote'   => ['Quote view', 'One large quote at a time, beside the person who said it.'],
+            'row'     => ['Row view', 'Quote cards side by side, with the average rating below.'],
+            'results' => ['Results view', 'A number per customer, with the quote that explains it.'],
+            'wall'    => ['Wall view', 'Many short quotes in cards of different heights, shown in steps.'],
+          ],
+          'use'         => [
+            'People know what you sell, but are not sure that it is good.',
+            'Use the quote view before a call to action, with one to five strong quotes.',
+            'Use the row view on a landing, product or service page, with three to eight quotes.',
+            'Use the results view when customers can name a number, such as time saved.',
+            'Use the wall view on a page about customers, with ten quotes or more.',
+          ],
+          'avoid'       => [
+            'You do not have real quotes yet. Show what the product does instead.',
+            'People want to compare all opinions of one product. Show its reviews, with the critical ones too.',
+            'The quote only says that you are great. Choose one that names what happened.',
+          ],
+        ],
       ],
     ],
   ];

@@ -37,6 +37,7 @@ import { init_product_listings } from "../pages/docs/blocks/ecommerce/product-li
 import { init_product_reviews } from "../pages/docs/blocks/ecommerce/product-reviews.js";
 import { init_faqs } from "../pages/docs/blocks/marketing/faq.js";
 import { init_footers } from "../pages/docs/blocks/marketing/footer.js";
+import { init_testimonials } from "../pages/docs/blocks/marketing/testimonial.js";
 import { init_block_previews } from "../pages/docs/blocks/preview.js";
 import { init_class_copy } from "../pages/docs/partials/copy-class.js";
 import { init_embeds } from "../pages/docs/patterns/embed.js";
@@ -91,4 +92,5 @@ init_cart_summaries();
 init_checkouts();
 init_faqs();
 init_footers();
+init_testimonials();
 init_class_copy();
