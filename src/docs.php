@@ -217,7 +217,7 @@ function block_groups(): array
           'description' => 'What people paid for, how they paid and where the order is, in three views. All can be printed.',
           'views'       => [
             'slip'  => ['Slip view', 'Everything on one narrow piece of paper, with the amount on top.'],
-            'page'  => ['Page view', 'A full page after checkout, with the progress of the order.'],
+            'page'  => ['Page view', 'Everything about one order in panels, with its progress and shortcuts for what comes next.'],
             'split' => ['Split view', 'The parcel on one side, and the totals and progress on a dark panel.'],
           ],
           'use'         => [
