@@ -55,3 +55,4 @@ $image_attributes = $props['attributes'] + ['loading' => 'lazy', 'decoding' => '
   <?php if ($props['caption'] !== ''): ?>
     <figcaption class="image-caption text-hint text-muted"><?= e($props['caption']); ?></figcaption>
   <?php endif; ?>
+</figure>
