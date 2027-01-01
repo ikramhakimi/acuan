@@ -1,6 +1,10 @@
 <?php ob_start(); ?>
 <div class="p-related pb-0">
-  <img class="aspect-video w-full rounded-container bg-media object-cover" src="<?= e(asset('samples/homeware/wall-shelves.webp')); ?>" alt="Wall shelves with bowls and vases" loading="lazy">
+  <?php component('image', [
+    'src'   => asset('samples/homeware/wall-shelves.webp'),
+    'alt'   => 'Wall shelves with bowls and vases',
+    'ratio' => 'video',
+  ]); ?>
 </div>
 <?php $media = ob_get_clean(); ?>
 <?php ob_start(); ?>

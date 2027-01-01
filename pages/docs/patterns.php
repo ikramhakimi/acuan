@@ -8,6 +8,7 @@ $page_current = 'docs/patterns';
 $page_surface = 'bg-muted';
 
 // The wall is a stack of bands, and masonry.js packs each one. Three columns hold cards of 1/3 and 2/3, two hold halves.
+// A pattern across all three columns is for the top of a page, such as a header.
 // Every card keeps its own height. In each band: pattern => columns it takes. The cards of a band were chosen to end at
 // about the same height, so check the bottom edge of a band after changing it.
 $bands = [
@@ -93,6 +94,33 @@ $bands = [
       'kiln'          => 1,
     ],
   ],
+  [
+    'columns'  => 3,
+    'patterns' => [
+      'shop-header'    => 3,
+      'orders'         => 2,
+      'payment-failed' => 1,
+      'also-like'      => 2,
+      'questions'      => 1,
+    ],
+  ],
+  [
+    'columns'  => 2,
+    'patterns' => [
+      'checkout-address' => 1,
+      'product-gallery'  => 1,
+    ],
+  ],
+  [
+    'columns'  => 3,
+    'patterns' => [
+      'workspace' => 2,
+      'find-lamp' => 1,
+      'filters'   => 1,
+      'embed'     => 1,
+      'writing'   => 1,
+    ],
+  ],
 ];
 
 // What opens above a page, each shown open. All use the preview of their component.
@@ -140,7 +168,7 @@ $grids = [
   3 => 'items-start md:grid-cols-2 lg:grid-cols-3 js-masonry',
   2 => 'items-start md:grid-cols-2 js-masonry',
 ];
-$spans = [1 => '', 2 => 'md:col-span-2'];
+$spans = [1 => '', 2 => 'md:col-span-2', 3 => 'md:col-span-2 lg:col-span-3'];
 
 $people = [
   'aisyah'   => sample_person('aisyah'),
@@ -186,7 +214,7 @@ $render_bands = function (array $bands) use (
 <?php foreach ($bands as $band): ?>
   <div class="<?= e('pattern-band grid gap-item ' . $grids[$band['columns']]); ?>">
     <?php foreach ($band['patterns'] as $pattern => $span): ?>
-      <section class="<?= e(class_names('pattern min-w-0', $spans[$span])); ?>" data-pattern="<?= e($pattern); ?>">
+      <section class="<?= e(class_names('pattern min-w-0 scroll-mt-item', $spans[$span])); ?>" id="<?= e($pattern); ?>-pattern" data-pattern="<?= e($pattern); ?>">
         <?php include __DIR__ . '/patterns/' . $pattern . '.php'; ?>
       </section>
     <?php endforeach; ?>
