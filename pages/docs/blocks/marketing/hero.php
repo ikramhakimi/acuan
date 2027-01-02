@@ -15,6 +15,8 @@
  *            interface: Section > title on a dark band, then a real part of the product that reaches over its edge.
  *            booking:   Section > showroom with the title in its empty half, then a bar with seven days, the times of the
  *                       chosen day, and the action. The bar stands on the floor of the picture.
+ *            stages:    Section > one room in four stages of the work, with the title on its empty wall, then a strip with
+ *                       the days to choose from and what happens on that day. The strip never covers the room.
  *            glow:      Section > dark room with moving light (glow component), a very large title, and three facts.
  * Data:      $view and $heroes, one title, text and action per view. The data of a single view is under a comment with its
  *            name. person is a key of the sample people: replace sample_person() with your own name and picture. Delete
@@ -25,7 +27,7 @@
  *            sent: give the form an action of your own. The products are native inputs, so choosing one works without it.
  */
 
-// split, cover, product, before-after, shop-room, interface, booking or glow.
+// split, cover, product, before-after, shop-room, interface, booking, stages or glow.
 $view = $view ?? 'split';
 
 // Sample content. Replace it with your own, and use only numbers that are true.
@@ -71,6 +73,13 @@ $heroes = [
     'text'  => 'Sit as long as you like, with someone who knows every piece in the room.',
     'proof' => '4.9 from 640 visits',
     'note'  => '45 minutes, free',
+  ],
+  'stages'    => [
+    // The middle part has the accent color.
+    'title'  => ['Watch your room ', 'come together', ''],
+    'text'   => 'Our team sends a photo every evening, so you always know what was done and what comes next.',
+    'action' => ['label' => 'Plan My Room', 'href' => '#hero'],
+    'proof'  => '4.9 from 312 finished rooms',
   ],
   'glow'      => [
     'title'  => 'Evenings deserve better light',
@@ -264,6 +273,52 @@ for ($offset = 1; $offset <= $booking['days']; $offset++) {
   }
   $booking_days[] = ['date' => $date, 'slots' => $slots];
 }
+
+// Stages view: four pictures from the same place, the same in every detail except for the work. The left half is empty for
+// the text. start is the stage that shows first, from 1. wall is the edge of the pictures, and accent needs 3:1 on it.
+$stages = [
+  'start'  => 3,
+  'wall'   => '#dcc0a4',
+  'accent' => '#7c3518',
+  'items'  => [
+    [
+      'day'     => 'Day 1',
+      'name'    => 'Cleared',
+      'title'   => 'We empty the room',
+      'text'    => 'Your furniture goes into our store, and the old floor comes out.',
+      'pay'     => '$0',
+      'picture' => 'samples/hero/room-stage-1.webp',
+      'alt'     => 'An empty room with marked walls.',
+    ],
+    [
+      'day'     => 'Day 3',
+      'name'    => 'Painted',
+      'title'   => 'Walls first, then the floor',
+      'text'    => 'Two coats of clay paint are dry, and the first oak boards go down.',
+      'pay'     => '$0',
+      'picture' => 'samples/hero/room-stage-2.webp',
+      'alt'     => 'The room with warm walls, and a stack of oak boards on a half finished floor.',
+    ],
+    [
+      'day'     => 'Day 6',
+      'name'    => 'Furnished',
+      'title'   => 'The sofa arrives',
+      'text'    => 'The shelf is level, and the sofa stays covered until the dust is gone.',
+      'pay'     => '$0',
+      'picture' => 'samples/hero/room-stage-3.webp',
+      'alt'     => 'The room with an oak floor, a covered sofa, a ladder and a new shelf.',
+    ],
+    [
+      'day'     => 'Day 9',
+      'name'    => 'Yours',
+      'title'   => 'You get the room back',
+      'text'    => 'We walk through it together. You pay when you are happy with every corner.',
+      'pay'     => '$4,926',
+      'picture' => 'samples/hero/room-stage-4.webp',
+      'alt'     => 'The finished room with a linen sofa, a clay lamp, a rug and a plant.',
+    ],
+  ],
+];
 
 // Glow view: three short facts.
 $facts = [
@@ -853,6 +908,130 @@ $section_class = 'hero relative w-full overflow-x-clip text-base text-body';
             </div>
           </div>
           <?php component('button', ['label' => 'Change Visit', 'variant' => 'secondary', 'size' => 'lg', 'class' => 'hero-button max-sm:w-full js-hero-booking-change']); ?>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<?php elseif ($view === 'stages'): ?>
+  <?php
+  // The chosen input runs the whole view with CSS, so it needs no JavaScript. Tailwind needs each class in full.
+  // A picture stays visible under the later ones, so they fade over it without a flash.
+  $picture_shows = [
+    '',
+    'opacity-0 group-has-[.hero-stage:nth-child(n+2)_:checked]/stages:opacity-100',
+    'opacity-0 group-has-[.hero-stage:nth-child(n+3)_:checked]/stages:opacity-100',
+    'opacity-0 group-has-[.hero-stage:nth-child(n+4)_:checked]/stages:opacity-100',
+  ];
+  $detail_shows  = [
+    'group-has-[.hero-stage:nth-child(1)_:checked]/stages:visible group-has-[.hero-stage:nth-child(1)_:checked]/stages:opacity-100',
+    'group-has-[.hero-stage:nth-child(2)_:checked]/stages:visible group-has-[.hero-stage:nth-child(2)_:checked]/stages:opacity-100',
+    'group-has-[.hero-stage:nth-child(3)_:checked]/stages:visible group-has-[.hero-stage:nth-child(3)_:checked]/stages:opacity-100',
+    'group-has-[.hero-stage:nth-child(4)_:checked]/stages:visible group-has-[.hero-stage:nth-child(4)_:checked]/stages:opacity-100',
+  ];
+  $line_grows    = [
+    'group-has-[.hero-stage:nth-child(2)_:checked]/stages:scale-x-[0.3333]',
+    'group-has-[.hero-stage:nth-child(3)_:checked]/stages:scale-x-[0.6667]',
+    'group-has-[.hero-stage:nth-child(4)_:checked]/stages:scale-x-100',
+  ];
+  ?>
+  <section
+    class="<?= e($section_class . ' group/stages isolate flex min-h-[min(60rem,100svh)] flex-col overflow-clip'); ?>"
+    id="hero"
+    style="<?= e('background-color: ' . $stages['wall'] . '; --hero-accent: ' . $stages['accent']); ?>"
+    aria-labelledby="hero-title"
+  >
+    <?php // Sample navigation for this preview. Delete this line and put your own before the section. ?>
+    <?php include __DIR__ . '/_hero-bar.php'; ?>
+    <div class="hero-scene relative flex grow flex-col">
+      <div class="<?= e('hero-main mx-auto flex w-full max-w-wide flex-col justify-center px-gutter pt-24 lg:grow lg:pb-44 ' . $enter); ?>">
+        <div class="hero-content grid justify-items-start gap-item lg:max-w-[44%] lg:gap-group">
+          <div class="hero-text grid gap-item">
+            <h2 class="<?= e($title_classes . ' text-strong'); ?>" id="hero-title">
+              <?= e($hero['title'][0]); ?><span class="hero-title-accent text-(--hero-accent)"><?= e($hero['title'][1]); ?></span><?= e($hero['title'][2]); ?>
+            </h2>
+            <p class="hero-lead max-w-narrow text-xl text-pretty text-strong"><?= e($hero['text']); ?></p>
+          </div>
+          <div class="hero-actions flex flex-wrap items-center gap-x-group gap-y-item">
+            <?php component('button', $hero['action'] + ['size' => 'lg', 'variant' => 'dark', 'class' => 'hero-button']); ?>
+            <p class="hero-promise flex items-center gap-related font-medium text-strong">
+              <?php component('icon', ['name' => 'star', 'class' => 'hero-promise-icon fill-current']); ?>
+              <?= e($hero['proof']); ?>
+            </p>
+          </div>
+        </div>
+      </div>
+      <?php // Behind the text from lg. On a phone the room comes after the text, and its top fades into the wall color. There
+            // the pictures are taller than their box, so the furniture is larger. ?>
+      <div class="hero-media relative -z-10 min-h-52 grow overflow-hidden max-lg:mask-t-from-75% lg:absolute lg:inset-0">
+        <?php // The details below describe the pictures, because only the chosen one should be read. ?>
+        <?php foreach ($stages['items'] as $index => $stage): ?>
+          <img
+            class="<?= e(class_names(
+              'hero-picture absolute inset-x-0 bottom-0 h-[130%] w-full object-cover object-[92%_85%] transition-opacity duration-slow ease-enter',
+              'motion-reduce:transition-none lg:h-full lg:object-[50%_80%]',
+              $picture_shows[$index]
+            )); ?>"
+            src="<?= e(asset($stage['picture'])); ?>"
+            alt=""
+            width="2400"
+            height="1350"
+            <?= attributes(['fetchpriority' => $index === $stages['start'] - 1 ? 'high' : '']); ?>
+          >
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <div class="hero-strip bg-surface">
+      <div class="hero-strip-inner mx-auto grid max-w-wide gap-item px-gutter py-container lg:grid-cols-12 lg:items-center lg:gap-section lg:py-group">
+        <fieldset class="hero-stages min-w-0 lg:col-span-7">
+          <legend class="hero-stages-title sr-only">Choose a day of the work</legend>
+          <div class="hero-stages-list relative grid grid-cols-4">
+            <?php // The line runs from the first dot to the last, and fills up to the chosen day. ?>
+            <div class="hero-stages-line absolute inset-x-[12.5%] top-[1.375rem] h-0.5 bg-track forced-colors:bg-[CanvasText]"></div>
+            <div class="<?= e(class_names(
+              'hero-stages-progress absolute inset-x-[12.5%] top-[1.375rem] h-0.5 origin-left scale-x-0 bg-(--hero-accent)',
+              'transition-transform duration-slow ease-enter motion-reduce:transition-none',
+              ...$line_grows
+            )); ?>"></div>
+            <div class="hero-stages-items contents">
+              <?php foreach ($stages['items'] as $index => $stage): ?>
+                <label class="hero-stage group/stage relative grid cursor-pointer justify-items-center rounded-control pb-related text-center outline-ring has-focus-visible:outline-2">
+                  <input
+                    class="hero-stage-input peer absolute inset-0 size-full cursor-pointer appearance-none outline-none"
+                    type="radio"
+                    name="hero_stage"
+                    value="<?= e((string) ($index + 1)); ?>"
+                    aria-describedby="hero-stage-<?= e((string) ($index + 1)); ?>"
+                    <?= attributes(['checked' => $index === $stages['start'] - 1]); ?>
+                  >
+                  <span class="hero-stage-mark grid size-11 place-items-center">
+                    <span class="hero-stage-dot size-4 rounded-full border-2 border-control bg-surface transition-[scale,background-color,border-color] duration-fast group-hover/stage:border-(--hero-accent) group-has-[~_.hero-stage_:checked]/stage:border-(--hero-accent) group-has-[~_.hero-stage_:checked]/stage:bg-(--hero-accent) group-has-checked/stage:scale-150 group-has-checked/stage:border-(--hero-accent) group-has-checked/stage:bg-(--hero-accent) motion-reduce:transition-none forced-colors:group-has-checked/stage:bg-[Highlight]"></span>
+                  </span>
+                  <span class="hero-stage-day text-card-title text-strong"><?= e($stage['day']); ?></span>
+                  <span class="hero-stage-name group-has-checked/stage:font-medium group-has-checked/stage:text-strong"><?= e($stage['name']); ?></span>
+                </label>
+              <?php endforeach; ?>
+            </div>
+          </div>
+        </fieldset>
+        <?php // All details share one cell, so the strip keeps its height. ?>
+        <div class="hero-details grid border-t border-border pt-item lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-section">
+          <?php foreach ($stages['items'] as $index => $stage): ?>
+            <div
+              class="<?= e('hero-detail invisible col-start-1 row-start-1 flex items-start justify-between gap-group opacity-0 transition-opacity duration-slow motion-reduce:transition-none ' . $detail_shows[$index]); ?>"
+              id="hero-stage-<?= e((string) ($index + 1)); ?>"
+            >
+              <div class="hero-detail-text grid gap-tight">
+                <p class="hero-detail-title text-content-title text-strong"><?= e($stage['title']); ?></p>
+                <p class="hero-detail-body text-pretty"><?= e($stage['text']); ?></p>
+                <p class="hero-detail-picture sr-only"><?= e($stage['alt']); ?></p>
+              </div>
+              <p class="hero-detail-pay grid shrink-0 text-right">
+                <span class="hero-detail-pay-label text-hint text-muted">To pay</span>
+                <span class="hero-detail-pay-value text-content-title text-strong tabular-nums"><?= e($stage['pay']); ?></span>
+              </p>
+            </div>
+          <?php endforeach; ?>
         </div>
       </div>
     </div>

@@ -505,6 +505,7 @@ function block_groups(): array
             'shop-room' => ['Shop the room view', 'A room with a button on each product. Choose some in the picture or in the bar, or take them all.'],
             'interface' => ['Interface view', 'A real part of the product below the title. Move over the chart to read it.'],
             'booking'   => ['Booking view', 'A showroom with the next seven days and their free times in the first screen. The button names the visit. Nothing is sent.'],
+            'stages'    => ['Stages view', 'One room on four days of the work. Choose a day to see the room, what happens, and what there is to pay.'],
             'glow'      => ['Glow view', 'Very large type in a dark room with moving light, above three facts.'],
           ],
           'use'         => [
@@ -516,6 +517,7 @@ function block_groups(): array
             'Use the shop the room view when products look better together, with three to five of them in one picture.',
             'Use the interface view for software, with a screen that people can read.',
             'Use the booking view when a visit, a table or a class is what people come for, with up to about four times a day.',
+            'Use the stages view when the work takes days or weeks and people worry about what happens, such as building or events.',
             'Use the glow view for a campaign with a strong sentence and no picture.',
           ],
           'avoid'       => [
