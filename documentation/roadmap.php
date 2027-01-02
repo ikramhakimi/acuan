@@ -544,7 +544,7 @@ return [
         'status' => 'done',
         'link'   => 'docs/blocks/marketing/overview',
         'detail' => 'One story about one place, service or product, in tiles to read or try, with one main action. Five '
-          . 'views: place, visit, process, story and launch. Story and launch are ready to review.',
+          . 'views: place, visit, process, story and launch.',
         'work'   => [
           'Choose a room on a floor plan to see its picture and its sun, in the place view',
           'Change the sky, the picture and the booking with the chosen time, in the visit view',
@@ -599,7 +599,7 @@ return [
       [
         'code'   => 'BLOCK-025',
         'title'  => 'Register',
-        'status' => 'active',
+        'status' => 'done',
         'link'   => 'docs/blocks/marketing/register',
         'detail' => 'Eight views with live password feedback, optional profile fields and simulated email verification. '
           . 'Checked previews and copied examples at 390px and 1440px.',
