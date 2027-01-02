@@ -347,11 +347,12 @@ return [
       [
         'code'   => 'BLOCK-029',
         'title'  => 'Page header',
-        'status' => 'active',
+        'status' => 'done',
         'link'   => 'docs/blocks/marketing/page-header',
         'detail' => 'The top of every page except the home page. It says where people are and leads into the content, so it '
-          . 'stays shorter than a Hero. The simple, split, cover, people, contact, category, room and search '
-          . 'views are ready to review. Stats, article, document, glow and project views can follow.',
+          . 'stays shorter than a Hero. Eight views: simple, split, cover, people, contact, category, room and search. '
+          . 'Works with the keyboard and reduced motion, and fits at 1440px and 390px. Stats, article, document, glow '
+          . 'and project views can follow.',
         'work'   => [
           'Keep the start of the content in the first screen',
           'Show the place in the site with Breadcrumb, one h1 and one sentence, in the simple view',
