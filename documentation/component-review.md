@@ -33,7 +33,7 @@ See the dashboard for the current shortlist. Start with **Skeleton** for the pro
 Shimmer animates text. A skeleton should reserve the shape of an image, title and price while data loads.
 Test the idea on a product card before defining a reusable API.
 
-Consider a calendar when a booking flow needs date ranges. Evaluate charts, a command palette,
+Consider a calendar when a booking flow needs date ranges. Evaluate charts,
 context actions, input formatting, resizable panels, sorting and tree navigation against specific application needs.
 Keep decorative motion and special effects outside the initial UI milestone.
 

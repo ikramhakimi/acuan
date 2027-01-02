@@ -4,6 +4,8 @@
  * Purpose:   Triggers an action, or links to a page when `href` is set.
  * Structure: <a> with href, otherwise <button>. A disabled link renders as a disabled <button>.
  *            Optional count after the label. Optional icon beside them, or on its own with icon_only.
+ *            With icon_only, the count is a badge on the corner. It stays in the page at 0, hidden, so a script can
+ *            change its text and hidden attribute.
  *            The look is in button.css. Loading behaviour is in button.js.
  * Data:      See button.docs.php.
  */
@@ -56,7 +58,7 @@ $only_icon_sizes = [
 
 $is_link     = $props['href'] !== '' && !$props['disabled'];
 $has_icon    = $props['icon'] !== '';
-$has_count   = !$props['icon_only'] && (string) $props['count'] !== '';
+$has_count   = (string) $props['count'] !== '';
 $has_spinner = !$is_link && ($props['loading'] || $props['type'] === 'submit');
 
 $classes = class_names(
@@ -89,6 +91,11 @@ $start_nudge = $props['icon_only'] ? '' : '-ml-0.5';
 $end_nudge   = $props['icon_only'] ? '' : '-mr-0.5';
 $is_icon_end = !$props['icon_only'] && $props['icon_position'] === 'end';
 
+// A badge has room for two digits. Zero is no news on an icon, so it hides.
+$is_over_limit = $props['icon_only'] && is_numeric($props['count']) && $props['count'] > 99;
+$count_text    = $is_over_limit ? '99+' : $props['count'];
+$count_hidden  = $props['icon_only'] && (string) $props['count'] === '0';
+
 $icon_type  = $props['icon_type'] === 'icon-brand' ? 'icon-brand' : 'icon';
 $icon_props = [
   'name'  => $props['icon'],
@@ -114,7 +121,7 @@ $icon_props = [
   <?= e($props['label']); ?>
 <?php endif; ?>
 <?php if ($has_count): ?>
-  <span class="button-count"><?= e($props['count']); ?></span>
+  <span class="button-count"<?= attributes(['hidden' => $count_hidden]); ?>><?= e($count_text); ?></span>
 <?php endif; ?>
 <?php if ($has_icon && $is_icon_end): ?>
   <?php component($icon_type, $icon_props); ?>

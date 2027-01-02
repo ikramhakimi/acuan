@@ -15,8 +15,8 @@ const CHOICE_MESSAGE = "Choose an option from the list.";
 const SELECT_ATTRIBUTES = ["class", "name"];
 const SHARED_ATTRIBUTES = ["disabled", "form"];
 
-// Ignores case, accents, curly apostrophes and extra spaces.
-function normalize(text) {
+// Ignores case, accents, curly apostrophes and extra spaces. Finder uses this and get_rank too.
+export function normalize(text) {
   return text
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -27,7 +27,7 @@ function normalize(text) {
 }
 
 // 0 when the label starts with the query, 1 when each word starts a word in it, 2 for a match elsewhere, -1 for none.
-function get_rank(text, query) {
+export function get_rank(text, query) {
   if (text.startsWith(query)) return 0;
 
   const query_words = query.split(/[\s,]+/).filter(Boolean);
