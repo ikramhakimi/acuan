@@ -13,7 +13,8 @@
  *                       title over its calm half, and a card with the time and price. On a phone the room is below the text.
  *            shop-room: Section > furnished room with a button on each product, which opens its price (popover component),
  *                       then a bar to choose products and add them. On a phone the bar is a list below the room.
- *            interface: Section > title on a dark band, then a real part of the product that reaches over its edge.
+ *            interface: Section > title beside the offer, then a part of the product that works: the orders of today, a box
+ *                       to pack, and the stock. It stands on the lower edge. On a phone the box comes first.
  *            booking:   Section > showroom with the title in its empty half, then a bar with seven days, the times of the
  *                       chosen day, and the action. The bar stands on the floor of the picture.
  *            stages:    Section > one room in four stages of the work, with the title on its empty wall, then a strip with
@@ -27,7 +28,8 @@
  *            what you do not use.
  * Layout:    The title is an h2, because the library adds its own h1. Make it the h1 on a real page.
  * Behavior:  hero.js, beside this file, moves the products, dims the lamp, shows that the divider moves,
- *            adds up the chosen products, works out the price, answers the two forms and searches the shelf. Load it in
+ *            adds up the chosen products, works out the price, answers the two forms, searches
+ *            the shelf and packs the orders. Load it in
  *            scripts/app.js. Nothing is sent: give each form an action of your own. The products are native inputs, so choosing one works without it.
  */
 
@@ -65,8 +67,9 @@ $heroes = [
     'note'  => 'Free delivery. Free returns for 30 days.',
   ],
   'interface' => [
-    'title'  => 'Know your shop before you open it',
-    'text'   => 'Sales, orders and stock on one calm screen, ready before the first customer walks in.',
+    // The middle part is marked.
+    'title'  => ['Every order packed ', 'before lunch', ''],
+    'text'   => 'See what to pack next, and never sell what you do not have. Try it: the box below is real.',
     'action' => ['label' => 'Start Free Trial', 'href' => '#hero'],
     'note'   => 'Free for 30 days. No card needed.',
   ],
@@ -266,23 +269,23 @@ $shown_by_piece = [
   ['group-has-[.hero-piece:nth-child(4):hover]/hero:scale-125', 'group-has-[.hero-piece:nth-child(4)_:checked]/hero:block'],
 ];
 
-// Interface view: replace it with a part of your own product.
-$stats  = [
-  ['label' => 'Sales this week', 'value' => '$8,420', 'change' => '+12%', 'change_label' => 'more than last week', 'variant' => 'success'],
-  ['label' => 'Orders to pack', 'value' => '14'],
-  ['label' => 'Running low', 'value' => '3 products'],
-];
-$sales  = [
-  'type'   => 'area',
-  'label'  => 'Sales by day',
-  'labels' => ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-  'series' => [['label' => 'Sales', 'values' => [920, 1180, 1040, 1390, 1710, 2180]]],
-  'prefix' => '$',
-];
-$orders = [
-  ['name' => 'Dome lamp', 'detail' => 'Clay, for Grace', 'image' => 'samples/homeware/dome-table-lamp-clay.webp', 'price' => ['current' => '$84']],
-  ['name' => 'Round stool', 'detail' => 'For Arjun', 'image' => 'samples/homeware/round-stool.webp', 'price' => ['current' => '$120']],
-  ['name' => 'Rounded vase', 'detail' => 'For Salmah', 'image' => 'samples/homeware/rounded-vase.webp', 'price' => ['current' => '$38']],
+// Interface view: replace it with a part of your own product that people can use in one click. top is the top of the product in
+// its square picture, in percent, and size is the width of the picture in rem. low is the stock that needs a new order.
+$shop = [
+  'color'  => '#f5b83d',
+  'low'    => 2,
+  'stock'  => [
+    'lamp'  => ['name' => 'Dome lamp', 'image' => 'dome-table-lamp-clay', 'count' => 6, 'top' => 20, 'size' => 13],
+    'stool' => ['name' => 'Round stool', 'image' => 'round-stool', 'count' => 3, 'top' => 26, 'size' => 13],
+    'vase'  => ['name' => 'Rounded vase', 'image' => 'rounded-vase', 'count' => 5, 'top' => 22, 'size' => 12],
+    'mug'   => ['name' => 'Straight mug', 'image' => 'straight-sided-mug', 'count' => 12, 'top' => 28, 'size' => 10],
+  ],
+  'orders' => [
+    ['number' => 1042, 'name' => 'Grace', 'items' => ['lamp', 'vase'], 'text' => 'Dome lamp and vase', 'packed' => '11:16'],
+    ['number' => 1043, 'name' => 'Arjun', 'items' => ['stool'], 'text' => 'Round stool', 'packed' => '11:23'],
+    ['number' => 1044, 'name' => 'Salmah', 'items' => ['mug', 'lamp', 'mug'], 'text' => 'Dome lamp and two mugs', 'packed' => '11:31'],
+    ['number' => 1045, 'name' => 'Callum', 'items' => ['vase', 'mug'], 'text' => 'Vase and mug', 'packed' => '11:40'],
+  ],
 ];
 
 // Booking view: color is the edge of the picture, and accent is the color of the choice and the action. It needs white
@@ -867,44 +870,148 @@ $section_class = 'hero relative w-full overflow-x-clip text-base text-body';
   </section>
 
 <?php elseif ($view === 'interface'): ?>
-  <section class="<?= e($section_class . ' isolate px-gutter pt-section sm:pt-page-y'); ?>" id="hero" aria-labelledby="hero-title">
-    <?php // The dark band ends before the screen does, so the screen stands on the page below. ?>
-    <div class="hero-band absolute inset-x-0 top-0 bottom-40 -z-10 bg-ink"></div>
-    <div class="<?= e('hero-main mx-auto grid max-w-content justify-items-center gap-group text-center ' . $enter); ?>">
-      <div class="hero-text grid justify-items-center gap-item">
-        <h2 class="<?= e($title_classes . ' text-on-ink'); ?>" id="hero-title"><?= e($hero['title']); ?></h2>
-        <p class="hero-lead max-w-medium text-xl text-pretty text-on-ink-body"><?= e($hero['text']); ?></p>
-      </div>
-      <div class="hero-action grid justify-items-center gap-inset [--color-ring:var(--text-color-on-ink)]">
-        <?php component('button', $hero['action'] + ['size' => 'lg', 'variant' => 'secondary', 'class' => 'hero-button']); ?>
-        <p class="hero-note text-on-ink-body"><?= e($hero['note']); ?></p>
+  <?php
+  // Where the products stand in the box, in percent from the left, by how many there are.
+  $box_places  = [1 => [50], 2 => [32, 68], 3 => [22, 50, 78]];
+  $order_count = count($shop['orders']);
+  ?>
+  <section
+    class="<?= e($section_class . ' isolate flex min-h-[min(60rem,100svh)] flex-col overflow-clip js-hero-packing'); ?>"
+    id="hero"
+    data-low="<?= e((string) $shop['low']); ?>"
+    style="background-color: <?= e($shop['color']); ?>"
+    aria-labelledby="hero-title"
+  >
+    <?php // Sample navigation for this preview. Delete this line and put your own before the section. ?>
+    <?php include __DIR__ . '/_hero-bar.php'; ?>
+    <div class="<?= e('hero-main mx-auto grid w-full max-w-wide gap-item px-gutter pt-24 pb-group text-strong lg:grid-cols-12 lg:items-end lg:gap-group ' . $enter); ?>">
+      <h2 class="<?= e($title_classes . ' lg:col-span-8'); ?>" id="hero-title">
+        <?= e($hero['title'][0]); ?><mark class="hero-title-mark inline-block bg-zinc-900 px-[0.14em] pt-[0.02em] pb-[0.1em] leading-none whitespace-nowrap" style="color: <?= e($shop['color']); ?>"><?= e($hero['title'][1]); ?></mark><?= e($hero['title'][2]); ?>
+      </h2>
+      <div class="hero-offer grid justify-items-start gap-inset lg:col-span-4 lg:gap-item">
+        <p class="hero-lead text-lg text-pretty lg:text-xl"><?= e($hero['text']); ?></p>
+        <div class="hero-action flex flex-wrap items-center gap-x-item gap-y-related">
+          <?php component('button', $hero['action'] + ['size' => 'lg', 'variant' => 'dark', 'class' => 'hero-button']); ?>
+          <p class="hero-note"><?= e($hero['note']); ?></p>
+        </div>
       </div>
     </div>
-    <?php // A real part of the product, so people see what they get. The chart answers to the pointer and the keyboard. ?>
-    <div
-      class="<?= e('hero-screen mx-auto mt-section max-w-page overflow-hidden rounded-container-lg bg-surface shadow-lifted overlay-border delay-100 sm:mt-page-y ' . $enter); ?>"
-      role="group"
-      aria-label="Example of the shop overview"
-    >
-      <div class="hero-screen-header flex items-center justify-between gap-item border-b border-border px-container-lg py-container">
-        <p class="hero-screen-title text-card-title text-strong">Good morning, Thandi</p>
-        <?php component('status', ['label' => 'Opens at 10 am', 'variant' => 'success', 'class' => 'hero-screen-status shrink-0 whitespace-nowrap']); ?>
-      </div>
-      <div class="hero-screen-stats grid divide-border border-b border-border max-sm:divide-y sm:grid-cols-3 sm:divide-x">
-        <?php foreach ($stats as $stat): ?>
-          <?php component('stat', $stat + ['class' => 'hero-screen-stat px-container-lg py-container']); ?>
-        <?php endforeach; ?>
-      </div>
-      <div class="hero-screen-body grid md:grid-cols-3">
-        <div class="hero-screen-sales grid content-start gap-item p-container-lg md:col-span-2">
-          <p class="hero-screen-heading text-group-title text-strong">Sales by day</p>
-          <?php component('chart', $sales + ['legend_hidden' => true, 'class' => 'hero-screen-chart']); ?>
+    <div class="<?= e('hero-app-wrapper mx-auto flex w-full max-w-wide grow px-gutter delay-100 max-sm:px-related ' . $enter); ?>">
+      <div class="hero-app flex min-w-0 grow flex-col overflow-hidden rounded-t-container-lg bg-surface shadow-lifted" role="group" aria-label="Try it: pack the orders of today">
+        <div class="hero-app-header flex items-center justify-between gap-group border-b border-border px-container py-inset lg:px-container-lg">
+          <p class="hero-app-title text-card-title whitespace-nowrap text-strong">Orders today</p>
+          <?php component('progress', [
+            'label'          => 'Orders packed',
+            'label_hidden'   => true,
+            'value'          => 0,
+            'max'            => $order_count,
+            'steps'          => true,
+            'value_text'     => '0 of ' . $order_count . ' packed',
+            'value_position' => 'end',
+            'variant'        => 'success',
+            'class'          => 'hero-app-progress max-w-80',
+          ]); ?>
         </div>
-        <div class="hero-screen-orders grid content-start gap-item border-border p-container-lg max-md:border-t md:border-l">
-          <p class="hero-screen-heading text-group-title text-strong">Pack first</p>
-          <?php foreach ($orders as $order): ?>
-            <?php component('item-product', ['image' => asset($order['image']), 'size' => 'sm', 'class' => 'hero-screen-order'] + $order); ?>
-          <?php endforeach; ?>
+        <div class="hero-app-body grid grow lg:grid-cols-12">
+          <ol class="hero-orders content-start border-border p-container max-lg:order-2 max-lg:border-t lg:col-span-4 lg:border-r lg:p-container-lg" role="list" aria-label="Orders">
+            <?php foreach ($shop['orders'] as $index => $order): ?>
+              <li
+                class="hero-order group/order flex items-center justify-between gap-item rounded-container px-inset py-inset data-[state=current]:bg-muted js-hero-packing-order"
+                data-state="<?= $index === 0 ? 'current' : 'waiting'; ?>"
+                data-name="<?= e($order['name']); ?>"
+                data-items="<?= e(implode(' ', $order['items'])); ?>"
+                data-packed="<?= e($order['packed']); ?>"
+              >
+                <div class="hero-order-text grid min-w-0">
+                  <p class="hero-order-name text-group-title text-strong"><?= e($order['name']); ?></p>
+                  <p class="hero-order-items truncate"><?= e($order['text']); ?></p>
+                </div>
+                <p class="hero-order-state shrink-0">
+                  <span class="hero-order-waiting text-muted group-not-data-[state=waiting]/order:hidden">Waiting</span>
+                  <span class="hero-order-current font-medium text-strong group-not-data-[state=current]/order:hidden">Packing</span>
+                  <span class="hero-order-done flex items-center gap-tight font-medium text-success group-not-data-[state=done]/order:hidden">
+                    <?php component('icon', ['name' => 'check', 'size' => 'sm', 'class' => 'hero-order-icon']); ?>
+                    <?= e($order['packed']); ?>
+                  </span>
+                </p>
+              </li>
+            <?php endforeach; ?>
+          </ol>
+          <div class="hero-bench flex flex-col gap-item overflow-hidden p-container lg:col-span-5 lg:p-container-lg">
+            <div class="hero-bench-orders grid grow items-center">
+              <?php foreach ($shop['orders'] as $index => $order): ?>
+                <div class="hero-parcel col-start-1 row-start-1 grid content-start gap-item js-hero-packing-parcel"<?= attributes(['hidden' => $index > 0]); ?>>
+                  <?php // --rim is the height of the front. The products stand behind it, and sink when the order is packed. The box is
+                  // larger where a tall screen has room for it. ?>
+                  <div class="hero-box relative mx-auto h-50 w-64 [--rim:6.5rem] forced-color-adjust-none xl:[@media(min-height:50rem)]:[zoom:1.4] js-hero-packing-box" aria-hidden="true">
+                    <span class="hero-box-back absolute inset-x-2 bottom-[calc(var(--rim)-0.25rem)] h-3 bg-[#8a6236]"></span>
+                    <span class="hero-box-items absolute inset-x-0 -top-10 bottom-0 overflow-hidden">
+                      <?php foreach ($order['items'] as $position => $key): ?>
+                        <?php $item = $shop['stock'][$key]; ?>
+                        <img
+                          class="hero-box-item absolute max-w-none -translate-x-1/2 js-hero-packing-item"
+                          style="<?= e('left: ' . $box_places[count($order['items'])][$position] . '%; width: ' . $item['size'] . 'rem; top: calc(100% - var(--rim) - 4.25rem - ' . $item['size'] * $item['top'] / 100 . 'rem)'); ?>"
+                          src="<?= e(asset('samples/homeware/' . $item['image'] . '.webp')); ?>"
+                          alt=""
+                          width="1200"
+                          height="1200"
+                        >
+                      <?php endforeach; ?>
+                    </span>
+                    <?php // Two open flaps, then the lid that takes their place. ?>
+                    <span class="hero-box-flap absolute bottom-[calc(var(--rim)-0.125rem)] -left-8 h-5 w-10 bg-[#b98a52] [clip-path:polygon(0_0,82%_0,100%_100%,80%_100%)] js-hero-packing-flap"></span>
+                    <span class="hero-box-flap absolute -right-8 bottom-[calc(var(--rim)-0.125rem)] h-5 w-10 bg-[#b98a52] [clip-path:polygon(18%_0,100%_0,20%_100%,0_100%)] js-hero-packing-flap"></span>
+                    <span class="hero-box-lid absolute inset-x-0 bottom-(--rim) h-4 origin-bottom scale-y-0 bg-[#dcb27c] [clip-path:polygon(4%_0,96%_0,100%_100%,0_100%)] js-hero-packing-lid"></span>
+                    <span class="hero-box-front absolute inset-x-0 bottom-0 h-(--rim) rounded-b-item bg-[#c99a63]">
+                      <span class="hero-box-tape absolute top-0 left-1/2 h-8 w-9 -translate-x-1/2 bg-[#e9cfa6]"></span>
+                      <span class="hero-box-label absolute right-3 bottom-3 grid rounded-item bg-white px-related py-tight text-left text-sm text-zinc-900">
+                        <span class="hero-box-name font-semibold"><?= e($order['name']); ?></span>
+                        <span class="hero-box-number tabular-nums"><?= e((string) $order['number']); ?></span>
+                      </span>
+                    </span>
+                  </div>
+                  <div class="hero-parcel-text grid gap-tight text-center">
+                    <p class="hero-parcel-title text-card-title text-strong">Order <?= e((string) $order['number']); ?> for <?= e($order['name']); ?></p>
+                    <p class="hero-parcel-items"><?= e($order['text']); ?></p>
+                  </div>
+                </div>
+              <?php endforeach; ?>
+              <?php // After the last order: one closed box per order. ?>
+              <div class="hero-packed col-start-1 row-start-1 grid content-end gap-item text-center js-hero-packing-end" hidden>
+                <div class="hero-packed-boxes mx-auto grid w-full max-w-80 grid-cols-4 gap-related forced-color-adjust-none" aria-hidden="true">
+                  <?php foreach ($shop['orders'] as $order): ?>
+                    <span class="hero-packed-box relative grid h-20 content-end rounded-b-item border-t-4 border-[#dcb27c] bg-[#c99a63] p-1.5 js-hero-packing-small">
+                      <span class="hero-packed-tape absolute top-0 left-1/2 h-4 w-3.5 -translate-x-1/2 bg-[#e9cfa6]"></span>
+                      <span class="hero-packed-name rounded-item bg-white text-sm font-medium text-zinc-900"><?= e($order['name']); ?></span>
+                    </span>
+                  <?php endforeach; ?>
+                </div>
+                <div class="hero-packed-text grid gap-tight js-hero-packing-end-text">
+                  <p class="hero-packed-title text-content-title text-strong">All packed by <?= e($shop['orders'][$order_count - 1]['packed']); ?></p>
+                  <p class="hero-packed-detail">The driver comes at 12:00. Go and have lunch.</p>
+                </div>
+              </div>
+            </div>
+            <div class="hero-bench-actions grid noscript:hidden">
+              <?php component('button', ['label' => 'Pack Order', 'size' => 'lg', 'variant' => 'dark', 'class' => 'hero-pack-button w-full js-hero-packing-pack']); ?>
+              <?php component('button', ['label' => 'Pack Them Again', 'size' => 'lg', 'variant' => 'secondary', 'class' => 'hero-reset-button w-full js-hero-packing-reset', 'attributes' => ['hidden' => true]]); ?>
+            </div>
+            <p class="hero-bench-status sr-only js-hero-packing-status" role="status"></p>
+          </div>
+          <div class="hero-stock grid content-start border-border p-container max-lg:order-3 max-lg:border-t lg:col-span-3 lg:border-l lg:p-container-lg">
+            <p class="hero-stock-title pb-related text-group-title text-strong">In stock</p>
+            <ul class="hero-stock-list divide-y divide-border" role="list">
+              <?php foreach ($shop['stock'] as $key => $item): ?>
+                <li class="hero-stock-item group/stock flex items-center justify-between gap-item py-inset js-hero-packing-stock" data-key="<?= e($key); ?>" data-count="<?= e((string) $item['count']); ?>">
+                  <span class="hero-stock-name grid">
+                    <?= e($item['name']); ?>
+                    <span class="hero-stock-low text-hint font-medium text-warning group-not-data-low/stock:hidden">Running low</span>
+                  </span>
+                  <span class="hero-stock-count min-w-8 rounded-item px-tight text-right text-card-title text-strong tabular-nums js-hero-packing-count"><?= e((string) $item['count']); ?></span>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
         </div>
       </div>
     </div>

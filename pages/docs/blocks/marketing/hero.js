@@ -1,4 +1,4 @@
-// Runs the Hero block: the product, cover, before and after, shop the room, booking, lead form, and finder views.
+// Runs the Hero block: the product, cover, before and after, shop the room, interface, booking, lead form and finder views.
 // The other views need no JavaScript.
 // Product: .js-hero-show around everything, with -pick on each input, -stage for swipes, and -color, -props, -word, -picture
 // and -text on the parts of each product, in the order of the inputs. CSS shows the chosen product. This only adds the movement.
@@ -7,6 +7,9 @@
 // Before and after: .js-hero-change around a Comparison. The divider moves once as the page opens, so people see that it can.
 // Shop the room: .js-hero-room around everything, with -form, -submit (its button), -status and a -choose button in each
 // popover, in the order of the checkboxes. The checkboxes hold the choice. Nothing is sent: it ends with a toast.
+// Interface: .js-hero-packing around everything, with data-low. An -order per order, with data-state, data-items and
+// data-packed, and a -parcel in the same order, with -box, -item, -flap and -lid inside. Then -stock with data-key and
+// data-count, -count inside it, -pack, -status, -end with a -small box per order and its -end-text, and -reset.
 // Booking: .js-hero-booking around everything, with -form, -day on each day, -slots around the times of each day, in the order
 // of the days, -slot on each time, -submit, -status, -done for the answer, -when for the chosen time and -change.
 // CSS shows the times of the chosen day. This keeps a free time chosen and names it on the button. Nothing is sent.
@@ -24,6 +27,7 @@ const DIM_LEVEL = 10;
 const HINT_MS = 1600;
 const HINT_DELAY = 500;
 const HINT_DISTANCE = 14;
+const SINK_DISTANCE = "5rem";
 const SHELF_SIZE = 3;
 const STATUS_DELAY = 500;
 const SMALL_WORDS = new Set(["a", "an", "and", "for", "i", "in", "me", "my", "need", "of", "some", "the", "to", "want", "with"]);
@@ -200,6 +204,103 @@ function init_room(root) {
   });
   // The browser may have kept the choice after a reload.
   update();
+}
+
+function init_packing(root) {
+  const find = (name) => root.querySelector(`.js-hero-packing-${name}`);
+  const find_all = (name, parent = root) => [...parent.querySelectorAll(`.js-hero-packing-${name}`)];
+  const orders = find_all("order");
+  const parcels = find_all("parcel");
+  const stock = find_all("stock").map((element) => ({
+    element,
+    key: element.dataset.key,
+    start: Number(element.dataset.count),
+    count: element.querySelector(".js-hero-packing-count"),
+  }));
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+  let is_busy = false;
+
+  // Ends at once when people prefer less motion.
+  const play = (elements, frames, duration, step = 0) => Promise.all(elements.map((element, index) => (
+    element.animate(frames, {
+      duration: reduced.matches ? 0 : duration,
+      delay: reduced.matches ? 0 : index * step,
+      easing: EASE_MOVE,
+      fill: "both",
+    }).finished
+  )));
+
+  const set_count = (item, value) => {
+    item.element.dataset.count = value;
+    item.count.textContent = value;
+    item.element.toggleAttribute("data-low", value <= Number(root.dataset.low));
+  };
+
+  const take_from_stock = (keys) => {
+    stock.filter(({ key }) => keys.includes(key)).forEach((item) => {
+      set_count(item, Number(item.element.dataset.count) - keys.filter((key) => key === item.key).length);
+      if (!reduced.matches) item.count.animate([{ backgroundColor: "#f5b83d" }, {}], { duration: 1200, easing: "ease-out" });
+    });
+  };
+
+  const show_progress = () => {
+    root.querySelector(".js-progress").dispatchEvent(new CustomEvent("progress-set", {
+      bubbles: true,
+      detail: { value: current, value_text: `${current} of ${orders.length} packed` },
+    }));
+  };
+
+  const show = () => {
+    const is_end = current === orders.length;
+    orders.forEach((order, index) => {
+      order.dataset.state = index < current ? "done" : index === current ? "current" : "waiting";
+    });
+    parcels.forEach((parcel, index) => { parcel.hidden = index !== current; });
+    find("end").hidden = !is_end;
+    find("pack").hidden = is_end;
+    find("reset").hidden = !is_end;
+    show_progress();
+  };
+
+  const pack = async () => {
+    if (is_busy || current === orders.length) return;
+    is_busy = true;
+    const { name, items } = orders[current].dataset;
+    const parcel = parcels[current];
+    const box = find_all("box", parcel);
+
+    await play(find_all("item", parcel), [{}, { transform: `translateY(${SINK_DISTANCE})` }], 320, 70);
+    take_from_stock(items.split(" "));
+    play(find_all("flap", parcel), [{}, { transform: "scaleX(0)" }], 160);
+    await play(find_all("lid", parcel), [{}, { transform: "scaleY(1)", scale: "1" }], 200);
+    await play(box, [{}, { transform: "translateX(60%)", opacity: 0 }], 260);
+
+    current += 1;
+    show();
+    const next = orders[current]?.dataset.name;
+    if (next) {
+      find("status").textContent = `${name} is packed. Next: ${next}.`;
+      play(find_all("box", parcels[current]), [{ transform: "translateX(-40%)", opacity: 0 }, {}], 320);
+    } else {
+      find("status").textContent = find("end-text").innerText.replace(/\s+/g, " ");
+      play(find_all("small"), [{ transform: "translateY(-1.5rem)", opacity: 0 }, {}], 320, 70);
+      find("reset").focus({ preventScroll: true });
+    }
+    is_busy = false;
+  };
+
+  const reset = () => {
+    parcels.forEach((parcel) => parcel.getAnimations({ subtree: true }).forEach((animation) => animation.cancel()));
+    stock.forEach((item) => set_count(item, item.start));
+    current = 0;
+    show();
+    find("status").textContent = `${orders.length} orders to pack. First: ${orders[0].dataset.name}.`;
+    find("pack").focus({ preventScroll: true });
+  };
+
+  find("pack").addEventListener("click", pack);
+  find("reset").addEventListener("click", reset);
 }
 
 function init_booking(root) {
@@ -418,6 +519,7 @@ export function init_heroes() {
   document.querySelectorAll(".js-hero-dimmer").forEach(init_dimmer);
   document.querySelectorAll(".js-hero-change").forEach(init_change);
   document.querySelectorAll(".js-hero-room").forEach(init_room);
+  document.querySelectorAll(".js-hero-packing").forEach(init_packing);
   document.querySelectorAll(".js-hero-booking").forEach(init_booking);
   document.querySelectorAll(".js-hero-lead").forEach(init_lead);
   document.querySelectorAll(".js-hero-finder").forEach(init_finder);

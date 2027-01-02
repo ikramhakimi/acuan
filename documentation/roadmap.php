@@ -328,8 +328,8 @@ return [
         'status' => 'active',
         'link'   => 'docs/blocks/marketing/hero',
         'detail' => 'The opening of a home or campaign page. Ten views: split, cover, product, before and after, '
-          . 'shop the room, interface, booking, stages, lead form and finder. All but interface are ready to '
-          . 'review. It follows, with panels and people views.',
+          . 'shop the room, interface, booking, stages, lead form and finder. All are ready to review. '
+          . 'Panels and people views follow.',
         'work'   => [
           'Design one strong idea, not a card made larger',
           'Keep large type and section spacing local to the block',
@@ -338,7 +338,7 @@ return [
           'Switch between products by click, swipe or keyboard, and change the whole screen, in the product view',
           'Drag between a room before and after the work, with its time and price, in the before and after view',
           'Choose products in a picture or in a bar, and add some or all of them, in the shop the room view',
-          'Show a real part of the product in the interface view',
+          'Pack real orders and watch the stock change in the interface view',
           'Choose one of the next seven days and a free time in the booking view',
           'Follow one room through four days of work in the stages view',
           'Show a price that follows each answer of a short form in the lead form view',
