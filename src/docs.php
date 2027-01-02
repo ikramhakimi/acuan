@@ -527,6 +527,33 @@ function block_groups(): array
             'toast' => 'Once in the layout. It confirms that products were added in the shop the room view.',
           ],
         ],
+        'page-header' => [
+          'title'       => 'Page header',
+          'description' => 'Names the page and shows where it sits in the site, with room for the content below.',
+          'views'       => [
+            'simple'   => ['Simple view', 'A breadcrumb, the page title and one sentence.'],
+            'split'    => ['Split view', 'A very large title and a picture, beside a list of services. The picture follows the list.'],
+            'cover'    => ['Cover view', 'The title on the empty wall of a wide picture.'],
+            'people'   => ['People view', 'The team stands in front of a very large title. Each person shows a name and role.'],
+            'contact'  => ['Contact view', 'When the shop is open, and the best way to reach it now. Light by day, dark when closed.'],
+            'category' => ['Category view', 'One product per category on a shelf. Color shows the current one.'],
+            'room'     => ['Room view', 'One room at a time. The wall, text and action follow the choice.'],
+            'search'   => ['Search view', 'A large search field on a dark color, with the questions people ask most.'],
+          ],
+          'use'         => [
+            'Start with simple for most public pages. Make the title the h1 on the page.',
+            'Use split for Services or About when one action matters, such as checking prices.',
+            'Use cover for About or Projects when a picture of the place or the work sets the scene.',
+            'Use people above the team list and contact above a form. Set the hours in the shop’s time zone.',
+            'Use category above Product listing. Keep the filters with the results.',
+            'Use room for collections that belong to a place, with three to six rooms.',
+            'Use search for Help, when people arrive with a question. Only one Finder on a page can use the shortcut.',
+          ],
+          'avoid'       => [
+            'For the home page, use Hero to introduce the offer.',
+            'For an application, use the dashboard page header.',
+          ],
+        ],
         'features' => [
           'title'       => 'Features',
           'description' => 'What a product or service does, shown with pictures or real parts of the interface.',

@@ -347,18 +347,21 @@ return [
       [
         'code'   => 'BLOCK-029',
         'title'  => 'Page header',
-        'status' => 'planned',
+        'status' => 'active',
+        'link'   => 'docs/blocks/marketing/page-header',
         'detail' => 'The top of every page except the home page. It says where people are and leads into the content, so it '
-          . 'stays shorter than a Hero. Six views first: simple, split, cover, people, contact and category. Search, '
-          . 'stats, article and document views can follow.',
+          . 'stays shorter than a Hero. The simple, split, cover, people, contact, category, room and search '
+          . 'views are ready to review. Stats, article, document, glow and project views can follow.',
         'work'   => [
           'Keep the start of the content in the first screen',
           'Show the place in the site with Breadcrumb, one h1 and one sentence, in the simple view',
-          'Put a large title beside the text and action in the split view',
-          'Lay the title over a low, wide picture in the cover view',
-          'Introduce the team with their faces in the people view',
-          'Give the phone number, email and opening hours, and say if the shop is open now, in the contact view',
-          'Link to each subcategory with a picture, and count the products, in the category view',
+          'Put a very large title beside a list of services, with a picture that follows the list, in the split view',
+          'Lay the title on the empty wall of a wide picture in the cover view',
+          'Stand the team in front of a large title, with a name and role for each person, in the people view',
+          'Say when the shop is open, and put the phone first by day and the email first when closed, in the contact view',
+          'Put one product per category on a shelf, color the current one and count the products, in the category view',
+          'Change the wall, text and action with the chosen room, in the room view',
+          'Open Finder from a large field and link to common questions, in the search view',
         ],
       ],
       [
