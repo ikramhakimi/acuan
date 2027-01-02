@@ -539,6 +539,20 @@ return [
         ],
       ],
       [
+        'code'   => 'BLOCK-032',
+        'title'  => 'Overview',
+        'status' => 'active',
+        'link'   => 'docs/blocks/marketing/overview',
+        'detail' => 'One story about one place, service or product, in tiles to read or try, with one main action. Three '
+          . 'views: place, visit and process. Ready to review. The story and launch views can follow.',
+        'work'   => [
+          'Choose a room on a floor plan to see its picture and its sun, in the place view',
+          'Change the sky, the picture and the booking with the chosen time, in the visit view',
+          'Build a drawn lamp in four steps and switch it on, in the process view',
+          'Run every choice with native inputs and CSS, and tell screen readers what changed',
+        ],
+      ],
+      [
         'code'   => 'BLOCK-027',
         'title'  => 'Announcement bar',
         'status' => 'done',

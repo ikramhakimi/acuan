@@ -614,6 +614,26 @@ function block_groups(): array
             'People compare plans with the same parts. Use a table, so the differences line up.',
           ],
         ],
+        'overview' => [
+          'title'       => 'Overview',
+          'description' => 'One story about a place, a service or a product, in a bento grid of tiles to read or try.',
+          'views'       => [
+            'place'   => ['Place view', 'Choose a room on the floor plan to see its picture and when the sun is in it.'],
+            'visit'   => ['Visit view', 'Choose a time to change the sky and see what happens in the workshop, beside the price and the way there.'],
+            'process' => ['Process view', 'Choose a step to add a part to a drawn lamp. The last one switches it on.'],
+          ],
+          'use'         => [
+            'One place, service or product has more to tell than a title and a picture, and leads to one main action.',
+            'Use the place view when people choose a room or an area, such as in a showroom, hotel, clinic or coworking space.',
+            'Use the visit view when the time of day changes what people see, such as in a workshop, school or resort.',
+            'Use the process view for work in three or four steps that build on each other, such as a repair, a dental crown or a campaign.',
+          ],
+          'avoid'       => [
+            'Each tile opens another page. Use Highlights.',
+            'You want to explain what a product does. Use Features.',
+            'People compare services or prices. Use Services.',
+          ],
+        ],
         'footer' => [
           'title'       => 'Footer',
           'description' => 'The end of every page, with links, contact details and legal text.',
