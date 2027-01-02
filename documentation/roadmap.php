@@ -325,11 +325,62 @@ return [
       [
         'code'   => 'BLOCK-002',
         'title'  => 'Hero',
-        'status' => 'planned',
-        'detail' => 'The first Marketing block, and the opening of the landing page.',
+        'status' => 'active',
+        'link'   => 'docs/blocks/marketing/hero',
+        'detail' => 'The opening of a home or campaign page. Seven views: split, cover, video, product, interface, '
+          . 'booking and glow. Ready to review. Lead form, slides, collage and app views can follow.',
         'work'   => [
           'Design one strong idea, not a card made larger',
           'Keep large type and section spacing local to the block',
+          'Put the offer beside a picture, with customers and their rating, in the split view',
+          'Lay the title over a wide picture in the cover view, and over a video that people can pause in the video view',
+          'Set the product name behind the product, and follow the chosen color, in the product view',
+          'Show a real part of the product in the interface view',
+          'Choose a service, a day and a time in the booking view',
+          'Let type and moving light carry the glow view',
+          'Keep the title and main action in the first screen on phones',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-029',
+        'title'  => 'Page header',
+        'status' => 'planned',
+        'detail' => 'The top of every page except the home page. It says where people are and leads into the content, so it '
+          . 'stays shorter than a Hero. Six views first: simple, split, cover, people, contact and category. Search, '
+          . 'stats, article and document views can follow.',
+        'work'   => [
+          'Keep the start of the content in the first screen',
+          'Show the place in the site with Breadcrumb, one h1 and one sentence, in the simple view',
+          'Put a large title beside the text and action in the split view',
+          'Lay the title over a low, wide picture in the cover view',
+          'Introduce the team with their faces in the people view',
+          'Give the phone number, email and opening hours, and say if the shop is open now, in the contact view',
+          'Link to each subcategory with a picture, and count the products, in the category view',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-030',
+        'title'  => 'Team',
+        'status' => 'planned',
+        'detail' => 'The people behind a company, for an Our Team or About page. It follows a Page header.',
+        'work'   => [
+          'Show the name, role and picture of each person, and initials without a picture',
+          'Group people by department when the team is large',
+          'Open a short biography without leaving the page',
+          'Link to open positions',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-031',
+        'title'  => 'Contact',
+        'status' => 'planned',
+        'detail' => 'Ways to reach a company, for a Contact Us page. It follows a Page header.',
+        'work'   => [
+          'Put a short form beside the other ways to reach the company',
+          'Say what happens after the form is sent, and when a reply comes',
+          'Send each subject to the right team',
+          'Show each location with its address, opening hours and directions',
+          'Check the fields, and keep what people wrote after an error',
         ],
       ],
       [
