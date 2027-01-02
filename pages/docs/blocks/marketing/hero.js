@@ -1,4 +1,4 @@
-// Runs the Hero block: the product, cover, before and after, shop the room, booking, and lead form views.
+// Runs the Hero block: the product, cover, before and after, shop the room, booking, lead form, and finder views.
 // The other views need no JavaScript.
 // Product: .js-hero-show around everything, with -pick on each input, -stage for swipes, and -color, -props, -word, -picture
 // and -text on the parts of each product, in the order of the inputs. CSS shows the chosen product. This only adds the movement.
@@ -12,6 +12,10 @@
 // CSS shows the times of the chosen day. This keeps a free time chosen and names it on the button. Nothing is sent.
 // Lead form: .js-hero-lead around everything, with the prices in data-prices, -piece, -price, -status, -blade (the tape
 // measure), -form around a Stepper, -done for the answer, -name, -email and -change. Nothing is sent.
+// Finder: .js-hero-finder around everything, with -form, -input, -suggestion, -count, -status (for screen readers), -products
+// and a -product per result, with data-search, data-keywords and data-wall. It searches only the products in the page.
+import { normalize } from "../../../../components/combobox/combobox.js";
+
 const SHOW_MS = 600;
 const EASE_MOVE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const SWIPE_DISTANCE = 48;
@@ -20,6 +24,9 @@ const DIM_LEVEL = 10;
 const HINT_MS = 1600;
 const HINT_DELAY = 500;
 const HINT_DISTANCE = 14;
+const SHELF_SIZE = 3;
+const STATUS_DELAY = 500;
+const SMALL_WORDS = new Set(["a", "an", "and", "for", "i", "in", "me", "my", "need", "of", "some", "the", "to", "want", "with"]);
 
 function init_show(root) {
   const find = (name) => [...root.querySelectorAll(`.js-hero-show-${name}`)];
@@ -300,6 +307,112 @@ function init_lead(root) {
   show_price();
 }
 
+function init_finder(root) {
+  const find = (name) => root.querySelector(`.js-hero-finder-${name}`);
+  const input = find("input");
+  const list = find("products");
+  const suggestions = [...root.querySelectorAll(".js-hero-finder-suggestion")];
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const get_words = (text) => normalize(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const products = [...root.querySelectorAll(".js-hero-finder-product")].map((element) => ({
+    element,
+    names: get_words(element.dataset.search),
+    keywords: get_words(element.dataset.keywords),
+  }));
+  let shown = products.slice(0, SHELF_SIZE);
+  let status_timer = 0;
+
+  // "lamps" also finds "lamp".
+  const has = (words, word) => {
+    const single = word.length > 3 ? word.replace(/s$/, "") : word;
+    return words.some((item) => item.startsWith(single));
+  };
+
+  // Keeps the products that match the most words. A word in the name counts more than one in the keywords.
+  const search = (words) => {
+    const scored = products.map((product) => {
+      const in_name = words.filter((word) => has(product.names, word)).length;
+      const in_all = words.filter((word) => has(product.names, word) || has(product.keywords, word)).length;
+      return { product, in_name, in_all };
+    });
+    const best = Math.max(...scored.map(({ in_all }) => in_all));
+    if (best === 0) return [];
+
+    return scored
+      .filter(({ in_all }) => in_all === best)
+      .sort((first, second) => second.in_name - first.in_name)
+      .map(({ product }) => product);
+  };
+
+  // A product that stays slides to its new place. A new one is put down on the shelf.
+  const fill_shelf = (next) => {
+    const is_same = next.length === shown.length && next.every((product, index) => product === shown[index]);
+    if (is_same) return;
+
+    const places = new Map(shown.map(({ element }) => [element, element.getBoundingClientRect().left]));
+    products.forEach(({ element }) => {
+      element.getAnimations().forEach((animation) => animation.cancel());
+      element.hidden = true;
+    });
+    next.forEach(({ element }) => {
+      element.hidden = false;
+      list.append(element);
+    });
+    shown = next;
+    root.style.setProperty("--hero-wall", next[0].element.dataset.wall);
+    if (reduced.matches) return;
+
+    next.forEach(({ element }, index) => {
+      const from = places.get(element);
+      const start = from === undefined
+        ? { translate: "0 -2rem", opacity: 0 }
+        : { translate: `${from - element.getBoundingClientRect().left}px 0` };
+      element.animate([start, { translate: "0 0" }], {
+        duration: SHOW_MS / 1.5,
+        delay: from === undefined ? index * 60 : 0,
+        easing: EASE_MOVE,
+        fill: "backwards",
+      });
+    });
+  };
+
+  const update = () => {
+    const query = input.value.trim();
+    const words = get_words(query).filter((word) => !SMALL_WORDS.has(word));
+    const matches = words.length > 0 ? search(words) : [];
+    const more = matches.length > SHELF_SIZE ? `, showing ${SHELF_SIZE}` : "";
+    let text = root.dataset.loved;
+    if (matches.length > 0) text = `${matches.length} for “${query}”${more}`;
+    else if (words.length > 0) text = `Nothing for “${query}” yet. ${root.dataset.loved}:`;
+
+    fill_shelf(matches.length > 0 ? matches.slice(0, SHELF_SIZE) : products.slice(0, SHELF_SIZE));
+    find("count").textContent = text;
+    suggestions.forEach((button) => {
+      button.setAttribute("aria-pressed", String(normalize(button.textContent) === normalize(query)));
+    });
+
+    // Waits for a pause, so screen readers do not interrupt each letter.
+    clearTimeout(status_timer);
+    status_timer = setTimeout(() => { find("status").textContent = query === "" ? "" : text; }, STATUS_DELAY);
+  };
+
+  input.addEventListener("input", update);
+  suggestions.forEach((button) => button.addEventListener("click", () => {
+    // A second click clears the search.
+    input.value = button.getAttribute("aria-pressed") === "true" ? "" : button.textContent.trim();
+    update();
+  }));
+
+  // The results are there already, so sending the form moves to the first one.
+  find("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    shown[0].element.querySelector("a").focus();
+  });
+
+  // The browser can restore an earlier search when people come back to the page.
+  if (input.value !== "") update();
+}
+
 export function init_heroes() {
   document.querySelectorAll(".js-hero-show").forEach(init_show);
   document.querySelectorAll(".js-hero-dimmer").forEach(init_dimmer);
@@ -307,4 +420,5 @@ export function init_heroes() {
   document.querySelectorAll(".js-hero-room").forEach(init_room);
   document.querySelectorAll(".js-hero-booking").forEach(init_booking);
   document.querySelectorAll(".js-hero-lead").forEach(init_lead);
+  document.querySelectorAll(".js-hero-finder").forEach(init_finder);
 }

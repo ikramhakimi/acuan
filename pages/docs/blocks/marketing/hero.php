@@ -20,17 +20,18 @@
  *                       the days to choose from and what happens on that day. The strip never covers the room.
  *            lead-form: Section > title on the wall of a workshop, beside a price that follows the answers of a short form
  *                       (stepper component). A tape measure shows the width. The answer takes the place of the form.
- *            glow:      Section > dark room with moving light (glow component), a very large title, and three facts.
+ *            finder:    Section > title as a question, a large search field with suggestions, then a shelf with the three
+ *                       best matches. The wall takes the color of the first one. The shelf is never empty.
  * Data:      $view and $heroes, one title, text and action per view. The data of a single view is under a comment with its
  *            name. person is a key of the sample people: replace sample_person() with your own name and picture. Delete
  *            what you do not use.
  * Layout:    The title is an h2, because the library adds its own h1. Make it the h1 on a real page.
  * Behavior:  hero.js, beside this file, moves the products, dims the lamp, shows that the divider moves,
- *            adds up the chosen products, works out the price and answers the two forms. Load it in
+ *            adds up the chosen products, works out the price, answers the two forms and searches the shelf. Load it in
  *            scripts/app.js. Nothing is sent: give each form an action of your own. The products are native inputs, so choosing one works without it.
  */
 
-// split, cover, product, before-after, shop-room, interface, booking, stages, lead-form or glow.
+// split, cover, product, before-after, shop-room, interface, booking, stages, lead-form or finder.
 $view = $view ?? 'split';
 
 // Sample content. Replace it with your own, and use only numbers that are true.
@@ -89,10 +90,10 @@ $heroes = [
     'text'  => 'Three short steps. We come to measure only when you like the number.',
     'proof' => '4.9 from 312 finished homes',
   ],
-  'glow'      => [
-    'title'  => 'Evenings deserve better light',
-    'text'   => 'Warm lamps for the hours after dinner.',
-    'action' => ['label' => 'Shop Table Lamps', 'href' => '#hero'],
+  'finder'    => [
+    // The middle part has a lighter color.
+    'title' => ['What does ', 'the room', ' need?'],
+    'text'  => 'Say it in your own words. Everything here is in stock.',
   ],
 ];
 $hero   = $heroes[$view];
@@ -386,11 +387,26 @@ $lead = [
   'start'   => ['piece' => 'shelves', 'wood' => 'oak', 'width' => 180],
 ];
 
-// Glow view: three short facts.
-$facts = [
-  ['label' => 'Warm by default', 'text' => '2,700 K, the color of a candle'],
-  ['label' => 'Made to be repaired', 'text' => 'Every part is for sale'],
-  ['label' => 'Yours to try', 'text' => 'Free returns for 30 days'],
+// Finder view: the first three products show first, and when nothing matches. keywords are other words that people use,
+// with every word of the suggestions. hero.js searches only this list. For a large shop, search on your server.
+// wall needs white text at 4.5:1. floor is the bottom of the product in its picture, in percent from the top, scale makes
+// all products about the same size, and lift raises one that hangs on the wall, in percent of the shelf height.
+$finder = [
+  'action'      => '',
+  'suggestions' => ['Softer light', 'Less clutter', 'Breakfast for two', 'An empty corner'],
+  'loved'       => 'Most loved this month',
+  'products'    => [
+    ['name' => 'Dome lamp in clay', 'detail' => 'Dims to candlelight', 'price' => '$84', 'image' => 'dome-table-lamp-clay', 'keywords' => 'softer soft light evening reading bedside warm orange', 'wall' => '#34506b', 'floor' => 85, 'scale' => 1.25],
+    ['name' => 'Round stool', 'detail' => 'A seat or a side table', 'price' => '$120', 'image' => 'round-stool', 'keywords' => 'sit seat chair table small empty corner bedside white', 'wall' => '#8a4a2f', 'floor' => 79, 'scale' => 1.2],
+    ['name' => 'Deep bowl', 'detail' => 'Salad, fruit or keys', 'price' => '$32', 'image' => 'deep-bowl', 'keywords' => 'breakfast two kitchen dinner fruit keys less clutter tidy white', 'wall' => '#3f5f4e', 'floor' => 72, 'scale' => 1],
+    ['name' => 'Dome lamp in sage', 'detail' => 'Dims to candlelight', 'price' => '$84', 'image' => 'dome-table-lamp-sage', 'keywords' => 'softer soft light evening reading bedside green', 'wall' => '#6a3d4f', 'floor' => 85, 'scale' => 1.25],
+    ['name' => 'Dome lamp in white', 'detail' => 'Dims to candlelight', 'price' => '$79', 'image' => 'dome-table-lamp', 'keywords' => 'softer soft light evening reading bedside empty corner', 'wall' => '#34506b', 'floor' => 85, 'scale' => 1.25],
+    ['name' => 'Dome lamp in slate', 'detail' => 'Dims to candlelight', 'price' => '$84', 'image' => 'dome-table-lamp-slate', 'keywords' => 'softer soft light evening reading bedside blue', 'wall' => '#8a4a2f', 'floor' => 85, 'scale' => 1.25],
+    ['name' => 'Wall shelves', 'detail' => 'A pair, 90 cm wide', 'price' => '$140', 'image' => 'wall-shelves', 'keywords' => 'less clutter tidy storage shelf books white', 'wall' => '#6a3d4f', 'floor' => 84, 'scale' => 0.6, 'lift' => 28],
+    ['name' => 'Storage canister', 'detail' => 'Keeps coffee fresh', 'price' => '$28', 'image' => 'storage-canister', 'keywords' => 'less clutter tidy jar coffee tea breakfast two kitchen white', 'wall' => '#8a4a2f', 'floor' => 87, 'scale' => 1.1],
+    ['name' => 'Straight mug', 'detail' => 'Holds 350 ml', 'price' => '$18', 'image' => 'straight-sided-mug', 'keywords' => 'breakfast two cup coffee tea kitchen white', 'wall' => '#3f5f4e', 'floor' => 75, 'scale' => 1],
+    ['name' => 'Rounded vase', 'detail' => 'For one tall branch', 'price' => '$38', 'image' => 'rounded-vase', 'keywords' => 'empty corner flowers plant decoration gift white', 'wall' => '#34506b', 'floor' => 83, 'scale' => 1.15],
+  ],
 ];
 
 // Parts move in once as the page opens, with CSS only. The title is never held back by a script.
@@ -1329,28 +1345,92 @@ $section_class = 'hero relative w-full overflow-x-clip text-base text-body';
     </div>
   </section>
 
-<?php else: ?>
-  <section class="<?= e($section_class); ?>" id="hero" aria-labelledby="hero-title">
-    <?php ob_start(); ?>
-    <div class="hero-main mx-auto flex w-full max-w-wide flex-col justify-between gap-page-y px-gutter pt-page-y pb-section lg:min-h-[min(54rem,92svh)]">
-      <?php // Much larger than the type scale: here the words are the picture. ?>
-      <h2 class="<?= e('hero-title text-[clamp(3.5rem,11.5vw,10.5rem)] leading-[0.94] font-semibold tracking-tighter text-balance ' . $enter); ?>" id="hero-title"><?= e($hero['title']); ?></h2>
-      <div class="<?= e('hero-details grid gap-section delay-100 ' . $enter); ?>">
-        <div class="hero-offer flex flex-wrap items-center gap-group">
-          <?php component('button', $hero['action'] + ['size' => 'lg', 'variant' => 'secondary', 'class' => 'hero-button']); ?>
-          <p class="hero-lead text-xl"><?= e($hero['text']); ?></p>
-        </div>
-        <?php // The pause button of the glow is in the corner, so the last fact keeps clear of it. ?>
-        <dl class="hero-facts grid gap-item border-t border-current/25 pt-group pr-section sm:grid-cols-3 sm:gap-group">
-          <?php foreach ($facts as $fact): ?>
-            <div class="hero-fact grid content-start gap-tight">
-              <dt class="hero-fact-label text-card-title"><?= e($fact['label']); ?></dt>
-              <dd class="hero-fact-text text-on-ink-body"><?= e($fact['text']); ?></dd>
-            </div>
-          <?php endforeach; ?>
-        </dl>
+<?php elseif ($view === 'finder'): ?>
+  <section
+    class="<?= e($section_class . ' isolate flex min-h-[min(60rem,100svh)] flex-col overflow-clip bg-(--hero-wall) text-white/85 transition-colors duration-slow [--color-ring:var(--text-color-on-ink)] motion-reduce:transition-none js-hero-finder'); ?>"
+    id="hero"
+    style="--hero-wall: <?= e($finder['products'][0]['wall']); ?>"
+    data-loved="<?= e($finder['loved']); ?>"
+    aria-labelledby="hero-title"
+  >
+    <?php // Sample navigation for this preview. Delete these two lines and put your own before the section. ?>
+    <?php $bar_tone = 'dark'; ?>
+    <?php include __DIR__ . '/_hero-bar.php'; ?>
+    <div class="<?= e('hero-main mx-auto grid w-full max-w-wide grid-cols-1 justify-items-center gap-item px-gutter pt-24 text-center lg:gap-group ' . $enter); ?>">
+      <div class="hero-text grid justify-items-center gap-inset">
+        <h2 class="<?= e($title_classes . ' text-on-ink'); ?>" id="hero-title">
+          <?= e($hero['title'][0]); ?><span class="hero-title-accent whitespace-nowrap text-[#f6d3a8]"><?= e($hero['title'][1]); ?></span><?= e($hero['title'][2]); ?>
+        </h2>
+        <p class="hero-lead max-w-medium text-lg text-pretty lg:text-xl"><?= e($hero['text']); ?></p>
       </div>
+      <div class="hero-search grid w-full max-w-[36rem] grid-cols-1 gap-item">
+        <?php // Larger than an input group, because it is the main action of the page. ?>
+        <form
+          class="hero-search-form flex h-16 items-center gap-related rounded-container-lg bg-surface pr-related pl-container text-strong shadow-popover outline-ring has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-4 js-hero-finder-form"
+          role="search"
+          <?= attributes(['action' => $finder['action']]); ?>
+        >
+          <?php component('icon', ['name' => 'search', 'class' => 'hero-search-icon shrink-0 text-body']); ?>
+          <label class="hero-search-label sr-only" for="hero-search">Search the shop</label>
+          <input
+            class="hero-search-input h-full min-w-0 flex-1 bg-transparent text-xl outline-none placeholder:text-muted js-hero-finder-input"
+            id="hero-search"
+            type="search"
+            name="q"
+            placeholder="Lamp, stool"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+          <?php component('button', ['label' => 'Search', 'type' => 'submit', 'variant' => 'dark', 'size' => 'lg', 'class' => 'hero-button']); ?>
+        </form>
+        <ul class="hero-suggestions flex flex-wrap justify-center gap-related noscript:hidden" role="list" aria-label="Suggestions">
+          <?php foreach ($finder['suggestions'] as $suggestion): ?>
+            <li class="hero-suggestion">
+              <button
+                class="hero-suggestion-button h-control-md cursor-pointer rounded-control border border-white/40 px-control-x-md font-medium text-on-ink outline-ring transition-colors duration-fast hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-strong motion-reduce:transition-none pointer-coarse:h-control-lg js-hero-finder-suggestion"
+                type="button"
+                aria-pressed="false"
+              ><?= e($suggestion); ?></button>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <p class="hero-shelf-title font-medium text-on-ink js-hero-finder-count" aria-hidden="true"><?= e($finder['loved']); ?></p>
+      <p class="hero-shelf-status sr-only js-hero-finder-status" role="status"></p>
     </div>
-    <?php component('glow', ['preset' => 'ember', 'content' => ob_get_clean(), 'class' => 'hero-glow']); ?>
+    <?php // --shelf is the height above the board. The names and prices are on the board. ?>
+    <div class="<?= e('hero-shelf relative mt-auto w-full delay-100 [--shelf:9.5rem] sm:[--shelf:13rem] lg:[--shelf:min(32svh,19rem)] ' . $enter); ?>">
+      <div class="hero-shelf-board absolute inset-x-0 top-(--shelf) bottom-0 -z-10 border-t border-white/25 bg-black/25"></div>
+      <ul class="hero-products mx-auto flex max-w-page justify-center px-related pb-group lg:pb-section js-hero-finder-products" role="list" aria-label="Products">
+        <?php foreach ($finder['products'] as $index => $product): ?>
+          <li
+            class="hero-product w-1/3 max-w-72 shrink-0 js-hero-finder-product"
+            data-search="<?= e($product['name']); ?>"
+            data-keywords="<?= e($product['keywords']); ?>"
+            data-wall="<?= e($product['wall']); ?>"
+            <?= attributes(['hidden' => $index > 2]); ?>
+          >
+            <a class="hero-product-link group/product grid rounded-container text-center outline-ring focus-visible:outline-2 focus-visible:-outline-offset-2" href="#hero">
+              <span class="hero-product-media pointer-events-none relative block h-(--shelf)">
+                <img
+                  class="hero-product-picture absolute left-1/2 w-auto max-w-none -translate-x-1/2 transition-[translate] duration-normal group-hover/product:-translate-y-2 motion-reduce:transition-none"
+                  style="<?= e('height: ' . $product['scale'] * 100 . '%; bottom: ' . round(($product['lift'] ?? -2) - $product['scale'] * (100 - $product['floor']), 1) . '%'); ?>"
+                  src="<?= e(asset('samples/homeware/' . $product['image'] . '.webp')); ?>"
+                  alt=""
+                  width="<?= $product['image'] === 'wall-shelves' ? '1536' : '1200'; ?>"
+                  height="<?= $product['image'] === 'wall-shelves' ? '1024' : '1200'; ?>"
+                  <?= attributes(['loading' => $index > 2 ? 'lazy' : '']); ?>
+                >
+              </span>
+              <span class="hero-product-text grid gap-tight px-tight pt-item">
+                <span class="hero-product-name text-card-title text-balance text-on-ink group-hover/product:underline group-hover/product:underline-offset-4"><?= e($product['name']); ?></span>
+                <span class="hero-product-detail max-sm:hidden"><?= e($product['detail']); ?></span>
+                <span class="hero-product-price font-semibold text-on-ink tabular-nums"><?= e($product['price']); ?></span>
+              </span>
+            </a>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
   </section>
 <?php endif; ?>
