@@ -446,6 +446,28 @@ function block_groups(): array
             'People compare products or plans. Use a table, so the differences line up.',
           ],
         ],
+        'services' => [
+          'title'       => 'Services',
+          'description' => 'The work you do for people, with what each service costs or includes, and a way to book it.',
+          'views'       => [
+            'menu'   => ['Menu view', 'Services in groups, each with its time, price and a button to book it.'],
+            'panels' => ['Panels view', 'A row of colored panels. Choose one to open it and read about the service.'],
+            'tabs'   => ['Tabs view', 'One service at a time, with a large picture, the price and what is included.'],
+            'rows'   => ['Rows view', 'A numbered row for each service, with a picture and a link to its page.'],
+          ],
+          'use'         => [
+            'People pay for work, such as a repair, a visit or a treatment, and not only for a product.',
+            'Use the menu view when people choose by price or time, such as for a clinic, salon or workshop.',
+            'Use the panels view for four or five services that each have a good picture.',
+            'Use the tabs view for three or four services, when people ask what the price includes.',
+            'Use the rows view when each service has a page of its own.',
+          ],
+          'avoid'       => [
+            'You want to explain what one product or service does. Use Features.',
+            'There is only one service. Use CTA, with a button to book it.',
+            'People compare plans with the same parts. Use a table, so the differences line up.',
+          ],
+        ],
         'footer' => [
           'title'       => 'Footer',
           'description' => 'The end of every page, with links, contact details and legal text.',

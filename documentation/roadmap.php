@@ -438,6 +438,21 @@ return [
         ],
       ],
       [
+        'code'   => 'BLOCK-026',
+        'title'  => 'Services',
+        'status' => 'active',
+        'link'   => 'docs/blocks/marketing/services',
+        'detail' => 'Shows the work you do for people. Four of ten views are ready to review: menu, panels, tabs and rows.',
+        'work'   => [
+          'List services in groups with the time, the price and a way to book each one, in the menu view',
+          'Open one colored panel at a time, by click, touch or keyboard, in the panels view',
+          'Show what the price includes beside a large picture, in the tabs view',
+          'Make the whole row a link to the service, in the rows view',
+          'Add the slider, grid and before-after views',
+          'Add the index, sectors and fan views, with new pictures of people at work',
+        ],
+      ],
+      [
         'code'   => 'BLOCK-008',
         'title'  => 'Landing page',
         'status' => 'planned',
