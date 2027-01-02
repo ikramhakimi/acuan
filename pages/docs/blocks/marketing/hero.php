@@ -3,10 +3,15 @@
  * Block:     hero
  * Purpose:   Opens a home or campaign page with one idea and one main action. Other pages start with a shorter header.
  * Structure: split:     Section > title, offer and customers, beside a picture that reaches the edge of the screen.
- *            cover:     Section > wide, dark picture with the title in its empty half. On a phone the picture is below.
- *            video:     Section > the cover view in light colors, with a video that plays once and a button to pause it.
- *            product:   Section > the product in front of its name, then its text, colors and action. The section and the
- *                       action follow the color.
+ *            cover:     Section > dark room with the title in its empty half, and a slider that dims the lamp. On a phone
+ *                       the lamp and the slider are below the text.
+ *            product:   Section > name in very large letters, the product in front of it, then a bar with its text, the
+ *                       products to choose from and the action. The product stands on the bar. Color, name, facts
+ *                       and action all follow the choice.
+ *            before-after: Section > one room before and after the work, with a divider to drag (comparison component), the
+ *                       title over its calm half, and a card with the time and price. On a phone the room is below the text.
+ *            shop-room: Section > furnished room with a button on each product, which opens its price (popover component),
+ *                       then a bar to choose products and add them. On a phone the bar is a list below the room.
  *            interface: Section > title on a dark band, then a real part of the product that reaches over its edge.
  *            booking:   Section > title over a colored room, with a form that reaches over its edge.
  *            glow:      Section > dark room with moving light (glow component), a very large title, and three facts.
@@ -14,11 +19,12 @@
  *            name. person is a key of the sample people: replace sample_person() with your own name and picture. Delete
  *            what you do not use.
  * Layout:    The title is an h2, because the library adds its own h1. Make it the h1 on a real page.
- * Behavior:  hero.js, beside this file, plays the video and answers the booking form. Load it in scripts/app.js. Nothing is
- *            sent: give the form an action of your own. The colors are native inputs, and the parts move in with CSS.
+ * Behavior:  hero.js, beside this file, moves the products, dims the lamp, shows that the divider moves,
+ *            adds up the chosen products and answers the booking form. Load it in scripts/app.js. Nothing is
+ *            sent: give the form an action of your own. The products are native inputs, so choosing one works without it.
  */
 
-// split, cover, video, product, interface, booking or glow.
+// split, cover, product, before-after, shop-room, interface, booking or glow.
 $view = $view ?? 'split';
 
 // Sample content. Replace it with your own, and use only numbers that are true.
@@ -30,22 +36,27 @@ $heroes = [
     'second' => ['label' => 'Visit the Showroom', 'href' => '#hero'],
   ],
   'cover'     => [
-    'title'  => 'Leave one light on',
-    'text'   => 'The Dome lamp dims with one touch, and stays cool enough to move.',
-    'action' => ['label' => 'Shop the Dome Lamp', 'href' => '#hero'],
-    'note'   => 'From $64. Free returns for 30 days.',
+    // The middle part has the color of the lamp.
+    'title'  => ['One touch, and the ', 'evening', ' starts'],
+    'text'   => 'The Dome lamp goes from reading light to candlelight, and stays cool enough to move.',
+    'action' => ['label' => 'Shop the Dome, $84', 'href' => '#hero'],
+    'proof'  => '4.8 from 1,284 reviews',
+    'note'   => 'Free returns for 30 days',
   ],
-  'video'     => [
-    'title'  => 'The last thing the room needed',
-    'text'   => 'One small lamp, and the whole room feels finished.',
-    'action' => ['label' => 'Shop the Dome Lamp', 'href' => '#hero'],
-    'note'   => 'From $64. Free returns for 30 days.',
+  'product'   => ['proof' => '4.8 from 1,284 reviews'],
+  'before-after' => [
+    // The middle part is marked.
+    'title'  => ['Your living room, finished in ', '9 days', ''],
+    'text'   => 'One team paints, lays the floor and brings the furniture. You keep the key, and get the room back.',
+    'action' => ['label' => 'Get a Fixed Price', 'href' => '#hero'],
+    'proof'  => '4.9 from 312 finished rooms',
+    'note'   => 'You pay when it is done',
   ],
-  'product'   => [
-    'title'  => 'Dome',
-    'lead'   => 'A quiet lamp in four colors',
-    'text'   => 'One touch to dim. One screw to open. No plastic.',
-    'note'   => '$84, with free delivery',
+  'shop-room'    => [
+    // The middle part is underlined.
+    'title' => ['Everything in this room is ', 'for sale', ''],
+    'text'  => 'Take the whole room, or only the lamp.',
+    'note'  => 'Free delivery. Free returns for 30 days.',
   ],
   'interface' => [
     'title'  => 'Know your shop before you open it',
@@ -76,35 +87,127 @@ $picture = [
   'href'  => '#hero',
 ];
 
-// Cover view: a wide picture with an empty half for the text. color is the edge of the picture, so the two run together.
+// Cover view: two pictures of one scene, the same in every detail except for the light. The left half is empty for the
+// text. color is the edge of the picture. level is how bright the lamp is when the page has opened, in percent.
 $cover = [
-  'src'   => 'samples/homeware/evening-lamp.webp',
-  'alt'   => 'A lit dome table lamp on a round table in a dark room',
-  'color' => '#0a1020',
+  'on'    => 'samples/hero/cover-lamp-on.webp',
+  'off'   => 'samples/hero/cover-lamp-off.webp',
+  'alt'   => 'A dome table lamp on a round oak table beside an armchair, in a dark living room',
+  'color' => '#1a0d08',
+  'level' => 60,
 ];
 
-// Video view: without JavaScript, or with reduced motion, only the poster shows. The video has no sound.
-$video = [
-  'src'    => 'samples/homeware/lamp-push-in.mp4',
-  'poster' => 'samples/homeware/lamp-push-in-poster.webp',
-  'label'  => 'A white living room. The camera moves to a small lamp, which turns on.',
-  'color'  => '#e6e6e8',
+// Product view: the first one shows first. name is the very large word, so keep it to about five letters. ink is a dark
+// shade of color, at least 3:1 on it. center and floor place the product: the middle of it from the left, and the bottom
+// of it from the top, both in percent of a square cut-out picture. scale makes a small product larger.
+// prop is a small cut-out picture that floats beside the product.
+$products = [
+  [
+    'name'    => 'Dome',
+    'title'   => 'Dome table lamp',
+    'text'    => 'One touch to dim, one screw to open. Every part can be replaced.',
+    'facts'   => ['2,700 K' => 'Warm as a candle', '38 cm' => 'Fits under a shelf'],
+    'price'   => '$84',
+    'href'    => '#hero',
+    'picture' => 'samples/homeware/dome-table-lamp-three-quarter.webp',
+    'prop'    => 'samples/hero/prop-bulb.webp',
+    'center'  => 49.75,
+    'floor'   => 84.75,
+    'scale'   => 1,
+    'color'   => '#d59a7c',
+    'ink'     => '#7a3518',
+  ],
+  [
+    'name'    => 'Perch',
+    'title'   => 'Perch round stool',
+    'text'    => 'A seat, a side table, a place for the book you are reading.',
+    'facts'   => ['120 kg' => 'Holds anyone', '45 cm' => 'Same height as a chair'],
+    'price'   => '$120',
+    'href'    => '#hero',
+    'picture' => 'samples/homeware/round-stool.webp',
+    'prop'    => 'samples/hero/prop-oak.webp',
+    'center'  => 50,
+    'floor'   => 79,
+    'scale'   => 1.05,
+    'color'   => '#a9b8a0',
+    'ink'     => '#35502c',
+  ],
+  [
+    'name'    => 'Bloom',
+    'title'   => 'Bloom rounded vase',
+    'text'    => 'A narrow neck, so three stems from the garden are enough.',
+    'facts'   => ['1.2 liters' => 'Water for a week', '24 cm' => 'Steady with tall stems'],
+    'price'   => '$38',
+    'href'    => '#hero',
+    'picture' => 'samples/homeware/rounded-vase.webp',
+    'prop'    => 'samples/hero/prop-eucalyptus.webp',
+    'center'  => 49.75,
+    'floor'   => 83,
+    'scale'   => 1,
+    'color'   => '#8492a6',
+    'ink'     => '#1f2c42',
+  ],
+  [
+    'name'    => 'Brew',
+    'title'   => 'Brew straight mug',
+    'text'    => 'Thick enough to keep coffee warm, light enough for one hand.',
+    'facts'   => ['350 ml' => 'A proper morning cup', '100%' => 'Safe in the dishwasher'],
+    'price'   => '$18',
+    'href'    => '#hero',
+    'picture' => 'samples/homeware/straight-sided-mug.webp',
+    'prop'    => 'samples/hero/prop-coffee.webp',
+    'center'  => 55.75,
+    'floor'   => 75,
+    'scale'   => 1.2,
+    'color'   => '#dcc08c',
+    'ink'     => '#6e4a12',
+  ],
 ];
 
-// Product view: color fills the section.
-$colors = [
-  ['name' => 'Clay', 'color' => '#d59a7c', 'picture' => 'samples/homeware/dome-table-lamp-three-quarter-clay.webp', 'href' => '#hero'],
-  ['name' => 'Sage', 'color' => '#a9b8a0', 'picture' => 'samples/homeware/dome-table-lamp-three-quarter-sage.webp', 'href' => '#hero'],
-  ['name' => 'Slate', 'color' => '#8492a6', 'picture' => 'samples/homeware/dome-table-lamp-three-quarter-slate.webp', 'href' => '#hero'],
-  ['name' => 'Chalk', 'color' => '#d8d6d0', 'picture' => 'samples/homeware/dome-table-lamp-three-quarter.webp', 'href' => '#hero'],
+// Where the props float. The blurred one is the closest, so it is also the largest.
+$prop_places = [
+  'top-[15%] left-[3%] w-[24vw] max-w-44 -rotate-12 lg:top-[34%] lg:left-[9%]',
+  'top-[50%] -right-[3%] w-[22vw] max-w-36 rotate-45 lg:top-[38%] lg:right-[13%]',
+  'top-[56%] -right-28 w-64 rotate-[200deg] blur-xs max-lg:hidden',
 ];
 
-// Shows what belongs to the checked color: [color and picture, picture, action]. Written in full so Tailwind finds them.
-$shown_by_color = [
-  ['group-has-[.hero-swatch:nth-child(1)_:checked]/hero:opacity-100', 'group-has-[.hero-swatch:nth-child(1)_:checked]/hero:visible', 'group-has-[.hero-swatch:nth-child(1)_:checked]/hero:inline-flex'],
-  ['group-has-[.hero-swatch:nth-child(2)_:checked]/hero:opacity-100', 'group-has-[.hero-swatch:nth-child(2)_:checked]/hero:visible', 'group-has-[.hero-swatch:nth-child(2)_:checked]/hero:inline-flex'],
-  ['group-has-[.hero-swatch:nth-child(3)_:checked]/hero:opacity-100', 'group-has-[.hero-swatch:nth-child(3)_:checked]/hero:visible', 'group-has-[.hero-swatch:nth-child(3)_:checked]/hero:inline-flex'],
-  ['group-has-[.hero-swatch:nth-child(4)_:checked]/hero:opacity-100', 'group-has-[.hero-swatch:nth-child(4)_:checked]/hero:visible', 'group-has-[.hero-swatch:nth-child(4)_:checked]/hero:inline-flex'],
+// Shows what belongs to the chosen product. Written in full so Tailwind finds them.
+$shown_by_product = [
+  'invisible group-has-[.hero-pick:nth-child(1)_:checked]/hero:visible',
+  'invisible group-has-[.hero-pick:nth-child(2)_:checked]/hero:visible',
+  'invisible group-has-[.hero-pick:nth-child(3)_:checked]/hero:visible',
+  'invisible group-has-[.hero-pick:nth-child(4)_:checked]/hero:visible',
+];
+
+// Before and after view: two pictures from the same place, with a calm left half for the text. value is where the divider
+// starts, in percent. The facts are about this room, not an average.
+$room_change = [
+  'before' => ['src' => 'samples/hero/room-stage-1.webp', 'alt' => 'An empty room with a worn floor and marked walls'],
+  'after'  => ['src' => 'samples/hero/room-stage-4.webp', 'alt' => 'The same room with an oak floor, a linen sofa, a shelf and a clay lamp'],
+  'value'  => 60,
+  'place'  => 'Living room, 24 m²',
+  'facts'  => ['Done in' => '9 days', 'Work' => '$3,800', 'Furniture' => '$1,126'],
+];
+
+// Shop the room view: a wide picture with a plain wall at the top for the title. left and top place each button on its
+// product, in percent of the whole picture, so they stay there when the picture is cropped. price is in dollars.
+$room = [
+  'src'    => 'samples/hero/shop-room.webp',
+  'alt'    => 'A living room with a linen sofa, a clay lamp on a side table, a round oak stool and a large vase',
+  'pieces' => [
+    ['name' => 'Linen sofa', 'text' => 'Two seats. The cover comes off and goes in the wash.', 'price' => 884, 'left' => 46, 'top' => 64],
+    ['name' => 'Dome lamp', 'text' => 'Clay. One touch to dim, one screw to open.', 'price' => 84, 'left' => 25.5, 'top' => 50],
+    ['name' => 'Perch stool', 'text' => 'Solid oak. A seat or a side table, and it holds 120 kg.', 'price' => 120, 'left' => 75, 'top' => 69],
+    ['name' => 'Bloom vase', 'text' => 'A narrow neck, so three stems are enough.', 'price' => 38, 'left' => 71, 'top' => 53],
+  ],
+];
+
+// What the bar chooses also shows on the product: [line on hover, label when chosen]. Written in full for Tailwind.
+$shown_by_piece = [
+  ['group-has-[.hero-piece:nth-child(1):hover]/hero:scale-125', 'group-has-[.hero-piece:nth-child(1)_:checked]/hero:block'],
+  ['group-has-[.hero-piece:nth-child(2):hover]/hero:scale-125', 'group-has-[.hero-piece:nth-child(2)_:checked]/hero:block'],
+  ['group-has-[.hero-piece:nth-child(3):hover]/hero:scale-125', 'group-has-[.hero-piece:nth-child(3)_:checked]/hero:block'],
+  ['group-has-[.hero-piece:nth-child(4):hover]/hero:scale-125', 'group-has-[.hero-piece:nth-child(4)_:checked]/hero:block'],
 ];
 
 // Interface view: replace it with a part of your own product.
@@ -196,132 +299,337 @@ $section_class = 'hero relative w-full overflow-x-clip text-base text-body';
     </div>
   </section>
 
-<?php elseif ($view === 'cover' || $view === 'video'): ?>
-  <?php $is_video = $view === 'video'; ?>
+<?php elseif ($view === 'cover'): ?>
+  <?php // --hero-light is how much of the lit picture shows. hero.js sets it from the slider. ?>
   <section
-    class="<?= e(class_names(
-      $section_class,
-      'isolate flex min-h-[min(44rem,88svh)] flex-col sm:min-h-[min(50rem,88svh)] lg:flex-row lg:items-center',
-      $is_video ? 'js-hero-video' : 'text-on-ink-body [--color-ring:var(--text-color-on-ink)]'
-    )); ?>"
+    class="<?= e($section_class . ' isolate flex min-h-[min(60rem,100svh)] flex-col overflow-clip text-on-ink-body [--color-ring:var(--text-color-on-ink)] js-hero-dimmer'); ?>"
     id="hero"
-    style="background-color: <?= e($is_video ? $video['color'] : $cover['color']); ?>"
+    style="<?= e('background-color: ' . $cover['color'] . '; --hero-light: ' . $cover['level'] / 100); ?>"
     aria-labelledby="hero-title"
   >
-    <div class="<?= e('hero-main mx-auto w-full max-w-wide px-gutter pt-section sm:pt-page-y lg:py-page-y ' . $enter); ?>">
+    <?php // Sample navigation for this preview. Delete these two lines and put your own before the section. ?>
+    <?php $bar_tone = 'dark'; ?>
+    <?php include __DIR__ . '/_hero-bar.php'; ?>
+    <div class="<?= e('hero-main mx-auto flex w-full max-w-wide flex-col justify-center px-gutter pt-28 lg:grow lg:pb-page-y ' . $enter); ?>">
       <div class="hero-content grid justify-items-start gap-group lg:max-w-medium">
         <div class="hero-text grid gap-item">
-          <h2 class="<?= e($title_classes . ($is_video ? ' text-strong' : ' text-on-ink')); ?>" id="hero-title"><?= e($hero['title']); ?></h2>
+          <h2 class="<?= e($title_classes . ' text-on-ink'); ?>" id="hero-title">
+            <?= e($hero['title'][0]); ?><span class="hero-title-accent text-[#f6cf86]"><?= e($hero['title'][1]); ?></span><?= e($hero['title'][2]); ?>
+          </h2>
           <p class="hero-lead max-w-narrow text-xl text-pretty"><?= e($hero['text']); ?></p>
         </div>
-        <div class="hero-action grid justify-items-start gap-inset">
-          <?php component('button', $hero['action'] + ['size' => 'lg', 'variant' => $is_video ? 'dark' : 'secondary', 'class' => 'hero-button']); ?>
-          <p class="hero-note"><?= e($hero['note']); ?></p>
-        </div>
+        <?php component('button', $hero['action'] + ['size' => 'lg', 'variant' => 'secondary', 'class' => 'hero-button']); ?>
+        <ul class="hero-promises flex flex-wrap gap-x-group gap-y-related font-medium text-on-ink" role="list">
+          <li class="hero-promise flex items-center gap-related">
+            <?php component('icon', ['name' => 'star', 'class' => 'hero-promise-icon fill-current text-[#f6cf86]']); ?>
+            <?= e($hero['proof']); ?>
+          </li>
+          <li class="hero-promise flex items-center gap-related">
+            <?php component('icon', ['name' => 'refresh-cw', 'class' => 'hero-promise-icon text-[#f6cf86]']); ?>
+            <?= e($hero['note']); ?>
+          </li>
+        </ul>
       </div>
     </div>
     <?php // On a phone the picture comes after the text, and its top fades into the color of the section. ?>
-    <?php // The video moves, so from lg it keeps to its own side and fades out before it reaches the text. ?>
-    <div class="<?= e('hero-media relative -z-10 min-h-80 grow max-lg:mask-t-from-75% lg:absolute lg:inset-y-0 lg:right-0 ' . ($is_video ? 'lg:left-2/5 lg:mask-l-from-70%' : 'lg:left-0')); ?>">
-      <?php if ($is_video): ?>
-        <video
-          class="hero-video absolute inset-0 size-full object-cover object-[72%_50%] js-hero-video-media"
-          src="<?= e(asset($video['src'])); ?>"
-          poster="<?= e(asset($video['poster'])); ?>"
-          aria-label="<?= e($video['label']); ?>"
-          preload="none"
-          muted
-          playsinline
-        ></video>
-      <?php else: ?>
-        <img
-          class="hero-picture absolute inset-0 size-full object-cover object-[86%_50%]"
-          src="<?= e(asset($cover['src'])); ?>"
-          alt="<?= e($cover['alt']); ?>"
-          width="1536"
-          height="1024"
-          fetchpriority="high"
-        >
-      <?php endif; ?>
+    <div class="hero-media relative -z-10 min-h-80 grow max-lg:mask-t-from-75% lg:absolute lg:inset-0">
+      <img
+        class="hero-picture absolute inset-0 size-full object-cover object-[78%_50%]"
+        src="<?= e(asset($cover['off'])); ?>"
+        alt="<?= e($cover['alt']); ?>"
+        width="2400"
+        height="1350"
+      >
+      <img
+        class="hero-picture-lit absolute inset-0 size-full object-cover object-[78%_50%] opacity-(--hero-light)"
+        src="<?= e(asset($cover['on'])); ?>"
+        alt=""
+        width="2400"
+        height="1350"
+        fetchpriority="high"
+      >
     </div>
-    <?php if ($is_video): ?>
-      <div class="hero-control absolute right-gutter bottom-gutter js-hero-video-control" hidden>
-        <?php component('button', [
-          'label'     => 'Play video',
-          'variant'   => 'secondary',
-          'icon'      => 'play',
-          'icon_only' => true,
-          'class'     => 'hero-control-button js-hero-video-toggle',
-        ]); ?>
-        <template class="js-hero-video-icon"><?php component('icon', ['name' => 'pause']); ?></template>
-      </div>
-    <?php endif; ?>
+    <?php // Under the lamp from lg. Hidden without JavaScript, because it could not change the light. ?>
+    <div
+      class="hero-dimmer absolute inset-x-gutter bottom-gutter rounded-container bg-black/60 px-container py-related backdrop-blur-md [--color-primary:#f6cf86] [--text-color-strong:var(--text-color-on-ink)] lg:right-auto lg:bottom-section lg:left-[72%] lg:w-80 lg:-translate-x-1/2 js-hero-dimmer-control"
+      hidden
+    >
+      <?php component('slider', [
+        'label' => 'Brightness',
+        'name'  => 'hero_brightness',
+        'value' => $cover['level'],
+        'step'  => 5,
+        'unit'  => '%',
+        'class' => 'hero-dimmer-slider',
+      ]); ?>
+    </div>
   </section>
 
 <?php elseif ($view === 'product'): ?>
-  <?php // The classes in $shown_by_color follow the checked color, so the choice needs no JavaScript. ?>
-  <section class="<?= e($section_class . ' group/hero isolate text-strong'); ?>" id="hero" aria-labelledby="hero-title">
-    <?php foreach ($colors as $index => $color): ?>
+  <?php // --hero-size is the width of a picture, and the name follows it, so the two always overlap by the same amount. ?>
+  <section
+    class="<?= e($section_class . ' group/hero isolate flex min-h-[min(60rem,100svh)] flex-col overflow-clip text-strong [--hero-size:min(142vw,70svh)] lg:[--hero-size:min(62vw,88svh,56rem)] js-hero-show'); ?>"
+    id="hero"
+    aria-labelledby="hero-title"
+  >
+    <?php // Sample navigation for this preview. Delete this line and put your own before the section. ?>
+    <?php include __DIR__ . '/_hero-bar.php'; ?>
+    <?php foreach ($products as $index => $product): ?>
       <div
-        class="<?= e('hero-color absolute inset-0 -z-10 opacity-0 transition-opacity duration-slow ease-move forced-color-adjust-none motion-reduce:transition-none ' . $shown_by_color[$index][0]); ?>"
-        style="background-color: <?= e($color['color']); ?>"
-        aria-hidden="true"
+        class="<?= e('hero-color absolute inset-0 -z-10 forced-color-adjust-none js-hero-show-color ' . $shown_by_product[$index]); ?>"
+        style="background-color: <?= e($product['color']); ?>"
       ></div>
     <?php endforeach; ?>
-    <div class="hero-main mx-auto grid w-full max-w-wide gap-group px-gutter pt-group pb-section lg:min-h-[min(54rem,94svh)] lg:grid-rows-[1fr_auto]">
-      <?php // The product covers the lower half of the letters, so the name stays easy to read. ?>
-      <div class="hero-stage grid justify-items-center">
-        <h2 class="<?= e('hero-title col-start-1 row-start-1 text-[clamp(6rem,33vw,29rem)] leading-[0.8] font-semibold tracking-tighter ' . $enter); ?>" id="hero-title"><?= e($hero['title']); ?></h2>
-        <div class="<?= e('hero-pictures relative col-start-1 row-start-1 mt-[7vw] -mb-8 sm:mt-[14vw] grid w-full max-w-96 delay-100 sm:max-w-[34rem] lg:mt-24 lg:-mb-20 lg:max-w-[42rem] ' . $enter); ?>">
-          <?php foreach ($colors as $index => $color): ?>
+
+    <?php // The same small thing three times, at different sizes and distances. A phone shows two. ?>
+    <?php foreach ($products as $index => $product): ?>
+      <div class="<?= e('hero-props pointer-events-none absolute inset-0 js-hero-show-props ' . $shown_by_product[$index]); ?>" aria-hidden="true">
+        <?php foreach ($prop_places as $place): ?>
+          <img class="<?= e('hero-prop absolute ' . $place); ?>" src="<?= e(asset($product['prop'])); ?>" alt="" width="800" height="800" draggable="false">
+        <?php endforeach; ?>
+      </div>
+    <?php endforeach; ?>
+
+    <div class="hero-stage relative mx-auto grid w-full max-w-wide grow touch-pan-y px-gutter select-none js-hero-show-stage">
+      <?php // Decoration: the heading in the bar below says the same in full. ?>
+      <div class="<?= e('hero-words absolute inset-x-0 bottom-[calc(var(--hero-size)*0.58)] lg:bottom-[calc(var(--hero-size)*0.43)] grid justify-items-center text-[clamp(7rem,min(30vw,54svh),29rem)] leading-[0.8] font-semibold tracking-tighter whitespace-nowrap ' . $enter); ?>" aria-hidden="true">
+        <?php foreach ($products as $index => $product): ?>
+          <p class="<?= e('hero-word col-start-1 row-start-1 flex js-hero-show-word ' . $shown_by_product[$index]); ?>" style="color: <?= e($product['ink']); ?>">
+            <?php foreach (str_split($product['name']) as $letter): ?><span class="hero-letter"><?= e($letter); ?></span><?php endforeach; ?>
+          </p>
+        <?php endforeach; ?>
+      </div>
+      <?php // The products stand 28px below the edge of the bar, so they break out of the color. ?>
+      <div class="<?= e('hero-pictures pointer-events-none relative z-1 mt-auto -mb-7 ml-[calc(50%-var(--hero-size)/2)] grid w-(--hero-size) delay-100 ' . $enter); ?>">
+        <?php foreach ($products as $index => $product): ?>
+          <div class="<?= e('hero-picture-motion relative col-start-1 row-start-1 h-[calc(var(--hero-size)*0.67)] js-hero-show-picture ' . $shown_by_product[$index]); ?>">
             <img
-              class="<?= e('hero-picture invisible col-start-1 row-start-1 w-full opacity-0 transition-[opacity,visibility] duration-slow ease-move motion-reduce:transition-none ' . $shown_by_color[$index][0] . ' ' . $shown_by_color[$index][1]); ?>"
-              src="<?= e(asset($color['picture'])); ?>"
-              alt="<?= e('Dome table lamp in ' . strtolower($color['name'])); ?>"
+              class="hero-picture absolute bottom-0 left-1/2 max-w-none"
+              style="<?= e(sprintf('width: %s%%; translate: -%s%% %s%%', $product['scale'] * 100, $product['center'], 100 - $product['floor'])); ?>"
+              src="<?= e(asset($product['picture'])); ?>"
+              alt="<?= e($product['title']); ?>"
               width="1200"
               height="1200"
+              draggable="false"
+              <?= $index === 0 ? 'fetchpriority="high"' : ''; ?>
             >
-          <?php endforeach; ?>
-        </div>
+          </div>
+        <?php endforeach; ?>
       </div>
-      <div class="hero-details relative grid items-end gap-group text-center lg:grid-cols-3 lg:text-left">
-        <div class="hero-text grid gap-tight max-lg:order-last">
-          <p class="hero-lead text-content-title"><?= e($hero['lead']); ?></p>
-          <p class="hero-description text-lg text-pretty"><?= e($hero['text']); ?></p>
-        </div>
-        <fieldset class="hero-colors justify-self-center">
-          <legend class="hero-colors-legend sr-only">Color</legend>
-          <div class="hero-swatches flex items-center gap-tight rounded-full bg-surface p-tight shadow-raised">
-            <?php foreach ($colors as $index => $color): ?>
-              <label class="hero-swatch grid size-control-lg cursor-pointer place-items-center rounded-full border-2 border-transparent outline-ring transition-colors duration-fast hover:border-control has-checked:border-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 motion-reduce:transition-none">
+      <p class="hero-proof absolute inset-x-0 top-20 flex items-center justify-center gap-related font-medium lg:top-auto lg:right-auto lg:bottom-group lg:left-gutter lg:text-lg">
+        <?php component('icon', ['name' => 'star', 'class' => 'hero-proof-icon fill-current']); ?>
+        <?= e($hero['proof']); ?>
+      </p>
+      <div class="hero-facts absolute right-gutter bottom-group grid max-lg:hidden">
+        <?php foreach ($products as $index => $product): ?>
+          <dl class="<?= e('hero-fact-list col-start-1 row-start-1 flex gap-group js-hero-show-text ' . $shown_by_product[$index]); ?>">
+            <?php foreach ($product['facts'] as $value => $label): ?>
+              <div class="hero-fact flex flex-col-reverse gap-tight border-l border-current/30 pl-inset">
+                <dt class="hero-fact-label"><?= e($label); ?></dt>
+                <dd class="hero-fact-value text-page-title tabular-nums"><?= e($value); ?></dd>
+              </div>
+            <?php endforeach; ?>
+          </dl>
+        <?php endforeach; ?>
+      </div>
+    </div>
+
+    <div class="hero-rail bg-surface">
+      <div class="hero-rail-inner mx-auto grid max-w-wide items-center gap-item px-gutter pt-section pb-group lg:grid-cols-3">
+        <h2 class="hero-title grid max-lg:order-2 max-lg:text-center" id="hero-title">
+          <?php foreach ($products as $index => $product): ?>
+            <span class="<?= e('hero-title-option col-start-1 row-start-1 grid content-start gap-tight js-hero-show-text ' . $shown_by_product[$index]); ?>">
+              <span class="hero-title-name text-content-title"><?= e($product['title']); ?></span>
+              <span class="hero-title-text text-base font-normal text-pretty text-body"><?= e($product['text']); ?></span>
+            </span>
+          <?php endforeach; ?>
+        </h2>
+        <fieldset class="hero-picker justify-self-center max-lg:order-1">
+          <legend class="hero-picker-legend sr-only">Product</legend>
+          <div class="hero-picks flex gap-related">
+            <?php foreach ($products as $index => $product): ?>
+              <label class="hero-pick flex h-14 cursor-pointer items-center rounded-container border-2 border-transparent bg-muted outline-ring transition-colors duration-fast hover:border-control has-checked:border-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 motion-reduce:transition-none">
                 <input
-                  class="hero-swatch-control sr-only"
+                  class="hero-pick-control peer sr-only js-hero-show-pick"
                   type="radio"
-                  name="hero-color"
-                  value="<?= e($color['name']); ?>"
-                  aria-label="<?= e($color['name']); ?>"
+                  name="hero-product"
+                  value="<?= e($product['name']); ?>"
+                  aria-label="<?= e($product['title']); ?>"
                   <?= $index === 0 ? 'checked' : ''; ?>
                 >
-                <span class="hero-swatch-color size-8 rounded-full overlay-border forced-color-adjust-none" style="background-color: <?= e($color['color']); ?>"></span>
+                <span class="hero-pick-media block size-13 rounded-control forced-color-adjust-none" style="background-color: <?= e($product['color']); ?>">
+                  <img class="hero-pick-picture size-full object-contain" src="<?= e(asset($product['picture'])); ?>" alt="" width="1200" height="1200">
+                </span>
+                <span class="hero-pick-name hidden px-inset font-medium text-strong peer-checked:block"><?= e($product['name']); ?></span>
               </label>
             <?php endforeach; ?>
           </div>
         </fieldset>
-        <div class="hero-action grid justify-items-center gap-related lg:justify-items-end">
-          <?php // One link per color, and only the one of the checked color shows. So the choice goes along to the shop. ?>
-          <?php foreach ($colors as $index => $color): ?>
+        <div class="hero-actions grid max-lg:order-3 lg:justify-self-end">
+          <?php foreach ($products as $index => $product): ?>
             <?php component('button', [
-              'label'   => 'Shop Dome in ' . $color['name'],
-              'href'    => $color['href'],
+              'label'   => 'Shop ' . $product['name'] . ', ' . $product['price'],
+              'href'    => $product['href'],
               'variant' => 'dark',
               'size'    => 'lg',
-              'class'   => 'hero-button hidden ' . $shown_by_color[$index][2],
+              'class'   => 'hero-button col-start-1 row-start-1 ' . $shown_by_product[$index],
             ]); ?>
           <?php endforeach; ?>
-          <p class="hero-note"><?= e($hero['note']); ?></p>
         </div>
       </div>
     </div>
+  </section>
+
+<?php elseif ($view === 'before-after'): ?>
+  <?php // The light from the left is part of each picture, so the divider stays clear above it. ?>
+  <?php $render_side = function (array $side): string { ?>
+    <?php ob_start(); ?>
+    <img class="hero-room-picture size-full object-cover object-[72%_50%]" src="<?= e(asset($side['src'])); ?>" alt="<?= e($side['alt']); ?>" width="2400" height="1350">
+    <span class="hero-room-veil absolute inset-y-0 left-0 w-1/2 bg-linear-to-r from-surface/95 via-surface/70 via-60% to-transparent max-lg:hidden"></span>
+    <?php return ob_get_clean(); ?>
+  <?php }; ?>
+  <section
+    class="<?= e($section_class . ' isolate flex min-h-[min(60rem,100svh)] flex-col overflow-clip bg-surface js-hero-change'); ?>"
+    id="hero"
+    aria-labelledby="hero-title"
+  >
+    <?php // Sample navigation for this preview. Delete this line and put your own before the section. ?>
+    <?php include __DIR__ . '/_hero-bar.php'; ?>
+    <?php // Only the links take the pointer, so people can drag the divider through the text. ?>
+    <div class="<?= e('hero-main pointer-events-none relative z-1 mx-auto flex w-full max-w-wide flex-col justify-center px-gutter pt-24 pb-group lg:grow lg:pb-24 ' . $enter); ?>">
+      <div class="hero-content grid justify-items-start gap-group lg:max-w-medium">
+        <div class="hero-text grid gap-item">
+          <h2 class="<?= e($title_classes . ' text-strong'); ?>" id="hero-title">
+            <?= e($hero['title'][0]); ?><mark class="hero-title-mark inline-block bg-[#f6cf86] px-[0.12em] pb-[0.08em] leading-none whitespace-nowrap text-strong"><?= e($hero['title'][1]); ?></mark><?= e($hero['title'][2]); ?>
+          </h2>
+          <p class="hero-lead max-w-narrow text-xl text-pretty"><?= e($hero['text']); ?></p>
+        </div>
+        <?php component('button', $hero['action'] + ['size' => 'lg', 'variant' => 'dark', 'class' => 'hero-button pointer-events-auto']); ?>
+        <ul class="hero-promises flex flex-wrap gap-x-group gap-y-related font-medium text-strong" role="list">
+          <li class="hero-promise flex items-center gap-related">
+            <?php component('icon', ['name' => 'star', 'class' => 'hero-promise-icon fill-current']); ?>
+            <?= e($hero['proof']); ?>
+          </li>
+          <li class="hero-promise flex items-center gap-related">
+            <?php component('icon', ['name' => 'shield-check', 'class' => 'hero-promise-icon']); ?>
+            <?= e($hero['note']); ?>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="hero-media relative min-h-96 grow lg:absolute lg:inset-0">
+      <?php // Comparison keeps a ratio of its own. Here it fills the section, and its labels go below the navigation. ?>
+      <?php component('comparison', [
+        'id'      => 'hero-room',
+        'before'  => ['content' => $render_side($room_change['before']), 'label' => 'Before'],
+        'after'   => ['content' => $render_side($room_change['after']), 'label' => 'After'],
+        'value'   => $room_change['value'],
+        'label'   => 'How much of the room before the work shows',
+        'variant' => 'flush',
+        'class'   => 'hero-room absolute inset-0 [&_.comparison-frame]:aspect-auto [&_.comparison-frame]:h-full '
+          . '[&_.comparison-handle]:w-0.5 [&_.comparison-handle]:bg-surface lg:[&_.comparison-label]:top-20 '
+          . '[&_.comparison-stage]:h-full',
+      ]); ?>
+    </div>
+    <div class="hero-room-card pointer-events-none absolute right-container bottom-container left-container z-1 grid gap-related rounded-container bg-surface p-container shadow-popover sm:left-auto sm:w-80 lg:right-gutter lg:bottom-gutter">
+      <p class="hero-room-place text-group-title text-strong"><?= e($room_change['place']); ?></p>
+      <dl class="hero-room-facts grid grid-cols-3 gap-item">
+        <?php foreach ($room_change['facts'] as $label => $value): ?>
+          <div class="hero-room-fact grid">
+            <dt class="hero-room-fact-label text-hint text-muted"><?= e($label); ?></dt>
+            <dd class="hero-room-fact-value text-card-title text-strong tabular-nums"><?= e($value); ?></dd>
+          </div>
+        <?php endforeach; ?>
+      </dl>
+    </div>
+  </section>
+
+<?php elseif ($view === 'shop-room'): ?>
+  <?php $room_total = array_sum(array_column($room['pieces'], 'price')); ?>
+  <section
+    class="<?= e($section_class . ' group/hero isolate flex min-h-[min(60rem,100svh)] flex-col overflow-clip bg-[#efe9e1] js-hero-room'); ?>"
+    id="hero"
+    aria-labelledby="hero-title"
+  >
+    <?php // Sample navigation for this preview. Delete this line and put your own before the section. ?>
+    <?php include __DIR__ . '/_hero-bar.php'; ?>
+    <div class="<?= e('hero-main pointer-events-none relative z-1 mx-auto grid w-full max-w-wide justify-items-center gap-inset px-gutter pt-20 pb-group text-center lg:pt-24 ' . $enter); ?>">
+      <h2 class="<?= e($title_classes . ' max-w-reading text-strong'); ?>" id="hero-title">
+        <?= e($hero['title'][0]); ?><span class="hero-title-line whitespace-nowrap underline decoration-[#c9805c] decoration-[0.1em] underline-offset-[0.14em]"><?= e($hero['title'][1]); ?></span><?= e($hero['title'][2]); ?>
+      </h2>
+      <p class="hero-lead text-xl text-strong"><?= e($hero['text']); ?></p>
+    </div>
+    <?php // The picture keeps its ratio and covers this box, so the buttons on it are always on the same spot. ?>
+    <div class="hero-media relative h-[84vw] w-full shrink-0 overflow-clip [container-type:size] sm:h-[56vw] lg:absolute lg:inset-0 lg:h-auto">
+      <div class="hero-room absolute top-1/2 left-1/2 aspect-video w-[max(100cqw,177.8cqh)] -translate-1/2">
+        <img class="hero-room-picture size-full object-cover" src="<?= e(asset($room['src'])); ?>" alt="<?= e($room['alt']); ?>" width="2400" height="1350" fetchpriority="high">
+        <?php foreach ($room['pieces'] as $index => $piece): ?>
+          <div class="hero-spot absolute -translate-1/2" style="<?= e('left: ' . $piece['left'] . '%; top: ' . $piece['top'] . '%'); ?>">
+            <?php ob_start(); ?>
+            <div class="hero-spot-card grid gap-item">
+              <p class="hero-spot-text"><?= e($piece['text']); ?></p>
+              <div class="hero-spot-footer flex items-center justify-between gap-item">
+                <?php component('price', ['current' => '$' . $piece['price'], 'size' => 'lg', 'class' => 'hero-spot-price']); ?>
+                <?php component('button', [
+                  'label'      => 'Choose',
+                  'variant'    => 'dark',
+                  'class'      => 'hero-spot-choose noscript:hidden js-hero-room-choose',
+                  'attributes' => ['aria-label' => 'Choose ' . $piece['name']],
+                ]); ?>
+              </div>
+            </div>
+            <?php component('popover', [
+              'id'      => 'hero-spot-' . $index,
+              'title'   => $piece['name'],
+              'content' => ob_get_clean(),
+              'side'    => 'top',
+              'align'   => 'center',
+              'class'   => 'hero-spot-popover',
+              'trigger' => [
+                'label'     => $piece['name'] . ', $' . $piece['price'],
+                'icon'      => 'plus',
+                'icon_only' => true,
+                'size'      => 'lg',
+                'shape'     => 'pill',
+                'class'     => 'hero-spot-button ring-6 ring-surface/40 transition-transform duration-normal ease-move hover:scale-110 motion-reduce:transition-none ' . $shown_by_piece[$index][0],
+              ],
+            ]); ?>
+            <span class="<?= e('hero-spot-chosen pointer-events-none absolute top-full left-1/2 mt-related hidden -translate-x-1/2 rounded-full bg-inverse px-pill-x py-tight text-sm font-medium whitespace-nowrap text-on-inverse ' . $shown_by_piece[$index][1]); ?>" aria-hidden="true">Chosen</span>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <form class="hero-order relative z-1 mx-auto mt-auto w-full max-w-wide lg:px-gutter lg:pb-gutter js-hero-room-form" method="get" action="#hero">
+      <div class="hero-order-bar grid items-center gap-item bg-surface px-gutter py-container lg:flex lg:justify-between lg:rounded-container-lg lg:px-container-lg lg:shadow-popover">
+        <fieldset class="hero-pieces min-w-0">
+          <legend class="hero-pieces-legend sr-only">Choose products</legend>
+          <div class="hero-pieces-list grid grid-cols-2 gap-x-group gap-y-tight sm:grid-cols-4 xl:gap-x-section">
+            <?php foreach ($room['pieces'] as $piece): ?>
+              <?php component('checkbox', [
+                'label'      => $piece['name'],
+                'hint'       => '$' . $piece['price'],
+                'name'       => 'hero_pieces[]',
+                'id'         => 'hero-piece-' . strtolower(str_replace(' ', '-', $piece['name'])),
+                'value'      => $piece['name'],
+                'class'      => 'hero-piece',
+                'attributes' => ['data-price' => $piece['price']],
+              ]); ?>
+            <?php endforeach; ?>
+          </div>
+        </fieldset>
+        <div class="hero-order-action flex flex-wrap items-center gap-x-item gap-y-related max-lg:justify-center lg:flex-nowrap">
+          <p class="hero-note text-muted max-lg:order-last lg:max-w-36 lg:text-right"><?= e($hero['note']); ?></p>
+          <?php // Without a choice, the button takes the whole room. hero.js changes its text with the choice. ?>
+          <?php component('button', [
+            'label'      => 'Add All ' . count($room['pieces']) . ', $' . number_format($room_total),
+            'type'       => 'submit',
+            'size'       => 'lg',
+            'class'      => 'hero-button tabular-nums max-lg:w-full lg:min-w-44 js-hero-room-submit',
+          ]); ?>
+        </div>
+      </div>
+      <p class="hero-order-status sr-only js-hero-room-status" role="status"></p>
+    </form>
   </section>
 
 <?php elseif ($view === 'interface'): ?>

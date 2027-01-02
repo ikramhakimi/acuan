@@ -499,9 +499,10 @@ function block_groups(): array
           'description' => 'The opening of a home or campaign page, with one idea and one main action.',
           'views'       => [
             'split'     => ['Split view', 'The offer and what customers think of it, beside a picture that reaches the edge of the screen.'],
-            'cover'     => ['Cover view', 'The title in the empty half of a wide, dark picture.'],
-            'video'     => ['Video view', 'A video behind the title that plays once. Pause it or play it again.'],
-            'product'   => ['Product view', 'One product in front of its name. Choose a color, and the whole section follows.'],
+            'cover'     => ['Cover view', 'A dark room with the title in its empty half. Move the slider to dim the lamp.'],
+            'product'   => ['Product view', 'A product in front of its name, standing on the bar below. Choose another, or swipe, and the whole screen follows.'],
+            'before-after' => ['Before and after view', 'One room before and after the work. Drag the divider, also through the text.'],
+            'shop-room' => ['Shop the room view', 'A room with a button on each product. Choose some in the picture or in the bar, or take them all.'],
             'interface' => ['Interface view', 'A real part of the product below the title. Move over the chart to read it.'],
             'booking'   => ['Booking view', 'Choose what to see, a day and a time in the first screen. Nothing is sent.'],
             'glow'      => ['Glow view', 'Very large type in a dark room with moving light, above three facts.'],
@@ -509,9 +510,10 @@ function block_groups(): array
           'use'         => [
             'People arrive for the first time, and need to know what you offer and what to do next.',
             'Use the split view for most home pages, when people trust what other customers say.',
-            'Use the cover view when you have one strong picture with an empty half for the text.',
-            'Use the video view when movement explains more than a picture. Keep it short and without sound.',
-            'Use the product view to launch one product that comes in a few colors.',
+            'Use the cover view when you have one scene in two states, such as a lamp on and off, or a street by day and by night.',
+            'Use the product view for two to four main products, each with a cut-out picture and a short name.',
+            'Use the before and after view for work that people can see, such as renovation, cleaning or repair.',
+            'Use the shop the room view when products look better together, with three to five of them in one picture.',
             'Use the interface view for software, with a screen that people can read.',
             'Use the booking view when a visit, a table or a stay is what people come for.',
             'Use the glow view for a campaign with a strong sentence and no picture.',
@@ -520,6 +522,9 @@ function block_groups(): array
             'The page is one of many, such as Our Team, Contact Us or a list of products. Start with a short page header.',
             'People come back every day to work. Start with their content.',
             'You ask for one action near the end of a page. Use CTA.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms that products were added in the shop the room view.',
           ],
         ],
         'features' => [

@@ -327,14 +327,17 @@ return [
         'title'  => 'Hero',
         'status' => 'active',
         'link'   => 'docs/blocks/marketing/hero',
-        'detail' => 'The opening of a home or campaign page. Seven views: split, cover, video, product, interface, '
-          . 'booking and glow. Ready to review. Lead form, slides, collage and app views can follow.',
+        'detail' => 'The opening of a home or campaign page. Eight views: split, cover, product, before and after, '
+          . 'shop the room, interface, booking and glow. Product, cover, before and after, and shop the room are ready to '
+          . 'review. The rest follow, with stages, lead form, panels and people views.',
         'work'   => [
           'Design one strong idea, not a card made larger',
           'Keep large type and section spacing local to the block',
           'Put the offer beside a picture, with customers and their rating, in the split view',
-          'Lay the title over a wide picture in the cover view, and over a video that people can pause in the video view',
-          'Set the product name behind the product, and follow the chosen color, in the product view',
+          'Dim a lamp with a slider in the cover view',
+          'Switch between products by click, swipe or keyboard, and change the whole screen, in the product view',
+          'Drag between a room before and after the work, with its time and price, in the before and after view',
+          'Choose products in a picture or in a bar, and add some or all of them, in the shop the room view',
           'Show a real part of the product in the interface view',
           'Choose a service, a day and a time in the booking view',
           'Let type and moving light carry the glow view',
