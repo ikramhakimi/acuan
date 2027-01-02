@@ -59,8 +59,21 @@ function handle_click(root, event) {
   }
 }
 
+// The card view: the chosen swatch sets the pattern behind the form. The browser can restore a choice after a reload.
+function init_textures(root) {
+  const options = root.querySelector(".js-account-textures");
+  if (!options) return;
+
+  const apply = () => {
+    root.querySelector(".js-account-texture").dataset.pattern = options.querySelector("input:checked").value;
+  };
+  apply();
+  options.addEventListener("change", apply);
+}
+
 export function init_accounts() {
   document.querySelectorAll(".js-account").forEach((root) => {
+    init_textures(root);
     root.addEventListener("click", (event) => handle_click(root, event));
     const close = root.querySelector(".js-account-close");
     if (close) {

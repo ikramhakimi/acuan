@@ -4,10 +4,11 @@ $head_noindex = true;
 
 $nav_paths = [
   'Overview'    => [
-    'docs'          => 'Getting started',
-    'docs/overview' => 'Design system',
-    'docs/showcase' => 'Showcase',
-    'docs/studio'   => 'Studio',
+    'docs'             => 'Getting started',
+    'docs/overview'    => 'Design system',
+    'docs/showcase'    => 'Showcase',
+    'docs/studio'      => 'Studio',
+    'docs/studio/glow' => 'Studio: Glow',
   ],
   'Foundations' => ['docs/foundations' => 'Overview'],
   'Components'  => ['docs/components' => 'Overview'],

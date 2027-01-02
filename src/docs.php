@@ -59,6 +59,7 @@ function component_groups(): array
       'lightbox'   => 'maximize',
       'comparison' => 'columns-2',
       'glow'       => 'eclipse',
+      'texture'    => 'grip',
     ],
     'Data display' => [
       'card-product' => 'shopping-bag',
@@ -190,7 +191,7 @@ function block_groups(): array
 {
   $account_views = [
     'minimal'   => ['Minimal view', 'A centered form with a single column and no surrounding panel.'],
-    'card'      => ['Card view', 'A self-contained panel with two provider shortcuts above the fields.'],
+    'card'      => ['Card view', 'A panel with two provider shortcuts above the fields. Try the patterns behind it with the swatches.'],
     'social'    => ['Social view', 'Choose a provider first, or open the email form in its place.'],
     'split'     => ['Split view', 'A studio beside the form. Change its backdrop with the color swatches.'],
     'compact'   => ['Compact view', 'Close and reopen the panel. Set $embedded to true to use it in a dialog or drawer.'],

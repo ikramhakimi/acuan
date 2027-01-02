@@ -25,6 +25,9 @@ $benefits = [
   ['clock', 'Check out faster', 'Choose a saved address the next time you shop.'],
 ];
 $colors = ['clay' => 'bg-[#e6b394]', 'sage' => 'bg-[#b9c7ae]', 'sky' => 'bg-[#b5ccea]'];
+// The patterns to try in the card view. The first one shows at the start. Keep only that one when integrating.
+$textures = ['dots', 'grid', 'graph', 'plus', 'diagonal', 'rings', 'contour', 'checker'];
+$sample_sizes = ['plus' => 15, 'contour' => 4];
 $policies = [
   'terms'   => ['Terms', 'Use fictional details in this preview. No real account is created.'],
   'privacy' => ['Privacy Policy', 'This preview keeps form details on this page. It sends no details to a provider.'],
@@ -32,7 +35,7 @@ $policies = [
 
 $layout = [
   'minimal'   => 'grid place-items-center bg-surface px-gutter py-section',
-  'card'      => 'grid place-items-center bg-background px-item py-group',
+  'card'      => 'grid grid-rows-[1fr_auto] place-items-center gap-group bg-background px-item py-group',
   'social'    => 'grid place-items-center bg-surface px-gutter py-section',
   'split'     => 'grid bg-surface p-inset lg:grid-cols-2 lg:p-item',
   'compact'   => 'grid place-items-center bg-ink p-item',
@@ -291,9 +294,7 @@ $root = class_names(
 ?>
 <section class="<?= e($root); ?>" data-view="<?= e($view); ?>">
   <?php if ($view === 'card'): ?>
-    <div class="account-paper pointer-events-none absolute inset-0 -z-10 opacity-60
-      [background-image:radial-gradient(var(--color-field)_1px,transparent_1px)] [background-size:18px_18px]
-      [mask-image:radial-gradient(ellipse,black_30%,transparent_80%)]" aria-hidden="true"></div>
+    <?php component('texture', ['pattern' => $textures[0], 'class' => 'account-texture js-account-texture']); ?>
   <?php elseif ($view === 'workspace'): ?>
     <div class="account-desk pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       <img class="account-desk-objects absolute top-0 left-1/2 w-[135%] max-w-none -translate-x-1/2 -translate-y-1/4
@@ -329,7 +330,32 @@ $root = class_names(
     </div>
   </div>
 
-  <?php if ($view === 'split'): ?>
+  <?php if ($view === 'card'): ?>
+    <fieldset class="account-textures relative grid justify-items-center pb-group js-account-textures">
+      <legend class="account-textures-legend sr-only">Background pattern</legend>
+      <div class="account-textures-list flex flex-wrap justify-center">
+        <?php foreach ($textures as $texture): ?>
+          <label class="account-texture-option grid size-control-lg cursor-pointer place-items-center">
+            <input class="account-texture-input peer sr-only" type="radio" name="<?= e($prefix); ?>-texture"
+              value="<?= e($texture); ?>" <?= attributes(['checked' => $texture === $textures[0]]); ?>>
+            <span class="account-texture-sample relative isolate size-8 text-strong rounded-control border border-field bg-surface
+              outline-ring peer-checked:border-current peer-checked:ring-1 peer-checked:ring-current
+              peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3">
+              <?php component('texture', [
+                'pattern'  => $texture,
+                'fade'     => 'none',
+                'size'     => $sample_sizes[$texture] ?? 8,
+                'strength' => 100,
+                'class'    => 'text-muted!',
+              ]); ?>
+            </span>
+            <span class="account-texture-name absolute inset-x-0 bottom-0 text-center text-hint text-strong opacity-0
+              peer-checked:opacity-100"><?= e(ucfirst($texture)); ?></span>
+          </label>
+        <?php endforeach; ?>
+      </div>
+    </fieldset>
+  <?php elseif ($view === 'split'): ?>
     <div class="account-studio flex min-w-0 flex-col items-center justify-center gap-item overflow-hidden
       rounded-container-lg bg-[#e6b394] py-container-xl text-strong transition-colors duration-slow
       has-[[value=sage]:checked]:bg-[#b9c7ae] has-[[value=sky]:checked]:bg-[#b5ccea]
