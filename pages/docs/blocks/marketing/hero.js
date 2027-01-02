@@ -6,8 +6,9 @@
 // Before and after: .js-hero-change around a Comparison. The divider moves once as the page opens, so people see that it can.
 // Shop the room: .js-hero-room around everything, with -form, -submit (its button), -status and a -choose button in each
 // popover, in the order of the checkboxes. The checkboxes hold the choice. Nothing is sent: it ends with a toast.
-// Booking: .js-hero-booking around everything, with -form, -done for the answer, -when for the chosen time and -change.
-// The form is a .js-form, so form.js checks it first. Nothing is sent.
+// Booking: .js-hero-booking around everything, with -form, -day on each day, -slots around the times of each day, in the order
+// of the days, -slot on each time, -submit, -status, -done for the answer, -when for the chosen time and -change.
+// CSS shows the times of the chosen day. This keeps a free time chosen and names it on the button. Nothing is sent.
 const SHOW_MS = 600;
 const EASE_MOVE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const SWIPE_DISTANCE = 48;
@@ -193,34 +194,56 @@ function init_room(root) {
 
 function init_booking(root) {
   const find = (name) => root.querySelector(`.js-hero-booking-${name}`);
+  const find_all = (name) => [...root.querySelectorAll(`.js-hero-booking-${name}`)];
   const form = find("form");
   const done = find("done");
+  const days = find_all("day");
+  const sets = find_all("slots").map((set) => [...set.querySelectorAll(".js-hero-booking-slot")]);
+
+  const chosen = () => find_all("slot").find((slot) => slot.checked);
+
+  const show_choice = () => {
+    const slot = chosen();
+    if (slot) find("submit").textContent = `Book ${slot.dataset.short}`;
+  };
+
+  // Another day keeps the same time when it is free, and takes the first free time when it is not.
+  const choose_day = (index) => {
+    const time = chosen()?.dataset.time;
+    const free = sets[index].filter((slot) => !slot.disabled);
+    const slot = free.find((item) => item.dataset.time === time) ?? free[0];
+    if (slot) slot.checked = true;
+  };
+
+  form.addEventListener("change", (event) => {
+    const day = days.indexOf(event.target);
+    if (day >= 0) choose_day(day);
+    show_choice();
+    if (day >= 0) find("status").textContent = `${chosen()?.dataset.long} is chosen.`;
+  });
 
   document.addEventListener("submit", (event) => {
     if (event.target !== form) return;
 
-    // form.js has stopped the event when a field needs work.
-    const is_valid = !event.defaultPrevented;
     event.preventDefault();
-    if (!is_valid) return;
+    const slot = chosen();
+    if (!slot) return;
 
-    const data = new FormData(form);
-    const day = new Date(`${data.get("hero_day")}T00:00`).toLocaleDateString("en", {
-      weekday: "long",
-      month: "long",
-      day: "numeric",
-    });
-    find("when").textContent = `${data.get("hero_subject")}: ${day} at ${data.get("hero_time")}`;
-    form.hidden = true;
+    // Invisible instead of hidden, so the bar keeps its height.
+    find("when").textContent = slot.dataset.long;
+    form.classList.add("invisible");
     done.hidden = false;
     done.focus();
   });
 
   find("change").addEventListener("click", () => {
     done.hidden = true;
-    form.hidden = false;
-    form.querySelector("select").focus();
+    form.classList.remove("invisible");
+    days.find((day) => day.checked)?.focus();
   });
+
+  // The browser can restore an earlier choice when people come back to the page.
+  show_choice();
 }
 
 export function init_heroes() {

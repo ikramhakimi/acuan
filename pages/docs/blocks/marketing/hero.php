@@ -13,7 +13,8 @@
  *            shop-room: Section > furnished room with a button on each product, which opens its price (popover component),
  *                       then a bar to choose products and add them. On a phone the bar is a list below the room.
  *            interface: Section > title on a dark band, then a real part of the product that reaches over its edge.
- *            booking:   Section > title over a colored room, with a form that reaches over its edge.
+ *            booking:   Section > showroom with the title in its empty half, then a bar with seven days, the times of the
+ *                       chosen day, and the action. The bar stands on the floor of the picture.
  *            glow:      Section > dark room with moving light (glow component), a very large title, and three facts.
  * Data:      $view and $heroes, one title, text and action per view. The data of a single view is under a comment with its
  *            name. person is a key of the sample people: replace sample_person() with your own name and picture. Delete
@@ -65,8 +66,11 @@ $heroes = [
     'note'   => 'Free for 30 days. No card needed.',
   ],
   'booking'   => [
-    'title' => 'Sit on it before you buy it',
-    'text'  => 'Book 45 quiet minutes in the showroom, with someone who knows every piece.',
+    // The middle part has a color from the picture.
+    'title' => ['Try the sofa ', 'before', ' you buy it'],
+    'text'  => 'Sit as long as you like, with someone who knows every piece in the room.',
+    'proof' => '4.9 from 640 visits',
+    'note'  => '45 minutes, free',
   ],
   'glow'      => [
     'title'  => 'Evenings deserve better light',
@@ -229,15 +233,37 @@ $orders = [
   ['name' => 'Rounded vase', 'detail' => 'For Salmah', 'image' => 'samples/homeware/rounded-vase.webp', 'price' => ['current' => '$38']],
 ];
 
-// Booking view: disabled_days is 0 for Sunday. Check the free times on your server.
+// Booking view: color is the edge of the picture, and accent is the color of the choice and the action. It needs white
+// text at 4.5:1. times are on a 24-hour clock. closed and full use the numbers of the week, 1 for Monday to 7 for
+// Sunday. Here every week is the same: on a real page, get the free times from your server. Each time holds its own date,
+// so check on the server that hero_time is on hero_day: without JavaScript, people can change the day and not the time.
 $booking = [
-  'subjects'      => ['Sofas and chairs', 'Lamps after dark', 'Shelves and storage'],
-  'times'         => ['10:00 am', '11:30 am', '2:00 pm', '4:30 pm'],
-  'disabled_days' => [0],
-  'note'          => 'Free. Closed on Sundays.',
-  'picture'       => 'samples/homeware/furnished-room.webp',
-  'color'         => '#a9b8a0',
+  'picture' => 'samples/hero/booking-showroom.webp',
+  'alt'     => 'A customer sits on a linen sofa in the showroom and talks with the host',
+  'color'   => '#3a2419',
+  'accent'  => '#8f4220',
+  'days'    => 7,
+  'times'   => ['10:00', '11:30', '14:00', '16:30'],
+  'closed'  => [7],
+  'full'    => [1 => ['10:00'], 2 => ['14:00'], 4 => ['10:00', '11:30'], 5 => ['16:30'], 6 => ['10:00', '11:30', '14:00']],
+  'place'   => '12 Harbour Street, with free parking behind the shop.',
 ];
+
+// The next days, from tomorrow, each with its times. An empty list is a closed day.
+$booking_days = [];
+for ($offset = 1; $offset <= $booking['days']; $offset++) {
+  $date    = new DateTimeImmutable('today +' . $offset . ' days');
+  $weekday = (int) $date->format('N');
+  $times   = in_array($weekday, $booking['closed'], true) ? [] : $booking['times'];
+  $slots   = [];
+  foreach ($times as $time) {
+    $slots[] = [
+      'at'      => $date->modify($time),
+      'is_full' => in_array($time, $booking['full'][$weekday] ?? [], true),
+    ];
+  }
+  $booking_days[] = ['date' => $date, 'slots' => $slots];
+}
 
 // Glow view: three short facts.
 $facts = [
@@ -677,67 +703,158 @@ $section_class = 'hero relative w-full overflow-x-clip text-base text-body';
   </section>
 
 <?php elseif ($view === 'booking'): ?>
-  <?php $values = fn (array $labels): array => array_combine($labels, $labels); ?>
-  <section class="<?= e($section_class . ' isolate js-hero-booking'); ?>" id="hero" aria-labelledby="hero-title">
-    <?php // The color stops in the middle of the form from lg. On a phone the room comes last, and stands on the page. ?>
-    <div class="hero-wall absolute inset-x-0 top-0 bottom-0 -z-10 forced-color-adjust-none lg:bottom-16" style="background-color: <?= e($booking['color']); ?>"></div>
-    <div class="hero-main mx-auto grid max-w-wide gap-group px-gutter pt-section sm:pt-page-y">
-      <div class="<?= e('hero-text mx-auto grid max-w-content justify-items-center gap-item text-center text-strong ' . $enter); ?>">
-        <h2 class="<?= e($title_classes); ?>" id="hero-title"><?= e($hero['title']); ?></h2>
-        <p class="hero-lead max-w-medium text-xl text-pretty"><?= e($hero['text']); ?></p>
-      </div>
-      <div class="hero-booking relative z-1 w-full rounded-container-lg bg-surface p-container-lg shadow-popover lg:order-last">
-        <?php ob_start(); ?>
-        <div class="hero-fields grid items-start gap-item md:grid-cols-2 lg:grid-cols-4">
-          <?php component('select', [
-            'label'      => 'I want to see',
-            'name'       => 'hero_subject',
-            'options'    => $values($booking['subjects']),
-            'required'   => true,
-            'class'      => 'hero-field',
-          ]); ?>
-          <?php component('calendar', [
-            'label'         => 'Day',
-            'name'          => 'hero_day',
-            'variant'       => 'picker',
-            'min'           => date('Y-m-d', strtotime('+1 day')),
-            'disabled_days' => $booking['disabled_days'],
-            'required'      => true,
-            'class'         => 'hero-field',
-            'attributes'    => ['data-error' => 'Choose a day.'],
-          ]); ?>
-          <?php component('select', [
-            'label'       => 'Time',
-            'name'        => 'hero_time',
-            'placeholder' => 'Choose a time',
-            'options'     => $values($booking['times']),
-            'required'    => true,
-            'class'       => 'hero-field',
-            'attributes'  => ['data-error' => 'Choose a time.'],
-          ]); ?>
-          <?php component('button', ['label' => 'Book a Visit', 'type' => 'submit', 'class' => 'hero-button w-full lg:mt-7']); ?>
+  <?php
+  // One set of times per day. CSS shows the set of the chosen day, so the classes are written in full for Tailwind.
+  $slot_shows = [
+    'group-has-[.hero-day:nth-child(1)_:checked]/booking:grid',
+    'group-has-[.hero-day:nth-child(2)_:checked]/booking:grid',
+    'group-has-[.hero-day:nth-child(3)_:checked]/booking:grid',
+    'group-has-[.hero-day:nth-child(4)_:checked]/booking:grid',
+    'group-has-[.hero-day:nth-child(5)_:checked]/booking:grid',
+    'group-has-[.hero-day:nth-child(6)_:checked]/booking:grid',
+    'group-has-[.hero-day:nth-child(7)_:checked]/booking:grid',
+  ];
+
+  // The first free time is chosen already, so one click is enough.
+  $first_free = null;
+  foreach ($booking_days as $day) {
+    foreach ($day['slots'] as $slot) {
+      $first_free = $first_free ?? ($slot['is_full'] ? null : $slot['at']);
+    }
+  }
+
+  // Days and times share one look: a large target with two short lines. The input covers it and stays invisible.
+  $choice_classes = class_names(
+    'relative grid h-16 content-center justify-items-center gap-0.5 rounded-control border border-field text-center',
+    'outline-ring transition-colors duration-fast motion-reduce:transition-none has-focus-visible:outline-2',
+    'has-focus-visible:outline-offset-2 has-enabled:hover:border-primary has-checked:border-primary has-checked:bg-primary',
+    'has-checked:text-on-primary has-disabled:border-transparent has-disabled:bg-muted has-disabled:text-disabled',
+    'forced-colors:has-checked:outline-2'
+  );
+  $input_classes  = 'absolute inset-0 size-full cursor-pointer appearance-none rounded-control outline-none disabled:cursor-not-allowed';
+  ?>
+  <section
+    class="<?= e($section_class . ' isolate flex min-h-[min(60rem,100svh)] flex-col overflow-clip text-white/85 [--color-ring:var(--text-color-on-ink)] js-hero-booking'); ?>"
+    id="hero"
+    style="background-color: <?= e($booking['color']); ?>"
+    aria-labelledby="hero-title"
+  >
+    <?php // Sample navigation for this preview. Delete these two lines and put your own before the section. ?>
+    <?php $bar_tone = 'dark'; ?>
+    <?php include __DIR__ . '/_hero-bar.php'; ?>
+    <div class="<?= e('hero-main mx-auto flex w-full max-w-wide flex-col justify-center px-gutter pt-24 lg:grow lg:pt-28 lg:pb-section ' . $enter); ?>">
+      <div class="hero-content grid gap-item lg:max-w-[46%] lg:gap-group">
+        <div class="hero-text grid gap-item">
+          <h2 class="<?= e($title_classes . ' text-on-ink'); ?>" id="hero-title">
+            <?= e($hero['title'][0]); ?><span class="hero-title-accent text-[#f4b78d]"><?= e($hero['title'][1]); ?></span><?= e($hero['title'][2]); ?>
+          </h2>
+          <p class="hero-lead max-w-narrow text-xl text-pretty"><?= e($hero['text']); ?></p>
         </div>
-        <p class="hero-note text-muted"><?= e($booking['note']); ?></p>
-        <?php component('form', ['content' => ob_get_clean(), 'class' => 'hero-form gap-item js-hero-booking-form']); ?>
-        <div class="hero-done flex flex-wrap items-center justify-between gap-item rounded-control outline-ring focus-visible:outline-2 focus-visible:outline-offset-4 js-hero-booking-done" tabindex="-1" hidden>
-          <div class="hero-done-main flex items-start gap-inset">
-            <?php component('icon', ['name' => 'circle-check', 'class' => 'hero-done-icon mt-0.5 shrink-0 text-success']); ?>
-            <div class="hero-done-text grid gap-tight">
-              <p class="hero-done-title text-card-title text-strong js-hero-booking-when"></p>
-              <p class="hero-done-detail">We kept this time for you. Give your name when you arrive.</p>
-            </div>
-          </div>
-          <?php component('button', ['label' => 'Change Visit', 'variant' => 'secondary', 'class' => 'hero-button js-hero-booking-change']); ?>
-        </div>
+        <ul class="hero-promises flex flex-wrap gap-x-group gap-y-related font-medium text-on-ink" role="list">
+          <li class="hero-promise flex items-center gap-related">
+            <?php component('icon', ['name' => 'clock', 'class' => 'hero-promise-icon text-[#f4b78d]']); ?>
+            <?= e($hero['note']); ?>
+          </li>
+          <li class="hero-promise flex items-center gap-related">
+            <?php component('icon', ['name' => 'star', 'class' => 'hero-promise-icon fill-current text-[#f4b78d]']); ?>
+            <?= e($hero['proof']); ?>
+          </li>
+        </ul>
       </div>
+    </div>
+    <?php // Behind everything from lg. On a phone it fills the space between the text and the bar, and goes under the bar. ?>
+    <div class="hero-media relative -z-10 -mb-24 min-h-72 grow max-lg:mask-y-from-75% lg:absolute lg:inset-0 lg:mb-0">
       <img
-        class="<?= e('hero-room mx-auto w-full max-w-page delay-100 max-lg:mb-group lg:-mt-20 lg:-mb-16 lg:max-w-[60rem] ' . $enter); ?>"
+        class="hero-picture absolute inset-0 size-full object-cover object-[92%_50%] lg:object-[30%_50%] xl:object-[0%_50%]"
         src="<?= e(asset($booking['picture'])); ?>"
-        alt="A sofa between a tall vase and a small table with a lamp"
-        width="1600"
-        height="900"
+        alt="<?= e($booking['alt']); ?>"
+        width="2400"
+        height="1350"
         fetchpriority="high"
       >
+      <div class="hero-shade absolute inset-0 bg-linear-to-r from-black/45 to-transparent to-55% max-lg:hidden"></div>
+    </div>
+    <div
+      class="<?= e('hero-booking mx-auto w-full max-w-wide px-gutter pb-gutter delay-100 lg:pb-section ' . $enter); ?>"
+      style="<?= e('--color-primary: ' . $booking['accent'] . '; --color-primary-hover: color-mix(in oklab, ' . $booking['accent'] . ' 88%, black); --color-primary-pressed: color-mix(in oklab, ' . $booking['accent'] . ' 76%, black); --color-ring: ' . $booking['accent']); ?>"
+    >
+      <?php // The form and the answer share one cell, so the bar keeps its height. ?>
+      <div class="hero-booking-bar grid rounded-container-lg bg-surface p-container text-body shadow-popover lg:p-container-lg">
+        <?php ob_start(); ?>
+        <div class="hero-fields grid gap-item lg:grid-cols-12 lg:items-end lg:gap-group">
+          <fieldset class="hero-days grid min-w-0 gap-related lg:col-span-5">
+            <legend class="hero-days-title mb-related text-label text-strong">Day</legend>
+            <?php // On a very narrow screen the days scroll sideways. The padding keeps the focus outline inside. ?>
+            <div class="hero-days-list -m-1 grid auto-cols-[minmax(2.625rem,1fr)] grid-flow-col gap-0.5 overflow-x-auto p-1 sm:gap-1.5">
+              <?php foreach ($booking_days as $day): ?>
+                <?php $is_open = array_filter($day['slots'], fn (array $slot): bool => !$slot['is_full']) !== []; ?>
+                <label class="<?= e('hero-day ' . $choice_classes); ?>">
+                  <input
+                    class="<?= e('hero-day-input ' . $input_classes . ' js-hero-booking-day'); ?>"
+                    type="radio"
+                    name="hero_day"
+                    value="<?= e($day['date']->format('Y-m-d')); ?>"
+                    <?= attributes([
+                      'checked'  => $first_free !== null && $first_free->format('Y-m-d') === $day['date']->format('Y-m-d'),
+                      'disabled' => !$is_open,
+                    ]); ?>
+                  >
+                  <span class="hero-day-name text-hint" aria-hidden="true"><?= e($day['date']->format('D')); ?></span>
+                  <span class="<?= e('hero-day-date ' . ($is_open ? 'text-card-title' : 'text-hint')); ?>" aria-hidden="true"><?= e($is_open ? $day['date']->format('j') : ($day['slots'] === [] ? 'Closed' : 'Full')); ?></span>
+                  <span class="hero-day-full sr-only"><?= e($day['date']->format('l, F j') . ($is_open ? '' : ($day['slots'] === [] ? ', closed' : ', full'))); ?></span>
+                </label>
+              <?php endforeach; ?>
+            </div>
+          </fieldset>
+          <div class="hero-times lg:col-span-4">
+            <?php foreach ($booking_days as $index => $day): ?>
+              <fieldset class="<?= e('hero-slots hidden min-w-0 ' . $slot_shows[$index] . ' js-hero-booking-slots'); ?>">
+                <legend class="hero-slots-title mb-related text-label text-strong">Time on <?= e($day['date']->format('l')); ?></legend>
+                <div class="hero-slots-list grid grid-cols-2 gap-1.5 min-[22.5rem]:grid-cols-4">
+                  <?php foreach ($day['slots'] as $slot): ?>
+                    <label class="<?= e('hero-slot ' . $choice_classes); ?>">
+                      <input
+                        class="<?= e('hero-slot-input ' . $input_classes . ' js-hero-booking-slot'); ?>"
+                        type="radio"
+                        name="hero_time"
+                        value="<?= e($slot['at']->format('Y-m-d\TH:i')); ?>"
+                        <?= attributes([
+                          'checked'    => $slot['at'] == $first_free,
+                          'disabled'   => $slot['is_full'],
+                          'data-time'  => $slot['at']->format('H:i'),
+                          'data-short' => $slot['at']->format('D, g:i a'),
+                          'data-long'  => $slot['at']->format('l, F j \a\t g:i a'),
+                        ]); ?>
+                      >
+                      <span class="<?= e('hero-slot-time font-semibold whitespace-nowrap ' . ($slot['is_full'] ? 'line-through' : '')); ?>"><?= e($slot['at']->format('g:i a')); ?></span>
+                      <span class="hero-slot-state text-hint"><?= $slot['is_full'] ? 'Full' : 'Free'; ?></span>
+                    </label>
+                  <?php endforeach; ?>
+                </div>
+              </fieldset>
+            <?php endforeach; ?>
+          </div>
+          <?php component('button', [
+            'label' => $first_free !== null ? 'Book ' . $first_free->format('D, g:i a') : 'Book a Visit',
+            'type'  => 'submit',
+            'size'  => 'lg',
+            'class' => 'hero-button w-full lg:col-span-3 lg:h-16 js-hero-booking-submit',
+          ]); ?>
+        </div>
+        <?php // Choosing a day can change the time, so screen readers hear the result. ?>
+        <p class="hero-booking-status sr-only js-hero-booking-status" role="status"></p>
+        <?php component('form', ['content' => ob_get_clean(), 'class' => 'hero-form group/booking col-start-1 row-start-1 min-w-0 js-hero-booking-form']); ?>
+        <div class="hero-done z-1 col-start-1 row-start-1 flex flex-wrap items-center justify-between gap-item rounded-control outline-ring focus-visible:outline-2 focus-visible:outline-offset-4 max-sm:content-center js-hero-booking-done" tabindex="-1" hidden>
+          <div class="hero-done-main flex items-start gap-inset">
+            <?php component('icon', ['name' => 'circle-check', 'class' => 'hero-done-icon mt-1 shrink-0 text-success']); ?>
+            <div class="hero-done-text grid gap-tight">
+              <p class="hero-done-title text-content-title text-strong">See you <span class="hero-done-when js-hero-booking-when"></span></p>
+              <p class="hero-done-detail"><?= e($booking['place']); ?></p>
+            </div>
+          </div>
+          <?php component('button', ['label' => 'Change Visit', 'variant' => 'secondary', 'size' => 'lg', 'class' => 'hero-button max-sm:w-full js-hero-booking-change']); ?>
+        </div>
+      </div>
     </div>
   </section>
 
