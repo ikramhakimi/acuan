@@ -3,6 +3,7 @@ $icon_names = array_map(
   fn ($file) => basename($file, '.svg'),
   glob(APP_ROOT . '/components/icon/svg/*.svg') ?: []
 );
+$brand_icons = require APP_ROOT . '/components/icon-brand/providers.php';
 $payment_icon_names = array_map(
   fn ($file) => basename($file, '.svg'),
   glob(APP_ROOT . '/components/icon-payment/svg/*.svg') ?: []
@@ -29,6 +30,21 @@ $payment_icon_names = array_map(
       <li class="grid justify-items-center gap-related rounded-control border border-border bg-surface p-container">
         <?php component('icon-payment', ['name' => $payment_icon_name, 'size' => 'lg']); ?>
         <span class="text-center font-mono text-sm"><?= e($payment_icon_name); ?></span>
+      </li>
+    <?php endforeach; ?>
+  </ul>
+</section>
+
+<section class="docs-section mt-section">
+  <h2 class="docs-section-title text-section-title text-strong">Brand logos</h2>
+  <p class="docs-section-description mt-tight leading-content text-body">
+    Use icon-brand for providers and button-social for account actions. Label a logo when it stands alone.
+  </p>
+  <ul class="docs-icons mt-item grid grid-cols-2 gap-item sm:grid-cols-4">
+    <?php foreach (array_keys($brand_icons) as $brand): ?>
+      <li class="docs-icons-item grid justify-items-center gap-related rounded-control border border-border bg-surface p-container">
+        <?php component('icon-brand', ['name' => $brand, 'size' => 'lg']); ?>
+        <span class="docs-icons-name text-center font-mono text-sm"><?= e($brand); ?></span>
       </li>
     <?php endforeach; ?>
   </ul>

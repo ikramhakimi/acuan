@@ -1,0 +1,27 @@
+<?php
+// A starter set. Pass countries to match the markets supported by the application.
+return [
+  'AU' => ['Australia', '+61'],
+  'BN' => ['Brunei', '+673'],
+  'CA' => ['Canada', '+1'],
+  'CN' => ['China', '+86'],
+  'FR' => ['France', '+33'],
+  'DE' => ['Germany', '+49'],
+  'HK' => ['Hong Kong', '+852'],
+  'IN' => ['India', '+91'],
+  'ID' => ['Indonesia', '+62'],
+  'JP' => ['Japan', '+81'],
+  'MY' => ['Malaysia', '+60'],
+  'NZ' => ['New Zealand', '+64'],
+  'PK' => ['Pakistan', '+92'],
+  'PH' => ['Philippines', '+63'],
+  'SA' => ['Saudi Arabia', '+966'],
+  'SG' => ['Singapore', '+65'],
+  'KR' => ['South Korea', '+82'],
+  'TW' => ['Taiwan', '+886'],
+  'TH' => ['Thailand', '+66'],
+  'AE' => ['United Arab Emirates', '+971'],
+  'GB' => ['United Kingdom', '+44'],
+  'US' => ['United States', '+1'],
+  'VN' => ['Vietnam', '+84'],
+];

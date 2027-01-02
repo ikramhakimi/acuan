@@ -8,33 +8,64 @@
  *                    phone, the panels are stacked.
  *            tabs:   Section > title, then one panel with a tab per service: picture beside price and what is included.
  *            rows:   Section > title, then a ruled row per service. The whole row is one link.
+ *            slider: Section > carousel of service cards, and a bar for the place in the row.
+ *            grid:   Section > title, then small cards with a picture, and a last tile for everything else.
+ *            before-after: Section > title, then a tab per project: two pictures with a divider, beside the facts.
+ *            index:  Section > dark panel with the services in large type. From lg, a picture follows the chosen one.
+ *            sectors: Section > title, then a tall picture per type of customer, with a number that is true.
+ *            fan:    Section > title, three overlapping pictures that are links, and one action.
  * Data:      $view and $headers, one title and text per view. The data of each view is under a comment with its name.
  *            person is a key of the sample people: replace sample_person() with your own name and picture. Delete what
  *            you do not use.
- * Behavior:  services.js, beside this file, opens the panels in the panels view. Load it in scripts/app.js. The tabs use
- *            tabs.js. The rows need no JavaScript.
+ * Behavior:  services.js, beside this file, opens the panels, moves the bar of the slider and changes the picture of the
+ *            index. Load it in scripts/app.js. The tabs use tabs.js, the slider carousel.js and the divider
+ *            comparison.js. The other views need no JavaScript.
  */
 
-// menu, panels, tabs or rows.
+// menu, panels, tabs, rows, slider, grid, before-after, index, sectors or fan.
 $view = $view ?? 'menu';
 
 // Sample content. Replace it with your own, and use only prices and times that are true.
 $headers = [
-  'menu'   => [
+  'menu'         => [
     'title' => 'Every service, with its price',
     'text'  => 'Book what you need. You pay after the work is done, and the price does not change.',
   ],
-  'panels' => [
+  'panels'       => [
     'title' => 'Help for every room',
     'text'  => 'One person plans it, brings it and puts it up.',
   ],
-  'tabs'   => [
+  'tabs'         => [
     'title' => 'We stay after the sale',
     'text'  => 'Four ways we help, from the day it arrives to the day it needs a new part.',
   ],
-  'rows'   => [
+  'rows'         => [
     'title' => 'What we can do for your home',
     'text'  => 'Each service starts with a short call, so you know the price before anyone visits.',
+  ],
+  'slider'       => [
+    'title' => 'More than a shop',
+    'text'  => '',
+  ],
+  'grid'         => [
+    'title' => 'Small jobs, done well',
+    'text'  => 'Eight things we do every week. Most take less than an hour.',
+  ],
+  'before-after' => [
+    'title' => 'See what changes',
+    'text'  => 'Two projects from last year. Drag the handle to compare them.',
+  ],
+  'index'        => [
+    'title' => 'What we do',
+    'text'  => 'Five services, one team.',
+  ],
+  'sectors'      => [
+    'title' => 'Rooms we have finished',
+    'text'  => 'The same people plan, deliver and fit, for one lamp or forty.',
+  ],
+  'fan'          => [
+    'title' => 'Start with one room',
+    'text'  => 'Choose the room that bothers you most. We visit, measure and send a plan within a week.',
   ],
 ];
 $header  = $headers[$view];
@@ -200,22 +231,187 @@ $rows = [
   ],
 ];
 
-$title_classes  = 'services-title text-public-title text-balance text-strong sm:text-5xl sm:font-semibold';
-$header_classes = [
-  'panels' => 'lg:grid-cols-12 lg:items-end',
-  'tabs'   => 'mx-auto max-w-reading justify-items-center text-center',
-  'rows'   => 'lg:grid-cols-12 lg:items-end',
+// Slider view: fit is contain for a cut-out picture on the color, and cover for a picture that fills the area.
+$slides = [
+  [
+    'name'    => 'Delivery',
+    'text'    => 'Two people carry it to the room you choose, and take the box away.',
+    'price'   => 'Free over $150',
+    'picture' => 'samples/homeware/service-delivery.webp',
+    'color'   => '#a9b8a0',
+    'fit'     => 'contain',
+  ],
+  [
+    'name'    => 'Lighting plan',
+    'text'    => 'An evening visit with six lamps, to find what each corner needs.',
+    'price'   => 'From $90',
+    'picture' => 'samples/homeware/evening-lamp.webp',
+    'color'   => '#0b1220',
+    'fit'     => 'cover',
+  ],
+  [
+    'name'    => 'Setup',
+    'text'    => 'Shelves, hooks and mirrors, level and fixed for your type of wall.',
+    'price'   => 'From $40',
+    'picture' => 'samples/homeware/service-setup.webp',
+    'color'   => '#8492a6',
+    'fit'     => 'contain',
+  ],
+  [
+    'name'    => 'Repair',
+    'text'    => 'We replace the part that broke, and keep the rest of the lamp.',
+    'price'   => 'From $28',
+    'picture' => 'samples/homeware/service-repair.webp',
+    'color'   => '#dcc7a3',
+    'fit'     => 'contain',
+  ],
+  [
+    'name'    => 'Stool painting',
+    'text'    => 'A new coat for stools and small tables, in one of 12 colors.',
+    'price'   => 'From $35',
+    'picture' => 'samples/homeware/stool-stack.webp',
+    'color'   => '#edcfbf',
+    'fit'     => 'contain',
+  ],
+  [
+    'name'    => 'Garden beds',
+    'text'    => 'Built, filled and planted in one day, with a plan for the first season.',
+    'price'   => 'From $180',
+    'picture' => 'samples/garden/planted-bed.webp',
+    'color'   => '#c9d6c1',
+    'fit'     => 'contain',
+  ],
 ];
+
+// Grid view: each is [name, text, picture, color, fit]. Eight and the last tile fill three columns.
+$jobs = [
+  ['Lamp repair', 'New cables, sockets and switches.', 'samples/homeware/service-repair.webp', '#dcc7a3', 'contain'],
+  ['Wall fitting', 'Brackets and screws for your wall.', 'samples/homeware/service-setup.webp', '#8492a6', 'contain'],
+  ['Home delivery', 'Carried in, unpacked and placed.', 'samples/homeware/service-delivery.webp', '#a9b8a0', 'contain'],
+  ['Shelf styling', 'Your own things, arranged again.', 'samples/homeware/wall-shelves.webp', '#edcfbf', 'cover'],
+  ['Stool painting', 'A new coat, in one of 12 colors.', 'samples/homeware/stool-stack.webp', '#c3ccda', 'contain'],
+  ['Evening visit', 'Six lamps to try after sunset.', 'samples/homeware/evening-lamp.webp', '#0b1220', 'cover'],
+  ['Desk setup', 'Light and storage for your work.', 'samples/homeware/desk-flat-lay.webp', '#d8d2e4', 'cover'],
+  ['Garden beds', 'Built, filled and planted in a day.', 'samples/garden/planted-bed.webp', '#c9d6c1', 'contain'],
+];
+$ask  = ['title' => 'Something else?', 'text' => 'Tell us what it is. We say yes more often than no.', 'action' => 'Ask Us'];
+
+// Before and after view: both pictures of a project have the same size and angle. start is where the divider begins, in
+// percent. The classes set the color behind a cut-out picture, and are written in full, so Tailwind can find them.
+$projects = [
+  [
+    'name'     => 'Garden bed',
+    'title'    => 'From bare soil to dinner',
+    'text'     => 'Built and planted in one day in April. The owners did the watering.',
+    'before'   => ['samples/garden/bare-bed.webp', 'Wooden garden bed with bare soil, next to a watering can', 'bg-[#dcdcde]'],
+    'after'    => [
+      'samples/garden/planted-bed.webp',
+      'The same bed full of cabbages, lettuces, carrots, tomatoes and marigolds',
+      'bg-[#c9d6c1]',
+    ],
+    'facts'    => ['Time' => '12 weeks', 'Visits' => '1', 'Cost of the bed' => '$180'],
+    'start'    => 50,
+    'action'   => 'Plan My Garden',
+  ],
+  [
+    'name'     => 'Living room',
+    'title'    => 'From one frame to a whole room',
+    'text'     => 'The owners had a picture and no furniture. We planned the room around it.',
+    'before'   => ['samples/homeware/empty-room.webp', 'Empty room with a picture frame on the wall', 'bg-[#dcdcde]'],
+    'after'    => [
+      'samples/homeware/furnished-room.webp',
+      'The same room with a sofa, a rug, a tall vase and a lamp on a side table',
+      'bg-[#e6bfab]',
+    ],
+    'facts'    => ['Time' => '3 weeks', 'Visits' => '2', 'Cost of the plan' => '$240'],
+    'start'    => 35,
+    'action'   => 'Plan My Room',
+  ],
+];
+
+// Index view: position says which part of the picture stays in view.
+$services = [
+  [
+    'name'     => 'Lighting',
+    'text'     => 'Where each lamp goes, how high and how bright.',
+    'picture'  => 'samples/homeware/evening-room.webp',
+    'color'    => '#0b1220',
+    'position' => 'object-right',
+  ],
+  [
+    'name'     => 'Room plans',
+    'text'     => 'Two visits, a plan to scale and a list of what to buy.',
+    'picture'  => 'samples/homeware/design-studio.webp',
+    'color'    => '#edcfbf',
+    'position' => 'object-center',
+  ],
+  [
+    'name'     => 'Shelves',
+    'text'     => 'Level, and fixed for brick, wood or plaster.',
+    'picture'  => 'samples/homeware/wall-shelves.webp',
+    'color'    => '#a9b8a0',
+    'position' => 'object-center',
+  ],
+  [
+    'name'     => 'Repairs',
+    'text'     => 'One new part, and the rest of the lamp stays.',
+    'picture'  => 'samples/homeware/service-repair.webp',
+    'color'    => '#dcc7a3',
+    'position' => 'object-center',
+  ],
+  [
+    'name'     => 'Gardens',
+    'text'     => 'Raised beds, built and planted in one day.',
+    'picture'  => 'samples/garden/planted-bed.webp',
+    'color'    => '#c9d6c1',
+    'position' => 'object-center',
+  ],
+];
+
+// Sectors view: put the largest number first. From lg each picture is lower than the one before it. The picture is
+// blended with the color, so use one on a white or light gray background. height is written in full for Tailwind.
+$sectors = [
+  ['Homes', '148', 'rooms', 'samples/homeware/room-living.webp', '#e6bfab', 'lg:h-144'],
+  ['Cafes', '62', 'rooms', 'samples/homeware/room-dining.webp', '#c3ccda', 'lg:h-128'],
+  ['Guesthouses', '31', 'rooms', 'samples/homeware/room-bedroom.webp', '#c9d6c1', 'lg:h-112'],
+  ['Offices', '24', 'rooms', 'samples/homeware/room-entry.webp', '#d8d2e4', 'lg:h-96'],
+];
+
+// Fan view: three pictures, in order from left to right. The middle one is on top.
+$fan        = [
+  ['Bedroom', 'samples/homeware/room-bedroom.webp', '#c9d6c1'],
+  ['Living room', 'samples/homeware/room-living.webp', '#e6bfab'],
+  ['Hallway', 'samples/homeware/room-entry.webp', '#c3ccda'],
+];
+$fan_action = ['label' => 'Book a First Visit', 'note' => 'The first visit is free, and takes 45 minutes.'];
+
+// Classes for each place in the fan: the card, then its name.
+$fan_places = [
+  ['-mr-8 -rotate-8 sm:-mr-14', 'text-left'],
+  ['z-1 -translate-y-6', 'text-center'],
+  ['-ml-8 rotate-8 sm:-ml-14', 'text-right'],
+];
+
+$title_classes  = 'services-title text-public-title text-balance text-strong sm:text-5xl sm:font-semibold';
+$is_centered    = in_array($view, ['tabs', 'fan'], true);
+$has_own_header = in_array($view, ['menu', 'slider', 'index'], true);
+$header_classes = $is_centered ? 'mx-auto max-w-reading justify-items-center text-center' : 'lg:grid-cols-12 lg:items-end';
+
+// The link covers the nearest relative parent, so all of a row or card can be pressed.
+$link_classes = 'services-link outline-ring after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring';
+
+// Blends a picture on a white or gray background with the color behind it. Brighter, its gray wall turns white.
+$blend_classes = 'brightness-112 mix-blend-multiply';
 ?>
 <section
   class="services mx-auto grid w-full max-w-wide gap-section px-gutter py-page-y text-base text-body"
   id="services"
-  aria-labelledby="services-title"
+  <?= $view === 'slider' ? 'aria-label="' . e($header['title']) . '"' : 'aria-labelledby="services-title"'; ?>
 >
-  <?php if ($view !== 'menu'): ?>
-    <div class="<?= e(class_names('services-header grid gap-item', $header_classes[$view])); ?>">
-      <h2 class="<?= e(class_names($title_classes, $view === 'tabs' ? '' : 'lg:col-span-7')); ?>" id="services-title"><?= e($header['title']); ?></h2>
-      <p class="<?= e(class_names('services-text text-lg text-pretty', $view === 'tabs' ? '' : 'max-w-narrow lg:col-span-4 lg:col-start-9')); ?>"><?= e($header['text']); ?></p>
+  <?php if (!$has_own_header): ?>
+    <div class="<?= e('services-header grid gap-item ' . $header_classes); ?>">
+      <h2 class="<?= e(class_names($title_classes, $is_centered ? '' : 'lg:col-span-7')); ?>" id="services-title"><?= e($header['title']); ?></h2>
+      <p class="<?= e(class_names('services-text text-lg text-pretty', $is_centered ? '' : 'max-w-narrow lg:col-span-4 lg:col-start-9')); ?>"><?= e($header['text']); ?></p>
     </div>
   <?php endif; ?>
 
@@ -290,7 +486,7 @@ $header_classes = [
         >
           <?php // Closed, the picture is centered on its focus. Open, it stands at the end. Brighter, its gray wall turns white, so only the color is left. ?>
           <img
-            class="services-panel-picture absolute bottom-[calc(2.5rem-30rem*(1-var(--focus-y)))] left-4/5 -z-10 h-120 w-80 max-w-none translate-x-(--focus-x) object-cover object-bottom brightness-112 mask-l-from-80% mix-blend-multiply transition-[left,bottom,translate] duration-slow ease-move group-data-open/panel:bottom-0 group-data-open/panel:left-full group-data-open/panel:-translate-x-full motion-reduce:transition-none md:bottom-0 md:left-1/2 md:h-full md:w-88 lg:w-100"
+            class="<?= e('services-panel-picture absolute bottom-[calc(2.5rem-30rem*(1-var(--focus-y)))] left-4/5 -z-10 h-120 w-80 max-w-none translate-x-(--focus-x) object-cover object-bottom mask-l-from-80% transition-[left,bottom,translate] duration-slow ease-move group-data-open/panel:bottom-0 group-data-open/panel:left-full group-data-open/panel:-translate-x-full motion-reduce:transition-none md:bottom-0 md:left-1/2 md:h-full md:w-88 lg:w-100 ' . $blend_classes); ?>"
             src="<?= e(asset($panel['picture'])); ?>"
             alt=""
             width="1024"
@@ -376,8 +572,7 @@ $header_classes = [
         <li class="services-row group/row relative grid grid-cols-[1fr_auto] items-start gap-x-item gap-y-related py-container-lg lg:grid-cols-12 lg:items-center lg:gap-x-group">
           <span class="services-row-number text-lg text-muted tabular-nums max-lg:col-span-2 lg:self-start lg:pt-tight" aria-hidden="true"><?= e(sprintf('%02d', $index + 1)); ?></span>
           <h3 class="services-row-name text-page-title text-strong sm:text-public-title lg:col-span-4 lg:self-start">
-            <?php // The link covers the row, so all of it can be pressed. ?>
-            <a class="services-row-link rounded-item outline-ring after:absolute after:inset-0 after:rounded-item focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-ring" href="#services"><?= e($row['name']); ?></a>
+            <a class="<?= e($link_classes); ?>" href="#services"><?= e($row['name']); ?></a>
           </h3>
           <div class="services-row-details grid max-w-narrow gap-inset max-lg:col-start-1 lg:col-span-3 lg:self-start lg:pt-tight">
             <p class="services-row-text leading-content text-pretty"><?= e($row['text']); ?></p>
@@ -400,5 +595,209 @@ $header_classes = [
         </li>
       <?php endforeach; ?>
     </ol>
+
+  <?php elseif ($view === 'slider'): ?>
+    <?php
+    $cards = [];
+    foreach ($slides as $slide) {
+      ob_start();
+      ?>
+      <article class="services-slide group/slide relative flex h-full flex-col overflow-hidden rounded-container-lg bg-surface">
+        <div class="services-slide-media aspect-square overflow-hidden" style="<?= e('background-color: ' . $slide['color']); ?>">
+          <img
+            class="<?= e(class_names('services-slide-picture size-full transition-transform duration-slow ease-move group-hover/slide:scale-105 motion-reduce:transition-none', $slide['fit'] === 'cover' ? 'object-cover object-right' : 'object-contain p-container-lg')); ?>"
+            src="<?= e(asset($slide['picture'])); ?>"
+            alt=""
+            loading="lazy"
+          >
+        </div>
+        <div class="services-slide-details flex flex-1 flex-col gap-inset p-container-md sm:p-container-lg">
+          <h3 class="services-slide-name text-content-title text-strong"><a class="<?= e($link_classes); ?>" href="#services"><?= e($slide['name']); ?></a></h3>
+          <p class="services-slide-text leading-content text-pretty"><?= e($slide['text']); ?></p>
+          <p class="services-slide-price mt-auto flex items-center justify-between gap-item pt-related text-label text-strong">
+            <?= e($slide['price']); ?>
+            <?php component('icon', ['name' => 'arrow-right', 'class' => 'transition-transform duration-normal ease-move group-hover/slide:translate-x-1 motion-reduce:transition-none']); ?>
+          </p>
+        </div>
+      </article>
+      <?php
+      $cards[] = ob_get_clean();
+    }
+    ?>
+    <div class="services-slider grid gap-group js-services-slider">
+      <?php // The heading is as large as in the other views. ?>
+      <?php component('carousel', [
+        'title'   => $header['title'],
+        'items'   => $cards,
+        'columns' => 4,
+        'class'   => 'services-carousel gap-section pointer-coarse:[&_.button]:size-control-lg [&_.carousel-title]:text-public-title sm:[&_.carousel-title]:text-5xl sm:[&_.carousel-title]:font-semibold',
+      ]); ?>
+      <?php // Shows how far the row is. Screen readers get the number of items from the list. ?>
+      <div class="services-progress h-1 overflow-hidden rounded-full bg-track js-services-progress" aria-hidden="true" hidden>
+        <div class="services-progress-bar h-full rounded-full bg-inverse js-services-progress-bar"></div>
+      </div>
+    </div>
+
+  <?php elseif ($view === 'grid'): ?>
+    <ul class="services-grid grid gap-related sm:grid-cols-2 sm:gap-item lg:grid-cols-3" role="list">
+      <?php foreach ($jobs as [$name, $text, $picture, $color, $fit]): ?>
+        <li class="services-job group/job relative flex items-center gap-item rounded-container-lg bg-surface p-inset">
+          <div class="services-job-media size-24 shrink-0 overflow-hidden rounded-control sm:size-28" style="<?= e('background-color: ' . $color); ?>">
+            <img
+              class="<?= e(class_names('services-job-picture size-full transition-transform duration-slow ease-move group-hover/job:scale-105 motion-reduce:transition-none', $fit === 'cover' ? 'object-cover' : 'object-contain p-related', $color === '#0b1220' ? 'object-right' : '')); ?>"
+              src="<?= e(asset($picture)); ?>"
+              alt=""
+              loading="lazy"
+            >
+          </div>
+          <div class="services-job-details grid min-w-0 flex-1 gap-tight">
+            <h3 class="services-job-name text-content-title text-strong"><a class="<?= e($link_classes); ?>" href="#services"><?= e($name); ?></a></h3>
+            <p class="services-job-text leading-content text-pretty"><?= e($text); ?></p>
+          </div>
+        </li>
+      <?php endforeach; ?>
+      <li class="services-ask flex items-center justify-between gap-item rounded-container-lg bg-ink p-container-md max-lg:sm:col-span-2">
+        <div class="services-ask-text grid gap-tight">
+          <h3 class="services-ask-title text-content-title text-on-ink"><?= e($ask['title']); ?></h3>
+          <p class="services-ask-description leading-content text-pretty text-on-ink-body"><?= e($ask['text']); ?></p>
+        </div>
+        <?php component('button', ['label' => $ask['action'], 'variant' => 'secondary', 'size' => 'lg', 'href' => '#services', 'class' => 'services-ask-button outline-ink-accent']); ?>
+      </li>
+    </ul>
+
+  <?php elseif ($view === 'before-after'): ?>
+    <?php
+    $project_tabs = [];
+    foreach ($projects as $project) {
+      [$before_picture, $before_alt, $before_class] = $project['before'];
+      [$after_picture, $after_alt, $after_class]    = $project['after'];
+      ob_start();
+      ?>
+      <div class="services-project grid gap-group pt-group lg:grid-cols-12 lg:items-stretch lg:gap-gutter-lg">
+        <?php component('comparison', [
+          'before' => ['src' => asset($before_picture), 'alt' => $before_alt, 'label' => 'Before', 'class' => $before_class],
+          'after'  => ['src' => asset($after_picture), 'alt' => $after_alt, 'label' => 'After', 'class' => $after_class],
+          'label'  => 'Divider between before and after: ' . $project['name'],
+          'value'  => $project['start'],
+          'class'  => 'services-project-pictures lg:col-span-8',
+        ]); ?>
+        <div class="services-project-details flex flex-col justify-between gap-group lg:col-span-4">
+          <div class="services-project-text grid gap-related">
+            <h3 class="services-project-title text-page-title text-balance text-strong sm:text-public-title"><?= e($project['title']); ?></h3>
+            <p class="services-project-description text-lg text-pretty"><?= e($project['text']); ?></p>
+          </div>
+          <div class="services-project-end grid justify-items-start gap-group">
+            <dl class="services-facts w-full divide-y divide-field border-y border-field">
+              <?php foreach ($project['facts'] as $label => $value): ?>
+                <div class="services-fact flex items-baseline justify-between gap-item py-row-y-lg">
+                  <dt class="services-fact-label"><?= e($label); ?></dt>
+                  <dd class="services-fact-value text-content-title text-strong"><?= e($value); ?></dd>
+                </div>
+              <?php endforeach; ?>
+            </dl>
+            <?php component('button', ['label' => $project['action'], 'variant' => 'dark', 'size' => 'lg', 'href' => '#services', 'class' => 'services-project-button']); ?>
+          </div>
+        </div>
+      </div>
+      <?php
+      $project_tabs[] = ['label' => $project['name'], 'content' => ob_get_clean()];
+    }
+    component('tabs', [
+      'id'    => 'services-projects',
+      'label' => 'Projects',
+      'tabs'  => $project_tabs,
+      'class' => 'services-projects',
+    ]);
+    ?>
+
+  <?php elseif ($view === 'index'): ?>
+    <div class="services-index grid gap-section rounded-container-lg bg-ink p-container-lg text-on-ink-body [--color-ring:var(--color-ink-accent)] sm:p-section lg:grid-cols-12 lg:gap-x-gutter-lg lg:p-gutter-lg js-services-index">
+      <div class="services-index-main flex flex-col justify-between gap-section lg:col-span-6">
+        <div class="services-header flex flex-wrap items-baseline justify-between gap-x-item gap-y-tight">
+          <h2 class="services-title text-section-title text-on-ink" id="services-title"><?= e($header['title']); ?></h2>
+          <p class="services-text"><?= e($header['text']); ?></p>
+        </div>
+        <ul class="services-index-list divide-y divide-(--text-color-on-ink-muted)/25" role="list">
+          <?php foreach ($services as $index => $service): ?>
+            <li
+              class="services-index-item group/item relative py-container-md text-on-ink lg:py-container lg:text-on-ink-muted lg:data-active:text-on-ink js-services-index-item"
+              <?= $index === 0 ? 'data-active' : ''; ?>
+            >
+              <h3 class="services-index-name flex items-center justify-between gap-item text-public-title sm:text-5xl sm:font-semibold">
+                <?php // The name and the arrow move together, so the chosen one does not depend on color. ?>
+                <a class="<?= e($link_classes . ' after:rounded-item'); ?>" href="#services">
+                  <span class="services-index-label block lg:transition-[translate] lg:duration-normal lg:ease-move lg:group-data-active/item:translate-x-item lg:motion-reduce:transition-none"><?= e($service['name']); ?></span>
+                </a>
+                <?php component('icon', ['name' => 'arrow-right', 'size' => 'lg', 'class' => 'shrink-0 lg:opacity-0 lg:transition-opacity lg:duration-normal lg:group-data-active/item:opacity-100 lg:motion-reduce:transition-none']); ?>
+              </h3>
+              <p class="services-index-text mt-related max-w-narrow text-lg text-pretty text-on-ink-body lg:sr-only"><?= e($service['text']); ?></p>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
+      <?php // The texts are in the list too, so screen readers skip this part. ?>
+      <div class="services-index-stage relative min-h-136 max-lg:hidden lg:col-span-6" aria-hidden="true">
+        <?php foreach ($services as $index => $service): ?>
+          <div
+            class="services-index-picture absolute inset-0 flex flex-col gap-container opacity-0 transition-opacity duration-slow ease-move data-active:opacity-100 motion-reduce:transition-none js-services-index-picture"
+            <?= $index === 0 ? 'data-active' : ''; ?>
+          >
+            <div class="services-index-media min-h-0 flex-1 overflow-hidden rounded-container" style="<?= e('background-color: ' . $service['color']); ?>">
+              <img class="<?= e('services-index-image size-full object-cover ' . $service['position']); ?>" src="<?= e(asset($service['picture'])); ?>" alt="">
+            </div>
+            <p class="services-index-caption text-lg text-on-ink-body"><?= e($service['text']); ?></p>
+          </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+
+  <?php elseif ($view === 'sectors'): ?>
+    <ul class="services-sectors grid grid-cols-2 gap-related sm:gap-item lg:grid-cols-4 lg:items-end" role="list">
+      <?php foreach ($sectors as [$name, $number, $unit, $picture, $color, $height_class]): ?>
+        <li
+          class="<?= e('services-sector group/sector relative isolate h-80 overflow-hidden rounded-container-lg p-container sm:h-112 sm:p-container-lg ' . $height_class); ?>"
+          style="<?= e('background-color: ' . $color); ?>"
+        >
+          <img
+            class="<?= e('services-sector-picture absolute inset-x-0 bottom-0 -z-10 aspect-2/3 w-full origin-bottom object-cover transition-transform duration-slow ease-move group-hover/sector:scale-105 motion-reduce:transition-none ' . $blend_classes); ?>"
+            src="<?= e(asset($picture)); ?>"
+            alt=""
+            loading="lazy"
+          >
+          <div class="services-sector-details flex flex-col-reverse gap-tight text-strong">
+            <p class="services-sector-number flex flex-wrap items-baseline gap-x-related">
+              <?php // Larger than the type scale, because the number is the title of the picture. ?>
+              <span class="services-sector-value text-5xl font-semibold tracking-tighter sm:text-[4rem] sm:leading-none"><?= e($number); ?></span>
+              <span class="services-sector-unit text-lg"><?= e($unit); ?></span>
+            </p>
+            <h3 class="services-sector-name text-card-title sm:text-content-title"><a class="<?= e($link_classes); ?>" href="#services"><?= e($name); ?></a></h3>
+          </div>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+
+  <?php elseif ($view === 'fan'): ?>
+    <?php // overflow-x-clip keeps the turned corners from making a phone scroll sideways. ?>
+    <ul class="services-fan -mx-gutter flex min-w-0 justify-center overflow-x-clip px-gutter pt-section pb-group" role="list">
+      <?php foreach ($fan as $index => [$name, $picture, $color]): ?>
+        <?php [$place_class, $name_class] = $fan_places[$index]; ?>
+        <li
+          class="<?= e('services-fan-card group/card relative isolate aspect-3/4 w-32 shrink-0 origin-bottom overflow-hidden rounded-container-lg p-inset shadow-lifted transition-[translate,rotate] duration-slow ease-move hover:-translate-y-8 hover:rotate-0 has-focus-visible:-translate-y-8 has-focus-visible:rotate-0 motion-reduce:transition-none sm:w-56 sm:p-container md:w-64 lg:w-80 lg:p-container-lg xl:w-88 ' . $place_class); ?>"
+          style="<?= e('background-color: ' . $color); ?>"
+        >
+          <img
+            class="<?= e('services-fan-picture absolute inset-0 -z-10 size-full object-cover object-bottom ' . $blend_classes); ?>"
+            src="<?= e(asset($picture)); ?>"
+            alt=""
+            loading="lazy"
+          >
+          <h3 class="<?= e('services-fan-name text-card-title text-strong sm:text-page-title ' . $name_class); ?>"><a class="<?= e($link_classes); ?>" href="#services"><?= e($name); ?></a></h3>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+    <div class="services-action grid justify-items-center gap-inset text-center">
+      <?php component('button', ['label' => $fan_action['label'], 'size' => 'lg', 'href' => '#services', 'class' => 'services-button']); ?>
+      <p class="services-note"><?= e($fan_action['note']); ?></p>
+    </div>
   <?php endif; ?>
 </section>

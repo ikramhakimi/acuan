@@ -1,14 +1,3 @@
-/* Self-hosted mono font (font-sans comes from Google Fonts, see layouts/partials/head.php).
-   Regular weight only, so the browser synthesizes bold.
-   URLs are relative to public/build/app.css. */
-@font-face {
-  font-family: "Menlo";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../fonts/menlo-regular.ttf") format("truetype");
-}
-
 /* One asterisk, drawn for this repo, in place of the dots that browsers use to hide a password.
    CSS cannot change that character. Chrome and Safari use U+2022, Firefox U+25CF. */
 @font-face {

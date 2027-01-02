@@ -10,6 +10,7 @@ function component_groups(): array
     'Actions'      => [
       'button'       => 'square-mouse-pointer',
       'button-group' => 'square-split-horizontal',
+      'button-social' => 'share-2',
       'link'         => 'link',
       'menu'         => 'square-menu',
       'nav-menu'     => 'menu',
@@ -25,6 +26,8 @@ function component_groups(): array
       'input-group'    => 'text-cursor-input',
       'input-number'   => 'hash',
       'input-password' => 'eye-off',
+      'password-strength' => 'shield-check',
+      'input-phone'       => 'phone',
       'file-upload'    => 'upload',
       'input-otp'      => 'rectangle-ellipsis',
       'calendar'       => 'calendar',
@@ -72,6 +75,7 @@ function component_groups(): array
       'message'      => 'message-square',
       'icon'         => 'shapes',
       'icon-payment' => 'credit-card',
+      'icon-brand'   => 'layers',
       'code-block'   => 'code',
     ],
     'Feedback'     => [
@@ -184,6 +188,17 @@ function foundation_docs(): array
  */
 function block_groups(): array
 {
+  $account_views = [
+    'minimal'   => ['Minimal view', 'A centered form with a single column and no surrounding panel.'],
+    'card'      => ['Card view', 'A self-contained panel with two provider shortcuts above the fields.'],
+    'social'    => ['Social view', 'Choose a provider first, or open the email form in its place.'],
+    'split'     => ['Split view', 'A studio beside the form. Change its backdrop with the color swatches.'],
+    'compact'   => ['Compact view', 'Close and reopen the panel. Set $embedded to true to use it in a dialog or drawer.'],
+    'workspace' => ['Workspace view', 'A floating form over a full-width desk scene for a team workspace.'],
+    'benefits'  => ['Benefits view', 'Three membership benefits and a group of members beside the form.'],
+    'visual'    => ['Visual view', 'An abstract print with moving light. Pause it or use reduced motion.'],
+  ];
+
   return [
     'ecommerce' => [
       'title'       => 'Ecommerce',
@@ -346,6 +361,26 @@ function block_groups(): array
       'icon'        => 'layout-template',
       'description' => 'Sections for a public site, from the first screen to the end of the page.',
       'blocks'      => [
+        'announcement-bar' => [
+          'title'       => 'Announcement bar',
+          'description' => 'A short message above the navigation, with a way to act on it or dismiss it.',
+          'views'       => [
+            'sale'      => ['Sale view', 'One offer and a direct link to the collection.'],
+            'update'    => ['Update view', 'A new feature, what it does and a link to try it.'],
+            'countdown' => ['Countdown view', 'A live clock until the offer ends. Switch to the exact date at any time.'],
+            'marquee'   => ['Marquee view', 'A moving list of shop benefits. Pause it to read the whole list.'],
+          ],
+          'use'         => [
+            'Show one bar above the navigation when the news applies across the site.',
+            'Set a fixed deadline with a time zone for a sale. Keep the end date on the offer page too.',
+            'Use the marquee for short, independent messages people can read in any order.',
+          ],
+          'avoid'       => [
+            'For a single sentence with an optional text link, use the Announcement component.',
+            'Keep essential information such as fees beside the decision it affects.',
+            'Use Alert for feedback about an action on the page.',
+          ],
+        ],
         'faq'    => [
           'title'       => 'FAQ',
           'description' => 'Answers to the questions that stop someone from buying, with a form for the rest.',
@@ -450,10 +485,16 @@ function block_groups(): array
           'title'       => 'Services',
           'description' => 'The work you do for people, with what each service costs or includes, and a way to book it.',
           'views'       => [
-            'menu'   => ['Menu view', 'Services in groups, each with its time, price and a button to book it.'],
-            'panels' => ['Panels view', 'A row of colored panels. Choose one to open it and read about the service.'],
-            'tabs'   => ['Tabs view', 'One service at a time, with a large picture, the price and what is included.'],
-            'rows'   => ['Rows view', 'A numbered row for each service, with a picture and a link to its page.'],
+            'menu'         => ['Menu view', 'Services in groups, each with its time, price and a button to book it.'],
+            'panels'       => ['Panels view', 'A row of colored panels. Choose one to open it and read about the service.'],
+            'tabs'         => ['Tabs view', 'One service at a time, with a large picture, the price and what is included.'],
+            'rows'         => ['Rows view', 'A numbered row for each service, with a picture and a link to its page.'],
+            'slider'       => ['Slider view', 'Cards in a row that scrolls, with a picture and a price, and a bar for the place in it.'],
+            'grid'         => ['Grid view', 'Eight small cards with a picture, and a last tile for everything else.'],
+            'before-after' => ['Before and after view', 'Two pictures of one project with a divider to drag, beside the time and cost.'],
+            'index'        => ['Index view', 'The services in large type on a dark panel, with a picture that follows the chosen one.'],
+            'sectors'      => ['Sectors view', 'A tall picture for each type of customer, with the number of finished projects.'],
+            'fan'          => ['Fan view', 'Three overlapping pictures that are links, above one action.'],
           ],
           'use'         => [
             'People pay for work, such as a repair, a visit or a treatment, and not only for a product.',
@@ -461,6 +502,12 @@ function block_groups(): array
             'Use the panels view for four or five services that each have a good picture.',
             'Use the tabs view for three or four services, when people ask what the price includes.',
             'Use the rows view when each service has a page of its own.',
+            'Use the slider view for five services or more on a page that is already long.',
+            'Use the grid view for six to nine small services that need only a few words.',
+            'Use the before and after view when people can see the result, such as a renovation, a garden or a repair.',
+            'Use the index view for a studio or agency, with services that people know by name.',
+            'Use the sectors view when you work for different types of customer, and have a true number for each.',
+            'Use the fan view for three services that start with the same step.',
           ],
           'avoid'       => [
             'You want to explain what one product or service does. Use Features.',
@@ -548,6 +595,34 @@ function block_groups(): array
             'The quote only says that you are great. Choose one that names what happened.',
           ],
         ],
+        'login' => [
+          'title'       => 'Login',
+          'description' => 'Sign in with email, a passkey or a provider. Use fictional details to try the local demo.',
+          'views'       => $account_views,
+          'use'         => [
+            'Choose minimal for returning users or social when most people use a connected account.',
+            'Try Forgot password to preview the reset link, then choose a new password.',
+            'The Create account link opens Register with the same layout.',
+          ],
+          'avoid'       => [
+            'For a short interruption, use compact inside the current page instead of a full sign-in page.',
+            'These examples simulate sign-in. Connect the controls to your authentication service before launch.',
+          ],
+        ],
+        'register' => [
+          'title'       => 'Register',
+          'description' => 'Create an account and preview email verification. Use fictional details. No data is sent.',
+          'views'       => $account_views,
+          'use'         => [
+            'Pair a view with the same Login layout. Keep the provider order consistent across both pages.',
+            'Use workspace for a team name or benefits for an optional phone number.',
+            'Submit the form to preview verification, edit the address or try sending the link again.',
+          ],
+          'avoid'       => [
+            'If people can finish a purchase as guests, offer that path before asking them to register.',
+            'Replace the sample policies and simulated verification with your own before launch.',
+          ],
+        ],
       ],
     ],
   ];
@@ -562,7 +637,15 @@ function block_file(string $group, string $name): string
 /** Code of a block as it is copied. With a view, the line that sets $view has that view. */
 function block_code(string $group, string $name, string $view = ''): string
 {
-  $code = (string) file_get_contents(block_file($group, $name));
+  $file = block_file($group, $name);
+  $code = (string) file_get_contents($file);
+
+  // Inline local block partials so the Code tab and component list include the shared layout.
+  $code = preg_replace_callback(
+    "~^<\\?php require __DIR__ \\. '/(_[a-z0-9-]+\\.php)'; \\?>$~m",
+    fn ($match) => rtrim((string) file_get_contents(dirname($file) . '/' . $match[1])),
+    $code
+  );
 
   return $view === '' ? $code : (string) preg_replace('/^\$view = .+;$/m', "\$view = '" . $view . "';", $code, 1);
 }

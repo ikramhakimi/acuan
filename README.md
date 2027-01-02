@@ -20,8 +20,7 @@ and open `http://localhost:8000/docs`:
 php -S localhost:8000 -t public
 ```
 
-The mono font file, `public/fonts/menlo-regular.ttf`, is not in git: it is an Apple font without a redistribution
-license. Add your own copy after cloning.
+Code uses Menlo when installed and falls back to the system monospace font.
 
 ## Use it in a project
 

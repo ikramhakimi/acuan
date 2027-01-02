@@ -16,6 +16,7 @@ $props = array_merge([
   'type'          => 'button',
   'href'          => '',
   'icon'          => '',
+  'icon_type'     => 'icon',
   'icon_position' => 'start',
   'icon_only'     => false,
   'disabled'      => false,
@@ -88,6 +89,7 @@ $start_nudge = $props['icon_only'] ? '' : '-ml-0.5';
 $end_nudge   = $props['icon_only'] ? '' : '-mr-0.5';
 $is_icon_end = !$props['icon_only'] && $props['icon_position'] === 'end';
 
+$icon_type  = $props['icon_type'] === 'icon-brand' ? 'icon-brand' : 'icon';
 $icon_props = [
   'name'  => $props['icon'],
   'size'  => $icon_size,
@@ -106,7 +108,7 @@ $icon_props = [
   ]); ?>
 <?php endif; ?>
 <?php if ($has_icon && !$is_icon_end): ?>
-  <?php component('icon', $icon_props); ?>
+  <?php component($icon_type, $icon_props); ?>
 <?php endif; ?>
 <?php if (!$props['icon_only']): ?>
   <?= e($props['label']); ?>
@@ -115,7 +117,7 @@ $icon_props = [
   <span class="button-count"><?= e($props['count']); ?></span>
 <?php endif; ?>
 <?php if ($has_icon && $is_icon_end): ?>
-  <?php component('icon', $icon_props); ?>
+  <?php component($icon_type, $icon_props); ?>
 <?php endif; ?>
 <?php $button_content = ob_get_clean(); ?>
 <?php if ($is_link): ?>
