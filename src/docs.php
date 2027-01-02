@@ -498,7 +498,7 @@ function block_groups(): array
           'title'       => 'Hero',
           'description' => 'The opening of a home or campaign page, with one idea and one main action.',
           'views'       => [
-            'split'     => ['Split view', 'The offer and what customers think of it, beside a picture that reaches the edge of the screen.'],
+            'split'     => ['Split view', 'Three services beside a picture that reaches the edge of the screen. Choose one to see the work, its price and its action.'],
             'cover'     => ['Cover view', 'A dark room with the title in its empty half. Move the slider to dim the lamp.'],
             'product'   => ['Product view', 'A product in front of its name, standing on the bar below. Choose another, or swipe, and the whole screen follows.'],
             'before-after' => ['Before and after view', 'One room before and after the work. Drag the divider, also through the text.'],
@@ -511,7 +511,7 @@ function block_groups(): array
           ],
           'use'         => [
             'People arrive for the first time, and need to know what you offer and what to do next.',
-            'Use the split view for most home pages, when people trust what other customers say.',
+            'Use the split view when you sell two or three services, and the people who do the work are the reason to choose you.',
             'Use the cover view when you have one scene in two states, such as a lamp on and off, or a street by day and by night.',
             'Use the product view for two to four main products, each with a cut-out picture and a short name.',
             'Use the before and after view for work that people can see, such as renovation, cleaning or repair.',

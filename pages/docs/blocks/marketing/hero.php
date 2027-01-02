@@ -2,7 +2,8 @@
 /**
  * Block:     hero
  * Purpose:   Opens a home or campaign page with one idea and one main action. Other pages start with a shorter header.
- * Structure: split:     Section > title, offer and customers, beside a picture that reaches the edge of the screen.
+ * Structure: split:     Section > title, offer and customers, beside a picture that reaches the edge of the screen. Below
+ *                       them are the services to choose from. The picture, price and action follow the choice.
  *            cover:     Section > dark room with the title in its empty half, and a slider that dims the lamp. On a phone
  *                       the lamp and the slider are below the text.
  *            product:   Section > name in very large letters, the product in front of it, then a bar with its text, the
@@ -35,10 +36,9 @@ $view = $view ?? 'split';
 // Sample content. Replace it with your own, and use only numbers that are true.
 $heroes = [
   'split'     => [
-    'title'  => 'Good light, for as long as you live there',
-    'text'   => 'Table lamps made in small batches, and built so that every part can be replaced.',
-    'action' => ['label' => 'Shop Table Lamps', 'href' => '#hero'],
-    'second' => ['label' => 'Visit the Showroom', 'href' => '#hero'],
+    // The middle part has the accent color.
+    'title' => ['Furniture that comes ', 'with people', ''],
+    'text'  => 'Our own team brings it in, puts it up and repairs it.',
   ],
   'cover'     => [
     // The middle part has the color of the lamp.
@@ -99,13 +99,47 @@ $hero   = $heroes[$view];
 
 // Split view.
 $proof   = ['people' => ['aisyah', 'callum', 'kavitha', 'marcus'], 'rating' => 4.8, 'text' => '4.8 from 1,284 reviews'];
-$picture = [
-  'src'   => 'samples/homeware/dome-table-lamp-pair-clay.webp',
-  'alt'   => 'Two dome table lamps in clay, one larger than the other',
-  'color' => '#f0d9cd',
-  'name'  => 'Dome lamp in clay',
-  'price' => 'From $64',
-  'href'  => '#hero',
+
+// start is the service that shows first, from 1. focus is the part of the picture to keep when its sides are cut off, in
+// percent from the left. Keep people out of the lower right corner, where the price is. accent needs 4.5:1 on white.
+$services = [
+  'start'  => 2,
+  'accent' => '#55684a',
+  'items'  => [
+    [
+      'label'   => 'Delivery',
+      'title'   => 'Carried to the right room',
+      'text'    => 'Two people, any floor. We take the boxes with us.',
+      'time'    => '30 minutes',
+      'price'   => '$40',
+      'action'  => ['label' => 'Book a Delivery', 'href' => '#hero'],
+      'picture' => 'samples/hero/service-delivery.webp',
+      'alt'     => 'Two people from the team carry a sofa into a bright living room.',
+      'focus'   => 82,
+    ],
+    [
+      'label'   => 'Fitting',
+      'title'   => 'Level, tight and on the wall',
+      'text'    => 'Shelves, rails and lamps, with the right plugs for your wall.',
+      'time'    => '1 hour',
+      'price'   => '$60',
+      'action'  => ['label' => 'Book a Fitting', 'href' => '#hero'],
+      'picture' => 'samples/hero/service-fitting.webp',
+      'alt'     => 'A fitter screws an oak shelf to a wall.',
+      'focus'   => 96,
+    ],
+    [
+      'label'   => 'Repair',
+      'title'   => 'Fixed at your own table',
+      'text'    => 'We bring the parts. If we cannot repair it, you pay nothing.',
+      'time'    => '45 minutes',
+      'price'   => '$35',
+      'action'  => ['label' => 'Book a Repair', 'href' => '#hero'],
+      'picture' => 'samples/hero/service-repair.webp',
+      'alt'     => 'A man from the team repairs a clay lamp at a kitchen table.',
+      'focus'   => 82,
+    ],
+  ],
 ];
 
 // Cover view: two pictures of one scene, the same in every detail except for the light. The left half is empty for the
@@ -367,48 +401,119 @@ $title_classes = 'hero-title text-5xl font-semibold tracking-tight text-balance 
 $section_class = 'hero relative w-full overflow-x-clip text-base text-body';
 ?>
 <?php if ($view === 'split'): ?>
-  <section class="<?= e($section_class . ' bg-surface lg:grid lg:min-h-[min(48rem,88svh)] lg:grid-cols-2'); ?>" id="hero" aria-labelledby="hero-title">
-    <?php // From lg, the text starts where a page of max-w-wide starts, and the picture fills the rest of the screen. ?>
-    <div class="<?= e('hero-main mx-auto grid w-full content-center gap-section px-gutter py-section sm:py-page-y lg:mr-0 lg:max-w-[40rem] lg:pr-section ' . $enter); ?>">
-      <div class="hero-text grid gap-item">
-        <h2 class="<?= e($title_classes . ' text-strong'); ?>" id="hero-title"><?= e($hero['title']); ?></h2>
-        <p class="hero-lead max-w-narrow text-xl text-pretty"><?= e($hero['text']); ?></p>
-      </div>
-      <div class="hero-actions flex flex-wrap gap-related">
-        <?php component('button', $hero['action'] + ['size' => 'lg', 'class' => 'hero-button']); ?>
-        <?php component('button', $hero['second'] + ['size' => 'lg', 'variant' => 'secondary', 'class' => 'hero-button']); ?>
-      </div>
-      <div class="hero-proof flex flex-wrap items-center gap-item">
-        <?php component('avatar-group', [
-          'label' => 'Customers',
-          'items' => array_map(fn ($key) => sample_person($key), $proof['people']),
-          'class' => 'hero-people',
-        ]); ?>
-        <div class="hero-rating grid gap-tight">
-          <?php component('rating', ['value' => $proof['rating'], 'value_hidden' => true, 'class' => 'hero-stars']); ?>
-          <p class="hero-rating-text text-strong"><?= e($proof['text']); ?></p>
+  <?php
+  // The chosen input runs the whole view with CSS, so it needs no JavaScript. Tailwind needs each class in full.
+  // A picture stays visible under the later ones, so they fade over it without a flash.
+  $picture_shows = [
+    '',
+    'opacity-0 scale-105 group-has-[.hero-service:nth-child(n+2)_:checked]/services:opacity-100 group-has-[.hero-service:nth-child(n+2)_:checked]/services:scale-100',
+    'opacity-0 scale-105 group-has-[.hero-service:nth-child(n+3)_:checked]/services:opacity-100 group-has-[.hero-service:nth-child(n+3)_:checked]/services:scale-100',
+  ];
+  $offer_shows   = [
+    'group-has-[.hero-service:nth-child(1)_:checked]/services:visible group-has-[.hero-service:nth-child(1)_:checked]/services:opacity-100',
+    'group-has-[.hero-service:nth-child(2)_:checked]/services:visible group-has-[.hero-service:nth-child(2)_:checked]/services:opacity-100',
+    'group-has-[.hero-service:nth-child(3)_:checked]/services:visible group-has-[.hero-service:nth-child(3)_:checked]/services:opacity-100',
+  ];
+  ?>
+  <section
+    class="<?= e($section_class . ' group/services isolate flex min-h-[min(60rem,100svh)] flex-col overflow-clip bg-surface'); ?>"
+    id="hero"
+    style="--hero-accent: <?= e($services['accent']); ?>"
+    aria-labelledby="hero-title"
+  >
+    <?php // Sample navigation for this preview. Delete this line and put your own before the section. ?>
+    <?php include __DIR__ . '/_hero-bar.php'; ?>
+    <?php // From lg, the picture takes the right 55% of the screen, and the text stops 3rem before it. ?>
+    <div class="<?= e('hero-main mx-auto flex w-full max-w-wide flex-col justify-center px-gutter pt-24 pb-item lg:grow lg:pb-60 ' . $enter); ?>">
+      <div class="hero-content grid gap-item lg:max-w-[calc(45vw-max(0px,(100vw-80rem)/2)-4.5rem)] lg:gap-group">
+        <div class="hero-text grid gap-inset lg:gap-item">
+          <h2 class="<?= e($title_classes . ' text-strong'); ?>" id="hero-title">
+            <?= e($hero['title'][0]); ?><span class="hero-title-accent whitespace-nowrap text-(--hero-accent)"><?= e($hero['title'][1]); ?></span><?= e($hero['title'][2]); ?>
+          </h2>
+          <p class="hero-lead max-w-narrow text-xl text-pretty"><?= e($hero['text']); ?></p>
+        </div>
+        <div class="hero-proof flex flex-wrap items-center gap-item">
+          <?php component('avatar-group', [
+            'label' => 'Customers',
+            'items' => array_map(fn ($key) => sample_person($key), $proof['people']),
+            'class' => 'hero-people',
+          ]); ?>
+          <div class="hero-rating grid gap-tight">
+            <?php component('rating', ['value' => $proof['rating'], 'value_hidden' => true, 'class' => 'hero-stars']); ?>
+            <p class="hero-rating-text text-strong"><?= e($proof['text']); ?></p>
+          </div>
         </div>
       </div>
     </div>
-    <div class="hero-media relative min-h-[28rem] overflow-hidden forced-color-adjust-none" style="background-color: <?= e($picture['color']); ?>">
-      <img
-        class="hero-picture absolute inset-0 size-full scale-110 object-contain max-lg:-translate-y-8"
-        src="<?= e(asset($picture['src'])); ?>"
-        alt="<?= e($picture['alt']); ?>"
-        width="1200"
-        height="1200"
-        fetchpriority="high"
-      >
-      <a
-        class="hero-product absolute bottom-container left-container flex items-center gap-item rounded-container bg-surface py-inset pr-inset pl-container shadow-popover outline-ring transition-colors duration-fast hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none sm:bottom-gutter sm:left-gutter"
-        href="<?= e($picture['href']); ?>"
-      >
-        <span class="hero-product-text grid">
-          <span class="hero-product-name text-group-title text-strong"><?= e($picture['name']); ?></span>
-          <span class="hero-product-price"><?= e($picture['price']); ?></span>
-        </span>
-        <?php component('icon', ['name' => 'arrow-right', 'class' => 'hero-product-icon text-strong']); ?>
-      </a>
+    <div class="hero-media relative -z-10 min-h-44 grow overflow-hidden bg-media lg:absolute lg:inset-y-0 lg:right-0 lg:left-[45%]">
+      <?php // The prices below describe the pictures, because only the chosen one should be read. ?>
+      <?php foreach ($services['items'] as $index => $service): ?>
+        <img
+          class="<?= e(class_names(
+            'hero-picture absolute inset-0 size-full object-cover transition-[opacity,scale] duration-slow ease-enter motion-reduce:transition-none',
+            $picture_shows[$index]
+          )); ?>"
+          style="object-position: <?= e((string) $service['focus']); ?>% 50%"
+          src="<?= e(asset($service['picture'])); ?>"
+          alt=""
+          width="2400"
+          height="1350"
+          <?= attributes(['fetchpriority' => $index === $services['start'] - 1 ? 'high' : '']); ?>
+        >
+      <?php endforeach; ?>
+    </div>
+    <?php // From lg, the white corner of this part reaches over the picture. ?>
+    <div class="hero-services-wrapper mx-auto w-full max-w-wide px-gutter pt-item lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:pt-0">
+      <fieldset class="hero-services min-w-0 lg:pointer-events-auto lg:w-fit lg:rounded-tr-container-lg lg:bg-surface lg:pt-group lg:pr-group lg:pb-gutter">
+        <legend class="hero-services-title sr-only">Choose a service</legend>
+        <div class="hero-services-list grid grid-cols-3 gap-inset">
+          <?php foreach ($services['items'] as $index => $service): ?>
+            <label class="hero-service group/service relative grid cursor-pointer gap-related rounded-container outline-ring has-focus-visible:outline-2 has-focus-visible:outline-offset-4 lg:w-[min(14vw,12rem)]">
+              <input
+                class="hero-service-input absolute inset-0 z-1 size-full cursor-pointer appearance-none outline-none"
+                type="radio"
+                name="hero_service"
+                value="<?= e(strtolower($service['label'])); ?>"
+                aria-describedby="hero-offer-<?= e((string) ($index + 1)); ?>"
+                <?= attributes(['checked' => $index === $services['start'] - 1]); ?>
+              >
+              <span class="hero-service-media relative block overflow-hidden rounded-container ring-(--hero-accent) ring-offset-2 ring-offset-surface group-has-checked/service:ring-2 forced-colors:group-has-checked/service:outline-2">
+                <img
+                  class="hero-service-picture aspect-3/2 w-full object-cover transition-transform duration-normal group-hover/service:scale-105 motion-reduce:transition-none"
+                  style="object-position: <?= e((string) $service['focus']); ?>% 50%"
+                  src="<?= e(asset($service['picture'])); ?>"
+                  alt=""
+                  width="2400"
+                  height="1350"
+                >
+              </span>
+              <span class="hero-service-label text-center text-label group-has-checked/service:font-semibold group-has-checked/service:text-strong"><?= e($service['label']); ?></span>
+            </label>
+          <?php endforeach; ?>
+        </div>
+      </fieldset>
+    </div>
+    <?php // All offers share one cell, so the card keeps its height. ?>
+    <div class="hero-offers grid px-gutter pt-item pb-item lg:absolute lg:right-gutter lg:bottom-gutter lg:w-80 lg:rounded-container-lg lg:bg-surface lg:p-container lg:shadow-popover">
+      <?php foreach ($services['items'] as $index => $service): ?>
+        <div
+          class="<?= e('hero-offer invisible col-start-1 row-start-1 grid content-between gap-item opacity-0 transition-opacity duration-slow motion-reduce:transition-none ' . $offer_shows[$index]); ?>"
+          id="hero-offer-<?= e((string) ($index + 1)); ?>"
+        >
+          <div class="hero-offer-main grid gap-tight">
+            <p class="hero-offer-title text-card-title text-strong"><?= e($service['title']); ?></p>
+            <p class="hero-offer-text text-pretty"><?= e($service['text']); ?></p>
+            <p class="hero-offer-picture sr-only"><?= e($service['alt']); ?></p>
+          </div>
+          <div class="hero-offer-actions flex items-center justify-between gap-item">
+            <p class="hero-offer-price grid">
+              <span class="hero-offer-amount text-content-title text-strong tabular-nums">From <?= e($service['price']); ?></span>
+              <span class="hero-offer-time text-hint text-muted">About <?= e($service['time']); ?></span>
+            </p>
+            <?php component('button', $service['action'] + ['size' => 'lg', 'variant' => 'dark', 'class' => 'hero-button']); ?>
+          </div>
+        </div>
+      <?php endforeach; ?>
     </div>
   </section>
 

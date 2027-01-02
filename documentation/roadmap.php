@@ -328,12 +328,12 @@ return [
         'status' => 'active',
         'link'   => 'docs/blocks/marketing/hero',
         'detail' => 'The opening of a home or campaign page. Ten views: split, cover, product, before and after, '
-          . 'shop the room, interface, booking, stages, lead form and glow. Product, cover, before and after, shop the '
-          . 'room, booking, stages and lead form are ready to review. The rest follow, with panels and people views.',
+          . 'shop the room, interface, booking, stages, lead form and glow. All but interface and glow are ready to '
+          . 'review. Those two follow, with panels and people views.',
         'work'   => [
           'Design one strong idea, not a card made larger',
           'Keep large type and section spacing local to the block',
-          'Put the offer beside a picture, with customers and their rating, in the split view',
+          'Switch between three services with their picture, price and action in the split view',
           'Dim a lamp with a slider in the cover view',
           'Switch between products by click, swipe or keyboard, and change the whole screen, in the product view',
           'Drag between a room before and after the work, with its time and price, in the before and after view',
