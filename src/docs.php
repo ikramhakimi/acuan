@@ -506,6 +506,7 @@ function block_groups(): array
             'interface' => ['Interface view', 'A real part of the product below the title. Move over the chart to read it.'],
             'booking'   => ['Booking view', 'A showroom with the next seven days and their free times in the first screen. The button names the visit. Nothing is sent.'],
             'stages'    => ['Stages view', 'One room on four days of the work. Choose a day to see the room, what happens, and what there is to pay.'],
+            'lead-form' => ['Lead form view', 'A price that follows three short steps, with a tape measure for the width. Nothing is sent.'],
             'glow'      => ['Glow view', 'Very large type in a dark room with moving light, above three facts.'],
           ],
           'use'         => [
@@ -518,6 +519,7 @@ function block_groups(): array
             'Use the interface view for software, with a screen that people can read.',
             'Use the booking view when a visit, a table or a class is what people come for, with up to about four times a day.',
             'Use the stages view when the work takes days or weeks and people worry about what happens, such as building or events.',
+            'Use the lead form view when people ask for the price first, and you can work out a fair one from a few answers.',
             'Use the glow view for a campaign with a strong sentence and no picture.',
           ],
           'avoid'       => [

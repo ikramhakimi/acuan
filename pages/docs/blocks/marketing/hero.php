@@ -17,17 +17,19 @@
  *                       chosen day, and the action. The bar stands on the floor of the picture.
  *            stages:    Section > one room in four stages of the work, with the title on its empty wall, then a strip with
  *                       the days to choose from and what happens on that day. The strip never covers the room.
+ *            lead-form: Section > title on the wall of a workshop, beside a price that follows the answers of a short form
+ *                       (stepper component). A tape measure shows the width. The answer takes the place of the form.
  *            glow:      Section > dark room with moving light (glow component), a very large title, and three facts.
  * Data:      $view and $heroes, one title, text and action per view. The data of a single view is under a comment with its
  *            name. person is a key of the sample people: replace sample_person() with your own name and picture. Delete
  *            what you do not use.
  * Layout:    The title is an h2, because the library adds its own h1. Make it the h1 on a real page.
  * Behavior:  hero.js, beside this file, moves the products, dims the lamp, shows that the divider moves,
- *            adds up the chosen products and answers the booking form. Load it in scripts/app.js. Nothing is
- *            sent: give the form an action of your own. The products are native inputs, so choosing one works without it.
+ *            adds up the chosen products, works out the price and answers the two forms. Load it in
+ *            scripts/app.js. Nothing is sent: give each form an action of your own. The products are native inputs, so choosing one works without it.
  */
 
-// split, cover, product, before-after, shop-room, interface, booking, stages or glow.
+// split, cover, product, before-after, shop-room, interface, booking, stages, lead-form or glow.
 $view = $view ?? 'split';
 
 // Sample content. Replace it with your own, and use only numbers that are true.
@@ -80,6 +82,12 @@ $heroes = [
     'text'   => 'Our team sends a photo every evening, so you always know what was done and what comes next.',
     'action' => ['label' => 'Plan My Room', 'href' => '#hero'],
     'proof'  => '4.9 from 312 finished rooms',
+  ],
+  'lead-form' => [
+    // The middle part lies on a tape measure.
+    'title' => ['Know ', 'the price', ' before we visit'],
+    'text'  => 'Three short steps. We come to measure only when you like the number.',
+    'proof' => '4.9 from 312 finished homes',
   ],
   'glow'      => [
     'title'  => 'Evenings deserve better light',
@@ -318,6 +326,30 @@ $stages = [
       'alt'     => 'The finished room with a linen sofa, a clay lamp, a rug and a plant.',
     ],
   ],
+];
+
+// Lead form view: the price is (base + metre x width) x wood, rounded to $10. hero.js reads the same numbers. Work out the
+// final price on your server. width is in centimeters. wall is the edge of the picture, and accent is the color of the
+// form. It needs white text at 4.5:1.
+$lead = [
+  'picture' => 'samples/hero/lead-form-workshop.webp',
+  'alt'     => 'A carpenter measures an oak board at his workbench',
+  'wall'    => '#dfd1c1',
+  'accent'  => '#2f4560',
+  'promise' => 'Never more than 10% higher after we measure.',
+  'pieces'  => [
+    'shelves'  => ['label' => 'Wall shelves', 'base' => 180, 'metre' => 320],
+    'wardrobe' => ['label' => 'Wardrobe', 'base' => 450, 'metre' => 640],
+    'table'    => ['label' => 'Dining table', 'base' => 300, 'metre' => 520],
+    'bench'    => ['label' => 'Hall bench', 'base' => 150, 'metre' => 260],
+  ],
+  'woods'   => [
+    'ash'    => ['label' => 'Ash', 'rate' => 1],
+    'oak'    => ['label' => 'Oak', 'rate' => 1.2],
+    'walnut' => ['label' => 'Walnut', 'rate' => 1.6],
+  ],
+  'width'   => ['min' => 80, 'max' => 300, 'step' => 5],
+  'start'   => ['piece' => 'shelves', 'wood' => 'oak', 'width' => 180],
 ];
 
 // Glow view: three short facts.
@@ -1034,6 +1066,161 @@ $section_class = 'hero relative w-full overflow-x-clip text-base text-body';
           <?php endforeach; ?>
         </div>
       </div>
+    </div>
+  </section>
+
+<?php elseif ($view === 'lead-form'): ?>
+  <?php
+  $get_price = function (string $piece, string $wood, int $width) use ($lead): string {
+    $price = ($lead['pieces'][$piece]['base'] + $lead['pieces'][$piece]['metre'] * $width / 100) * $lead['woods'][$wood]['rate'];
+
+    return '$' . number_format(round($price / 10) * 10);
+  };
+  $start     = $lead['start'];
+  $pieces    = [];
+  foreach ($lead['pieces'] as $key => $piece) {
+    $pieces[$key] = [
+      'label'       => $piece['label'],
+      'description' => 'From ' . $get_price($key, array_key_first($lead['woods']), $lead['width']['min']),
+    ];
+  }
+
+  // A tape measure: marks along the lower edge, on yellow.
+  $tape_yellow = '#f4c542';
+  $title_tape  = 'background: repeating-linear-gradient(to right, #27272a 0 2px, transparent 2px 0.2em) 0 100% / 100% 0.11em no-repeat, '
+    . 'linear-gradient(' . $tape_yellow . ', ' . $tape_yellow . ') 0 100% / 100% 0.24em no-repeat';
+  $blade_marks = 'background: repeating-linear-gradient(to right, #27272a 0 1px, transparent 1px calc(100% / 30)) 0 100% / 100% 0.5rem no-repeat, '
+    . 'repeating-linear-gradient(to right, #27272a 0 1px, transparent 1px calc(100% / 6)) 0 100% / 100% 100% no-repeat';
+  ?>
+  <section
+    class="<?= e($section_class . ' isolate flex min-h-[min(60rem,100svh)] flex-col bg-surface lg:grid lg:grid-cols-2 js-hero-lead'); ?>"
+    id="hero"
+    data-prices="<?= e(json_encode(['pieces' => $lead['pieces'], 'woods' => $lead['woods']])); ?>"
+    aria-labelledby="hero-title"
+  >
+    <?php // Sample navigation for this preview. Delete this line and put your own before the section. ?>
+    <?php include __DIR__ . '/_hero-bar.php'; ?>
+    <div class="hero-scene relative isolate flex grow flex-col overflow-hidden" style="background-color: <?= e($lead['wall']); ?>">
+      <div class="<?= e('hero-main mx-auto grid w-full gap-inset px-gutter pt-20 lg:mr-0 lg:max-w-[40rem] lg:gap-item lg:pt-24 ' . $enter); ?>">
+        <h2 class="<?= e($title_classes . ' text-strong lg:text-[clamp(3rem,5vw,4.5rem)]'); ?>" id="hero-title">
+          <?= e($hero['title'][0]); ?><span class="hero-title-tape inline-block pb-[0.2em] leading-none whitespace-nowrap" style="<?= e($title_tape); ?>"><?= e($hero['title'][1]); ?></span><?= e($hero['title'][2]); ?>
+        </h2>
+        <p class="hero-lead max-w-narrow text-xl text-pretty text-strong"><?= e($hero['text']); ?></p>
+      </div>
+      <?php // On a phone only the hands and the tape measure show. From lg the whole picture stands behind the text. ?>
+      <div class="hero-media relative -z-10 min-h-32 grow max-lg:mask-t-from-75% lg:absolute lg:inset-0">
+        <img
+          class="hero-picture absolute inset-0 size-full object-cover object-[50%_92%] lg:object-[50%_65%]"
+          src="<?= e(asset($lead['picture'])); ?>"
+          alt="<?= e($lead['alt']); ?>"
+          width="1600"
+          height="2000"
+          fetchpriority="high"
+        >
+      </div>
+    </div>
+    <div
+      class="<?= e('hero-panel mx-auto grid w-full content-start gap-group px-gutter py-container delay-100 sm:max-w-[40rem] lg:mx-0 lg:pt-[max(6rem,17svh)] lg:pb-section lg:pl-section ' . $enter); ?>"
+      style="<?= e('--color-primary: ' . $lead['accent'] . '; --color-primary-hover: color-mix(in oklab, ' . $lead['accent'] . ' 88%, black); --color-primary-pressed: color-mix(in oklab, ' . $lead['accent'] . ' 76%, black); --color-checked: color-mix(in oklab, ' . $lead['accent'] . ' 8%, white); --color-ring: ' . $lead['accent'] . '; --color-ring-soft: color-mix(in oklab, ' . $lead['accent'] . ' 35%, white)'); ?>"
+    >
+      <?php // The price follows every answer. Without JavaScript it could not, so it is hidden. ?>
+      <div class="hero-price grid gap-tight noscript:hidden">
+        <div class="hero-price-main flex flex-wrap items-baseline justify-between gap-x-item">
+          <p class="hero-price-piece text-group-title text-strong js-hero-lead-piece"><?= e($lead['pieces'][$start['piece']]['label'] . ', ' . strtolower($lead['woods'][$start['wood']]['label']) . ', ' . $start['width'] . ' cm'); ?></p>
+          <p class="hero-price-value text-4xl font-semibold tracking-tight text-strong tabular-nums lg:text-5xl"><span class="hero-price-about text-xl font-normal tracking-normal text-body">about</span> <span class="hero-price-number js-hero-lead-price"><?= e($get_price($start['piece'], $start['wood'], $start['width'])); ?></span></p>
+        </div>
+        <p class="hero-price-promise text-muted"><?= e($lead['promise']); ?></p>
+        <p class="hero-price-status sr-only js-hero-lead-status" role="status"></p>
+      </div>
+      <?php // The form and the answer share one cell, so the panel keeps its height. ?>
+      <div class="hero-lead-form grid border-t border-border pt-item lg:pt-group">
+        <?php ob_start(); ?>
+        <?php component('radio', [
+          'legend'  => 'What should we build?',
+          'name'    => 'hero_piece',
+          'options' => $pieces,
+          'value'   => $start['piece'],
+          'variant' => 'card',
+          'class'   => 'hero-pieces [&_.radio-options]:grid-cols-2 [&_.radio-label]:p-inset lg:[&_.radio-label]:p-container',
+        ]); ?>
+        <?php $step_piece = ob_get_clean(); ?>
+        <?php ob_start(); ?>
+        <div class="hero-size grid gap-group">
+          <div class="hero-width grid gap-related">
+            <?php component('slider', [
+              'label' => 'Width',
+              'name'  => 'hero_width',
+              'value' => $start['width'],
+              'unit'  => ' cm',
+              'class' => 'hero-width-slider',
+            ] + $lead['width']); ?>
+            <?php // The blade shows 3 meters when it is all the way out. hero.js sets --hero-width. ?>
+            <div class="hero-tape @container h-10 overflow-hidden rounded-item bg-muted noscript:hidden" style="--hero-width: <?= e((string) $start['width']); ?>" aria-hidden="true">
+              <div class="hero-tape-blade relative h-full w-[calc(var(--hero-width)/300*100%)] overflow-hidden border-r-4 border-zinc-500 forced-color-adjust-none js-hero-lead-blade" style="background-color: <?= e($tape_yellow); ?>">
+                <div class="hero-tape-marks relative h-full w-[100cqw]" style="<?= e($blade_marks); ?>">
+                  <?php foreach ([50, 100, 150, 200, 250, 300] as $mark): ?>
+                    <span class="hero-tape-mark absolute top-1 -translate-x-full pr-1 text-sm font-semibold text-zinc-900 tabular-nums" style="left: <?= e(round($mark / 3, 2) . '%'); ?>"><?= e((string) $mark); ?></span>
+                  <?php endforeach; ?>
+                </div>
+              </div>
+            </div>
+          </div>
+          <?php component('radio', [
+            'legend'  => 'Wood',
+            'name'    => 'hero_wood',
+            'options' => array_map(fn (array $wood): string => $wood['label'], $lead['woods']),
+            'value'   => $start['wood'],
+            'variant' => 'segmented',
+            'class'   => 'hero-woods',
+          ]); ?>
+        </div>
+        <?php $step_size = ob_get_clean(); ?>
+        <?php ob_start(); ?>
+        <div class="hero-contact grid gap-item">
+          <?php component('input', [
+            'label'      => 'Your name',
+            'name'       => 'hero_name',
+            'required'   => true,
+            'class'      => 'hero-field',
+            'attributes' => ['autocomplete' => 'name', 'data-error' => 'Enter your name.'],
+          ]); ?>
+          <?php component('input', [
+            'label'      => 'Email',
+            'name'       => 'hero_email',
+            'type'       => 'email',
+            'hint'       => 'For this price only. No newsletter.',
+            'required'   => true,
+            'class'      => 'hero-field',
+            'attributes' => ['autocomplete' => 'email', 'data-error' => 'Enter an email address, such as name@example.com.'],
+          ]); ?>
+        </div>
+        <?php $step_contact = ob_get_clean(); ?>
+        <?php ob_start(); ?>
+        <?php component('stepper', [
+          'label'        => 'Steps to your price',
+          'variant'      => 'segmented',
+          'submit_label' => 'Send Me This Price',
+          'steps'        => [
+            ['label' => 'Piece', 'content' => $step_piece],
+            ['label' => 'Size and wood', 'content' => $step_size],
+            ['label' => 'Contact', 'content' => $step_contact],
+          ],
+          'class'        => 'hero-stepper [&_.stepper-panels]:mt-item [&_.stepper-actions>button]:h-control-lg [&_.stepper-actions>button]:grow',
+        ]); ?>
+        <?php component('form', ['content' => ob_get_clean(), 'class' => 'hero-form col-start-1 row-start-1 min-w-0 content-start gap-item js-hero-lead-form']); ?>
+        <div class="hero-done col-start-1 row-start-1 grid justify-items-start gap-item self-start rounded-container bg-muted p-container outline-ring focus-visible:outline-2 focus-visible:outline-offset-2 js-hero-lead-done" tabindex="-1" hidden>
+          <?php component('icon', ['name' => 'circle-check', 'size' => 'lg', 'class' => 'hero-done-icon text-success']); ?>
+          <div class="hero-done-text grid gap-tight">
+            <p class="hero-done-title text-content-title text-strong">Thank you, <span class="hero-done-name js-hero-lead-name"></span></p>
+            <p class="hero-done-detail wrap-anywhere">We hold this price for 30 days. It is on its way to <span class="hero-done-email font-medium text-strong js-hero-lead-email"></span>, with three days to choose from for the visit.</p>
+          </div>
+          <?php component('button', ['label' => 'Change My Answers', 'variant' => 'secondary', 'size' => 'lg', 'class' => 'hero-button js-hero-lead-change']); ?>
+        </div>
+      </div>
+      <p class="hero-promise flex items-center gap-related font-medium text-strong">
+        <?php component('icon', ['name' => 'star', 'class' => 'hero-promise-icon fill-current']); ?>
+        <?= e($hero['proof']); ?>
+      </p>
     </div>
   </section>
 

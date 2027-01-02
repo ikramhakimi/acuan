@@ -1,4 +1,5 @@
-// Runs the Hero block: the product, cover, before and after, shop the room, and booking views. The other views need no JavaScript.
+// Runs the Hero block: the product, cover, before and after, shop the room, booking, and lead form views.
+// The other views need no JavaScript.
 // Product: .js-hero-show around everything, with -pick on each input, -stage for swipes, and -color, -props, -word, -picture
 // and -text on the parts of each product, in the order of the inputs. CSS shows the chosen product. This only adds the movement.
 // Cover: .js-hero-dimmer around everything, with -control around a Slider. Its value sets --hero-light, from 0 to 1. The lamp
@@ -9,6 +10,8 @@
 // Booking: .js-hero-booking around everything, with -form, -day on each day, -slots around the times of each day, in the order
 // of the days, -slot on each time, -submit, -status, -done for the answer, -when for the chosen time and -change.
 // CSS shows the times of the chosen day. This keeps a free time chosen and names it on the button. Nothing is sent.
+// Lead form: .js-hero-lead around everything, with the prices in data-prices, -piece, -price, -status, -blade (the tape
+// measure), -form around a Stepper, -done for the answer, -name, -email and -change. Nothing is sent.
 const SHOW_MS = 600;
 const EASE_MOVE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const SWIPE_DISTANCE = 48;
@@ -246,10 +249,62 @@ function init_booking(root) {
   show_choice();
 }
 
+function init_lead(root) {
+  const find = (name) => root.querySelector(`.js-hero-lead-${name}`);
+  const { pieces, woods } = JSON.parse(root.dataset.prices);
+  const form = find("form");
+  const done = find("done");
+
+  const show_price = () => {
+    const data = new FormData(form);
+    const piece = pieces[data.get("hero_piece")];
+    const wood = woods[data.get("hero_wood")];
+    const width = Number(data.get("hero_width"));
+    const price = Math.round(((piece.base + (piece.metre * width) / 100) * wood.rate) / 10) * 10;
+
+    find("price").textContent = `$${price.toLocaleString("en-US")}`;
+    find("piece").textContent = `${piece.label}, ${wood.label.toLowerCase()}, ${width} cm`;
+    find("blade").parentElement.style.setProperty("--hero-width", width);
+  };
+
+  // The price moves with the slider. Screen readers hear it once, when the choice is made.
+  form.addEventListener("input", show_price);
+  form.addEventListener("change", (event) => {
+    if (!["hero_piece", "hero_width", "hero_wood"].includes(event.target.name)) return;
+    find("status").textContent = `${find("piece").textContent}, about ${find("price").textContent}`;
+  });
+
+  // The Stepper stops the event before the last step, and form.js when a field needs work.
+  document.addEventListener("submit", (event) => {
+    if (event.target !== form) return;
+
+    const is_valid = !event.defaultPrevented;
+    event.preventDefault();
+    if (!is_valid) return;
+
+    const data = new FormData(form);
+    find("name").textContent = data.get("hero_name");
+    find("email").textContent = data.get("hero_email");
+    form.classList.add("invisible");
+    done.hidden = false;
+    done.focus();
+  });
+
+  find("change").addEventListener("click", () => {
+    done.hidden = true;
+    form.classList.remove("invisible");
+    form.querySelector(".js-stepper-step").click();
+  });
+
+  // The browser can restore earlier answers when people come back to the page.
+  show_price();
+}
+
 export function init_heroes() {
   document.querySelectorAll(".js-hero-show").forEach(init_show);
   document.querySelectorAll(".js-hero-dimmer").forEach(init_dimmer);
   document.querySelectorAll(".js-hero-change").forEach(init_change);
   document.querySelectorAll(".js-hero-room").forEach(init_room);
   document.querySelectorAll(".js-hero-booking").forEach(init_booking);
+  document.querySelectorAll(".js-hero-lead").forEach(init_lead);
 }
