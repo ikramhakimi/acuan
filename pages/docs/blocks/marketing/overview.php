@@ -7,16 +7,24 @@
  *                     action, and the way from the station. From lg, the way comes before the price.
  *            process: Section > title, then a drawn lamp beside the four steps that build it, the days, the maker and
  *                     the action. On a phone, only the chosen step shows its text.
+ *            story:   Section > title, then a tall video beside three moments in it, a number, a quote and a person to
+ *                     ask, who is the main action.
+ *            launch:  Form > title, lamp and brightness slider, then what that light is good for, how long it lasts and
+ *                     how far it reaches, the name with its date, and the price with the action.
  * Data:      $view and $headers, one title and text per view. The data of each view is under a comment with its name.
- *            Every view has four choices, in the order of $choices. To add a fifth, add it to each list of classes too.
- *            person is a key of the sample people: replace sample_person() with your own name. Delete what you do not use.
- * Drawings:  The plan, sky, way and lamp are SVG, hidden from screen readers. Everything they say is also in the text.
- * Behavior:  The choices are native radios, and :has() shows what belongs to them, so the views work without JavaScript.
- *            overview.js, beside this file, tells screen readers what changed and answers the form. Load it in
+ *            Place, visit and process have four choices, in the order of $choices. To add a fifth, add it to each list
+ *            of classes too. person is a key of the sample people: replace sample_person() with your own name and
+ *            picture. Delete what you do not use.
+ * Drawings:  The plan, sky, way, lamp and reach are SVG, hidden from screen readers. Everything they say is also in the
+ *            text.
+ * Behavior:  In place, visit and process the choices are native radios, and :has() shows what belongs to them, so they
+ *            work without JavaScript. Story and launch need overview.js. Without it, the video keeps its own controls
+ *            and the moments are text, and launch lists three levels in the place of the slider.
+ *            overview.js, beside this file, also tells screen readers what changed and answers the forms. Load it in
  *            scripts/app.js. Nothing is sent: give the form an action of your own.
  */
 
-// place, visit or process.
+// place, visit, process, story or launch.
 $view = $view ?? 'place';
 
 // Sample content. Replace it with your own, and use only hours, prices and times that are true.
@@ -35,6 +43,16 @@ $headers = [
     'title'  => 'How one lamp comes together',
     'text'   => 'Four steps, one pair of hands. Choose a step to see what it adds.',
     'action' => 'Choose Your Lamp',
+  ],
+  'story'   => [
+    'title'  => 'From box to light in eight seconds',
+    'text'   => 'Watch it from the start, or choose the moment you want to see.',
+    'action' => 'Ask Irfan',
+  ],
+  'launch'  => [
+    'title'  => 'How much light do you need?',
+    'text'   => 'Move the slider to see what the lamp is good for, and how long it lasts.',
+    'action' => 'Reserve Yours',
   ],
 ];
 $header  = $headers[$view];
@@ -173,6 +191,88 @@ $maker = [
   'alt'    => 'The lamp maker in a green apron, holding a clay lamp shade',
 ];
 $offer = ['title' => 'Yours starts on Monday', 'text' => 'Four colors and two sizes, from $129.'];
+
+// Story view. start is the second in the video where a moment begins. It lasts until the next one. caption is what people
+// see there, for screen readers. image is a picture from the video.
+$clip    = [
+  'src'    => 'samples/homeware/lamp-unboxing-portrait.mp4',
+  'poster' => 'samples/homeware/lamp-unboxing-portrait-poster.webp',
+  'track'  => 'samples/homeware/lamp-unboxing-portrait.vtt',
+  'label'  => 'Unboxing a table lamp',
+];
+$moments = [
+  [
+    'start'   => 0,
+    'title'   => 'Paper box',
+    'text'    => 'The box is paper, and so is the filling. The lamp inside is clay, with a ring of cork under the base.',
+    'caption' => 'Two hands lift the lamp out of its box.',
+    'image'   => 'samples/homeware/lamp-unboxing-box.webp',
+  ],
+  [
+    'start'   => 3,
+    'title'   => 'No tools',
+    'text'    => 'It comes in one piece. Put it down, and you are done.',
+    'caption' => 'One hand slides the box away.',
+    'image'   => 'samples/homeware/lamp-unboxing-table.webp',
+  ],
+  [
+    'start'   => 5,
+    'title'   => 'Touch to light',
+    'text'    => 'There is no switch to look for. Touch the base for light, and hold it to dim.',
+    'caption' => 'A finger touches the base, and the lamp turns on.',
+    'image'   => 'samples/homeware/lamp-unboxing-light.webp',
+  ],
+];
+$review  = [
+  'person' => 'rania',
+  'role'   => 'Bought one for the hall, then two more',
+  'quote'  => 'I was still looking for the instructions when my daughter switched it on.',
+];
+$repairs = [
+  'value' => '1,148',
+  'label' => 'lamps repaired last year, not thrown away',
+  'color' => '#edcfbf',
+];
+$contact = [
+  'person' => 'irfan',
+  'title'  => 'Not sure it fits?',
+  'text'   => 'Send Irfan a photo of your table. You get an answer within an hour.',
+];
+
+// Launch view. hours and reach are at full brightness. Half the light lasts twice as long, and reaches about 70% as far.
+// from is the brightness where a use starts, in percent, and distance is how far away an object is, in meters.
+$lamp     = [
+  'image' => 'samples/homeware/dome-table-lamp-clay.webp',
+  'alt'   => 'Clay table lamp with a dome shade and a round base',
+  'level' => 60,
+  'min'   => 10,
+  'step'  => 5,
+  'hours' => 9,
+  'reach' => 3.2,
+];
+$uses     = [
+  ['from' => 10, 'title' => 'Finding your slippers', 'text' => 'Enough to cross the room, and nobody else wakes up.'],
+  ['from' => 25, 'title' => 'A long dinner', 'text' => 'You see the food and the faces, and not the dishes in the sink.'],
+  ['from' => 50, 'title' => 'Reading in bed', 'text' => 'Clear on the page, and soft enough for the person beside you.'],
+  ['from' => 85, 'title' => 'Threading a needle', 'text' => 'For small work and tired eyes. Turn it down when you are done.'],
+];
+$objects  = [
+  ['distance' => 0, 'text' => 'Just the table it stands on.'],
+  ['distance' => 1.2, 'text' => 'As far as the armchair.'],
+  ['distance' => 2.2, 'text' => 'Past the armchair, to the plant.'],
+  ['distance' => 3, 'text' => 'All the way to the door.'],
+];
+$evenings = ['hours' => 3, 'text' => 'evenings of three hours'];
+$launch   = [
+  'name'     => 'Dome Cordless',
+  'text'     => 'The table lamp you know, without the cable. Charge it on the desk and carry it to the garden.',
+  'date'     => 'March 4',
+  'datetime' => '2027-03-04',
+  'price'    => '$149',
+  'unit'     => 'with the charger',
+  'details'  => 'You pay when it ships. Cancel any time before that.',
+  'done'     => 'Done. We keep one for you until March 4.',
+];
 
 // What belongs to a choice shows while that choice is checked. Tailwind needs each class written out.
 $choices = ['a', 'b', 'c', 'd'];
@@ -667,5 +767,329 @@ $answer_html = '<p class="overview-status sr-only js-overview-status" role="stat
         ]); ?>
       </div>
     </div>
+
+  <?php elseif ($view === 'story'): ?>
+    <?php
+    // From lg the wide and narrow tiles change sides in each row.
+    $moment_places = [
+      'lg:col-span-5',
+      'lg:col-span-3 lg:col-start-5 lg:row-start-2',
+      'lg:col-span-5 lg:col-start-8 lg:row-start-2',
+    ];
+    $media_sizes   = ['lg:w-44', 'lg:w-24 lg:max-xl:hidden', 'lg:w-44'];
+    $media_crops   = ['', 'object-[30%_50%]', 'object-[38%_50%]'];
+    ?>
+    <div class="overview-heading grid items-end gap-item text-strong lg:grid-cols-2">
+      <h2 class="<?= e($title_classes); ?>" id="overview-title"><?= e($header['title']); ?></h2>
+      <p class="overview-text max-w-narrow text-lg text-balance text-body"><?= e($header['text']); ?></p>
+    </div>
+
+    <div class="overview-story grid gap-item sm:grid-cols-2 lg:grid-cols-12 js-overview-story">
+      <?php // A portrait video is taller than a phone, so its height has a limit there and the top and bottom are cut off. ?>
+      <div class="<?= e($tile_classes . 'overview-video h-[clamp(18rem,56svh,28rem)] scroll-mt-gutter overflow-hidden bg-media sm:row-span-3 sm:h-auto sm:min-h-136 lg:col-span-4'); ?>">
+        <?php component('video', [
+          'src'     => url($clip['src']),
+          'label'   => $clip['label'],
+          'poster'  => asset($clip['poster']),
+          'tracks'  => [['src' => url($clip['track']), 'srclang' => 'en', 'label' => 'English']],
+          'ratio'   => 'portrait',
+          'fit'     => 'cover',
+          'variant' => 'flush',
+          'class'   => 'overview-video-file absolute inset-0 h-full grid-rows-1 [&_.video-media]:h-full [&_.video-media]:rounded-container-lg [&_.video-media]:bg-media [&_.video-media]:object-[50%_30%] [&_.video-media]:focus-visible:-outline-offset-2',
+        ]); ?>
+      </div>
+
+      <?php foreach ($moments as $index => $moment): ?>
+        <?php $time = sprintf('%d:%02d', intdiv($moment['start'], 60), $moment['start'] % 60); ?>
+        <div
+          class="<?= e($tile_classes . 'overview-chapter group/chapter flex overflow-hidden bg-surface transition-colors duration-fast data-current:bg-checked ' . $moment_places[$index] . ' js-overview-chapter'); ?>"
+          data-start="<?= e($moment['start']); ?>"
+          data-status="<?= e('Playing from ' . $time . '. ' . $moment['caption']); ?>"
+        >
+          <div class="overview-chapter-text flex min-w-0 grow flex-col justify-between gap-item p-container sm:p-container-lg">
+            <div class="overview-chapter-heading grid gap-tight">
+              <p class="overview-chapter-time text-label text-primary tabular-nums"><?= e($time); ?></p>
+              <h3 class="overview-chapter-title text-content-title text-strong"><?= e($moment['title']); ?></h3>
+              <p class="overview-chapter-description leading-content text-pretty"><?= e($moment['text']); ?></p>
+            </div>
+            <?php // Hidden without JavaScript, because it could not move the video. The button covers the whole tile. ?>
+            <div class="overview-chapter-control grid gap-related js-overview-chapter-control" hidden>
+              <button
+                class="overview-chapter-play flex cursor-pointer items-center gap-related text-left text-label text-strong outline-none after:absolute after:inset-0 after:rounded-container-lg after:outline-ring focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 js-overview-chapter-play"
+                type="button"
+              >
+                <?php component('icon', ['name' => 'play', 'size' => 'sm', 'class' => 'overview-chapter-icon fill-current text-primary']); ?>
+                <span class="overview-chapter-label js-overview-chapter-label">Play</span>
+                <span class="sr-only"><?= e('from ' . $time . ': ' . $moment['title']); ?></span>
+              </button>
+              <span class="overview-chapter-track h-1 overflow-hidden rounded-full bg-track" aria-hidden="true">
+                <span class="overview-chapter-bar block h-full origin-left scale-x-(--overview-progress) rounded-full bg-primary [--overview-progress:0] js-overview-chapter-bar"></span>
+              </span>
+            </div>
+          </div>
+          <div class="<?= e('overview-chapter-media relative w-28 shrink-0 overflow-hidden bg-media ' . $media_sizes[$index]); ?>">
+            <img
+              class="<?= e('overview-chapter-image absolute inset-0 size-full object-cover transition-transform duration-slow ease-move group-hover/chapter:scale-105 motion-reduce:transition-none ' . $media_crops[$index]); ?>"
+              src="<?= e(asset($moment['image'])); ?>"
+              alt=""
+              width="720"
+              height="920"
+            >
+          </div>
+        </div>
+      <?php endforeach; ?>
+
+      <figure class="<?= e($tile_classes . 'overview-review flex flex-col justify-between gap-group bg-surface p-container-lg sm:col-span-2 lg:col-span-5 lg:col-start-5 lg:row-start-3'); ?>">
+        <?php $reviewer = sample_person($review['person']); ?>
+        <blockquote class="overview-review-quote text-3xl font-medium tracking-tight text-pretty text-strong"><?= e('“' . $review['quote'] . '”'); ?></blockquote>
+        <figcaption class="overview-review-person flex items-center gap-inset">
+          <?php component('avatar', $reviewer + ['size' => 'lg', 'decorative' => true]); ?>
+          <span class="overview-review-text grid">
+            <span class="overview-review-name text-label text-strong"><?= e($reviewer['name']); ?></span>
+            <span class="overview-review-role"><?= e($review['role']); ?></span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <p
+        class="<?= e($tile_classes . 'overview-repairs flex flex-col justify-between gap-group p-container-lg text-strong lg:col-span-3 lg:col-start-10 lg:row-start-1'); ?>"
+        style="<?= e('background-color: ' . $repairs['color']); ?>"
+      >
+        <?php // Larger than the type scale, because the number is the picture of this tile. ?>
+        <span class="overview-repairs-number text-[4rem] leading-none font-semibold tracking-tighter tabular-nums"><?= e($repairs['value']); ?></span>
+        <span class="overview-repairs-label text-lg text-pretty"><?= e($repairs['label']); ?></span>
+      </p>
+
+      <div class="<?= e($tile_classes . 'overview-contact flex flex-col items-start justify-between gap-group bg-ink p-container-lg text-on-ink-body lg:col-span-3 lg:col-start-10 lg:row-start-3'); ?>">
+        <?php component('avatar', sample_person($contact['person']) + ['size' => 'lg', 'decorative' => true]); ?>
+        <div class="overview-contact-text grid gap-related">
+          <h3 class="overview-contact-title text-page-title text-balance text-on-ink"><?= e($contact['title']); ?></h3>
+          <p class="overview-contact-description leading-content text-pretty"><?= e($contact['text']); ?></p>
+        </div>
+        <?php component('button', [
+          'label'   => $header['action'],
+          'variant' => 'secondary',
+          'size'    => 'lg',
+          'href'    => '#overview',
+          'class'   => 'overview-action outline-ink-accent',
+        ]); ?>
+      </div>
+      <p class="overview-status sr-only js-overview-status" role="status"></p>
+    </div>
+
+  <?php elseif ($view === 'launch'): ?>
+    <?php
+    // Every position of the slider, worked out here, so overview.js only shows them: brightness => what it means.
+    $last_from = fn (array $items, string $key, float $value): int => count(
+      array_filter($items, fn ($item) => $item[$key] <= $value)
+    ) - 1;
+    $levels    = [];
+    foreach (range($lamp['min'], 100, $lamp['step']) as $level) {
+      $hours          = (int) floor($lamp['hours'] * 100 / $level);
+      $reach          = round($lamp['reach'] * sqrt($level / 100), 1);
+      $use            = $last_from($uses, 'from', $level);
+      $object         = $last_from($objects, 'distance', $reach);
+      $reach_text     = number_format($reach, 1);
+      $levels[$level] = [
+        'hours'    => $hours,
+        'evenings' => intdiv($hours, $evenings['hours']),
+        'reach'    => $reach_text,
+        'use'      => $use,
+        'object'   => $object,
+        'status'   => $level . '%. Good for: ' . $uses[$use]['title'] . '. ' . $hours . ' hours on one charge. Reaches '
+          . $reach_text . ' meters. ' . $objects[$object]['text'],
+      ];
+    }
+    $now          = $levels[$lamp['level']];
+    $level_names  = ['Low' => $lamp['min'], 'Medium' => 50, 'Full' => 100];
+    $answer_shown = 'col-start-1 row-start-1 invisible opacity-0 transition-[opacity,visibility] duration-fast motion-reduce:transition-none data-current:visible data-current:opacity-100 ';
+    // The drawing: 150 units are one meter, from the lamp at 60. An object lights up when the light gets to it.
+    $meter        = 150;
+    $lamp_left    = 60;
+    $lit          = fn (int $index): string => 'opacity: clamp(0.3, calc((var(--overview-reach) - '
+      . ($objects[$index]['distance'] - 0.1) . ') * 10), 1)';
+    ?>
+    <?php // --overview-light is the brightness from 0 to 1, and --overview-reach is in meters. overview.js sets both. ?>
+    <form
+      class="overview-launch grid gap-item text-on-ink-body [--overview-warm:#f6cf86] sm:grid-cols-2 lg:grid-cols-4 js-overview-form js-overview-launch"
+      method="get"
+      action="#overview"
+      style="<?= e('--overview-light: ' . $lamp['level'] / 100 . '; --overview-reach: ' . $now['reach']); ?>"
+      data-levels="<?= e(json_encode($levels)); ?>"
+    >
+      <div class="<?= e($tile_classes . 'overview-dimmer isolate flex flex-col justify-between overflow-hidden bg-ink p-container-lg sm:col-span-2 sm:p-container-xl lg:row-span-2'); ?>">
+        <div class="overview-heading relative z-10 grid gap-item lg:max-w-sm">
+          <h2 class="<?= e($title_classes . ' text-on-ink'); ?>" id="overview-title"><?= e($header['title']); ?></h2>
+          <p class="overview-text max-w-narrow text-lg text-pretty"><?= e($header['text']); ?></p>
+        </div>
+        <?php // The picture is small on purpose: the answers beside it are the story. ?>
+        <div class="overview-dimmer-lamp relative -z-10 mx-auto -my-related size-56 lg:mr-0 lg:size-64">
+          <span class="overview-dimmer-glow absolute top-[46%] left-1/2 size-[230%] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_190_110/0.55),rgb(255_170_90/0.16)_45%,transparent)] opacity-(--overview-light)" aria-hidden="true"></span>
+          <img
+            class="overview-dimmer-image relative size-full object-contain brightness-[calc(0.5+0.6*var(--overview-light))]"
+            src="<?= e(asset($lamp['image'])); ?>"
+            alt="<?= e($lamp['alt']); ?>"
+          >
+          <span class="overview-dimmer-light absolute top-[46%] left-1/2 h-[16%] w-[46%] -translate-x-1/2 bg-[radial-gradient(50%_100%_at_50%_0,rgb(255_238_200/0.95),rgb(255_205_130/0.5)_45%,transparent)] opacity-(--overview-light)" aria-hidden="true"></span>
+        </div>
+        <div
+          class="overview-dimmer-control [--color-primary:var(--overview-warm)] [--color-ring:var(--text-color-on-ink)] [--text-color-strong:var(--text-color-on-ink)] js-overview-dimmer"
+          hidden
+        >
+          <?php component('slider', [
+            'label'      => 'Brightness',
+            'name'       => 'overview_brightness',
+            'value'      => $lamp['level'],
+            'min'        => $lamp['min'],
+            'step'       => $lamp['step'],
+            'unit'       => '%',
+            'class'      => 'overview-dimmer-slider',
+            'attributes' => ['data-done' => $launch['done']],
+          ]); ?>
+        </div>
+        <?php // Without JavaScript, three levels answer the same questions. ?>
+        <div class="overview-levels grid gap-related js-overview-levels">
+          <dl class="overview-levels-list grid divide-y divide-surface/20">
+            <?php foreach ($level_names as $name => $level): ?>
+              <div class="overview-levels-row grid grid-cols-4 gap-related py-row-y-sm">
+                <dt class="overview-levels-name font-medium text-on-ink"><?= e($name); ?></dt>
+                <dd class="overview-levels-answer col-span-3"><?= e($uses[$levels[$level]['use']]['title'] . ', ' . $levels[$level]['hours'] . ' hours, ' . $levels[$level]['reach'] . ' m'); ?></dd>
+              </div>
+            <?php endforeach; ?>
+          </dl>
+          <p class="overview-levels-note text-hint text-on-ink-muted"><?= e('The other tiles show ' . $lamp['level'] . '% brightness.'); ?></p>
+        </div>
+      </div>
+
+      <div class="<?= e($tile_classes . 'overview-use flex flex-col gap-item bg-ink p-container-lg'); ?>">
+        <h3 class="overview-use-label text-group-title text-on-ink">Good for</h3>
+        <div class="overview-use-answers grid grow">
+          <?php foreach ($uses as $index => $use): ?>
+            <div
+              class="<?= e('overview-use-answer flex flex-col justify-between gap-item ' . $answer_shown . 'js-overview-use'); ?>"
+              <?= attributes(['data-current' => $index === $now['use']]); ?>
+            >
+              <p class="overview-use-title text-public-title text-balance text-(--overview-warm)"><?= e($use['title']); ?></p>
+              <p class="overview-use-text leading-content text-pretty"><?= e($use['text']); ?></p>
+            </div>
+          <?php endforeach; ?>
+        </div>
+      </div>
+
+      <div class="<?= e($tile_classes . 'overview-charge flex flex-col justify-between gap-item bg-ink p-container-lg'); ?>">
+        <h3 class="overview-charge-label text-group-title text-on-ink">On one charge</h3>
+        <p class="overview-charge-hours flex items-baseline gap-related text-lg">
+          <?php // Larger than the type scale, because the number is the picture of this tile. ?>
+          <span class="overview-charge-number text-[4rem] leading-none font-semibold tracking-tighter text-(--overview-warm) tabular-nums js-overview-hours"><?= e($now['hours']); ?></span>
+          hours
+        </p>
+        <div class="overview-charge-evenings grid gap-inset">
+          <div class="overview-charge-dots grid grid-cols-10 gap-1.5" aria-hidden="true">
+            <?php for ($evening = 1; $evening <= $levels[$lamp['min']]['evenings']; $evening++): ?>
+              <span
+                class="overview-charge-dot aspect-square rounded-full bg-surface/20 transition-colors duration-fast data-current:bg-(--overview-warm) motion-reduce:transition-none js-overview-evening"
+                <?= attributes(['data-current' => $evening <= $now['evenings']]); ?>
+              ></span>
+            <?php endfor; ?>
+          </div>
+          <p class="overview-charge-text"><span class="tabular-nums js-overview-evenings"><?= e($now['evenings']); ?></span> <?= e($evenings['text']); ?></p>
+        </div>
+      </div>
+
+      <div class="<?= e($tile_classes . 'overview-reach flex flex-col justify-between overflow-hidden bg-ink sm:col-span-2'); ?>">
+        <div class="overview-reach-text relative flex flex-wrap items-baseline justify-between gap-x-group gap-y-tight p-container-lg pb-0">
+          <h3 class="overview-reach-title text-group-title text-on-ink">
+            Lights up
+            <span class="overview-reach-distance text-page-title text-(--overview-warm) tabular-nums"><span class="js-overview-reach"><?= e($now['reach']); ?></span> m</span>
+          </h3>
+          <div class="overview-reach-objects grid sm:text-right">
+            <?php foreach ($objects as $index => $object): ?>
+              <p
+                class="<?= e('overview-reach-object ' . $answer_shown . 'js-overview-object'); ?>"
+                <?= attributes(['data-current' => $index === $now['object']]); ?>
+              ><?= e($object['text']); ?></p>
+            <?php endforeach; ?>
+          </div>
+        </div>
+        <svg class="overview-reach-drawing w-full overflow-visible fill-none text-on-ink-body" viewBox="0 0 600 200" aria-hidden="true">
+          <defs>
+            <radialGradient id="overview-reach-light">
+              <stop offset="0" stop-color="#ffd9a0" stop-opacity="0.45"/><stop offset="0.5" stop-color="#ffb763" stop-opacity="0.2"/><stop offset="1" stop-color="#ffb763" stop-opacity="0.05"/>
+            </radialGradient>
+            <clipPath id="overview-reach-room"><path d="M0-200h600v370H0z"/></clipPath>
+          </defs>
+          <g clip-path="url(#overview-reach-room)">
+            <?php // One meter wide, and scaled to the reach. ?>
+            <circle
+              class="overview-reach-circle"
+              cx="0"
+              cy="0"
+              r="<?= e($meter); ?>"
+              fill="url(#overview-reach-light)"
+              style="<?= e('transform: translate(' . $lamp_left . 'px, 92px) scale(var(--overview-reach))'); ?>"
+            />
+          </g>
+          <g class="overview-reach-furniture fill-ink stroke-current stroke-2 [stroke-linejoin:round]">
+            <g class="overview-reach-lamp">
+              <path d="M30 124h60v6H30zM38 130v40M82 130v40"/>
+              <path class="fill-(--overview-warm) stroke-(--overview-warm)" d="M40 92a20 20 0 0 1 40 0zM58 92h4v10h-4z"/>
+              <circle class="fill-(--overview-warm) stroke-(--overview-warm)" cx="60" cy="112" r="11"/>
+            </g>
+            <g class="overview-reach-chair" style="<?= e($lit(1)); ?>">
+              <path d="M252 158v12M318 158v12M244 124a9 9 0 0 1 18 0v14h46v-46a12 12 0 0 1 24 0v58a8 8 0 0 1-8 8h-72a8 8 0 0 1-8-8z"/>
+            </g>
+            <g class="overview-reach-plant" style="<?= e($lit(2)); ?>">
+              <path d="M412 132c-26-6-32-28-28-46 20 4 30 22 28 46zM412 132c-6-28 0-48 12-62 14 18 10 42-12 62zM412 132c4-22 18-34 38-34 0 20-14 34-38 34zM392 132h40l-6 38h-28z"/>
+            </g>
+            <g class="overview-reach-door" style="<?= e($lit(3)); ?>">
+              <path d="M510 24h68v146h-68z"/><path d="M518 32h52v138h-52z"/><path d="M526 102v10"/>
+            </g>
+          </g>
+          <path class="overview-reach-floor stroke-current stroke-2 opacity-40" d="M0 171h600"/>
+          <path
+            class="overview-reach-line stroke-(--overview-warm) stroke-4"
+            d="<?= e('M0 0h' . $meter); ?>"
+            style="<?= e('transform: translate(' . $lamp_left . 'px, 171px) scaleX(var(--overview-reach))'); ?>"
+          />
+          <?php // The drawing shrinks on a phone, so its text starts larger there and ends up at about 12px. ?>
+          <g class="overview-reach-scale fill-current stroke-none text-sm max-sm:text-[1.3125rem]" text-anchor="middle">
+            <?php foreach ([1, 2, 3] as $distance): ?>
+              <text x="<?= e($lamp_left + $distance * $meter); ?>" y="191"><?= e($distance); ?> m</text>
+            <?php endforeach; ?>
+          </g>
+        </svg>
+      </div>
+
+      <div class="<?= e($tile_classes . 'overview-product flex flex-col justify-between gap-group bg-ink p-container-lg sm:p-container-xl lg:col-span-2'); ?>">
+        <div class="overview-product-text grid gap-related">
+          <h3 class="overview-product-name text-page-title text-on-ink"><?= e($launch['name']); ?></h3>
+          <p class="overview-product-description max-w-narrow leading-content text-pretty"><?= e($launch['text']); ?></p>
+        </div>
+        <p class="overview-product-date grid">
+          On sale
+          <time class="text-5xl font-semibold tracking-tight text-on-ink" datetime="<?= e($launch['datetime']); ?>"><?= e($launch['date']); ?></time>
+        </p>
+      </div>
+
+      <div class="<?= e($tile_classes . 'overview-order flex flex-col justify-between gap-group bg-ink p-container-lg sm:p-container-xl lg:col-span-2'); ?>">
+        <div class="overview-order-text grid gap-item">
+          <p class="overview-order-price flex flex-wrap items-baseline gap-x-related">
+            <span class="overview-order-amount text-5xl font-semibold tracking-tight text-on-ink"><?= e($launch['price']); ?></span>
+            <?= e($launch['unit']); ?>
+          </p>
+          <p class="overview-order-details max-w-narrow leading-content text-pretty"><?= e($launch['details']); ?></p>
+        </div>
+        <div class="overview-actions flex flex-wrap items-center gap-item">
+          <?php component('button', [
+            'label'   => $header['action'],
+            'type'    => 'submit',
+            'variant' => 'secondary',
+            'size'    => 'lg',
+            'class'   => 'overview-action outline-ink-accent',
+          ]); ?>
+          <?= $answer_html; ?>
+        </div>
+      </div>
+    </form>
   <?php endif; ?>
 </section>
