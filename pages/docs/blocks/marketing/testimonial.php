@@ -10,6 +10,7 @@
  *            reveal:    Section > heading, then a row of narrow portraits. The open one is wide and shows its quote.
  *            floating:  Section > panel with the heading and rating, beside a portrait with loose pieces around it.
  *            portraits: Section > wave of portraits, the quote of the selected one, then a link to all reviews.
+ *            portraits-below: Section > the portraits view upside down, with the title first and the wave at the bottom.
  *            voices:    Section > panel with the heading and avatars, a large portrait and a quote card over it.
  *            companies: Section > heading, one tab per company, then the person beside the quote and what they ordered.
  *            video:     Section > carousel that mixes video cards and quote cards.
@@ -30,8 +31,8 @@
  *            and the videos do not play.
  */
 
-// quote, row, results, wall, reveal, floating, portraits, voices, companies, video, centered, numbers, platforms, stories
-// or bento.
+// quote, row, results, wall, reveal, floating, portraits, portraits-below, voices, companies, video, centered, numbers,
+// platforms, stories or bento.
 $view = $view ?? 'quote';
 
 // Sample content. Replace it with real quotes, and ask each person before you show their name and picture.
@@ -145,21 +146,22 @@ $testimonials = [
 $summary      = ['value' => 4.8, 'count' => 'from 1,284 reviews'];
 $reviews_link = '#testimonial';
 $headings     = [
-  'quote'     => 'In their words',
-  'row'       => 'What customers tell us',
-  'results'   => 'What changed for them',
-  'wall'      => 'Loved in all kinds of homes',
-  'reveal'    => 'Meet the people behind the orders',
-  'floating'  => 'What they noticed first',
-  'portraits' => 'Thirteen homes, thirteen reasons',
-  'voices'    => 'From people who live with it',
-  'companies' => 'At work in places that open every day',
-  'video'     => 'Hear it from them',
-  'centered'  => 'A word from our customers',
-  'numbers'   => 'Good light, shared often',
-  'platforms' => 'What they tell everyone else',
-  'stories'   => 'What happened after the delivery',
-  'bento'     => 'Why they come back',
+  'quote'           => 'In their words',
+  'row'             => 'What customers tell us',
+  'results'         => 'What changed for them',
+  'wall'            => 'Loved in all kinds of homes',
+  'reveal'          => 'Meet the people behind the orders',
+  'floating'        => 'What they noticed first',
+  'portraits'       => 'Thirteen homes, thirteen reasons',
+  'portraits-below' => 'Thirteen homes, thirteen reasons',
+  'voices'          => 'From people who live with it',
+  'companies'       => 'At work in places that open every day',
+  'video'           => 'Hear it from them',
+  'centered'        => 'A word from our customers',
+  'numbers'         => 'Good light, shared often',
+  'platforms'       => 'What they tell everyone else',
+  'stories'         => 'What happened after the delivery',
+  'bento'           => 'Why they come back',
 ];
 
 // Made-up companies. mark is the path of a 24px logo: replace it with the real one, if the company agrees.
@@ -218,17 +220,18 @@ $floating      = [
 ];
 $floating_text = 'A lamp, a mug, a shelf. Small things that people still talk about months later.';
 
-// Portraits view: one list per column, from left to right. offset lowers a column from sm, so the row makes a wave.
+// Portraits and portraits below views: one list per column, from left to right. From sm, above lowers a column and below
+// lifts it, so the row makes a wave.
 $portrait_columns = [
-  ['offset' => 'sm:mt-10', 'slugs' => ['simple', 'gift']],
-  ['offset' => 'sm:mt-2', 'slugs' => ['reading', 'pair']],
-  ['offset' => 'sm:mt-8', 'slugs' => ['delivery']],
-  ['offset' => 'sm:mt-3', 'slugs' => ['studio']],
-  ['offset' => 'sm:mt-6', 'slugs' => ['cafe']],
-  ['offset' => 'sm:mt-3', 'slugs' => ['shelf']],
-  ['offset' => 'sm:mt-8', 'slugs' => ['return']],
-  ['offset' => 'sm:mt-2', 'slugs' => ['repair', 'designer']],
-  ['offset' => 'sm:mt-10', 'slugs' => ['student', 'guesthouse']],
+  ['above' => 'sm:mt-10', 'below' => 'sm:mb-10', 'slugs' => ['simple', 'gift']],
+  ['above' => 'sm:mt-2', 'below' => 'sm:mb-2', 'slugs' => ['reading', 'pair']],
+  ['above' => 'sm:mt-8', 'below' => 'sm:mb-8', 'slugs' => ['delivery']],
+  ['above' => 'sm:mt-3', 'below' => 'sm:mb-3', 'slugs' => ['studio']],
+  ['above' => 'sm:mt-6', 'below' => 'sm:mb-6', 'slugs' => ['cafe']],
+  ['above' => 'sm:mt-3', 'below' => 'sm:mb-3', 'slugs' => ['shelf']],
+  ['above' => 'sm:mt-8', 'below' => 'sm:mb-8', 'slugs' => ['return']],
+  ['above' => 'sm:mt-2', 'below' => 'sm:mb-2', 'slugs' => ['repair', 'designer']],
+  ['above' => 'sm:mt-10', 'below' => 'sm:mb-10', 'slugs' => ['student', 'guesthouse']],
 ];
 $portrait_selected = 'cafe';
 
@@ -682,14 +685,16 @@ $panel_attributes = fn (int $index, int $selected): string => attributes([
       </div>
     </div>
 
-  <?php elseif ($view === 'portraits'): ?>
+  <?php elseif (in_array($view, ['portraits', 'portraits-below'], true)): ?>
+    <?php $is_below = $view === 'portraits-below'; ?>
     <?php $portrait_slugs = array_merge(...array_column($portrait_columns, 'slugs')); ?>
     <?php $selected = (int) array_search($portrait_selected, $portrait_slugs, true); ?>
     <?php $index = 0; ?>
+    <?php ob_start(); ?>
     <?php // On a phone the columns dissolve, and the portraits wrap in rows of five. ?>
-    <div class="testimonial-portraits flex flex-wrap justify-center gap-related sm:flex-nowrap sm:items-start sm:gap-inset lg:gap-item js-tabs-list" role="tablist" aria-label="Customers">
+    <div class="<?= e('testimonial-portraits flex flex-wrap justify-center gap-related sm:flex-nowrap sm:gap-inset lg:gap-item ' . ($is_below ? 'mt-section sm:mt-group sm:items-end lg:-mt-item' : 'sm:items-start') . ' js-tabs-list'); ?>" role="tablist" aria-label="Customers">
       <?php foreach ($portrait_columns as $column): ?>
-        <div class="<?= e('testimonial-portrait-column contents sm:grid sm:min-w-0 sm:flex-1 sm:gap-inset lg:gap-item ' . $column['offset']); ?>" role="presentation">
+        <div class="<?= e('testimonial-portrait-column contents sm:grid sm:min-w-0 sm:flex-1 sm:gap-inset lg:gap-item ' . $column[$is_below ? 'below' : 'above']); ?>" role="presentation">
           <?php foreach ($column['slugs'] as $slug): ?>
             <?php $person = $person_props($testimonials[$slug], ''); ?>
             <button
@@ -712,7 +717,11 @@ $panel_attributes = fn (int $index, int $selected): string => attributes([
         </div>
       <?php endforeach; ?>
     </div>
-    <div class="testimonial-portraits-main mx-auto mt-section grid max-w-reading justify-items-center gap-group text-center sm:mt-group lg:-mt-item lg:max-w-medium">
+    <?php $portraits_html = ob_get_clean(); ?>
+
+    <?= $is_below ? '' : $portraits_html; ?>
+    <?php // The text reaches into the curve of the wave, so it stays on top. ?>
+    <div class="<?= e('testimonial-portraits-main relative z-1 mx-auto grid max-w-reading justify-items-center gap-group text-center lg:max-w-medium ' . ($is_below ? '' : 'mt-section sm:mt-group lg:-mt-item')); ?>">
       <h2 class="<?= e($title_classes); ?>" id="testimonial-title"><?= e($title); ?></h2>
       <?php // The height fits the longest quote, so the button stays in place. ?>
       <div class="testimonial-portraits-quotes grid min-h-48 w-full content-start sm:min-h-36">
@@ -730,6 +739,7 @@ $panel_attributes = fn (int $index, int $selected): string => attributes([
       </div>
       <?= $reviews_html; ?>
     </div>
+    <?= $is_below ? $portraits_html : ''; ?>
 
   <?php elseif ($view === 'voices'): ?>
     <?php ob_start(); ?>

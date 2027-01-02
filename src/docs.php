@@ -10,9 +10,11 @@ function component_groups(): array
     'Actions'      => [
       'button'       => 'square-mouse-pointer',
       'button-group' => 'square-split-horizontal',
+      'button-social' => 'share-2',
       'link'         => 'link',
       'menu'         => 'square-menu',
       'nav-menu'     => 'menu',
+      'finder'       => 'search',
       'breadcrumb'   => 'chevron-right',
       'pagination'   => 'ellipsis',
     ],
@@ -25,6 +27,8 @@ function component_groups(): array
       'input-group'    => 'text-cursor-input',
       'input-number'   => 'hash',
       'input-password' => 'eye-off',
+      'password-strength' => 'shield-check',
+      'input-phone'       => 'phone',
       'file-upload'    => 'upload',
       'input-otp'      => 'rectangle-ellipsis',
       'calendar'       => 'calendar',
@@ -56,6 +60,7 @@ function component_groups(): array
       'lightbox'   => 'maximize',
       'comparison' => 'columns-2',
       'glow'       => 'eclipse',
+      'texture'    => 'grip',
     ],
     'Data display' => [
       'card-product' => 'shopping-bag',
@@ -72,6 +77,7 @@ function component_groups(): array
       'message'      => 'message-square',
       'icon'         => 'shapes',
       'icon-payment' => 'credit-card',
+      'icon-brand'   => 'layers',
       'code-block'   => 'code',
     ],
     'Feedback'     => [
@@ -184,6 +190,17 @@ function foundation_docs(): array
  */
 function block_groups(): array
 {
+  $account_views = [
+    'minimal'   => ['Minimal view', 'A centered form with a single column and no surrounding panel.'],
+    'card'      => ['Card view', 'A panel with two provider shortcuts above the fields. Try the patterns behind it with the swatches.'],
+    'social'    => ['Social view', 'Choose a provider first, or open the email form in its place.'],
+    'split'     => ['Split view', 'A studio beside the form. Change its backdrop with the color swatches.'],
+    'compact'   => ['Compact view', 'Close and reopen the panel. Set $embedded to true to use it in a dialog or drawer.'],
+    'workspace' => ['Workspace view', 'A floating form over a full-width desk scene for a team workspace.'],
+    'benefits'  => ['Benefits view', 'Three membership benefits and a group of members beside the form.'],
+    'visual'    => ['Visual view', 'An abstract print with moving light. Pause it or use reduced motion.'],
+  ];
+
   return [
     'ecommerce' => [
       'title'       => 'Ecommerce',
@@ -346,6 +363,59 @@ function block_groups(): array
       'icon'        => 'layout-template',
       'description' => 'Sections for a public site, from the first screen to the end of the page.',
       'blocks'      => [
+        'announcement-bar' => [
+          'title'       => 'Announcement bar',
+          'description' => 'A short message above the navigation, with a way to act on it or dismiss it.',
+          'views'       => [
+            'sale'      => ['Sale view', 'One offer and a direct link to the collection.'],
+            'update'    => ['Update view', 'A new feature, what it does and a link to try it.'],
+            'countdown' => ['Countdown view', 'A live clock until the offer ends. Switch to the exact date at any time.'],
+            'marquee'   => ['Marquee view', 'A moving list of shop benefits. Pause it to read the whole list.'],
+          ],
+          'use'         => [
+            'Show one bar above the navigation when the news applies across the site.',
+            'Set a fixed deadline with a time zone for a sale. Keep the end date on the offer page too.',
+            'Use the marquee for short, independent messages people can read in any order.',
+          ],
+          'avoid'       => [
+            'For a single sentence with an optional text link, use the Announcement component.',
+            'Keep essential information such as fees beside the decision it affects.',
+            'Use Alert for feedback about an action on the page.',
+          ],
+        ],
+        'navbar' => [
+          'title'       => 'Navbar',
+          'description' => 'The top of every page, with the links, search, account and cart. Small screens get the same links in a drawer.',
+          'views'       => [
+            'dropdown' => ['Dropdown view', 'A few links, one dropdown with icons and descriptions, and one main action. Press Sign In to see the account menu.'],
+            'mega'     => ['Mega view', 'Wide panels with columns of links, a featured card and a footer. Search with the icon or ⌘K.'],
+            'shop'     => ['Shop view', 'Search first, then the account, wishlist and cart, above a row of categories. Move a product from the wishlist to the cart.'],
+            'floating' => ['Floating view', 'A rounded bar over the first picture. Scroll to see it turn solid and narrower.'],
+            'simple'   => ['Simple view', 'A few links and one action, with nothing to open.'],
+            'preview'  => ['Preview view', 'Dropdowns with a picture that follows the link. Open Rooms and move over the links.'],
+            'contact'  => ['Contact view', 'Opening hours, address and phone number in reach. The top strip scrolls away.'],
+            'overlay'  => ['Overlay view', 'Only a Menu button, which opens large links with a picture and contact details.'],
+          ],
+          'use'         => [
+            'Use the dropdown view for a service or a product with up to about six pages to choose from.',
+            'Use the mega view when people need to see the range at once, with about 15 links or more.',
+            'Use the shop view when people search, save and buy.',
+            'Use the floating view over a large picture or color at the top of the page.',
+            'Use the simple view for a landing page, or a site with up to about five pages.',
+            'Use the preview view when people choose by looks, such as rooms, trips or projects.',
+            'Use the contact view when people call or visit, such as a clinic, a salon or a repair shop.',
+            'Use the overlay view for a small portfolio or studio site, where the page itself comes first.',
+          ],
+          'avoid'       => [
+            'People work in an application with many sections. Use Sidebar.',
+            'The links are sections of one long article. Use a table of contents beside it.',
+            'The picture under the floating view is busy or changes. Use the dropdown view, which is always solid.',
+            'People move between pages often. The overlay view hides the links behind a button, so choose another view.',
+          ],
+          'needs'       => [
+            'toast' => 'Once in the layout. It confirms signing in and changes to the cart.',
+          ],
+        ],
         'faq'    => [
           'title'       => 'FAQ',
           'description' => 'Answers to the questions that stop someone from buying, with a form for the rest.',
@@ -386,25 +456,27 @@ function block_groups(): array
           'title'       => 'CTA',
           'description' => 'One clear action near the end of a page, with a short line that answers the last doubt.',
           'views'       => [
-            'portraits' => ['Portraits view', 'A curved row of customers above the offer. Choose one to read what they said.'],
-            'quote'     => ['Quote view', 'One large quote on a dark panel, beside a card with the offer.'],
-            'result'    => ['Result view', 'One large number that gives a reason to act, beside a picture with a quote.'],
-            'product'   => ['Product view', 'The product between the words of the title, with what happens from the first to the last day.'],
-            'simple'    => ['Simple view', 'A title, one sentence and a button on a colored panel.'],
-            'order'     => ['Order view', 'One product in several colors. The panel, the picture and the button follow the color.'],
-            'deal'      => ['Deal view', 'What is in a set, the old and new price, and the products beside it.'],
-            'collage'   => ['Collage view', 'The offer beside three pictures on colored tiles.'],
-            'band'      => ['Band view', 'A dark band from side to side, with one large number and two smaller ones.'],
-            'glow'      => ['Glow view', 'A large title on a light panel, with warm light from below.'],
-            'interface' => ['Interface view', 'A real part of the product beside the offer, such as an order on its way.'],
-            'proof'     => ['Proof view', 'A dark panel with one picture, and the faces and rating of customers below the button.'],
-            'landscape' => ['Landscape view', 'A wide picture with the title on top, and a card with the offer at the bottom.'],
-            'gallery'   => ['Gallery view', 'The offer above six pictures with different heights, from side to side.'],
-            'service'   => ['Service view', 'The title beside the offer, and three services with a picture each.'],
+            'portraits'       => ['Portraits view', 'A wave of 13 portraits above the offer. Choose one to read what they said.'],
+            'portraits-below' => ['Portraits below view', 'The portraits view upside down, with the offer first and the wave at the bottom.'],
+            'quote'           => ['Quote view', 'One large quote on a dark panel, beside a card with the offer.'],
+            'result'          => ['Result view', 'One large number that gives a reason to act, beside a picture with a quote.'],
+            'product'         => ['Product view', 'The product between the words of the title, with what happens from the first to the last day.'],
+            'simple'          => ['Simple view', 'A title, one sentence and a button on a colored panel.'],
+            'order'           => ['Order view', 'One product in several colors. The panel, the picture and the button follow the color.'],
+            'deal'            => ['Deal view', 'What is in a set, the old and new price, and the products beside it.'],
+            'collage'         => ['Collage view', 'The offer beside three pictures on colored tiles.'],
+            'band'            => ['Band view', 'A dark band from side to side, with one large number and two smaller ones.'],
+            'glow'            => ['Glow view', 'A large title on a light panel, with warm light from below.'],
+            'interface'       => ['Interface view', 'A real part of the product beside the offer, such as an order on its way.'],
+            'proof'           => ['Proof view', 'A dark panel with one picture, and the faces and rating of customers below the button.'],
+            'landscape'       => ['Landscape view', 'A wide picture with the title on top, and a card with the offer at the bottom.'],
+            'gallery'         => ['Gallery view', 'The offer above six pictures with different heights, from side to side.'],
+            'service'         => ['Service view', 'The title beside the offer, and three services with a picture each.'],
           ],
           'use'         => [
             'People have read what you offer, and the next step is clear.',
             'Use the portraits view when many people have done the same thing, and have something short to say about it.',
+            'Use the portraits below view when the section above ends with pictures, so the title keeps them apart.',
             'Use the quote view when the action takes some trust, such as a project or a consultation.',
             'Use the result view when one true number is the best reason to act.',
             'Use the product view for a trial or a launch, with one product that people know by its shape.',
@@ -442,6 +514,40 @@ function block_groups(): array
             'You want to answer doubts, such as returns or delivery costs. Use FAQ.',
             'All features matter as much, and none has a picture. Use a short list in the text.',
             'People compare products or plans. Use a table, so the differences line up.',
+          ],
+        ],
+        'services' => [
+          'title'       => 'Services',
+          'description' => 'The work you do for people, with what each service costs or includes, and a way to book it.',
+          'views'       => [
+            'menu'         => ['Menu view', 'Services in groups, each with its time, price and a button to book it.'],
+            'panels'       => ['Panels view', 'A row of colored panels. Choose one to open it and read about the service.'],
+            'tabs'         => ['Tabs view', 'One service at a time, with a large picture, the price and what is included.'],
+            'rows'         => ['Rows view', 'A numbered row for each service, with a picture and a link to its page.'],
+            'slider'       => ['Slider view', 'Cards in a row that scrolls, with a picture and a price, and a bar for the place in it.'],
+            'grid'         => ['Grid view', 'Eight small cards with a picture, and a last tile for everything else.'],
+            'before-after' => ['Before and after view', 'Two pictures of one project with a divider to drag, beside the time and cost.'],
+            'index'        => ['Index view', 'The services in large type on a dark panel, with a picture that follows the chosen one.'],
+            'sectors'      => ['Sectors view', 'A tall picture for each type of customer, with the number of finished projects.'],
+            'fan'          => ['Fan view', 'Three overlapping pictures that are links, above one action.'],
+          ],
+          'use'         => [
+            'People pay for work, such as a repair, a visit or a treatment, and not only for a product.',
+            'Use the menu view when people choose by price or time, such as for a clinic, salon or workshop.',
+            'Use the panels view for four or five services that each have a good picture.',
+            'Use the tabs view for three or four services, when people ask what the price includes.',
+            'Use the rows view when each service has a page of its own.',
+            'Use the slider view for five services or more on a page that is already long.',
+            'Use the grid view for six to nine small services that need only a few words.',
+            'Use the before and after view when people can see the result, such as a renovation, a garden or a repair.',
+            'Use the index view for a studio or agency, with services that people know by name.',
+            'Use the sectors view when you work for different types of customer, and have a true number for each.',
+            'Use the fan view for three services that start with the same step.',
+          ],
+          'avoid'       => [
+            'You want to explain what one product or service does. Use Features.',
+            'There is only one service. Use CTA, with a button to book it.',
+            'People compare plans with the same parts. Use a table, so the differences line up.',
           ],
         ],
         'footer' => [
@@ -488,21 +594,22 @@ function block_groups(): array
           'title'       => 'Testimonial',
           'description' => 'Customers say in their own words why the product is worth buying.',
           'views'       => [
-            'quote'     => ['Quote view', 'One large quote at a time, beside the person who said it, with logos below.'],
-            'row'       => ['Row view', 'Quote cards side by side, with a bar for the place in the row and the average rating.'],
-            'results'   => ['Results view', 'A number per customer, with the quote that explains it.'],
-            'wall'      => ['Wall view', 'Many short quotes in cards of different heights, shown in steps.'],
-            'reveal'    => ['Reveal view', 'A row of narrow portraits. Choose one to open it and read the quote.'],
-            'floating'  => ['Floating view', 'One person at a time, with the name, result and quote as loose pieces around them.'],
-            'portraits' => ['Portraits view', 'A wave of 13 portraits above the title. Choose one to read what they said.'],
-            'voices'    => ['Voices view', 'A large title and portrait on one panel, with the quote on a glass card.'],
-            'companies' => ['Companies view', 'A tab per company, with the person, the quote and what they ordered.'],
-            'video'     => ['Video view', 'Videos and written quotes side by side. A video plays inside its card.'],
-            'centered'  => ['Centered view', 'One large quote in the middle, under the logo of the company.'],
-            'numbers'   => ['Numbers view', 'Rooms with a quote over them, beside one large number.'],
-            'platforms' => ['Platforms view', 'Short posts from different places, in columns that move slowly.'],
-            'stories'   => ['Stories view', 'One large quote at a time, beside two results.'],
-            'bento'     => ['Bento view', 'A story, a number, a picture, a quote and the rating, in tiles of different sizes.'],
+            'quote'           => ['Quote view', 'One large quote at a time, beside the person who said it, with logos below.'],
+            'row'             => ['Row view', 'Quote cards side by side, with a bar for the place in the row and the average rating.'],
+            'results'         => ['Results view', 'A number per customer, with the quote that explains it.'],
+            'wall'            => ['Wall view', 'Many short quotes in cards of different heights, shown in steps.'],
+            'reveal'          => ['Reveal view', 'A row of narrow portraits. Choose one to open it and read the quote.'],
+            'floating'        => ['Floating view', 'One person at a time, with the name, result and quote as loose pieces around them.'],
+            'portraits'       => ['Portraits view', 'A wave of 13 portraits above the title. Choose one to read what they said.'],
+            'portraits-below' => ['Portraits below view', 'The portraits view upside down, with the title first and the wave at the bottom.'],
+            'voices'          => ['Voices view', 'A large title and portrait on one panel, with the quote on a glass card.'],
+            'companies'       => ['Companies view', 'A tab per company, with the person, the quote and what they ordered.'],
+            'video'           => ['Video view', 'Videos and written quotes side by side. A video plays inside its card.'],
+            'centered'        => ['Centered view', 'One large quote in the middle, under the logo of the company.'],
+            'numbers'         => ['Numbers view', 'Rooms with a quote over them, beside one large number.'],
+            'platforms'       => ['Platforms view', 'Short posts from different places, in columns that move slowly.'],
+            'stories'         => ['Stories view', 'One large quote at a time, beside two results.'],
+            'bento'           => ['Bento view', 'A story, a number, a picture, a quote and the rating, in tiles of different sizes.'],
           ],
           'use'         => [
             'People know what you sell, but are not sure that it is good.',
@@ -511,6 +618,7 @@ function block_groups(): array
             'Use the results view when customers can name a number, such as time saved.',
             'Use the wall view on a page about customers, with ten quotes or more.',
             'Use the reveal, floating, portraits or voices view when you have good pictures of the people, cut out from their background.',
+            'Use the portraits below view when the section above ends with pictures, so the title keeps them apart.',
             'Use the companies, centered or stories view when your customers are businesses that others know.',
             'Use the video view with short clips that have captions, and say in one line what each is about.',
             'Use the numbers or bento view when one true number supports what people say.',
@@ -520,6 +628,34 @@ function block_groups(): array
             'You do not have real quotes yet. Show what the product does instead.',
             'People want to compare all opinions of one product. Show its reviews, with the critical ones too.',
             'The quote only says that you are great. Choose one that names what happened.',
+          ],
+        ],
+        'login' => [
+          'title'       => 'Login',
+          'description' => 'Sign in with email, a passkey or a provider. Use fictional details to try the local demo.',
+          'views'       => $account_views,
+          'use'         => [
+            'Choose minimal for returning users or social when most people use a connected account.',
+            'Try Forgot password to preview the reset link, then choose a new password.',
+            'The Create account link opens Register with the same layout.',
+          ],
+          'avoid'       => [
+            'For a short interruption, use compact inside the current page instead of a full sign-in page.',
+            'These examples simulate sign-in. Connect the controls to your authentication service before launch.',
+          ],
+        ],
+        'register' => [
+          'title'       => 'Register',
+          'description' => 'Create an account and preview email verification. Use fictional details. No data is sent.',
+          'views'       => $account_views,
+          'use'         => [
+            'Pair a view with the same Login layout. Keep the provider order consistent across both pages.',
+            'Use workspace for a team name or benefits for an optional phone number.',
+            'Submit the form to preview verification, edit the address or try sending the link again.',
+          ],
+          'avoid'       => [
+            'If people can finish a purchase as guests, offer that path before asking them to register.',
+            'Replace the sample policies and simulated verification with your own before launch.',
           ],
         ],
       ],
@@ -536,7 +672,15 @@ function block_file(string $group, string $name): string
 /** Code of a block as it is copied. With a view, the line that sets $view has that view. */
 function block_code(string $group, string $name, string $view = ''): string
 {
-  $code = (string) file_get_contents(block_file($group, $name));
+  $file = block_file($group, $name);
+  $code = (string) file_get_contents($file);
+
+  // Inline local block partials so the Code tab and component list include the shared layout.
+  $code = preg_replace_callback(
+    "~^<\\?php require __DIR__ \\. '/(_[a-z0-9-]+\\.php)'; \\?>$~m",
+    fn ($match) => rtrim((string) file_get_contents(dirname($file) . '/' . $match[1])),
+    $code
+  );
 
   return $view === '' ? $code : (string) preg_replace('/^\$view = .+;$/m', "\$view = '" . $view . "';", $code, 1);
 }

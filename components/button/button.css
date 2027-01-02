@@ -113,12 +113,33 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* On an icon, the count is a badge on the corner. The ring separates it from the icon and the button. */
+  .button-icon-only .button-count {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.25rem;
+    min-width: 1rem;
+    padding-inline: 0.25rem;
+    border-radius: calc(infinity * 1px);
+    background-color: var(--button-badge, var(--color-primary));
+    box-shadow: 0 0 0 2px var(--color-surface);
+    color: var(--text-color-on-primary);
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+  }
+
+  .button-icon-only:is(.button-primary, .button-danger) {
+    --button-badge: var(--color-inverse);
+  }
+
   /* States, from weakest to strongest: disabled comes last, so it wins over hover. */
   @media (hover: hover) {
     .button:hover {
       background-color: var(--button-fill-hover);
 
-      & .button-count {
+      &:not(.button-icon-only) .button-count {
         color: var(--button-count-active, var(--button-count));
       }
     }
@@ -132,7 +153,7 @@
   .button:active {
     background-color: var(--button-fill-pressed);
 
-    & .button-count {
+    &:not(.button-icon-only) .button-count {
       color: var(--button-count-active, var(--button-count));
     }
   }
@@ -148,7 +169,7 @@
     color: var(--text-color-disabled);
     cursor: not-allowed;
 
-    & .button-count {
+    &:not(.button-icon-only) .button-count {
       color: inherit;
     }
   }

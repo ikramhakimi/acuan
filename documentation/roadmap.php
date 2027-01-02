@@ -183,6 +183,11 @@ return [
     'Card Product' => ['P1', 'active', 'Show one product to choose, in a grid, a carousel or an offer.'],
     'Item Product' => ['P1', 'active', 'Show a chosen product in a cart or an order.'],
     'Price'        => ['P1', 'active', 'Show a price with the old price, saving and note.'],
+    'Icon Brand'        => ['P1', 'done', 'Show provider logos beside account actions and integrations.'],
+    'Password Strength' => ['P1', 'done', 'Check password requirements as people type.'],
+    'Button Social'     => ['P2', 'done', 'Offer sign-in and registration with a provider.'],
+    'Finder'            => ['P1', 'done', 'Search products and pages from anywhere on a site.'],
+    'Input Phone'       => ['P2', 'done', 'Choose a country and enter a national phone number.'],
   ],
   'consider'   => [
     'Skeleton'     => 'Reserve space while product cards load.',
@@ -330,20 +335,37 @@ return [
       [
         'code'   => 'BLOCK-003',
         'title'  => 'Navbar',
-        'status' => 'planned',
-        'detail' => 'Site navigation with a submenu, a main action and a phone menu.',
+        'status' => 'done',
+        'link'   => 'docs/blocks/marketing/navbar',
+        'detail' => 'Eight views of site navigation, from a few links to a full shop header. Works with the keyboard and '
+          . 'reduced motion, and fits at 1440px and 390px.',
         'work'   => [
-          'Compose it from Nav menu and Drawer',
+          'Add Finder: search the site in a dialog, with results in groups and recent searches',
+          'Show a count on an icon button, for the cart and the wishlist',
+          'Add an account header, separators and an avatar trigger to Menu',
+          'Add panels with columns, icons, badges and a featured card to Nav menu',
+          'Dropdown view: links with an icon and description, then Sign In and a main action',
+          'Mega view: columns of links with a featured card and a footer, and Finder',
+          'Shop view: Finder, account, wishlist, cart and a category bar with pictures in its menus',
+          'Floating view: a rounded bar over the hero that turns solid on scroll',
+          'Simple view: a few links and one action',
+          'Preview view: dropdowns with a picture that follows the link',
+          'Contact view: opening hours, address and phone number in reach',
+          'Overlay view: a Menu button that opens large links with a picture and contact details',
+          'Show Shop and Mega signed out and signed in, without extra views',
+          'Keep Finder and the cart in the bar on phones, and move the rest into a drawer with submenus',
           'Check it above a light and a dark hero',
         ],
       ],
       [
         'code'   => 'BLOCK-004',
         'title'  => 'Features',
-        'status' => 'active',
+        'status' => 'done',
         'link'   => 'docs/blocks/marketing/features',
-        'detail' => 'Explains what the product does, with more than a row of icons. Four of eight views are ready to review: '
-          . 'bento, tabs, explorer and callouts.',
+        'detail' => 'Explains what the product does, with more than a row of icons. Four views: bento, '
+          . 'tabs, explorer and callouts. Each fits at 1440px and 390px, and works with a keyboard and reduced motion. '
+          . 'Zigzag, steps and photo views, and new lamp pictures in the explorer view, can follow when a project needs '
+          . 'them.',
         'work'   => [
           'Give the main feature more weight than the rest',
           'Use pictures or real interface parts',
@@ -351,8 +373,6 @@ return [
           'Show each feature beside its part of the interface, in the tabs view',
           'Change the picture with the open feature, in the explorer view',
           'Point from each feature to its part, and turn the light on and off, in the callouts view',
-          'Add the zigzag, steps, photo and index views',
-          'Use the new lamp pictures in the explorer view once they are made',
         ],
       ],
       [
@@ -386,8 +406,8 @@ return [
         'title'  => 'CTA',
         'status' => 'done',
         'link'   => 'docs/blocks/marketing/cta',
-        'detail' => '15 views: portraits, quote, result, product, simple, order, deal, collage, band, glow, interface, '
-          . 'proof, landscape, gallery and service. Each fits at 1440px and 390px, and works with a keyboard.',
+        'detail' => '16 views: portraits, portraits below, quote, result, product, simple, order, deal, collage, band, glow, '
+          . 'interface, proof, landscape, gallery and service. Each fits at 1440px and 390px, and works with a keyboard.',
         'work'   => [
           'Keep one message and one main action',
           'Make it stand apart from the sections around it',
@@ -420,8 +440,8 @@ return [
         'title'  => 'Testimonial',
         'status' => 'active',
         'link'   => 'docs/blocks/marketing/testimonial',
-        'detail' => '15 views: quote, row, results, wall, reveal, floating, portraits, voices, companies, video, centered, '
-          . 'numbers, platforms, stories and bento. Ready to review.',
+        'detail' => '16 views: quote, row, results, wall, reveal, floating, portraits, portraits below, voices, companies, '
+          . 'video, centered, numbers, platforms, stories and bento. Ready to review.',
         'work'   => [
           'Show one large quote at a time beside the person, with a count and a link to the full story',
           'Put quote cards in a row that swipes, with the average rating and a link to all reviews',
@@ -438,14 +458,81 @@ return [
         ],
       ],
       [
+        'code'   => 'BLOCK-026',
+        'title'  => 'Services',
+        'status' => 'active',
+        'link'   => 'docs/blocks/marketing/services',
+        'detail' => 'Shows the work you do for people. Ten views: menu, panels, tabs, rows, slider, grid, before and after, '
+          . 'index, sectors and fan. Ready to review.',
+        'work'   => [
+          'List services in groups with the time, the price and a way to book each one, in the menu view',
+          'Open one colored panel at a time, by click, touch or keyboard, in the panels view',
+          'Show what the price includes beside a large picture, in the tabs view',
+          'Make the whole row a link to the service, in the rows view',
+          'Scroll through the cards with buttons, by touch or keyboard, with a bar for the place, in the slider view',
+          'End with a tile for everything that is not listed, in the grid view',
+          'Drag between two pictures of a project, beside its time and cost, in the before and after view',
+          'Change the picture with the service under the pointer or focus, in the index view',
+          'Give a true number for each type of customer in the sectors view',
+          'Straighten and lift a picture on hover and focus in the fan view',
+          'Use pictures of people at work once they are made',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-027',
+        'title'  => 'Announcement bar',
+        'status' => 'done',
+        'link'   => 'docs/blocks/marketing/announcement-bar',
+        'detail' => 'Four dismissible views for offers, product news and shop benefits above the navigation.',
+        'work'   => [
+          'Link an offer to the collection in the sale view',
+          'Introduce a feature with a badge and a link to try it in the update view',
+          'Show the time left or the exact deadline and retire the offer when it ends in the countdown view',
+          'Show all messages when paused or with reduced motion in the marquee view',
+        ],
+      ],
+      [
         'code'   => 'BLOCK-008',
         'title'  => 'Landing page',
         'status' => 'planned',
-        'detail' => 'All six Marketing blocks on one page, to check them together.',
+        'detail' => 'Check the Marketing sections together on one page, with Login and Register on separate pages.',
         'work'   => [
           'Check the heading order, spacing and change of background between sections',
           'Check that navigation links reach their sections',
           'Propose tokens for large type and section spacing, based on what the page needs',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-024',
+        'title'  => 'Login',
+        'status' => 'done',
+        'link'   => 'docs/blocks/marketing/login',
+        'detail' => 'Eight views with credential, provider and passkey demos, plus password recovery. '
+          . 'Checked previews and copied examples at 390px and 1440px.',
+        'work'   => [
+          'Build eight views for both Login and Register: minimal, card, social, split, compact, workspace, benefits and visual',
+          'Use the existing studio photo for split, the desk photo for workspace and Glow for visual',
+          'Keep compact usable inside a dialog or drawer and show account benefits beside the form in benefits',
+          'Let people sign in with email or username and password, stay signed in or recover a password',
+          'Show Google and GitHub above, below or beside the form, or offer a passkey',
+          'Link to Register and keep the form first on small screens',
+          'Check the layout and focus order on phones and with reduced motion',
+        ],
+      ],
+      [
+        'code'   => 'BLOCK-025',
+        'title'  => 'Register',
+        'status' => 'done',
+        'link'   => 'docs/blocks/marketing/register',
+        'detail' => 'Eight views with live password feedback, optional profile fields and simulated email verification. '
+          . 'Checked previews and copied examples at 390px and 1440px.',
+        'work'   => [
+          'Reuse the eight Login layouts with the same provider order and existing media',
+          'Start with email and password, with optional fields for a name, phone number or workspace',
+          'Show password requirements as people type and explain how to fix invalid fields',
+          'Offer social sign-up, link to terms and privacy, and give existing users a way back to Login',
+          'Keep the form first on phones and give password feedback room to wrap in the compact view',
+          'Show where to check for a verification email and let people correct the address',
         ],
       ],
     ],

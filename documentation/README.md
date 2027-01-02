@@ -113,6 +113,10 @@ A block with several looks sets `$view` at the top of its file and lists them as
 A block that needs JavaScript has a file with the same name beside it, loaded in `scripts/app.js`. Say so at the top of
 the block, because the Code tab shows only the PHP.
 
+Login and Register share `_account.php` and `account.js`. The Code tab expands a local partial when its entire
+line is `<?php require __DIR__ . '/_account.php'; ?>`. This works for files beginning with an underscore in
+the same directory, one level deep. Keep the JavaScript import when copying either demo.
+
 Use the sprint status names for each block. Mark it done once its preview and copied example work
 with keyboard navigation, visible focus, reduced motion and layouts checked at 390px and 1440px.
 

@@ -3,12 +3,16 @@
  * Component: menu
  * Purpose:   Short list of actions or options behind a button.
  * Structure: Trigger button, then a native popover > items. Position and arrow keys are in menu.js.
+ *            With a header, the popover holds the header and a second element with the menu role, because a menu may only
+ *            contain items and separators.
  *            With preview, the open list stays in the page below the button, for docs.
- * Data:      See menu.docs.php. An item with `href` is a link, one with `checked` is an option, the rest are buttons.
+ * Data:      See menu.docs.php. An item with `href` is a link, one with `checked` is an option, one with `separator`
+ *            is a line, the rest are buttons. A trigger with `avatar` shows the picture of a person.
  */
 $props = array_merge([
   'id'      => '',
   'trigger' => [],
+  'header'  => [],
   'items'   => [],
   'align'   => 'start',
   'preview' => false,
@@ -33,6 +37,26 @@ $item_classes = class_names(
 );
 
 $trigger_id = $props['id'] . '-trigger';
+$has_header = $props['header'] !== [];
+$header     = $props['header'] + ['title' => '', 'description' => '', 'avatar' => []];
+
+$avatar_trigger_classes = class_names(
+  'menu-trigger relative inline-flex shrink-0 cursor-pointer rounded-full outline-ring focus-visible:outline-2',
+  'focus-visible:outline-offset-2 aria-expanded:outline-2 aria-expanded:outline-offset-2',
+  'pointer-coarse:after:absolute pointer-coarse:after:-inset-1'
+);
+
+// The avatar is the whole button, so the label of the button names it.
+$render_trigger = function (array $trigger) use ($avatar_trigger_classes): void {
+  if (empty($trigger['avatar'])) {
+    component('button', array_merge(['variant' => 'secondary'], $trigger));
+    return;
+  }
+
+  echo '<button class="' . e(class_names($avatar_trigger_classes, $trigger['class'] ?? '')) . '" type="button"'
+    . attributes(['aria-label' => $trigger['label'] ?? ''] + ($trigger['attributes'] ?? [])) . '>'
+    . component_html('avatar', ['decorative' => true] + $trigger['avatar']) . '</button>';
+};
 
 $preview_aligns = [
   'start' => 'justify-items-start',
@@ -41,7 +65,26 @@ $preview_aligns = [
 $preview_classes = class_names('menu-preview grid gap-tight', variant($preview_aligns, $props['align']));
 ?>
 <?php ob_start(); ?>
+<?php if ($has_header): ?>
+  <div class="menu-header -mx-popover flex items-center gap-inset border-b border-border px-item pt-row-y-sm pb-row-y-md" id="<?= e($props['id']); ?>-header">
+    <?php if ($header['avatar'] !== []): ?>
+      <?php component('avatar', ['decorative' => true] + $header['avatar']); ?>
+    <?php endif; ?>
+    <div class="menu-header-text min-w-0">
+      <p class="menu-header-title truncate font-medium text-strong"><?= e($header['title']); ?></p>
+      <?php if ($header['description'] !== ''): ?>
+        <p class="menu-header-description truncate text-sm text-muted"><?= e($header['description']); ?></p>
+      <?php endif; ?>
+    </div>
+  </div>
+<?php endif; ?>
+<?php $header_html = ob_get_clean(); ?>
+<?php ob_start(); ?>
 <?php foreach ($props['items'] as $index => $item): ?>
+  <?php if (!empty($item['separator'])): ?>
+    <div class="menu-separator -mx-popover border-t border-border" role="separator"></div>
+    <?php continue; ?>
+  <?php endif; ?>
   <?php
   $is_option    = isset($item['checked']);
   $is_danger    = ($item['variant'] ?? '') === 'danger';
@@ -81,13 +124,20 @@ $preview_classes = class_names('menu-preview grid gap-tight', variant($preview_a
 <?php $items = ob_get_clean(); ?>
 <?php if ($props['preview']): ?>
   <div class="<?= e($preview_classes); ?>">
-    <?php component('button', array_merge(['variant' => 'secondary'], $props['trigger'])); ?>
-    <div class="<?= e(class_names('menu grid', $panel_classes, 'js-menu')); ?>" id="<?= e($props['id']); ?>" role="menu" aria-label="<?= e($props['trigger']['label'] ?? ''); ?>"><?= $items; ?></div>
+    <?php $render_trigger($props['trigger']); ?>
+    <?php if ($has_header): ?>
+      <div class="<?= e(class_names('menu grid max-w-full', $panel_classes, 'js-menu')); ?>" id="<?= e($props['id']); ?>">
+        <?= $header_html; ?>
+        <div class="menu-list grid gap-tight" role="menu" aria-label="<?= e($props['trigger']['label'] ?? ''); ?>" aria-describedby="<?= e($props['id']); ?>-header"><?= $items; ?></div>
+      </div>
+    <?php else: ?>
+      <div class="<?= e(class_names('menu grid', $panel_classes, 'js-menu')); ?>" id="<?= e($props['id']); ?>" role="menu" aria-label="<?= e($props['trigger']['label'] ?? ''); ?>"><?= $items; ?></div>
+    <?php endif; ?>
   </div>
   <?php return; ?>
 <?php endif; ?>
 <?php
-component('button', array_merge(['variant' => 'secondary'], $props['trigger'], [
+$render_trigger(array_merge($props['trigger'], [
   'class'      => class_names($props['trigger']['class'] ?? '', 'js-menu-trigger'),
   'attributes' => [
     'id'            => $trigger_id,
@@ -97,6 +147,18 @@ component('button', array_merge(['variant' => 'secondary'], $props['trigger'], [
   ] + ($props['trigger']['attributes'] ?? []),
 ]));
 ?>
+<?php if ($has_header): ?>
+  <div
+    class="<?= e($menu_classes); ?>"
+    id="<?= e($props['id']); ?>"
+    data-align="<?= e($props['align']); ?>"
+    popover
+  >
+    <?= $header_html; ?>
+    <div class="menu-list grid gap-tight" role="menu" aria-labelledby="<?= e($trigger_id); ?>" aria-describedby="<?= e($props['id']); ?>-header"><?= $items; ?></div>
+  </div>
+  <?php return; ?>
+<?php endif; ?>
 <div
   class="<?= e($menu_classes); ?>"
   id="<?= e($props['id']); ?>"
